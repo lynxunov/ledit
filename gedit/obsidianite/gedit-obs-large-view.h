@@ -11,6 +11,7 @@
 #define GEDIT_OBS_LARGE_VIEW_H
 
 #include <gtk/gtk.h>
+#include <gtksourceview/gtksource.h>
 
 G_BEGIN_DECLS
 
@@ -22,6 +23,19 @@ GtkWidget   *gedit_obs_large_view_new                (const gchar       *path,
 const gchar *gedit_obs_large_view_get_path           (GeditObsLargeView *view);
 void         gedit_obs_large_view_set_font           (GeditObsLargeView *view,
                                                       const PangoFontDescription *font);
+/* Syntax highlighting of the rows on screen with @lang and @scheme (both
+ * needed; NULL: plain text). */
+void         gedit_obs_large_view_set_highlight      (GeditObsLargeView    *view,
+                                                      GtkSourceLanguage    *lang,
+                                                      GtkSourceStyleScheme *scheme);
+/* For tests: highlights the rows on screen now; attributes of @row. */
+void         gedit_obs_large_view_highlight_now      (GeditObsLargeView *view);
+guint        gedit_obs_large_view_get_row_n_attrs    (GeditObsLargeView *view,
+                                                      guint64            row);
+gboolean     gedit_obs_large_view_get_row_fg         (GeditObsLargeView *view,
+                                                      guint64            row,
+                                                      guint              index,
+                                                      GdkRGBA           *rgba);
 void         gedit_obs_large_view_focus_find         (GeditObsLargeView *view);
 void         gedit_obs_large_view_find_next          (GeditObsLargeView *view,
                                                       gboolean           backward);

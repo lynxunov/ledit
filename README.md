@@ -42,8 +42,8 @@ Download the package for your system from the
 
 | System | Package | Command |
 |---|---|---|
-| Ubuntu 22.04+, Zorin OS 17+, Linux Mint 21+, Pop!_OS 22.04+, Debian 12+ | `ledit_<version>-1_amd64.deb` | `sudo apt install ./ledit_1.4.0-1_amd64.deb` |
-| Fedora 40+, openSUSE Tumbleweed / Leap 15.6 | `ledit-<version>-1.x86_64.rpm` | `sudo dnf install ./ledit-1.4.0-1.x86_64.rpm` (Fedora)<br>`sudo zypper install ./ledit-1.4.0-1.x86_64.rpm` (openSUSE) |
+| Ubuntu 22.04+, Zorin OS 17+, Linux Mint 21+, Pop!_OS 22.04+, Debian 12+ | `ledit_<version>-1_amd64.deb` | `sudo apt install ./ledit_1.5.0-1_amd64.deb` |
+| Fedora 40+, openSUSE Tumbleweed / Leap 15.6 | `ledit-<version>-1.x86_64.rpm` | `sudo dnf install ./ledit-1.5.0-1.x86_64.rpm` (Fedora)<br>`sudo zypper install ./ledit-1.5.0-1.x86_64.rpm` (openSUSE) |
 
 `apt`, `dnf` and `zypper` install the required system libraries
 automatically. Check the download first if you like:
@@ -74,7 +74,7 @@ Then start **ledit** from the applications menu, or run `ledit` (or
 On distributions without a package, or to install into `~/.local`:
 
 ```sh
-tar -xf ledit-1.4.0-src.tar.xz && cd ledit-1.4.0
+tar -xf ledit-1.5.0-src.tar.xz && cd ledit-1.5.0
 ./install.sh              # install, or upgrade an installed version
 ./install.sh status       # what is installed where
 ./install.sh uninstall    # remove exactly the installed files
@@ -106,8 +106,10 @@ its folders; settings are kept, and `gedit-obsidianite` still starts ledit.
   a copy button, local images, and LaTeX (`$…$`, `$$…$$`) typeset with the
   bundled KaTeX fonts.
 - Obsidian syntax: front matter as a *Properties* panel, `[[wikilinks]]`,
-  `#tags`, `==highlights==` (also colored: `==🔴…==`), `%%comments%%`.
-- Task boxes you can click to toggle; tables drawn as a grid and **edited in
+  `#tags`, `==highlights==` (also colored: `==🔴…==`), `%%comments%%`,
+  inline footnotes `^[…]`, block identifiers `^id` (dimmed).
+- Task boxes you can click to toggle (also Obsidian's alternative states
+  such as `[-]`, `[/]`, `[>]`); tables drawn as a grid and **edited in
   place**.
 - The Markdown source appears only on the line with the cursor and on
   selected lines. Inline HTML with `style="…"` and `<style>` CSS can format
@@ -118,7 +120,11 @@ its folders; settings are kept, and `gedit-obsidianite` still starts ledit.
 
 **Large files**
 - Files from 32 MiB or 500 000 lines open in a fast read-only view with
-  find, go to line and *Open Editable Copy*.
+  find, go to line and *Open Editable Copy* — instantly, whatever their size
+  (gigabytes), with **syntax highlighting** of program files, Markdown and
+  every other language gedit knows, in the editor's color scheme.
+- Long Markdown documents stay responsive while you type: the preview is
+  computed in the background.
 
 **Look**
 - The dark **Obsidianite** theme (default), modelled on the Obsidian theme
@@ -270,7 +276,9 @@ they are.
   build (open/save round trip, search/replace, undo, CLI, highlighting).
 - `tests/corpus/gen.sh`, `tests/lazy/run-t-lazy.sh` and
   `tests/perf/run-perf.sh` check and measure the large-file view against
-  the limits in `tests/thresholds.toml`.
+  the limits in `tests/thresholds.toml`; `tests/perf/gen-editor-corpus.py`
+  and the `editor-bench` program measure opening, editing, typing and
+  scrolling in the editor (results in `audit/perf-1.5.0/`).
 - `tests/privacy/`, `tests/security/t-sec-5.sh` and `tests/ux/` drive the
   installed application under Xvfb.
 - `ci/clean-room.sh` rebuilds from an extracted release tarball and runs the

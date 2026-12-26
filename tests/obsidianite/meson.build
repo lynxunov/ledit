@@ -51,3 +51,11 @@ executable('spike-d1-highlight', 'spike-d1-highlight.c', dependencies: libgedit_
 
 # Driver of the large-document core for the scripted T-LAZY tests.
 obs_large_cli = executable('obs-large-cli', 'obs-large-cli.c', dependencies: obs_core_dep)
+
+# Editor benchmark (not a test): tests/perf/editor-bench.c, D-PERF-7
+executable('editor-bench', '../perf/editor-bench.c',
+  dependencies: [libgedit_dep, obs_core_dep, dependency('fontconfig')],
+  build_rpath: meson.project_build_root() / 'gedit')
+
+# Span dump of a Markdown file (development tool, not a test)
+executable('md-dump', 'md-dump.c', dependencies: obs_core_dep)

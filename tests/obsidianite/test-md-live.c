@@ -1038,6 +1038,64 @@ test_limits_1_1 (void)
 	g_string_free (s, TRUE);
 }
 
+/* 1.5.0 edge cases: partly used delimiter runs, inline footnotes,
+ * Obsidian's alternative task states, block identifiers, e-mail autolinks */
+static void
+test_edge_1_5 (void)
+{
+	const gchar *md = "**bold* end\n"
+	                  "Note^[inline text] end.\n"
+	                  "\n"
+	                  "- [-] cancelled\n"
+	                  "- [/] half\n"
+	                  "1. [>] moved\n"
+	                  "\n"
+	                  "Paragraph ^blk-1\n"
+	                  "\n"
+	                  "Mail a@b.org and a@b.org.\n";
+	const Want w[] = {
+		{ S, OBS_MD_EMPH, "bold", 0 },
+		{ H, OBS_MD_MARKUP, "*", 0 },
+		{ H, OBS_MD_MARKUP, "^", 1 },
+		{ S, OBS_MD_FOOTNOTE_REF, "inline text", 1 },
+		{ M, OBS_MD_CHECKBOX_DONE, "[-]", 3 },
+		{ S, OBS_MD_TASK_DONE, "cancelled", 3 },
+		{ M, OBS_MD_CHECKBOX_DONE, "[/]", 4 },
+		{ M, OBS_MD_CHECKBOX_DONE, "[>]", 5 },
+		{ S, OBS_MD_MARKUP_DIM, "^blk-1", 7 },
+		{ S, OBS_MD_LINK, "a@b.org", 9 },
+	};
+	ObsMdLive *live;
+	guint i;
+	guint links = 0;
+	guint hidden_first = 0;
+
+	expect (md, w, G_N_ELEMENTS (w));
+	live = compute_checked (md);
+	for (i = 0; i < live->spans->len; i++)
+	{
+		const ObsMdSpan *sp = &g_array_index (live->spans, ObsMdSpan, i);
+
+		links += sp->what == OBS_MD_LINK && sp->start_line == 9;
+		/* the literal "*" of "**bold*" (column 0) stays visible */
+		hidden_first += sp->kind == OBS_MD_SPAN_HIDE && sp->start_line == 0 && sp->start_col == 0;
+	}
+	g_assert_cmpuint (links, ==, 2);
+	g_assert_cmpuint (hidden_first, ==, 0);
+	obs_md_live_free (live);
+
+	/* no block id inside a paragraph, no task box for a link */
+	live = compute_checked ("a ^x\nb\n\n- [a](b) c\n");
+	for (i = 0; i < live->spans->len; i++)
+	{
+		const ObsMdSpan *sp = &g_array_index (live->spans, ObsMdSpan, i);
+
+		g_assert_true (sp->what != OBS_MD_MARKUP_DIM || sp->start_line != 0);
+		g_assert_true (sp->what != OBS_MD_CHECKBOX && sp->what != OBS_MD_CHECKBOX_DONE);
+	}
+	obs_md_live_free (live);
+}
+
 int
 main (int argc, char **argv)
 {
@@ -1058,5 +1116,6 @@ main (int argc, char **argv)
 	g_test_add_func ("/md-live/limits-1.1", test_limits_1_1);
 	g_test_add_func ("/md-live/obsidian-1.2", test_obsidian_1_2);
 	g_test_add_func ("/md-live/multiline-1.3", test_multiline_1_3);
+	g_test_add_func ("/md-live/edge-1.5", test_edge_1_5);
 	return g_test_run ();
 }

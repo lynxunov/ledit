@@ -8,6 +8,7 @@
 #include <math.h>
 #include <glib/gi18n.h>
 #include "obs-large-core.h"
+#include <gtksourceview/gtksource.h>
 
 #define LAYOUT_CACHE_MAX   512
 #define WARN_SIZE          ((guint64) 4 << 30)
@@ -20,6 +21,9 @@ typedef struct
 	gboolean complete;      /* end found (not truncated by scan cap) */
 	gchar *text;            /* UTF-8 */
 	PangoLayout *layout;
+	PangoAttrList *attrs;   /* syntax highlighting, for hl_serial */
+	guint hl_serial;        /* 0: not highlighted */
+	gboolean attrs_set;     /* attrs given to the layout */
 } RowEntry;
 
 struct _GeditObsLargeView
@@ -62,6 +66,21 @@ struct _GeditObsLargeView
 	gint64 first_paint_us;
 	gint64 last_draw_us;
 
+	/* windowed syntax highlighting (1.5.0, D-LAZY-6) */
+	GtkSourceLanguage *hl_lang;
+	GtkSourceStyleScheme *hl_scheme;
+	GtkSourceBuffer *hl_buf;
+	guint hl_serial;
+	guint hl_buf_serial;       /* hl_serial of the buffer's content */
+	guint64 hl_start;          /* rows in the buffer: [hl_start, hl_end) */
+	guint64 hl_end;
+	guint hl_idle;
+	gboolean hl_have_fg;
+	gboolean hl_have_bg;
+	GdkRGBA hl_fg;
+	GdkRGBA hl_bg;
+	PangoLayout *num_layout;
+
 	gboolean disposed;
 };
 
@@ -82,6 +101,7 @@ row_entry_free (gpointer p)
 
 	g_free (e->text);
 	g_clear_object (&e->layout);
+	g_clear_pointer (&e->attrs, pango_attr_list_unref);
 	g_free (e);
 }
 
@@ -363,6 +383,433 @@ gedit_obs_large_view_get_row_text (GeditObsLargeView *self,
 	return e != NULL ? g_strdup (e->text) : NULL;
 }
 
+/* ---- syntax highlighting -------------------------------------------------------- */
+
+/* 1.5.0 (D-LAZY-6): the rows on screen are highlighted with the
+ * GtkSourceView engine gedit uses, on a window of HL_CONTEXT rows before
+ * them (so that comments, strings and code blocks opened above are known)
+ * and one page after. The engine has no state to resume from (D-LAZY-1):
+ * a construct opened more than HL_CONTEXT rows above may be shown
+ * differently than in the editor. Font sizes are left out (fixed rows). */
+#define HL_CONTEXT 160
+#define HL_BUF_MAX_ROWS 20000   /* forward scrolling appends up to this */
+static gint visible_rows (GeditObsLargeView *self);
+#define HL_MAX_ROW_BYTES 4096   /* longer rows (minified files) stay plain */
+
+static void
+tag_to_attrs (GtkTextTag    *tag,
+              PangoAttrList *list,
+              guint          a,
+              guint          b)
+{
+	gboolean set;
+	PangoAttribute *at;
+
+	g_object_get (tag, "foreground-set", &set, NULL);
+	if (set)
+	{
+		GdkRGBA *c = NULL;
+
+		g_object_get (tag, "foreground-rgba", &c, NULL);
+		if (c != NULL)
+		{
+			at = pango_attr_foreground_new ((guint16) (c->red * 65535), (guint16) (c->green * 65535),
+			                                (guint16) (c->blue * 65535));
+			at->start_index = a;
+			at->end_index = b;
+			pango_attr_list_change (list, at);
+			gdk_rgba_free (c);
+		}
+	}
+	g_object_get (tag, "background-set", &set, NULL);
+	if (set)
+	{
+		GdkRGBA *c = NULL;
+
+		g_object_get (tag, "background-rgba", &c, NULL);
+		if (c != NULL)
+		{
+			at = pango_attr_background_new ((guint16) (c->red * 65535), (guint16) (c->green * 65535),
+			                                (guint16) (c->blue * 65535));
+			at->start_index = a;
+			at->end_index = b;
+			pango_attr_list_change (list, at);
+			gdk_rgba_free (c);
+		}
+	}
+	g_object_get (tag, "weight-set", &set, NULL);
+	if (set)
+	{
+		gint w;
+
+		g_object_get (tag, "weight", &w, NULL);
+		at = pango_attr_weight_new ((PangoWeight) w);
+		at->start_index = a;
+		at->end_index = b;
+		pango_attr_list_change (list, at);
+	}
+	g_object_get (tag, "style-set", &set, NULL);
+	if (set)
+	{
+		PangoStyle st;
+
+		g_object_get (tag, "style", &st, NULL);
+		at = pango_attr_style_new (st);
+		at->start_index = a;
+		at->end_index = b;
+		pango_attr_list_change (list, at);
+	}
+	g_object_get (tag, "underline-set", &set, NULL);
+	if (set)
+	{
+		PangoUnderline u;
+
+		g_object_get (tag, "underline", &u, NULL);
+		at = pango_attr_underline_new (u);
+		at->start_index = a;
+		at->end_index = b;
+		pango_attr_list_change (list, at);
+	}
+	g_object_get (tag, "strikethrough-set", &set, NULL);
+	if (set)
+	{
+		gboolean on;
+
+		g_object_get (tag, "strikethrough", &on, NULL);
+		at = pango_attr_strikethrough_new (on);
+		at->start_index = a;
+		at->end_index = b;
+		pango_attr_list_change (list, at);
+	}
+}
+
+/* the attributes of @line of the highlighting buffer (its tags in order of
+ * priority, the later ones win as in GtkTextView) */
+static PangoAttrList *
+line_attrs (GeditObsLargeView *self,
+            gint               line)
+{
+	GtkTextBuffer *buf = GTK_TEXT_BUFFER (self->hl_buf);
+	PangoAttrList *list = pango_attr_list_new ();
+	GtkTextIter it;
+	GtkTextIter end;
+
+	gtk_text_buffer_get_iter_at_line (buf, &it, line);
+	end = it;
+	if (!gtk_text_iter_ends_line (&end))
+	{
+		gtk_text_iter_forward_to_line_end (&end);
+	}
+	while (gtk_text_iter_compare (&it, &end) < 0)
+	{
+		GtkTextIter next = it;
+		GSList *tags;
+		GSList *l;
+
+		if (!gtk_text_iter_forward_to_tag_toggle (&next, NULL) || gtk_text_iter_compare (&next, &end) > 0)
+		{
+			next = end;
+		}
+		tags = gtk_text_iter_get_tags (&it);
+		for (l = tags; l != NULL; l = l->next)
+		{
+			tag_to_attrs (l->data, list, (guint) gtk_text_iter_get_line_index (&it),
+			              gtk_text_iter_get_line (&next) == line ? (guint) gtk_text_iter_get_line_index (&next)
+			                                                     : G_MAXUINT);
+		}
+		g_slist_free (tags);
+		if (gtk_text_iter_equal (&next, &it))
+		{
+			break;
+		}
+		it = next;
+	}
+	return list;
+}
+
+static gboolean
+hl_active (GeditObsLargeView *self)
+{
+	return self->hl_lang != NULL && !self->byte_mode && !self->disposed;
+}
+
+/* highlights the rows from @first on (one page and a little more) */
+/* appends rows [from, to) to @text, one line each (rows that are too long,
+ * empty); returns the row it stopped at (rows not known yet) */
+static guint64
+append_rows (GeditObsLargeView *self,
+             GString           *text,
+             guint64            from,
+             guint64            to,
+             guint64            cache_from,
+             gboolean           first_line)
+{
+	RowEntry *prev = NULL;
+	RowEntry *own = NULL;
+	guint64 r;
+
+	for (r = from; r < to; r++)
+	{
+		RowEntry *e = g_hash_table_lookup (self->cache, &r);
+
+		if (e == NULL && r >= cache_from)
+		{
+			e = get_row (self, r, prev);
+		}
+		else if (e == NULL)
+		{
+			/* context rows are not kept in the row cache; the previous one
+			 * (prev) is freed only once the next is computed from it */
+			RowEntry *next = compute_row (self, r, prev);
+
+			g_clear_pointer (&own, row_entry_free);
+			e = own = next;
+		}
+		if (e == NULL)
+		{
+			break;
+		}
+		if (!first_line || r > from)
+		{
+			g_string_append_c (text, '\n');
+		}
+		/* very long rows do not take the engine's time: shown plain */
+		if (strlen (e->text) <= HL_MAX_ROW_BYTES)
+		{
+			gsize at = text->len;
+			gsize k;
+
+			g_string_append (text, e->text);
+			/* one row is one line of the buffer: GtkTextBuffer also breaks
+			 * lines at CR, U+2028 and U+2029 (same byte lengths kept) */
+			for (k = at; k < text->len; k++)
+			{
+				guchar ch = (guchar) text->str[k];
+
+				if (ch == '\r')
+				{
+					text->str[k] = ' ';
+				}
+				else if (ch == 0xE2 && k + 2 < text->len && (guchar) text->str[k + 1] == 0x80 &&
+				         ((guchar) text->str[k + 2] == 0xA8 || (guchar) text->str[k + 2] == 0xA9))
+				{
+					text->str[k] = text->str[k + 1] = text->str[k + 2] = ' ';
+				}
+			}
+		}
+		prev = e;
+	}
+	g_clear_pointer (&own, row_entry_free);
+	return r;
+}
+
+/* highlights the rows from @first on (two pages): rows following the
+ * buffer's are appended to it (scrolling down costs only the new rows),
+ * else the buffer is filled again from HL_CONTEXT rows above */
+static void
+highlight_window (GeditObsLargeView *self,
+                  guint64            first)
+{
+	guint64 end = MIN (self->n_rows, first + (guint64) visible_rows (self) * 2 + 4);
+	GtkTextBuffer *buf;
+	GtkTextIter a;
+	GtkTextIter b;
+	guint64 r;
+	gboolean valid;
+
+	if (!hl_active (self) || first >= end)
+	{
+		return;
+	}
+	if (self->hl_buf == NULL)
+	{
+		self->hl_buf = gtk_source_buffer_new (NULL);
+		gtk_source_buffer_set_highlight_matching_brackets (self->hl_buf, FALSE);
+		self->hl_buf_serial = 0;
+	}
+	buf = GTK_TEXT_BUFFER (self->hl_buf);
+	valid = self->hl_buf_serial == self->hl_serial;
+
+	if (valid && first >= self->hl_start && end <= self->hl_end)
+	{
+		/* all in the buffer already */
+	}
+	else if (valid && first >= self->hl_start && first <= self->hl_end &&
+	         end - self->hl_start <= HL_BUF_MAX_ROWS)
+	{
+		GString *text = g_string_new (NULL);
+		gint at_line = gtk_text_buffer_get_line_count (buf);
+
+		end = append_rows (self, text, self->hl_end, end, first, FALSE);
+		gtk_text_buffer_get_end_iter (buf, &a);
+		gtk_text_buffer_insert (buf, &a, text->str, (gint) text->len);
+		g_string_free (text, TRUE);
+		gtk_text_buffer_get_iter_at_line (buf, &a, at_line - 1);
+		gtk_text_buffer_get_end_iter (buf, &b);
+		gtk_source_buffer_ensure_highlight (self->hl_buf, &a, &b);
+		self->hl_end = end;
+	}
+	else
+	{
+		GString *text = g_string_new (NULL);
+		guint64 start = first > HL_CONTEXT ? first - HL_CONTEXT : 0;
+
+		gtk_source_buffer_set_language (self->hl_buf, self->hl_lang);
+		gtk_source_buffer_set_style_scheme (self->hl_buf, self->hl_scheme);
+		end = append_rows (self, text, start, end, first, TRUE);
+		gtk_text_buffer_set_text (buf, text->str, (gint) text->len);
+		g_string_free (text, TRUE);
+		gtk_text_buffer_get_bounds (buf, &a, &b);
+		gtk_source_buffer_ensure_highlight (self->hl_buf, &a, &b);
+		self->hl_start = start;
+		self->hl_end = end;
+		self->hl_buf_serial = self->hl_serial;
+	}
+
+	for (r = first; r < end; r++)
+	{
+		RowEntry *e = g_hash_table_lookup (self->cache, &r);
+
+		if (e == NULL || e->hl_serial == self->hl_serial)
+		{
+			continue;
+		}
+		g_clear_pointer (&e->attrs, pango_attr_list_unref);
+		if (strlen (e->text) <= HL_MAX_ROW_BYTES)
+		{
+			e->attrs = line_attrs (self, (gint) (r - self->hl_start));
+		}
+		e->hl_serial = self->hl_serial;
+		e->attrs_set = FALSE;
+	}
+	gtk_widget_queue_draw (self->area);
+}
+
+static gboolean
+hl_idle_cb (gpointer user_data)
+{
+	GeditObsLargeView *self = user_data;
+
+	self->hl_idle = 0;
+	highlight_window (self, (guint64) gtk_adjustment_get_value (self->vadj));
+	return G_SOURCE_REMOVE;
+}
+
+void
+gedit_obs_large_view_set_highlight (GeditObsLargeView    *self,
+                                    GtkSourceLanguage    *lang,
+                                    GtkSourceStyleScheme *scheme)
+{
+	GtkSourceStyle *style;
+
+	g_return_if_fail (GEDIT_IS_OBS_LARGE_VIEW (self));
+	if (lang != NULL && scheme != NULL)
+	{
+		g_object_ref (lang);
+		g_object_ref (scheme);
+	}
+	g_clear_object (&self->hl_lang);
+	g_clear_object (&self->hl_scheme);
+	if (lang != NULL && scheme != NULL)
+	{
+		self->hl_lang = lang;
+		self->hl_scheme = scheme;
+	}
+	self->hl_serial++;
+	if (self->hl_serial == 0)
+	{
+		self->hl_serial = 1;
+	}
+	self->hl_have_fg = FALSE;
+	self->hl_have_bg = FALSE;
+	/* libgedit-gtksourceview's GtkSourceStyle is a plain struct (not a
+	 * GObject since 299.2) */
+	style = scheme != NULL ? gtk_source_style_scheme_get_style (scheme, "text") : NULL;
+	if (style != NULL)
+	{
+		self->hl_have_fg = style->use_foreground_color;
+		self->hl_fg = style->foreground_color;
+		self->hl_have_bg = style->use_background_color;
+		self->hl_bg = style->background_color;
+	}
+	gtk_widget_queue_draw (self->area);
+}
+
+void
+gedit_obs_large_view_highlight_now (GeditObsLargeView *self)
+{
+	g_return_if_fail (GEDIT_IS_OBS_LARGE_VIEW (self));
+	if (self->hl_idle != 0)
+	{
+		g_source_remove (self->hl_idle);
+		self->hl_idle = 0;
+	}
+	highlight_window (self, (guint64) gtk_adjustment_get_value (self->vadj));
+}
+
+gboolean
+gedit_obs_large_view_get_row_fg (GeditObsLargeView *self,
+                                 guint64            row,
+                                 guint              index,
+                                 GdkRGBA           *rgba)
+{
+	RowEntry *e;
+	PangoAttrIterator *it;
+	gboolean found = FALSE;
+
+	g_return_val_if_fail (GEDIT_IS_OBS_LARGE_VIEW (self), FALSE);
+	e = g_hash_table_lookup (self->cache, &row);
+	if (e == NULL || e->attrs == NULL || e->hl_serial != self->hl_serial)
+	{
+		return FALSE;
+	}
+	it = pango_attr_list_get_iterator (e->attrs);
+	do
+	{
+		gint a;
+		gint b;
+
+		pango_attr_iterator_range (it, &a, &b);
+		if ((guint) a <= index && index < (guint) b)
+		{
+			PangoAttrColor *c = (PangoAttrColor *) pango_attr_iterator_get (it, PANGO_ATTR_FOREGROUND);
+
+			if (c != NULL)
+			{
+				rgba->red = c->color.red / 65535.0;
+				rgba->green = c->color.green / 65535.0;
+				rgba->blue = c->color.blue / 65535.0;
+				rgba->alpha = 1;
+				found = TRUE;
+			}
+			break;
+		}
+	}
+	while (pango_attr_iterator_next (it));
+	pango_attr_iterator_destroy (it);
+	return found;
+}
+
+guint
+gedit_obs_large_view_get_row_n_attrs (GeditObsLargeView *self,
+                                      guint64            row)
+{
+	RowEntry *e;
+	GSList *l;
+	guint n;
+
+	g_return_val_if_fail (GEDIT_IS_OBS_LARGE_VIEW (self), 0);
+	e = g_hash_table_lookup (self->cache, &row);
+	if (e == NULL || e->attrs == NULL || e->hl_serial != self->hl_serial)
+	{
+		return 0;
+	}
+	l = pango_attr_list_get_attributes (e->attrs);
+	n = g_slist_length (l);
+	g_slist_free_full (l, (GDestroyNotify) pango_attribute_destroy);
+	return n;
+}
+
 /* ---- drawing ------------------------------------------------------------------- */
 
 static void
@@ -460,11 +907,25 @@ area_draw_cb (GtkWidget         *widget,
 	gint gutter;
 	gint digits;
 	gboolean all_ready = TRUE;
+	gboolean need_hl = FALSE;
 	RowEntry *prev = NULL;
 	gint i;
 
 	gtk_render_background (sc, cr, 0, 0, w, h);
 	gtk_style_context_get_color (sc, gtk_style_context_get_state (sc), &fg);
+	if (hl_active (self))
+	{
+		/* the colors of the editor's style scheme */
+		if (self->hl_have_bg)
+		{
+			gdk_cairo_set_source_rgba (cr, &self->hl_bg);
+			cairo_paint (cr);
+		}
+		if (self->hl_have_fg)
+		{
+			fg = self->hl_fg;
+		}
+	}
 
 	{
 		guint64 last = MAX (first + (guint64) vis, (guint64) 1);
@@ -512,6 +973,19 @@ area_draw_cb (GtkWidget         *widget,
 			{
 				pango_layout_set_font_description (e->layout, self->font);
 			}
+			e->attrs_set = FALSE;
+		}
+		if (hl_active (self))
+		{
+			if (e->hl_serial != self->hl_serial)
+			{
+				need_hl = TRUE;
+			}
+			if (!e->attrs_set && e->hl_serial != 0)
+			{
+				pango_layout_set_attributes (e->layout, e->attrs);
+				e->attrs_set = TRUE;
+			}
 		}
 
 		if (self->have_match &&
@@ -535,21 +1009,27 @@ area_draw_cb (GtkWidget         *widget,
 			g_snprintf (num, sizeof num, "%" G_GUINT64_FORMAT, row + 1);
 		}
 
-		nl = gtk_widget_create_pango_layout (widget, num);
-		if (self->font != NULL)
+		/* one layout for the numbers (1.5.0: was one per row and frame) */
+		if (self->num_layout == NULL)
 		{
-			pango_layout_set_font_description (nl, self->font);
+			self->num_layout = gtk_widget_create_pango_layout (widget, NULL);
 		}
+		nl = self->num_layout;
+		pango_layout_set_font_description (nl, self->font);
+		pango_layout_set_text (nl, num, -1);
 		cairo_set_source_rgba (cr, fg.red, fg.green, fg.blue, 0.65);
 		cairo_move_to (cr, self->char_w, y + 1);
 		pango_cairo_show_layout (cr, nl);
-		g_object_unref (nl);
 
 		gdk_cairo_set_source_rgba (cr, &fg);
 		cairo_move_to (cr, gutter + self->char_w, y + 1);
 		pango_cairo_show_layout (cr, e->layout);
 	}
 
+	if (need_hl && self->hl_idle == 0)
+	{
+		self->hl_idle = g_idle_add_full (G_PRIORITY_DEFAULT_IDLE, hl_idle_cb, self, NULL);
+	}
 	self->last_draw_us = g_get_monotonic_time () - t0;
 	if (all_ready && self->first_paint_us < 0)
 	{
@@ -967,6 +1447,16 @@ gedit_obs_large_view_dispose (GObject *object)
 	GeditObsLargeView *self = GEDIT_OBS_LARGE_VIEW (object);
 
 	self->disposed = TRUE;
+
+	if (self->hl_idle != 0)
+	{
+		g_source_remove (self->hl_idle);
+		self->hl_idle = 0;
+	}
+	g_clear_object (&self->hl_buf);
+	g_clear_object (&self->hl_lang);
+	g_clear_object (&self->hl_scheme);
+	g_clear_object (&self->num_layout);
 
 	if (self->search_cancellable != NULL)
 	{

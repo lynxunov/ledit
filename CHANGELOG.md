@@ -4,6 +4,63 @@ All notable changes to ledit (formerly gedit-obsidianite). ledit is a fork of
 [gedit](https://gedit-text-editor.org/) 51.1; the upstream history before the
 fork is kept at the end of this file.
 
+## 1.5.0 — 2026-12-26
+
+Speed, the large-file view and Markdown edge cases. From this release on,
+this file is the only change log (no per-release change lists or manifests).
+
+### Changed
+- Markdown documents open about **twice as fast**: the preview was computed
+  twice at every open (once when created, once when the view appeared on
+  screen); it is now computed once, when the view is realized, and a Markdown
+  tab opened in the background costs nothing until it is shown. Measured
+  (`editor-bench`, window shown → idle): 100 KB 512 → 346 ms, 1 MB 3.6 →
+  2.0 s, 4 MB 16.0 → 7.9 s, 8 MB 33.6 → 15.9 s.
+- Refreshing the preview after an edit no longer asks GTK for line starts
+  in a way that walks every line to its end (`gtk_text_buffer_get_iter_at_line`
+  checks the line length since GTK 3.24.3x): a third of the work of a refresh
+  in long documents.
+- **Typing in long Markdown documents stays fluid**: from 128 KiB on, the
+  model of the preview (cmark-gfm and the Obsidian syntax) is computed on a
+  worker thread and only the tags are changed in the window; an edit made
+  meanwhile wins (the outdated result is dropped). Longest pause of the
+  window while typing (25 keys, 120 ms apart): 1 MB 8 ms, 4 MB 25 ms, 8 MB
+  51 ms; before, every refresh held the window for its whole duration
+  (1 MB 71 ms, 4 MB 414 ms, 8 MB 960 ms).
+- Large-file view: one layout for the line numbers instead of one per row
+  and frame.
+
+### Added
+- **Syntax highlighting in the large-file view** (files from 32 MiB or
+  500 000 lines): the rows on screen are highlighted with the engine and
+  color scheme of the editor, for every language it knows (program files,
+  Markdown, logs, …); it follows the scheme when it changes. The view still
+  opens at once (first paint ≈ 17 ms for 40 MB); highlighting a screen takes
+  13 ms (C) / 40 ms (Markdown) on average after a jump and only the new rows
+  when scrolling down. A comment, string or code block opened more than 160
+  rows above the first row on screen may be shown differently than in the
+  editor (the engine cannot resume from a saved state); rows longer than
+  4 KiB stay plain.
+- Obsidian syntax: alternative task states (`- [-]`, `- [/]`, `- [>]`, any
+  other character) are drawn as checked boxes as in Obsidian; inline
+  footnotes `^[text]` are drawn as footnote references; block identifiers
+  (`^id` at the end of a block) are dimmed.
+- E-mail autolinks (`a@b.org`) are links (cmark-gfm gives them no position).
+- `tests/perf/editor-bench.c` and `tests/perf/gen-editor-corpus.py`:
+  opening, editing, typing and scrolling measured per file;
+  `tests/obsidianite/md-dump.c` prints the preview's spans of a file.
+
+### Fixed
+- Emphasis whose delimiter run is longer than the emphasis (`**bold*`,
+  `*it**`): the extra `*` stayed hidden and an inner one was shown; now the
+  outer characters stay visible as text, as CommonMark renders them
+  (checked against cmark-gfm's HTML on 1 900 generated cases).
+
+### Removed
+- `ci/package-changes.sh` (`CHANGES-MANIFEST.txt`, files changed against
+  gedit 51.1) and the per-release delta archives with their
+  `CHANGES-SINCE-*.txt` lists: the changes are recorded here.
+
 ## 1.4.0 — 2026-12-26
 
 The application is now called **ledit** ("Let's edit", "Lynx edit"); it was

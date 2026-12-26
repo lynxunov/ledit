@@ -224,6 +224,13 @@ struct _GeditObsMdLive
 	gint hover_code;            /* block index of the code block under the pointer, or -1 */
 	guint drag_idle_id;
 	guint drag_watch_id;        /* ends a drag whose release was not seen */
+	gboolean realize_pending;   /* a refresh waits for the view's realize */
+	/* model computed on a worker thread (long documents, D-PERF-7) */
+	guint64 edit_serial;        /* buffer changes so far */
+	guint64 applied_serial;     /* edit_serial of the text last refreshed */
+	gboolean computing;         /* a worker computes a model */
+	gboolean compute_again;     /* a refresh was due while it ran */
+	GCancellable *compute_cancel;
 	gint dirty_first;           /* lines edited since the last refresh, or -1 */
 	gint dirty_last;
 
@@ -322,6 +329,21 @@ static void cell_edit_geometry (GeditObsMdLive *self, const ObsMdSpan *sp, gdoub
 
 /* ------------------------------------------------------------- helpers --- */
 
+/* The start of @line. gtk_text_buffer_get_iter_at_line() checks the offset
+ * against the line's length (walks to the line end, GTK >= 3.24.3x): a
+ * third of a refresh of a long document went there (1.5.0, D-PERF-7). */
+static void
+line_iter (GeditObsMdLive *self,
+           GtkTextIter    *iter,
+           gint            line)
+{
+	gtk_text_buffer_get_start_iter (self->buffer, iter);
+	if (line > 0)
+	{
+		gtk_text_iter_set_line (iter, line);
+	}
+}
+
 static gboolean
 iter_at (GeditObsMdLive *self,
          guint           line,
@@ -334,7 +356,11 @@ iter_at (GeditObsMdLive *self,
 	{
 		return FALSE;
 	}
-	gtk_text_buffer_get_iter_at_line (self->buffer, iter, line);
+	line_iter (self, iter, (gint) line);
+	if (col == 0)
+	{
+		return TRUE;
+	}
 	bytes = gtk_text_iter_get_bytes_in_line (iter);
 	if ((gint) col > bytes)
 	{
@@ -3452,8 +3478,8 @@ clear_changed_lines (GeditObsMdLive *self,
 		for (m = l; m + 1 < n && changed[m + 1]; m++)
 		{
 		}
-		gtk_text_buffer_get_iter_at_line (self->buffer, &a, l);
-		gtk_text_buffer_get_iter_at_line (self->buffer, &b, m);
+		line_iter (self, &a, l);
+		line_iter (self, &b, m);
 		if (!gtk_text_iter_ends_line (&b))
 		{
 			gtk_text_iter_forward_to_line_end (&b);
@@ -3978,7 +4004,24 @@ build_quote_levels (GeditObsMdLive *self)
 }
 
 static void
+refresh_with (GeditObsMdLive *self,
+              gchar          *pre_text,
+              gsize           pre_len,
+              ObsMdLive      *pre_model);
+
+static void
 refresh (GeditObsMdLive *self)
+{
+	refresh_with (self, NULL, 0, NULL);
+}
+
+/* @pre_text and @pre_model (owned): the text of the buffer and its model,
+ * computed by compute_thread() (NULL: computed here) */
+static void
+refresh_with (GeditObsMdLive *self,
+              gchar          *pre_text,
+              gsize           pre_len,
+              ObsMdLive      *pre_model)
 {
 	GtkTextIter s;
 	GtkTextIter e;
@@ -3999,18 +4042,40 @@ refresh (GeditObsMdLive *self)
 
 	if (!want_shown (self))
 	{
+		g_free (pre_text);
+		g_clear_pointer (&pre_model, obs_md_live_free);
 		hide_off (self);
 		return;
 	}
+	/* Not on screen yet: the fonts and widths are only known once the view
+	 * is realized, which refreshes everything (view_realize_cb). One
+	 * refresh instead of two at every Markdown open (1.5.0, D-PERF-7). */
+	if (self->view != NULL && !gtk_widget_get_realized (GTK_WIDGET (self->view)))
+	{
+		g_free (pre_text);
+		g_clear_pointer (&pre_model, obs_md_live_free);
+		self->realize_pending = TRUE;
+		return;
+	}
 
-	gtk_text_buffer_get_bounds (self->buffer, &s, &e);
-	text = gtk_text_buffer_get_text (self->buffer, &s, &e, TRUE);
-	len = strlen (text);
+	if (pre_text != NULL)
+	{
+		text = pre_text;
+		len = pre_len;
+	}
+	else
+	{
+		gtk_text_buffer_get_bounds (self->buffer, &s, &e);
+		text = gtk_text_buffer_get_text (self->buffer, &s, &e, TRUE);
+		len = strlen (text);
+	}
+	self->applied_serial = self->edit_serial;
 	max_bytes = g_settings_get_uint64 (self->settings, GEDIT_OBS_KEY_MARKDOWN_MAX_BYTES);
 
-	if ((max_bytes > 0 && len > max_bytes) || !text_is_safe (text))
+	if ((max_bytes > 0 && len > max_bytes) || (pre_model == NULL && !text_is_safe (text)))
 	{
 		g_free (text);
+		g_clear_pointer (&pre_model, obs_md_live_free);
 		hide_off (self);
 		self->stale = FALSE;
 		self->dirty_first = self->dirty_last = -1;
@@ -4042,7 +4107,7 @@ refresh (GeditObsMdLive *self)
 	drop_model (self);
 	self->stale = FALSE;
 
-	self->model = obs_md_live_compute (text, len);
+	self->model = pre_model != NULL ? pre_model : obs_md_live_compute (text, len);
 	layout_changed (self);
 	g_free (text);
 
@@ -4315,13 +4380,141 @@ full_refresh (GeditObsMdLive *self)
 	refresh (self);
 }
 
+/* ------------------------------------------- refresh on a worker thread --- */
+
+/* 1.5.0 (D-PERF-7): in long documents the model of an edit (cmark-gfm and
+ * the Obsidian syntax, no GTK) is computed on a worker thread; the window
+ * keeps taking keys meanwhile. Only the tags are changed on the main
+ * thread, and only when the buffer did not change since the text was taken
+ * (else the next refresh, already scheduled, starts over). */
+#define ASYNC_MIN_CHARS (128 * 1024)
+
+typedef struct
+{
+	gchar *text;
+	gsize len;
+	guint64 serial;
+	ObsMdLive *model;          /* NULL: the text is shown as source */
+} ComputeJob;
+
+static void
+compute_job_free (gpointer p)
+{
+	ComputeJob *j = p;
+
+	g_free (j->text);
+	g_clear_pointer (&j->model, obs_md_live_free);
+	g_free (j);
+}
+
+static void
+compute_thread (GTask        *task,
+                gpointer      source,
+                gpointer      task_data,
+                GCancellable *cancellable)
+{
+	ComputeJob *j = task_data;
+
+	if (!g_cancellable_is_cancelled (cancellable) && text_is_safe (j->text))
+	{
+		j->model = obs_md_live_compute (j->text, j->len);
+	}
+	g_task_return_boolean (task, TRUE);
+}
+
+static void start_compute (GeditObsMdLive *self);
+
+static void
+compute_done_cb (GObject      *source,
+                 GAsyncResult *result,
+                 gpointer      user_data)
+{
+	GeditObsMdLive *self = GEDIT_OBS_MD_LIVE (source);
+	ComputeJob *j = g_task_get_task_data (G_TASK (result));
+
+	if (!g_task_propagate_boolean (G_TASK (result), NULL) || self->compute_cancel == NULL ||
+	    g_cancellable_is_cancelled (self->compute_cancel))
+	{
+		return;   /* disposed */
+	}
+	self->computing = FALSE;
+	if (j->serial == self->edit_serial && j->serial != self->applied_serial && self->debounce_id == 0)
+	{
+		if (j->model == NULL)
+		{
+			/* not safe to show: refresh() hides the preview */
+			refresh (self);
+		}
+		else
+		{
+			gchar *text = g_steal_pointer (&j->text);
+			ObsMdLive *model = g_steal_pointer (&j->model);
+
+			refresh_with (self, text, j->len, model);
+		}
+	}
+	else if (self->compute_again && self->debounce_id == 0 && self->edit_serial != self->applied_serial)
+	{
+		start_compute (self);
+	}
+	self->compute_again = FALSE;
+}
+
+static void
+start_compute (GeditObsMdLive *self)
+{
+	GTask *task;
+	ComputeJob *j;
+	GtkTextIter s;
+	GtkTextIter e;
+
+	if (self->computing)
+	{
+		self->compute_again = TRUE;
+		return;
+	}
+	j = g_new0 (ComputeJob, 1);
+	gtk_text_buffer_get_bounds (self->buffer, &s, &e);
+	j->text = gtk_text_buffer_get_text (self->buffer, &s, &e, TRUE);
+	j->len = strlen (j->text);
+	j->serial = self->edit_serial;
+	if (self->compute_cancel == NULL)
+	{
+		self->compute_cancel = g_cancellable_new ();
+	}
+	self->computing = TRUE;
+	task = g_task_new (self, self->compute_cancel, compute_done_cb, NULL);
+	g_task_set_task_data (task, j, compute_job_free);
+	g_task_run_in_thread (task, compute_thread);
+	g_object_unref (task);
+}
+
+/* incremental refreshes of long documents go to the worker */
+static gboolean
+use_worker (GeditObsMdLive *self)
+{
+	guint64 max_bytes = g_settings_get_uint64 (self->settings, GEDIT_OBS_KEY_MARKDOWN_MAX_BYTES);
+	gint chars = gtk_text_buffer_get_char_count (self->buffer);
+
+	return self->shown && self->model != NULL && !self->model->truncated && !self->realize_pending &&
+	       chars >= ASYNC_MIN_CHARS && (max_bytes == 0 || (guint64) chars <= max_bytes) &&
+	       want_shown (self);
+}
+
 static gboolean
 debounce_cb (gpointer user_data)
 {
 	GeditObsMdLive *self = user_data;
 
 	self->debounce_id = 0;
-	refresh (self);
+	if (use_worker (self))
+	{
+		start_compute (self);
+	}
+	else
+	{
+		refresh (self);
+	}
 	return G_SOURCE_REMOVE;
 }
 
@@ -4365,8 +4558,8 @@ update_link_open (GeditObsMdLive *self)
 
 	if (self->lo_first >= 0)
 	{
-		gtk_text_buffer_get_iter_at_line (self->buffer, &a, self->lo_first);
-		gtk_text_buffer_get_iter_at_line (self->buffer, &b, self->lo_last);
+		line_iter (self, &a, self->lo_first);
+		line_iter (self, &b, self->lo_last);
 		if (!gtk_text_iter_ends_line (&b))
 		{
 			gtk_text_iter_forward_to_line_end (&b);
@@ -4495,8 +4688,8 @@ update_active (GeditObsMdLive *self)
 			cell_edit_follow (self);
 			return;
 		}
-		gtk_text_buffer_get_iter_at_line (self->buffer, &a, first);
-		gtk_text_buffer_get_iter_at_line (self->buffer, &b, last);
+		line_iter (self, &a, first);
+		line_iter (self, &b, last);
 		if (!gtk_text_iter_ends_line (&b))
 		{
 			gtk_text_iter_forward_to_line_end (&b);
@@ -4803,6 +4996,7 @@ changed_cb (GtkTextBuffer  *buffer,
 		return;
 	}
 	self->stale = TRUE;
+	self->edit_serial++;
 	if (self->change_time == 0)
 	{
 		self->change_time = g_get_monotonic_time ();
@@ -6803,7 +6997,7 @@ buffer_line_text (GeditObsMdLive *self,
 	{
 		return NULL;
 	}
-	gtk_text_buffer_get_iter_at_line (self->buffer, &a, line);
+	line_iter (self, &a, line);
 	b = a;
 	if (!gtk_text_iter_ends_line (&b))
 	{
@@ -6990,7 +7184,7 @@ ce_cell_iters (GeditObsMdLive *self,
 	if (!row_cell (t, self->ce_col, &cs, &ce, &n) && !grow)
 	{
 		/* a short row, only looked at: its end */
-		gtk_text_buffer_get_iter_at_line (self->buffer, a, line);
+		line_iter (self, a, line);
 		if (!gtk_text_iter_ends_line (a))
 		{
 			gtk_text_iter_forward_to_line_end (a);
@@ -7018,7 +7212,7 @@ ce_cell_iters (GeditObsMdLive *self,
 		{
 			g_string_append (add, "  |");
 		}
-		gtk_text_buffer_get_iter_at_line (self->buffer, &e, line);
+		line_iter (self, &e, line);
 		if (!gtk_text_iter_ends_line (&e))
 		{
 			gtk_text_iter_forward_to_line_end (&e);
@@ -7130,7 +7324,7 @@ ce_leave (GeditObsMdLive *self,
 		{
 			return;
 		}
-		gtk_text_buffer_get_iter_at_line (self->buffer, &it, tfirst - 1);
+		line_iter (self, &it, tfirst - 1);
 		if (!gtk_text_iter_ends_line (&it))
 		{
 			gtk_text_iter_forward_to_line_end (&it);
@@ -7148,7 +7342,7 @@ ce_leave (GeditObsMdLive *self,
 		}
 		else
 		{
-			gtk_text_buffer_get_iter_at_line (self->buffer, &it, next);
+			line_iter (self, &it, next);
 		}
 	}
 	gtk_text_buffer_place_cursor (self->buffer, &it);
@@ -7168,7 +7362,7 @@ ce_add_row (GeditObsMdLive *self)
 	{
 		g_string_append (row, "   |");
 	}
-	gtk_text_buffer_get_iter_at_line (self->buffer, &e, ce_row_line (self->ce_table, n - 1));
+	line_iter (self, &e, ce_row_line (self->ce_table, n - 1));
 	if (!gtk_text_iter_ends_line (&e))
 	{
 		gtk_text_iter_forward_to_line_end (&e);
@@ -8137,8 +8331,9 @@ static void
 view_realize_cb (GtkWidget      *widget,
                  GeditObsMdLive *self)
 {
-	if (self->shown)
+	if (self->shown || self->realize_pending)
 	{
+		self->realize_pending = FALSE;
 		full_refresh (self);
 	}
 }
@@ -8212,6 +8407,12 @@ gedit_obs_md_live_dispose (GObject *object)
 {
 	GeditObsMdLive *self = GEDIT_OBS_MD_LIVE (object);
 
+	if (self->compute_cancel != NULL)
+	{
+		/* a running worker finishes on its own copy of the text */
+		g_cancellable_cancel (self->compute_cancel);
+		g_clear_object (&self->compute_cancel);
+	}
 	if (self->drag_watch_id != 0)
 	{
 		g_source_remove (self->drag_watch_id);

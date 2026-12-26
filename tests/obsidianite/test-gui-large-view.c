@@ -14,7 +14,9 @@
 #include <gtk/gtk.h>
 #include <glib/gstdio.h>
 #include <string.h>
+#include <math.h>
 #include <stdlib.h>
+#include <gtksourceview/gtksource.h>
 #include "gedit-obs-large-view.h"
 #include "obs-large-core.h"
 
@@ -239,6 +241,46 @@ perf (const gchar *path)
 		(void) before;
 	}
 
+	/* windowed highlighting (1.5.0): files of a known language, classic
+	 * scheme, 20 page jumps */
+	{
+		gchar *base = g_path_get_basename (path);
+		GtkSourceLanguage *lang = gtk_source_language_manager_guess_language (
+			gtk_source_language_manager_get_default (), base, NULL);
+		GtkSourceStyleScheme *scheme = gtk_source_style_scheme_manager_get_scheme (
+			gtk_source_style_scheme_manager_get_default (), "classic");
+
+		if (lang != NULL && scheme != NULL && !gedit_obs_large_view_is_byte_mode (GEDIT_OBS_LARGE_VIEW (view)))
+		{
+			gint j;
+			gdouble worst = 0;
+			gdouble sum = 0;
+			guint64 rows = gedit_obs_large_view_get_n_rows (GEDIT_OBS_LARGE_VIEW (view));
+
+			gedit_obs_large_view_set_highlight (GEDIT_OBS_LARGE_VIEW (view), lang, scheme);
+			for (j = 0; j < 20; j++)
+			{
+				gint64 h0;
+				gdouble d;
+
+				gedit_obs_large_view_goto_line (GEDIT_OBS_LARGE_VIEW (view), rows / 21 * (guint64) (j + 1));
+				pump ();
+				h0 = g_get_monotonic_time ();
+				gedit_obs_large_view_highlight_now (GEDIT_OBS_LARGE_VIEW (view));
+				d = (g_get_monotonic_time () - h0) / 1000.0;
+				worst = MAX (worst, d);
+				sum += d;
+			}
+			g_print ("highlight %s: mean %.1f ms, max %.1f ms per screen\n", base, sum / 20, worst);
+		}
+		else
+		{
+			g_print ("highlight %s: not measured (language %s)\n", base,
+			            lang != NULL ? gtk_source_language_get_id (lang) : "none");
+		}
+		g_free (base);
+	}
+
 	g_print ("{\"file\":\"%s\",\"size\":%" G_GUINT64_FORMAT ",\"rows\":%" G_GUINT64_FORMAT ",\"byte_mode\":%s,"
 	         "\"first_paint_ms\":%.1f,\"rss_first_paint_kib\":%ld,\"index_s\":%.3f,\"rss_indexed_kib\":%ld,"
 	         "\"key_p50_ms\":%.2f,\"key_p99_ms\":%.2f,\"frame_p50_ms\":%.2f,\"frame_p95_ms\":%.2f,"
@@ -348,6 +390,107 @@ behaviour (void)
 		CHECK (gedit_obs_large_view_get_n_rows (GEDIT_OBS_LARGE_VIEW (view)) == 3, "utf16 rows");
 		gtk_widget_destroy (win);
 		g_free (path);
+	}
+
+	/* 5. Syntax highlighting of the rows on screen (1.5.0, D-LAZY-6): a
+	 * comment opened 100 rows above the first row shown is known */
+	{
+		GString *c = g_string_new (NULL);
+		GtkSourceLanguage *lang = gtk_source_language_manager_get_language (
+			gtk_source_language_manager_get_default (), "c");
+		GtkSourceStyleScheme *scheme = gtk_source_style_scheme_manager_get_scheme (
+			gtk_source_style_scheme_manager_get_default (), "classic");
+
+		/* rows 0-299 code, 300 opens a comment, 301-700 in it, 701 closes
+		 * it, then code */
+		for (i = 0; i < 300; i++)
+		{
+			g_string_append_printf (c, "int g%u (void) { return %u; }\n", i, i);
+		}
+		g_string_append (c, "/* a long comment\n");
+		for (i = 0; i < 400; i++)
+		{
+			g_string_append_printf (c, " * comment line %u\n", i);
+		}
+		g_string_append (c, " */\n");
+		for (i = 0; i < 2000; i++)
+		{
+			g_string_append_printf (c, "int f%u (void) { return %u; } /* c */\n", i, i);
+		}
+		path = make_file (dir, "code.c", c->str, c->len);
+		view = open_in_window (path, &win);
+		gedit_obs_large_view_wait_index (GEDIT_OBS_LARGE_VIEW (view));
+		pump ();
+		CHECK (lang != NULL && scheme != NULL, "c language and classic scheme");
+		gedit_obs_large_view_goto_line (GEDIT_OBS_LARGE_VIEW (view), 300);
+		pump ();
+		gedit_obs_large_view_highlight_now (GEDIT_OBS_LARGE_VIEW (view));
+		CHECK (gedit_obs_large_view_get_row_n_attrs (GEDIT_OBS_LARGE_VIEW (view), 300) == 0,
+		       "attributes without a language");
+		gedit_obs_large_view_set_highlight (GEDIT_OBS_LARGE_VIEW (view), lang, scheme);
+		{
+			GdkRGBA code;
+			GdkRGBA cm;
+			GdkRGBA got;
+
+			/* a code row, "int f798 (void) { return 798; } / * c * /": "int"
+			 * (type) and the comment (byte 34) differ */
+			gedit_obs_large_view_goto_line (GEDIT_OBS_LARGE_VIEW (view), 1500);
+			pump ();
+			gedit_obs_large_view_highlight_now (GEDIT_OBS_LARGE_VIEW (view));
+			CHECK (gedit_obs_large_view_get_row_n_attrs (GEDIT_OBS_LARGE_VIEW (view), 1500) >= 3,
+			       "code row highlighted: %u", gedit_obs_large_view_get_row_n_attrs (GEDIT_OBS_LARGE_VIEW (view), 1500));
+			CHECK (gedit_obs_large_view_get_row_fg (GEDIT_OBS_LARGE_VIEW (view), 1500, 0, &code) &&
+			       gedit_obs_large_view_get_row_fg (GEDIT_OBS_LARGE_VIEW (view), 1500, 34, &cm) &&
+			       !gdk_rgba_equal (&code, &cm), "keyword and comment colors");
+			/* "comment" of " * comment line 119": 120 rows below the opening,
+			 * the window starting after row 0 */
+			gedit_obs_large_view_goto_line (GEDIT_OBS_LARGE_VIEW (view), 420);
+			pump ();
+			gedit_obs_large_view_highlight_now (GEDIT_OBS_LARGE_VIEW (view));
+			CHECK (gedit_obs_large_view_get_first_row (GEDIT_OBS_LARGE_VIEW (view)) > 200 &&
+			       gedit_obs_large_view_get_row_fg (GEDIT_OBS_LARGE_VIEW (view), 420, 4, &got) &&
+			       gdk_rgba_equal (&got, &cm), "comment row in the comment color");
+			/* scrolling down appends to the window: still right */
+			gedit_obs_large_view_goto_line (GEDIT_OBS_LARGE_VIEW (view), 480);
+			pump ();
+			gedit_obs_large_view_highlight_now (GEDIT_OBS_LARGE_VIEW (view));
+			CHECK (gedit_obs_large_view_get_row_fg (GEDIT_OBS_LARGE_VIEW (view), 540, 4, &got) &&
+			       gdk_rgba_equal (&got, &cm), "appended comment row");
+		}
+		/* also from the idle handler after a draw */
+		gedit_obs_large_view_goto_line (GEDIT_OBS_LARGE_VIEW (view), 2200);
+		{
+			gint64 end = g_get_monotonic_time () + 2 * G_USEC_PER_SEC;
+			while (gedit_obs_large_view_get_row_n_attrs (GEDIT_OBS_LARGE_VIEW (view), 2200) == 0 &&
+			       g_get_monotonic_time () < end)
+			{
+				gtk_main_iteration_do (FALSE);
+				g_usleep (1000);
+			}
+		}
+		CHECK (gedit_obs_large_view_get_row_n_attrs (GEDIT_OBS_LARGE_VIEW (view), 2200) > 0, "idle highlighting");
+		/* a scheme with its own text colors (1.5.0: the app crashed on
+		 * those; GtkSourceStyle is a struct in libgedit-gtksourceview) */
+		{
+			GtkSourceStyleScheme *dark = gtk_source_style_scheme_manager_get_scheme (
+				gtk_source_style_scheme_manager_get_default (), "oblivion");
+
+			CHECK (dark != NULL && gtk_source_style_scheme_get_style (dark, "text") != NULL,
+			       "oblivion scheme with a text style");
+			gedit_obs_large_view_set_highlight (GEDIT_OBS_LARGE_VIEW (view), lang, dark);
+			gtk_widget_queue_draw (view);
+			pump ();
+			gedit_obs_large_view_highlight_now (GEDIT_OBS_LARGE_VIEW (view));
+			pump ();
+			CHECK (gedit_obs_large_view_get_row_n_attrs (GEDIT_OBS_LARGE_VIEW (view), 2200) > 0,
+			       "highlighted with a dark scheme");
+		}
+		gedit_obs_large_view_set_highlight (GEDIT_OBS_LARGE_VIEW (view), NULL, NULL);
+		CHECK (gedit_obs_large_view_get_row_n_attrs (GEDIT_OBS_LARGE_VIEW (view), 2200) == 0, "turned off");
+		gtk_widget_destroy (win);
+		g_free (path);
+		g_string_free (c, TRUE);
 	}
 
 	/* 4. Not a regular file is refused */

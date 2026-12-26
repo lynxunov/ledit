@@ -2985,6 +2985,17 @@ obs_open_editable_copy_cb (GtkWidget *large_view,
 	gedit_tab_load_file (new_tab, location, NULL, 0, 0, FALSE);
 }
 
+
+static void
+obs_large_scheme_cb (GObject    *doc,
+		     GParamSpec *pspec,
+		     gpointer    view)
+{
+	gedit_obs_large_view_set_highlight (GEDIT_OBS_LARGE_VIEW (view),
+					    g_object_get_data (G_OBJECT (view), "gedit-obs-large-lang"),
+					    gtk_source_buffer_get_style_scheme (GTK_SOURCE_BUFFER (doc)));
+}
+
 static gboolean
 obs_try_load_large (GeditTab *tab,
 		    GFile    *location,
@@ -3045,6 +3056,26 @@ obs_try_load_large (GeditTab *tab,
 
 	g_signal_connect_object (view, "open-editable-copy",
 				 G_CALLBACK (obs_open_editable_copy_cb), tab, 0);
+
+	/* 1.5.0 (D-LAZY-6): syntax highlighting of the rows on screen, in the
+	 * editor's style scheme (follows it when it changes) */
+	{
+		gchar *base = g_file_get_basename (location);
+		gchar *ctype = g_content_type_guess (base, NULL, 0, NULL);
+		GtkSourceLanguage *lang = gtk_source_language_manager_guess_language (
+			gtk_source_language_manager_get_default (), base, ctype);
+
+		if (lang != NULL)
+		{
+			g_object_set_data_full (G_OBJECT (view), "gedit-obs-large-lang", g_object_ref (lang),
+						g_object_unref);
+			obs_large_scheme_cb (G_OBJECT (doc), NULL, view);
+			g_signal_connect_object (doc, "notify::style-scheme",
+						 G_CALLBACK (obs_large_scheme_cb), view, 0);
+		}
+		g_free (base);
+		g_free (ctype);
+	}
 
 	if (line_pos > 0)
 	{

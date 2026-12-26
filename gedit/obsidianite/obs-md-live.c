@@ -121,6 +121,49 @@ ch (Ctx *c, guint line, gssize col)
 	return c->text[line_start (c, line) + col];
 }
 
+static gboolean
+line_is_blank (Ctx *c, guint line)
+{
+	const gchar *s = c->text + line_start (c, line);
+	gsize n = line_len (c, line);
+	gsize i;
+
+	for (i = 0; i < n; i++)
+	{
+		if (s[i] != ' ' && s[i] != '\t')
+		{
+			return FALSE;
+		}
+	}
+	return TRUE;
+}
+
+/* @line begins a list item ("- ", "* ", "+ ", "1. ", "1) "), after
+ * indentation and quote markers */
+static gboolean
+line_starts_item (Ctx *c, guint line)
+{
+	const gchar *s = c->text + line_start (c, line);
+	gsize n = line_len (c, line);
+	gsize i = 0;
+	gsize d;
+
+	while (i < n && (s[i] == ' ' || s[i] == '\t' || s[i] == '>'))
+	{
+		i++;
+	}
+	if (i < n && (s[i] == '-' || s[i] == '*' || s[i] == '+'))
+	{
+		return i + 1 < n && (s[i + 1] == ' ' || s[i + 1] == '\t');
+	}
+	d = i;
+	while (i < n && g_ascii_isdigit (s[i]))
+	{
+		i++;
+	}
+	return i > d && i + 1 < n && (s[i] == '.' || s[i] == ')') && (s[i + 1] == ' ' || s[i + 1] == '\t');
+}
+
 /* A hidden part of a link that is shown only while the cursor or the
  * selection touches the link itself, not its whole line (as in Obsidian):
  * aux2 (of the hidden markup and of the link text) holds
@@ -1681,12 +1724,36 @@ list_item_aux (gint box_or_hidden_start,
 	return (guint32) box_or_hidden_start | (guint32) hidden_len << 16 | 0x80000000u;
 }
 
+/* Obsidian's alternative task states ("- [-] cancelled", "- [/] half",
+ * "- [>] moved", …): any other printable character in the box makes a
+ * checked box, as in Obsidian (themes draw them differently); cmark-gfm's
+ * tasklist extension knows only " ", "x" and "X" (1.5.0). The item's text
+ * must begin with that "[c] " as plain text (not a link). */
+static gboolean
+alt_task_box (Ctx *c, cmark_node *n, gint line)
+{
+	cmark_node *para = cmark_node_first_child (n);
+	cmark_node *t = para != NULL ? cmark_node_first_child (para) : NULL;
+	const gchar *lit;
+
+	if (para == NULL || cmark_node_get_type (para) != CMARK_NODE_PARAGRAPH || t == NULL ||
+	    cmark_node_get_type (t) != CMARK_NODE_TEXT || cmark_node_get_start_line (para) - 1 != line)
+	{
+		return FALSE;
+	}
+	lit = cmark_node_get_literal (t);
+	return lit != NULL && lit[0] == '[' && lit[1] != 0 && g_ascii_isgraph (lit[1]) &&
+	       lit[1] != '[' && lit[1] != ']' && lit[1] != '\\' && lit[2] == ']' &&
+	       (lit[3] == ' ' || lit[3] == '\t');
+}
+
 static void
 do_item (Ctx *c, cmark_node *n, gboolean task, guint depth)
 {
 	Pos p;
 	gchar m;
 	gint col;
+	gboolean alt;
 
 	if (!node_pos (c, n, &p))
 	{
@@ -1694,6 +1761,8 @@ do_item (Ctx *c, cmark_node *n, gboolean task, guint depth)
 	}
 	col = p.sc;
 	m = ch (c, p.sl, col);
+	alt = !task && alt_task_box (c, n, p.sl);
+	task = task || alt;
 
 	/* indent guide of the parent list, along the lines of this item */
 	if (depth >= 2 && depth - 2 < MAX_LIST_DEPTH)
@@ -1736,7 +1805,7 @@ do_item (Ctx *c, cmark_node *n, gboolean task, guint depth)
 			}
 			/* an ordered task ("1. [x] …"): the number stays, the box is drawn */
 			if (task && ch (c, p.sl, content) == '[' && ch (c, p.sl, content + 2) == ']' &&
-			    (ch (c, p.sl, content + 1) == ' ' || ch (c, p.sl, content + 1) == 'x' ||
+			    (alt || ch (c, p.sl, content + 1) == ' ' || ch (c, p.sl, content + 1) == 'x' ||
 			     ch (c, p.sl, content + 1) == 'X') &&
 			    (ch (c, p.sl, content + 3) == ' ' || ch (c, p.sl, content + 3) == '\t'))
 			{
@@ -1760,7 +1829,18 @@ do_item (Ctx *c, cmark_node *n, gboolean task, guint depth)
 					if (para != NULL && cmark_node_get_type (para) == CMARK_NODE_PARAGRAPH &&
 					    node_pos (c, para, &q))
 					{
-						add_span (c, OBS_MD_SPAN_STYLE, OBS_MD_TASK_DONE, q.sl, q.sc, q.el, q.ec,
+						/* an alternative box ("[-]") is part of the paragraph's text */
+						gint ts = q.sc;
+
+						if (q.sl == p.sl && ts < b + 3)
+						{
+							ts = b + 3;
+							while (ch (c, q.sl, ts) == ' ' || ch (c, q.sl, ts) == '\t')
+							{
+								ts++;
+							}
+						}
+						add_span (c, OBS_MD_SPAN_STYLE, OBS_MD_TASK_DONE, q.sl, ts, q.el, q.ec,
 						          q.sl, q.el, 0);
 					}
 				}
@@ -1791,10 +1871,10 @@ do_item (Ctx *c, cmark_node *n, gboolean task, guint depth)
 		x = ch (c, p.sl, b + 1);
 		/* the box once a space follows "[ ]" */
 		if (ch (c, p.sl, b) == '[' && ch (c, p.sl, b + 2) == ']' &&
-		    (x == ' ' || x == 'x' || x == 'X') &&
+		    (alt || x == ' ' || x == 'x' || x == 'X') &&
 		    (ch (c, p.sl, b + 3) == ' ' || ch (c, p.sl, b + 3) == '\t'))
 		{
-			gboolean done = (x == 'x' || x == 'X');
+			gboolean done = x != ' ';
 
 			/* "- [ ]" is drawn as a box while the cursor does not touch it */
 			add_span_full (c, OBS_MD_SPAN_HIDE, OBS_MD_MARKUP, p.sl, col, p.sl, b, p.sl, p.sl,
@@ -1824,7 +1904,18 @@ do_item (Ctx *c, cmark_node *n, gboolean task, guint depth)
 				if (para != NULL && cmark_node_get_type (para) == CMARK_NODE_PARAGRAPH &&
 				    node_pos (c, para, &q))
 				{
-					add_span (c, OBS_MD_SPAN_STYLE, OBS_MD_TASK_DONE, q.sl, q.sc, q.el, q.ec,
+					/* an alternative box ("[-]") is part of the paragraph's text */
+					gint ts = q.sc;
+
+					if (q.sl == p.sl && ts < b + 3)
+					{
+						ts = b + 3;
+						while (ch (c, q.sl, ts) == ' ' || ch (c, q.sl, ts) == '\t')
+						{
+							ts++;
+						}
+					}
+					add_span (c, OBS_MD_SPAN_STYLE, OBS_MD_TASK_DONE, q.sl, ts, q.el, q.ec,
 					          q.sl, q.el, 0);
 				}
 			}
@@ -2031,6 +2122,33 @@ do_table (Ctx *c, cmark_node *n)
 
 /* -------------------------------------------------------------- inlines --- */
 
+/* Delimiters used by the emphasis nodes nested in @n that come from the same
+ * delimiter run as @n's opener (@closer FALSE) or closer (TRUE): cmark-gfm
+ * reports all of them at the run's start (end). */
+static gint
+same_run_inner (cmark_node *n, gboolean closer)
+{
+	gint sum = 0;
+	cmark_node *k = n;
+
+	for (;;)
+	{
+		cmark_node *ch_n = closer ? cmark_node_last_child (k) : cmark_node_first_child (k);
+		cmark_node_type t = ch_n != NULL ? cmark_node_get_type (ch_n) : CMARK_NODE_NONE;
+
+		if ((t != CMARK_NODE_EMPH && t != CMARK_NODE_STRONG) ||
+		    (closer ? (cmark_node_get_end_line (ch_n) != cmark_node_get_end_line (n) ||
+		               cmark_node_get_end_column (ch_n) != cmark_node_get_end_column (n))
+		            : (cmark_node_get_start_line (ch_n) != cmark_node_get_start_line (n) ||
+		               cmark_node_get_start_column (ch_n) != cmark_node_get_start_column (n))))
+		{
+			return sum;
+		}
+		sum += t == CMARK_NODE_STRONG ? 2 : 1;
+		k = ch_n;
+	}
+}
+
 static void
 do_delimited (Ctx *c, cmark_node *n, guint what, const gchar *chars, gint min_run, gint max_run)
 {
@@ -2038,6 +2156,8 @@ do_delimited (Ctx *c, cmark_node *n, guint what, const gchar *chars, gint min_ru
 	gchar d;
 	gint run = 0;
 	gint run_end = 0;
+	gint os;
+	gint ce;
 
 	if (!node_pos (c, n, &p))
 	{
@@ -2048,29 +2168,59 @@ do_delimited (Ctx *c, cmark_node *n, guint what, const gchar *chars, gint min_ru
 	{
 		return;
 	}
-	while (run < max_run && ch (c, p.sl, p.sc + run) == d)
-	{
-		run++;
-	}
-	while (run_end < max_run && p.ec - 1 - run_end >= 0 && ch (c, p.el, p.ec - 1 - run_end) == d)
-	{
-		run_end++;
-	}
 	if (what == OBS_MD_STRIKE)
 	{
+		while (run < max_run && ch (c, p.sl, p.sc + run) == d)
+		{
+			run++;
+		}
+		while (run_end < max_run && p.ec - 1 - run_end >= 0 && ch (c, p.el, p.ec - 1 - run_end) == d)
+		{
+			run_end++;
+		}
 		run = run_end = MIN (run, run_end);
+		os = p.sc;
+		ce = p.ec;
+	}
+	else
+	{
+		/* 1.5.0: a delimiter run longer than the nodes it opens or closes
+		 * ("**a*", "*a**") keeps its outer characters as text; cmark-gfm
+		 * reports the node from the run's start (to its end) */
+		gint full_o = 0;
+		gint full_c = 0;
+		gint in_o;
+		gint in_c;
+
+		while (full_o < 64 && ch (c, p.sl, p.sc + full_o) == d)
+		{
+			full_o++;
+		}
+		while (full_c < 64 && p.ec - 1 - full_c >= 0 && ch (c, p.el, p.ec - 1 - full_c) == d)
+		{
+			full_c++;
+		}
+		in_o = same_run_inner (n, FALSE);
+		in_c = same_run_inner (n, TRUE);
+		if (full_o < max_run + in_o || full_c < max_run + in_c)
+		{
+			return;
+		}
+		run = run_end = max_run;
+		os = p.sc + full_o - in_o - max_run;
+		ce = p.ec - full_c + in_c + max_run;
 	}
 	if (run < min_run || run != run_end)
 	{
 		return;
 	}
-	if (p.sl == p.el && p.sc + 2 * run >= p.ec)
+	if (p.sl == p.el && os + 2 * run >= ce)
 	{
 		return;
 	}
-	add_span (c, OBS_MD_SPAN_STYLE, what, p.sl, p.sc + run, p.el, p.ec - run, p.sl, p.el, 0);
-	add_span (c, OBS_MD_SPAN_HIDE, OBS_MD_MARKUP, p.sl, p.sc, p.sl, p.sc + run, p.sl, p.el, MARKUP_DELIM);
-	add_span (c, OBS_MD_SPAN_HIDE, OBS_MD_MARKUP, p.el, p.ec - run, p.el, p.ec, p.sl, p.el, MARKUP_DELIM);
+	add_span (c, OBS_MD_SPAN_STYLE, what, p.sl, os + run, p.el, ce - run, p.sl, p.el, 0);
+	add_span (c, OBS_MD_SPAN_HIDE, OBS_MD_MARKUP, p.sl, os, p.sl, os + run, p.sl, p.el, MARKUP_DELIM);
+	add_span (c, OBS_MD_SPAN_HIDE, OBS_MD_MARKUP, p.el, ce - run, p.el, ce, p.sl, p.el, MARKUP_DELIM);
 }
 
 static void
@@ -2238,6 +2388,59 @@ add_image (Ctx *c, guint l, gint sc, gint ec, const gchar *src, const gchar *alt
 	add_span_full (c, OBS_MD_SPAN_RENDER, OBS_MD_IMAGE, l, sc, l, ec, l, l, idx, 0, b->hash);
 }
 
+static gboolean
+email_autolink_pos (Ctx *c, cmark_node *n, Pos *p)
+{
+	cmark_node *a;
+	const gchar *lit = cmark_node_get_literal (cmark_node_first_child (n));
+	gsize llen = lit != NULL ? strlen (lit) : 0;
+	gint sl = 0;
+	gint el = -1;
+	gint l;
+
+	for (a = cmark_node_parent (n); a != NULL; a = cmark_node_parent (a))
+	{
+		if (cmark_node_get_start_line (a) >= 1 && cmark_node_get_end_line (a) >= 1)
+		{
+			sl = cmark_node_get_start_line (a) - 1;
+			el = cmark_node_get_end_line (a) - 1;
+			break;
+		}
+	}
+	if (llen == 0)
+	{
+		return FALSE;
+	}
+	for (l = sl; l <= el && (guint) l < n_lines (c); l++)
+	{
+		const gchar *s = c->text + line_start (c, l);
+		gsize len = line_len (c, l);
+		const gchar *hit = s;
+
+		while ((hit = g_strstr_len (hit, (gssize) (len - (hit - s)), lit)) != NULL)
+		{
+			gsize at = hit - s;
+			gsize k;
+			gboolean ok = !(at > 0 && (g_ascii_isalnum (s[at - 1]) || s[at - 1] == '.' ||
+			                             s[at - 1] == '-' || s[at - 1] == '_' || s[at - 1] == '+'));
+
+			for (k = at; ok && k < at + llen; k++)
+			{
+				ok = c->cls[line_start (c, l) + k] == B_TEXT;
+			}
+			if (ok)
+			{
+				p->sl = p->el = l;
+				p->sc = (gint) at;
+				p->ec = (gint) (at + llen);
+				return TRUE;
+			}
+			hit++;
+		}
+	}
+	return FALSE;
+}
+
 static void
 do_link (Ctx *c, cmark_node *n, gboolean image)
 {
@@ -2250,6 +2453,15 @@ do_link (Ctx *c, cmark_node *n, gboolean image)
 
 	if (!node_pos_full (c, n, &p, !image && is_autolink_node (n)))
 	{
+		/* cmark-gfm's e-mail autolinks ("a@b.org") have no position: the
+		 * first free occurrence in the enclosing block (1.5.0) */
+		if (!image && url != NULL && g_str_has_prefix (url, "mailto:") && is_autolink_node (n) &&
+		    email_autolink_pos (c, n, &p))
+		{
+			ObsLinkKind kind = obs_link_classify (url);
+
+			do_autolink (c, n, &p, kind == OBS_LINK_BLOCKED ? OBS_MD_LINK_BLOCKED : OBS_MD_LINK, url);
+		}
 		return;
 	}
 	if (image)
@@ -2668,6 +2880,30 @@ scan_line (Ctx *c, guint l)
 	gsize base = line_start (c, l);
 	gsize i = 0;
 
+	/* Obsidian block identifier " ^id" at the end of a block's last line
+	 * (1.5.0): dimmed, as in Obsidian's live preview */
+	{
+		gsize e = n;
+		gsize k;
+
+		while (e > 0 && (s[e - 1] == ' ' || s[e - 1] == '\t' || s[e - 1] == '\r'))
+		{
+			e--;
+		}
+		k = e;
+		while (k > 0 && (g_ascii_isalnum (s[k - 1]) || s[k - 1] == '-'))
+		{
+			k--;
+		}
+		if (k < e && k >= 2 && s[k - 1] == '^' && (s[k - 2] == ' ' || s[k - 2] == '\t') &&
+		    c->cls[base + k - 1] == B_TEXT && c->cls[base + e - 1] == B_TEXT &&
+		    (l + 1 >= n_lines (c) || line_is_blank (c, l + 1) || line_starts_item (c, l + 1)))
+		{
+			add_span (c, OBS_MD_SPAN_STYLE, OBS_MD_MARKUP_DIM, l, k - 1, l, e, l, l, 0);
+			n = k - 1;
+		}
+	}
+
 	while (i < n)
 	{
 		if (c->cls[base + i] != B_TEXT)
@@ -2823,6 +3059,18 @@ scan_line (Ctx *c, guint l)
 						}
 					}
 					i = j + 2;
+					continue;
+				}
+				/* Obsidian's inline footnote "^[text]" (1.5.0): drawn as a
+				 * footnote reference, the caret hidden */
+				if (i > 0 && s[i - 1] == '^' && c->cls[base + i - 1] == B_TEXT &&
+				    !(i > 1 && s[i - 2] == '\\'))
+				{
+					add_span (c, OBS_MD_SPAN_HIDE, OBS_MD_MARKUP, l, i - 1, l, i, l, l, MARKUP_DELIM);
+					add_span (c, OBS_MD_SPAN_STYLE, OBS_MD_MARKUP_DIM, l, i, l, i + 1, l, l, 0);
+					add_span (c, OBS_MD_SPAN_STYLE, OBS_MD_FOOTNOTE_REF, l, i + 1, l, j, l, l, 0);
+					add_span (c, OBS_MD_SPAN_STYLE, OBS_MD_MARKUP_DIM, l, j, l, j + 1, l, l, 0);
+					i = j + 1;
 					continue;
 				}
 				add_span (c, OBS_MD_SPAN_STYLE, OBS_MD_MARKUP_DIM, l, i, l, i + 1, l, l, 0);
@@ -3740,6 +3988,13 @@ markup_only_bytes (const ObsMdSpan *span,
 	}
 	if (span->kind == OBS_MD_SPAN_MARK)
 	{
+		/* a task box: "[", one state character (" ", "x" or one of
+		 * Obsidian's alternative states such as "-" or "/"), "]" */
+		if ((span->what == OBS_MD_CHECKBOX || span->what == OBS_MD_CHECKBOX_DONE) && b - a == 3 &&
+		    text[a] == '[' && text[a + 2] == ']' && (text[a + 1] == ' ' || g_ascii_isgraph (text[a + 1])))
+		{
+			return TRUE;
+		}
 		for (k = a; k < b; k++)
 		{
 			if (text[k] == '\0' || strchr ("-+*_[]xX \t", text[k]) == NULL)

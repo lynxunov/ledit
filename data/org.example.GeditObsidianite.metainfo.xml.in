@@ -30,6 +30,11 @@
     <color type="primary" scheme_preference="dark">#2b2838</color>
   </branding>
   <releases>
+    <release version="1.5.0" date="2026-12-26">
+      <description>
+        <p>Faster: Markdown documents open about twice as fast, and long ones stay responsive while you type (the preview is computed in the background). Very large files show syntax highlighting. More Obsidian syntax: alternative task states, inline footnotes, block identifiers, e-mail links; emphasis edge cases fixed.</p>
+      </description>
+    </release>
     <release version="1.4.0" date="2026-12-26">
       <description>
         <p>The application is now called ledit ("Let's edit"). The command is ledit; gedit-obsidianite still works, and your settings, configuration and document metadata are kept. New vector logos: the dark logo is shown on dark desktops and windows, the light logo on light ones, each drawn to be readable there, rendered at every size from the drawings.</p>

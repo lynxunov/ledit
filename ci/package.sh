@@ -4,7 +4,7 @@
 # usage: ci/package.sh [OUTDIR]
 set -euo pipefail
 cd "$(dirname "$0")/.."
-REL=ledit-1.4.0
+REL=ledit-1.5.0
 OUT=${1:-dist-out}
 # No VCS metadata in a release tree: fall back to the release date.
 export SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH:-$(git log -1 --format=%ct 2>/dev/null || cat SOURCE_DATE_EPOCH)}

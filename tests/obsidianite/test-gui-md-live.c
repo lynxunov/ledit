@@ -1029,6 +1029,47 @@ main (int argc, char **argv)
 		gtk_source_language_manager_get_default (), "markdown"));
 	CHECK (gedit_obs_md_live_is_shown (live), "not shown after language back to Markdown");
 
+	/* 1.5.0 (D-PERF-7): long documents are refreshed from a model computed
+	 * on a worker thread; edits made meanwhile win (the stale result is
+	 * dropped and computed again) */
+	{
+		GString *big = g_string_new (NULL);
+		guint before;
+		gint k;
+		gint line;
+
+		for (k = 0; big->len < 200 * 1024; k++)
+		{
+			g_string_append_printf (big, "## S %d\n\nText *e* **s** `c` %d.\n\n", k, k);
+		}
+		before = renders;
+		gtk_text_buffer_set_text (buf, big->str, -1);
+		place_cursor_line (buf, 0);
+		CHECK (wait_renders (before + 1, 20000), "long document not refreshed");
+		spin (50);
+		line = find_line (buf, "Text *e* **s** `c` 500.");
+		CHECK (line > 0 && collapsed_at (buf, line, 5) && !collapsed_at (buf, line, 6), "long document rendered");
+		for (k = 0; k < 6; k++)
+		{
+			GtkTextIter it;
+			gchar *ins = g_strdup_printf ("**k%d**\n\n", k);
+
+			gtk_text_buffer_get_iter_at_line (buf, &it, 20);
+			gtk_text_buffer_insert (buf, &it, ins, -1);
+			g_free (ins);
+			spin (k % 2 == 0 ? 2 : 60);
+		}
+		before = renders;
+		CHECK (wait_renders (before + 1, 20000), "edits not refreshed");
+		spin (400);
+		line = find_line (buf, "**k5**");
+		CHECK (line == 20 && collapsed_at (buf, line, 0) && !collapsed_at (buf, line, 2),
+		       "last edit not rendered (line %d)", line);
+		line = find_line (buf, "Text *e* **s** `c` 500.");
+		CHECK (line > 0 && collapsed_at (buf, line, 5), "rest not rendered after the edits");
+		g_string_free (big, TRUE);
+	}
+
 	g_object_unref (live);
 	CHECK (!any_collapsed (buf), "tags left after dispose");
 	gtk_widget_destroy (win);
