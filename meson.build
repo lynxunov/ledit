@@ -1,6 +1,6 @@
 project(
   'gedit-obsidianite', 'c',
-  version: '1.3.2',
+  version: '1.3.3',
   meson_version: '>= 0.61',
   default_options: ['warning_level=2']
 )

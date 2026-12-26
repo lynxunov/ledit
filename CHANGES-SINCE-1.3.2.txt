@@ -1,0 +1,23 @@
+# gedit-obsidianite 1.3.3 vs 1.3.2 (source tarballs). A added, M modified, D removed.
+# Apply: copy this folder's files over a 1.3.2 tree, delete the D files (or use the full source tarball).
+M CHANGELOG
+M DECISIONS.md
+M audit/sbom.cdx.json
+M ci/package-changes.sh
+M ci/package.sh
+M ci/sbom.py
+M data/icons/org.example.GeditObsidianite-16x16.png
+M data/icons/org.example.GeditObsidianite-22x22.png
+M data/icons/org.example.GeditObsidianite-24x24.png
+M data/icons/org.example.GeditObsidianite-32x32.png
+M data/icons/org.example.GeditObsidianite-36x36.png
+M data/icons/org.example.GeditObsidianite-48x48.png
+M data/icons/org.example.GeditObsidianite-light-16x16.png
+M data/icons/org.example.GeditObsidianite-light-22x22.png
+M data/icons/org.example.GeditObsidianite-light-24x24.png
+M data/icons/org.example.GeditObsidianite-light-32x32.png
+M data/icons/org.example.GeditObsidianite-light-36x36.png
+M data/icons/org.example.GeditObsidianite-light-48x48.png
+M data/org.example.GeditObsidianite.metainfo.xml.in
+M meson.build
+M tools/icons/icon-sizes.py

@@ -1,3 +1,18 @@
+gedit-obsidianite 1.3.3 (2026-12-26)
+====================================
+
+Changed
+- Sharper, higher-contrast icon in taskbars and panels. GNOME Shell (and
+  Zorin Taskbar) asks for an 18 px icon, receives the 22 px PNG (no theme
+  has 18 px) and lets the graphics card shrink it, which softens it. The
+  22 px icon is now computed so that this shrinking gives what a native
+  18 px icon would look like (least squares over the bilinear sampling,
+  kept close to the plain 22 px icon): the error against a native 18 px
+  icon drops from 0.040 to 0.0015 (mean squared, 0-1 scale).
+- 16-48 px icons: 25 % more colour saturation and 15 % more contrast, and
+  cut slightly closer to the drawing (16-24 px), so the page lines and the
+  pencil stand out from the page and from dark or light panels.
+
 gedit-obsidianite 1.3.2 (2026-12-26)
 ====================================
 

@@ -6,13 +6,13 @@
 # usage: ci/package-changes.sh RELEASE_TARBALL UPSTREAM_SRC_DIR OUTDIR
 set -euo pipefail
 T=$1; U=$(cd "$2" && pwd); OUT=$(mkdir -p "$3" && cd "$3" && pwd)
-REL=gedit-obsidianite-1.3.2
+REL=gedit-obsidianite-1.3.3
 W=$(mktemp -d); trap 'rm -rf "$W"' EXIT
 tar -C "$W" -xJf "$T"
 R=$W/$REL
 mkdir -p "$W/changes/$REL"
 M=$W/changes/$REL/CHANGES-MANIFEST.txt
-{ echo "# gedit-obsidianite 1.3.2 vs gedit 51.1 (tag tarball). A added, M modified, D removed/renamed away."
+{ echo "# gedit-obsidianite 1.3.3 vs gedit 51.1 (tag tarball). A added, M modified, D removed/renamed away."
   (cd "$R" && find . -type f | sed 's|^\./||' | LC_ALL=C sort) | while read -r f; do
     if [ ! -f "$U/$f" ]; then echo "A $f"; elif ! cmp -s "$R/$f" "$U/$f"; then echo "M $f"; fi
   done
