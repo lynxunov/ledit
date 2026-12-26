@@ -1,3 +1,17 @@
+gedit-obsidianite 1.3.1 (2026-12-26)
+====================================
+
+Fixed
+- Taskbar and panel icons looked coarse and small: the 16, 22, 24, 32 and
+  48 px icons of both logos used the large logo's padding, so the drawing
+  filled only about 13 of 16 pixels. They are now cut close to the drawing
+  (1-2 px margin), reduced from the 1254 px logo in two Lanczos steps with
+  premultiplied alpha and lightly sharpened (tools/icons/icon-sizes.py).
+  The 256 px and scalable icons keep the designed padding.
+- The launcher entry names the window class (StartupWMClass=gedit-obsidianite),
+  so docks and taskbars match the window to its launcher (and its themed,
+  scalable icon) instead of falling back to the window's own small icons.
+
 gedit-obsidianite 1.3.0 (2026-12-23)
 ====================================
 

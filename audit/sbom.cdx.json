@@ -1401,12 +1401,12 @@
     "src:libgedit-tepl@6.15.0",
     "src:meson@1.12.1"
    ],
-   "ref": "gedit-obsidianite@1.3.0"
+   "ref": "gedit-obsidianite@1.3.1"
   }
  ],
  "metadata": {
   "component": {
-   "bom-ref": "gedit-obsidianite@1.3.0",
+   "bom-ref": "gedit-obsidianite@1.3.1",
    "description": "Unofficial fork of gedit 51.1",
    "licenses": [
     {
@@ -1417,9 +1417,9 @@
    ],
    "name": "gedit-obsidianite",
    "type": "application",
-   "version": "1.3.0"
+   "version": "1.3.1"
   },
-  "timestamp": "2026-12-23T00:00:00Z",
+  "timestamp": "2026-12-26T00:00:00Z",
   "tools": {
    "components": [
     {
@@ -1430,7 +1430,7 @@
    ]
   }
  },
- "serialNumber": "urn:uuid:9a24699c-4104-567a-a201-eda66955aeaa",
+ "serialNumber": "urn:uuid:966a9d9f-8505-5344-bb9b-aaf8614e224e",
  "specVersion": "1.5",
  "version": 1
 }

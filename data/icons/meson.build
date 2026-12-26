@@ -1,5 +1,5 @@
 # Application icons supplied by the project owner (gedit-obsidianite_dark),
-# see data/icons/src/. 16-48 px are downscaled from the 1024 px original.
+# see data/icons/src/. 16-48 px: tools/icons/icon-sizes.py (1.3.1, D-ICON-4).
 # Installed sizes as upstream gedit (16-48, 256) plus the scalable SVG: GTK 3
 # decodes every installed size for the window icon at startup, and the 64,
 # 128 and 512 px PNGs (kept in src/) cost about 2 % of startup (D-PERF-4).

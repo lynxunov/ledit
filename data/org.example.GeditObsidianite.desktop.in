@@ -6,6 +6,7 @@ Exec=gedit-obsidianite %U
 Terminal=false
 Type=Application
 StartupNotify=true
+StartupWMClass=gedit-obsidianite
 MimeType=text/plain;text/markdown;application/x-zerosize;
 Icon=org.example.GeditObsidianite
 Categories=GTK;Utility;TextEditor;
