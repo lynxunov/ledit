@@ -86,7 +86,7 @@
             <attribute name="label" translatable="yes">_Theme</attribute>
             <section>
               <item>
-                <attribute name="label" translatable="yes">_Obsidianite</attribute>
+                <attribute name="label" translatable="yes">_ledit</attribute>
                 <attribute name="action">app.theme</attribute>
                 <attribute name="target">obsidianite</attribute>
               </item>
@@ -153,7 +153,7 @@
         <attribute name="action">app.help</attribute>
       </item>
       <item>
-        <attribute name="label" translatable="yes">_About Obsidianite</attribute>
+        <attribute name="label" translatable="yes">_About ledit</attribute>
         <attribute name="action">app.about</attribute>
       </item>
     </section>

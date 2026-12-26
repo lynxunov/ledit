@@ -112,14 +112,14 @@ static const GOptionEntry option_entries[] =
 	/* Open a new window */
 	{
 		"new-window", '\0', 0, G_OPTION_ARG_NONE, NULL,
-		N_("Create a new top-level window in an existing instance of Obsidianite"),
+		N_("Create a new top-level window in an existing instance of ledit"),
 		NULL
 	},
 
 	/* Create a new empty document */
 	{
 		"new-document", '\0', 0, G_OPTION_ARG_NONE, NULL,
-		N_("Create a new document in an existing instance of Obsidianite"),
+		N_("Create a new document in an existing instance of ledit"),
 		NULL
 	},
 
@@ -133,7 +133,7 @@ static const GOptionEntry option_entries[] =
 	/* New instance */
 	{
 		"standalone", 's', 0, G_OPTION_ARG_NONE, NULL,
-		N_("Run Obsidianite in standalone mode"),
+		N_("Run ledit in standalone mode"),
 		NULL
 	},
 
@@ -148,7 +148,7 @@ static const GOptionEntry option_entries[] =
 
 G_DEFINE_TYPE_WITH_PRIVATE (GeditApp, gedit_app, GTK_TYPE_APPLICATION)
 
-/* gedit-obsidianite: -Werror=cast-function-type fix (no behavior change). */
+/* ledit: -Werror=cast-function-type fix (no behavior change). */
 static void
 encoding_free (gpointer encoding)
 {
@@ -210,7 +210,7 @@ gedit_app_show_help_impl (GeditApp    *app,
 
 	if (name_of_user_manual == NULL)
 	{
-		name_of_user_manual = "gedit-obsidianite";
+		name_of_user_manual = "ledit";
 	}
 
 	uri = GEDIT_APP_GET_CLASS (app)->get_help_uri (app,
@@ -678,7 +678,7 @@ init_tepl_settings (void)
 	editor_settings = _gedit_settings_peek_editor_settings (gedit_settings);
 	ui_settings = _gedit_settings_peek_ui_settings (gedit_settings);
 
-	/* gedit-obsidianite: one round of theme work for the style manager
+	/* ledit: one round of theme work for the style manager
 	 * set up below (D-PERF-3). */
 	gtk_settings = _gedit_obs_theme_begin_style_setup ();
 
@@ -692,7 +692,7 @@ init_tepl_settings (void)
 						     GEDIT_SETTINGS_STYLE_SCHEME_FOR_LIGHT_THEME_VARIANT,
 						     GEDIT_SETTINGS_STYLE_SCHEME_FOR_DARK_THEME_VARIANT);
 
-	/* gedit-obsidianite: deferred while the Obsidianite theme is on. */
+	/* ledit: deferred while the Obsidianite theme is on. */
 	_gedit_obs_theme_handle_theme_variant (tepl_settings,
 					       ui_settings,
 					       GEDIT_SETTINGS_THEME_VARIANT);
@@ -715,7 +715,7 @@ init_unsaved_document_titles (void)
 	gfls_unsaved_document_titles_set_title_callback (titles, unsaved_document_title_cb);
 }
 
-/* gedit-obsidianite: Ctrl+Shift+M toggles the Markdown source mode, except while
+/* ledit: Ctrl+Shift+M toggles the Markdown source mode, except while
  * the upstream Code Comment plugin is loaded: that plugin binds Ctrl+Shift+M
  * to "Uncomment", which keeps priority (parity). Ctrl+Alt+M always works.
  * See DECISIONS.md D-KEY-1.
@@ -761,7 +761,7 @@ gedit_app_startup (GApplication *application)
 
 	setup_theme_extensions (GEDIT_APP (application));
 
-	/* gedit-obsidianite */
+	/* ledit */
 	_gedit_obs_privacy_init ();
 	_gedit_obs_theme_init ();
 	_gedit_obs_launcher_icon_init ();
@@ -1359,7 +1359,7 @@ gedit_app_init (GeditApp *app)
 {
 	TeplApplication *tepl_app;
 
-	g_set_application_name (_("Obsidianite"));
+	g_set_application_name ("ledit");
 	gtk_window_set_default_icon_name ("org.example.GeditObsidianite");
 
 	g_application_add_main_option_entries (G_APPLICATION (app), option_entries);

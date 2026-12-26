@@ -13,17 +13,17 @@ ID=org.example.GeditObsidianite; OBJ=/org/example/GeditObsidianite
 sleep 1
 printf '# Title\n\ntext\n' > "$OUT/a.md"
 seq 1 600000 > "$OUT/big.txt"
-"$PFX/bin/gedit-obsidianite" "$OUT/a.md" > "$OUT/app.log" 2>&1 &
+"$PFX/bin/ledit" "$OUT/a.md" > "$OUT/app.log" 2>&1 &
 pid=$!
 for i in $(seq 1 40); do gdbus introspect --session --dest $ID --object-path $OBJ/window/1 > /dev/null 2>&1 && break; sleep 0.5; done
 sleep 2
 # Markdown is rendered live in the editor view on open (no extra pane)
-/usr/bin/python3.12 "$HERE/atspi-audit.py" gedit-obsidianite "$OUT/atspi-markdown.json"; r1=$?
+/usr/bin/python3.12 "$HERE/atspi-audit.py" ledit "$OUT/atspi-markdown.json"; r1=$?
 # the Preferences dialog (its first page) — 1.1.0
 gdbus call --session --dest $ID --object-path $OBJ --method org.gtk.Actions.Activate preferences "[]" "{}" > /dev/null 2>&1; sleep 3
-/usr/bin/python3.12 "$HERE/atspi-audit.py" gedit-obsidianite "$OUT/atspi-prefs.json"; r3=$?
-"$PFX/bin/gedit-obsidianite" "$OUT/big.txt" >> "$OUT/app.log" 2>&1; sleep 3
-/usr/bin/python3.12 "$HERE/atspi-audit.py" gedit-obsidianite "$OUT/atspi-large.json"; r2=$?
+/usr/bin/python3.12 "$HERE/atspi-audit.py" ledit "$OUT/atspi-prefs.json"; r3=$?
+"$PFX/bin/ledit" "$OUT/big.txt" >> "$OUT/app.log" 2>&1; sleep 3
+/usr/bin/python3.12 "$HERE/atspi-audit.py" ledit "$OUT/atspi-large.json"; r2=$?
 gdbus call --session --dest $ID --object-path $OBJ --method org.gtk.Actions.Activate quit "[]" "{}" > /dev/null 2>&1
 sleep 1; kill $pid 2>/dev/null
 echo "ATSPI_DONE markdown_rc=$r1 prefs_rc=$r3 large_rc=$r2"

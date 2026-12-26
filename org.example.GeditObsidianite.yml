@@ -1,4 +1,4 @@
-# Flatpak manifest for gedit-obsidianite (placeholder app-id).
+# Flatpak manifest for ledit (placeholder app-id).
 # No network: no --share=network; --unshare=network is explicit.
 # File access only through xdg-desktop-portal (GTK file chooser portal).
 # Sources are the pinned tarballs of deps.lock (sha256-verified by flatpak-builder).
@@ -6,7 +6,7 @@ app-id: org.example.GeditObsidianite
 runtime: org.gnome.Platform
 runtime-version: '47'
 sdk: org.gnome.Sdk
-command: gedit-obsidianite
+command: ledit
 finish-args:
   - --socket=wayland
   - --socket=fallback-x11
@@ -87,7 +87,7 @@ modules:
       - type: patch
         path: deps/patches/cmark-gfm-0.29.0.gfm.13-autolink-ptrdiff.patch
 
-  - name: gedit-obsidianite
+  - name: ledit
     buildsystem: meson
     config-opts:
       - --buildtype=release

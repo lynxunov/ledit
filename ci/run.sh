@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-or-later
-# gedit-obsidianite CI pipeline (plan §6, adapted to this tree; see DECISIONS.md D-CI-*).
+# ledit CI pipeline (plan §6, adapted to this tree; see DECISIONS.md D-CI-*).
 # Stages run in order; any failure stops the pipeline. Long jobs run in the
 # background with their pid recorded and are waited on.
 #
@@ -133,7 +133,7 @@ if has app; then
   W=$(mktemp -d); X tests/ux/run-atspi.sh "$APP_PREFIX" "$W"; cp "$W"/atspi-*.json audit/ux/
   L=$APP_PREFIX/lib/$ARCH-linux-gnu
   cc -O1 -g -o "$W/sec-regex" tests/security/sec-regex.c \
-    $(PKG_CONFIG_PATH=$L/pkgconfig:$PKG_CONFIG_PATH pkg-config --cflags --libs gedit-obsidianite) -Wl,-rpath,$L/gedit-obsidianite
+    $(PKG_CONFIG_PATH=$L/pkgconfig:$PKG_CONFIG_PATH pkg-config --cflags --libs ledit) -Wl,-rpath,$L/ledit
   X tests/security/t-sec-5.sh "$APP_PREFIX" audit/security "${CORPUS:?CORPUS}/single-line-1GiB.txt" "$W/sec-regex"
   rm -rf "$W"
   if [ -n "${BASELINE_PREFIX:-}" ]; then
@@ -154,7 +154,7 @@ fi
 # 9. Hardening verify + SBOM
 if has harden; then
   mkdir -p audit/checksec
-  for f in $B/gedit/gedit-obsidianite $B/gedit/libgedit-51.so $B/plugins/*/lib*.so; do
+  for f in $B/gedit/ledit $B/gedit/libgedit-51.so $B/plugins/*/lib*.so; do
     checksec --output=csv --file="$f"
   done > audit/checksec/checksec.csv
   ! grep -vE '^Full RELRO,Canary found,NX enabled,(PIE enabled|DSO),' audit/checksec/checksec.csv

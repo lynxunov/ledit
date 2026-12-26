@@ -1,4 +1,4 @@
-/* SPDX-FileCopyrightText: 2026 gedit-obsidianite contributors
+/* SPDX-FileCopyrightText: 2026 ledit contributors
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * Markdown live preview, model part (no GTK): parses a document with

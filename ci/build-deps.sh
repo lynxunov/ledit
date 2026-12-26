@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Fetches (separate, logged step), verifies (sha256 from deps.lock), patches
 # and builds the pinned dependencies into PREFIX, then writes
-# PREFIX/obsidianite-env.sh for building gedit-obsidianite against them.
+# PREFIX/obsidianite-env.sh for building ledit against them.
 #
 # usage: ci/build-deps.sh PREFIX [--fetch-only|--offline] [DOWNLOAD_DIR]
 # env:   CC                  C compiler (default cc)
@@ -147,7 +147,7 @@ mkdir -p "$PREFIX/lib/obsidianite-meson" "$PREFIX/bin"
 tar -C "$PREFIX/lib/obsidianite-meson" --strip-components=1 -xzf "$(tarball meson)"
 cat > "$PREFIX/bin/meson" << EOF
 #!/bin/sh
-# meson $MESON_VER pinned by gedit-obsidianite (deps.lock)
+# meson $MESON_VER pinned by ledit (deps.lock)
 exec "$OBS_PYTHON" "$PREFIX/lib/obsidianite-meson/meson.py" "\$@"
 EOF
 chmod 0755 "$PREFIX/bin/meson"
@@ -202,7 +202,7 @@ FORK_ARGS=""
 mkdir -p "$PREFIX/share/obsidianite"
 cp "$ROOT/ci/host-env.sh" "$PREFIX/share/obsidianite/host-env.sh"
 cat > "$PREFIX/obsidianite-env.sh" << EOF
-# gedit-obsidianite build environment, written by ci/build-deps.sh.
+# ledit build environment, written by ci/build-deps.sh.
 # Source it before configuring: . "$PREFIX/obsidianite-env.sh"
 OBS_DEPS_PREFIX='$PREFIX'
 # System toolchain first, no Homebrew library paths (D-BUILD-10)
@@ -216,7 +216,7 @@ $( [ "$OBS_INTROSPECTION" = yes ] && echo "export GI_TYPELIB_PATH=\"\$OBS_DEPS_P
 # Hardening flags this compiler supports, and the run-time path to the deps
 export OBS_CFLAGS='$HARDEN_CFLAGS'
 export OBS_LDFLAGS='$HARDEN_LDFLAGS $RPATH'
-# Extra meson options for gedit-obsidianite on this system
+# Extra meson options for ledit on this system
 export OBS_MESON_ARGS='$FORK_ARGS'
 EOF
 note "deps installed in $PREFIX (GLib built: $OBS_BUILD_GLIB, introspection: $OBS_INTROSPECTION)"

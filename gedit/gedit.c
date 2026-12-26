@@ -38,7 +38,7 @@
 #include "gedit-factory.h"
 #include "gedit-settings.h"
 
-/* gedit-obsidianite: the pinned libgedit-* libraries may be installed in a
+/* ledit: the pinned libgedit-* libraries may be installed in a
  * private prefix (ci/build-deps.sh). Their data (Markdown and other language
  * definitions, color schemes) is found through XDG_DATA_DIRS, which the
  * desktop does not set for that prefix (D-BUILD-12). */
@@ -78,6 +78,56 @@ obs_setup_data_dirs (void)
 	value = g_strconcat (deps, G_SEARCHPATH_SEPARATOR_S, cur, NULL);
 	g_setenv ("XDG_DATA_DIRS", value, TRUE);
 	g_free (value);
+}
+
+/* ledit binary packages (D-PKG-7): on systems with GLib older than 2.80 the
+ * /usr/bin/ledit launcher puts a private GLib in front of LD_LIBRARY_PATH and
+ * names that folder in LEDIT_GLIB_COMPAT. The libraries are loaded by now;
+ * take the folder out again so that programs started from ledit (external
+ * tools, "Open with") use the system's libraries. */
+static void
+obs_restore_library_path (void)
+{
+	const gchar *compat = g_getenv ("LEDIT_GLIB_COMPAT");
+	const gchar *cur = g_getenv ("LD_LIBRARY_PATH");
+	gchar **parts;
+	GPtrArray *keep;
+	gboolean removed = FALSE;
+	guint i;
+
+	if (compat == NULL)
+	{
+		return;
+	}
+	if (cur != NULL && compat[0] != '\0')
+	{
+		parts = g_strsplit (cur, G_SEARCHPATH_SEPARATOR_S, -1);
+		keep = g_ptr_array_new ();
+		for (i = 0; parts[i] != NULL; i++)
+		{
+			if (!removed && g_strcmp0 (parts[i], compat) == 0)
+			{
+				removed = TRUE;
+				continue;
+			}
+			g_ptr_array_add (keep, parts[i]);
+		}
+		g_ptr_array_add (keep, NULL);
+		if (keep->len <= 1)
+		{
+			g_unsetenv ("LD_LIBRARY_PATH");
+		}
+		else
+		{
+			gchar *value = g_strjoinv (G_SEARCHPATH_SEPARATOR_S, (gchar **) keep->pdata);
+
+			g_setenv ("LD_LIBRARY_PATH", value, TRUE);
+			g_free (value);
+		}
+		g_ptr_array_free (keep, TRUE);
+		g_strfreev (parts);
+	}
+	g_unsetenv ("LEDIT_GLIB_COMPAT");
 }
 
 static void
@@ -146,6 +196,10 @@ main (int argc, char *argv[])
 	type = GEDIT_TYPE_APP;
 #endif
 
+	/* 1.4.0 (D-NAME-1): the program is "ledit" (window class, process
+	 * name) also when started by its former name */
+	g_set_prgname ("ledit");
+	obs_restore_library_path ();
 	obs_setup_data_dirs ();
 	gedit_dirs_init ();
 	setup_i18n ();
@@ -181,7 +235,7 @@ main (int argc, char *argv[])
 
 	tepl_finalize ();
 
-	/* gedit-obsidianite: state files (metadata, accels) are written by now. */
+	/* ledit: state files (metadata, accels) are written by now. */
 	_gedit_obs_privacy_secure_state_files ();
 
 	gedit_dirs_shutdown ();

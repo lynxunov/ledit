@@ -68,7 +68,7 @@ struct _GeditTab
 
 	GeditViewFrame *frame;
 
-	/* gedit-obsidianite: Markdown live preview inside the view (Markdown
+	/* ledit: Markdown live preview inside the view (Markdown
 	 * documents only, see gedit-obs-md-live.c). */
 	GeditObsMdLive *obs_md_live;
 	gboolean obs_print_suspended;
@@ -1741,7 +1741,7 @@ gedit_tab_load_file (GeditTab           *tab,
 	g_return_if_fail (G_IS_FILE (location));
 	g_return_if_fail (tab->state == GEDIT_TAB_STATE_NORMAL);
 
-	/* gedit-obsidianite: build-time remote URI switch. */
+	/* ledit: build-time remote URI switch. */
 	if (!gedit_obs_privacy_location_allowed (location))
 	{
 		TeplInfoBar *bar = tepl_info_bar_new_simple (GTK_MESSAGE_ERROR,
@@ -1754,7 +1754,7 @@ gedit_tab_load_file (GeditTab           *tab,
 		return;
 	}
 
-	/* gedit-obsidianite: documents over the threshold use the large tier. */
+	/* ledit: documents over the threshold use the large tier. */
 	if (obs_try_load_large (tab, location, line_pos))
 	{
 		return;
@@ -2579,7 +2579,7 @@ _gedit_tab_print (GeditTab *tab)
 
 	view = gedit_tab_get_view (tab);
 
-	/* gedit-obsidianite: print the Markdown source, not the live styles */
+	/* ledit: print the Markdown source, not the live styles */
 	if (tab->obs_md_live != NULL && !tab->obs_print_suspended)
 	{
 		gedit_obs_md_live_suspend (tab->obs_md_live);
@@ -2809,7 +2809,7 @@ _gedit_tab_get_view_frame (GeditTab *tab)
 	return tab->frame;
 }
 
-/* ---- gedit-obsidianite ------------------------------------------------------ */
+/* ---- ledit ------------------------------------------------------ */
 
 /* T-UX-1: the text view is named after its document. */
 static void

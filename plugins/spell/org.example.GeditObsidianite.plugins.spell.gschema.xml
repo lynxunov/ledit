@@ -1,4 +1,4 @@
-<schemalist gettext-domain="gedit-obsidianite">
+<schemalist gettext-domain="ledit">
   <schema id="org.example.GeditObsidianite.plugins.spell" path="/org/example/GeditObsidianite/plugins/spell/">
     <key name="highlight-misspelled-words" type="b">
       <default>false</default>

@@ -1,4 +1,4 @@
-/* SPDX-FileCopyrightText: 2026 gedit-obsidianite contributors
+/* SPDX-FileCopyrightText: 2026 ledit contributors
  * SPDX-License-Identifier: GPL-2.0-or-later
  * Fuzz: the TeX math engine of the Markdown live preview (parser, layout
  * after TeXbook appendix G, cairo drawing). Traps when the node limit is

@@ -56,7 +56,7 @@ gboolean	 _gedit_tab_get_can_close		(GeditTab *tab);
 
 GeditViewFrame * _gedit_tab_get_view_frame		(GeditTab *tab);
 
-/* gedit-obsidianite */
+/* ledit */
 gboolean	 _gedit_tab_is_large			(GeditTab *tab);
 GtkWidget *	 _gedit_tab_get_large_view		(GeditTab *tab);
 gboolean	 _gedit_tab_is_markdown		(GeditTab *tab);

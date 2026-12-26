@@ -471,8 +471,8 @@ gedit_utils_set_direct_save_filename (GdkDragContext *context)
 		gchar *tempdir;
 		gchar *path;
 
-		/* gedit-obsidianite: private 0700 dir in $XDG_RUNTIME_DIR. */
-		tempdir = _gedit_obs_privacy_make_private_tmp_dir ("gedit-obsidianite-drop");
+		/* ledit: private 0700 dir in $XDG_RUNTIME_DIR. */
+		tempdir = _gedit_obs_privacy_make_private_tmp_dir ("ledit-drop");
 		if (tempdir == NULL)
 		{
 			tempdir = g_strdup (g_get_tmp_dir ());

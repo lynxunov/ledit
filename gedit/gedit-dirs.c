@@ -20,6 +20,8 @@
 #include "config.h"
 #include "gedit-dirs.h"
 
+#include <glib/gstdio.h>
+
 #if OS_MACOS
 #include <gtkosxapplication.h>
 #endif
@@ -31,6 +33,77 @@ static gchar *gedit_locale_dir = NULL;
 static gchar *gedit_lib_dir = NULL;
 static gchar *gedit_plugins_dir = NULL;
 static gchar *gedit_plugins_data_dir = NULL;
+
+/* 1.4.0 (D-NAME-1): the user's files of "gedit-obsidianite" move to the
+ * folders of "ledit" once: the configuration folder as a whole (accels and
+ * the like) when "ledit" has none yet, and from the data folder the user's
+ * own files (the document metadata, plugins the user added); the rest of
+ * that folder belongs to an installation in ~/.local, which install.sh
+ * removes. Nothing is overwritten. */
+static void
+migrate_user_dirs (void)
+{
+	gchar *old_config = g_build_filename (g_get_user_config_dir (), "gedit-obsidianite", NULL);
+	gchar *new_config = g_build_filename (g_get_user_config_dir (), "ledit", NULL);
+	gchar *old_data = g_build_filename (g_get_user_data_dir (), "gedit-obsidianite", NULL);
+	gchar *new_data = g_build_filename (g_get_user_data_dir (), "ledit", NULL);
+	static const gchar *const own[] = { "gedit-metadata.xml", "plugins" };
+	guint i;
+
+	if (g_file_test (old_config, G_FILE_TEST_IS_DIR) && !g_file_test (old_config, G_FILE_TEST_IS_SYMLINK) &&
+	    !g_file_test (new_config, G_FILE_TEST_EXISTS))
+	{
+		(void) g_rename (old_config, new_config);
+	}
+	if (g_file_test (old_data, G_FILE_TEST_IS_DIR) && !g_file_test (old_data, G_FILE_TEST_IS_SYMLINK))
+	{
+		for (i = 0; i < G_N_ELEMENTS (own); i++)
+		{
+			gchar *from = g_build_filename (old_data, own[i], NULL);
+			gchar *to = g_build_filename (new_data, own[i], NULL);
+
+			if (g_file_test (from, G_FILE_TEST_EXISTS) && !g_file_test (from, G_FILE_TEST_IS_SYMLINK) &&
+			    !g_file_test (to, G_FILE_TEST_EXISTS) && g_mkdir_with_parents (new_data, 0700) == 0)
+			{
+				(void) g_rename (from, to);
+			}
+			else if (g_file_test (from, G_FILE_TEST_IS_DIR) && !g_file_test (from, G_FILE_TEST_IS_SYMLINK) &&
+			         g_file_test (to, G_FILE_TEST_IS_DIR))
+			{
+				/* plugins: the installation has its own folder there
+				 * (data of bundled plugins); the user's entries join it */
+				GDir *dir = g_dir_open (from, 0, NULL);
+				const gchar *name;
+
+				while (dir != NULL && (name = g_dir_read_name (dir)) != NULL)
+				{
+					gchar *f = g_build_filename (from, name, NULL);
+					gchar *t = g_build_filename (to, name, NULL);
+
+					if (!g_file_test (t, G_FILE_TEST_EXISTS) && !g_file_test (t, G_FILE_TEST_IS_SYMLINK))
+					{
+						(void) g_rename (f, t);
+					}
+					g_free (t);
+					g_free (f);
+				}
+				if (dir != NULL)
+				{
+					g_dir_close (dir);
+				}
+				(void) g_rmdir (from);
+			}
+			g_free (to);
+			g_free (from);
+		}
+		/* the old folder goes when nothing is left in it */
+		(void) g_rmdir (old_data);
+	}
+	g_free (new_data);
+	g_free (old_data);
+	g_free (new_config);
+	g_free (old_config);
+}
 
 void
 gedit_dirs_init (void)
@@ -46,11 +119,11 @@ gedit_dirs_init (void)
 					     NULL);
 	gedit_lib_dir = g_build_filename (win32_dir,
 					  "lib",
-					  "gedit-obsidianite",
+					  "ledit",
 					  NULL);
 	gedit_plugins_data_dir = g_build_filename (win32_dir,
 						   "share",
-						   "gedit-obsidianite",
+						   "ledit",
 						   "plugins",
 						   NULL);
 
@@ -68,11 +141,11 @@ gedit_dirs_init (void)
 						     NULL);
 		gedit_lib_dir = g_build_filename (bundle_resource_dir,
 						  "lib",
-						  "gedit-obsidianite",
+						  "ledit",
 						  NULL);
 		gedit_plugins_data_dir = g_build_filename (bundle_resource_dir,
 							   "share",
-							   "gedit-obsidianite",
+							   "ledit",
 							   "plugins",
 							   NULL);
 	}
@@ -82,19 +155,21 @@ gedit_dirs_init (void)
 	{
 		gedit_locale_dir = g_strdup (GEDIT_CONFIG_LOCALE_DIR);
 		gedit_lib_dir = g_build_filename (LIBDIR,
-						  "gedit-obsidianite",
+						  "ledit",
 						  NULL);
 		gedit_plugins_data_dir = g_build_filename (DATADIR,
-							   "gedit-obsidianite",
+							   "ledit",
 							   "plugins",
 							   NULL);
 	}
 
+	migrate_user_dirs ();
+
 	user_config_dir = g_build_filename (g_get_user_config_dir (),
-					    "gedit-obsidianite",
+					    "ledit",
 					    NULL);
 	user_data_dir = g_build_filename (g_get_user_data_dir (),
-					  "gedit-obsidianite",
+					  "ledit",
 					  NULL);
 	user_plugins_dir = g_build_filename (user_data_dir,
 					     "plugins",

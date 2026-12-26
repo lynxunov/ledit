@@ -583,7 +583,7 @@ multi_notebook_tab_removed (GeditMultiNotebook  *mnb,
 	gedit_debug (DEBUG_PANEL);
 
 	row = get_row_from_widget (panel, GTK_WIDGET (tab));
-	/* gedit-obsidianite: -Werror=null-dereference fix. */
+	/* ledit: -Werror=null-dereference fix. */
 	g_return_if_fail (row != NULL);
 
 	/* Disconnect before destroy it so document_row_sync_tab_name_and_icon()

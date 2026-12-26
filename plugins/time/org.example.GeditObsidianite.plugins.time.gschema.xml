@@ -1,4 +1,4 @@
-<schemalist gettext-domain="gedit-obsidianite">
+<schemalist gettext-domain="ledit">
   <schema id="org.example.GeditObsidianite.plugins.time" path="/org/example/GeditObsidianite/plugins/time/">
     <key name="prompt-type" enum="org.example.GeditObsidianite.plugins.time.GeditTimePluginPromptType">
       <default>'prompt-selected-format'</default>

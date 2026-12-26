@@ -1,4 +1,4 @@
-/* SPDX-FileCopyrightText: 2026 gedit-obsidianite contributors
+/* SPDX-FileCopyrightText: 2026 ledit contributors
  * SPDX-License-Identifier: GPL-2.0-or-later
  * Fuzz: the HTML tag tokenizer and the CSS whitelist of the Markdown live
  * preview (in-document <style> and style="…"). Traps when a tag length

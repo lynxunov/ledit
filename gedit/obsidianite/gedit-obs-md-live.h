@@ -1,4 +1,4 @@
-/* SPDX-FileCopyrightText: 2026 gedit-obsidianite contributors
+/* SPDX-FileCopyrightText: 2026 ledit contributors
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * Markdown live preview inside the editor view (no second pane), in the

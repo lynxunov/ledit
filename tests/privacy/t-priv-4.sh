@@ -37,15 +37,15 @@ cat > "$HOME/.local/share/recently-used.xbel" <<'XBEL'
 XBEL
 XBEL_SHA=$(sha256sum < "$HOME/.local/share/recently-used.xbel")
 touch "$TMPREF/ref"; sleep 1
-"$PFX/bin/gedit-obsidianite" "$DOCS/notes.md" > "$OUT/app.log" 2>&1 &
+"$PFX/bin/ledit" "$DOCS/notes.md" > "$OUT/app.log" 2>&1 &
 pid=$!
 for i in $(seq 1 40); do gdbus introspect --session --dest $ID --object-path $OBJ/window/1 > /dev/null 2>&1 && break; sleep 0.5; done
 sleep 1
 act $OBJ/window/1 markdown-source-mode; act $OBJ/window/1 markdown-source-mode; sleep 1
 act $OBJ/window/1 save; sleep 1
-"$PFX/bin/gedit-obsidianite" "$DOCS/plain.txt" >> "$OUT/app.log" 2>&1; sleep 1
+"$PFX/bin/ledit" "$DOCS/plain.txt" >> "$OUT/app.log" 2>&1; sleep 1
 act $OBJ/window/1 save; sleep 1
-"$PFX/bin/gedit-obsidianite" "$DOCS/big.txt" >> "$OUT/app.log" 2>&1; sleep 2
+"$PFX/bin/ledit" "$DOCS/big.txt" >> "$OUT/app.log" 2>&1; sleep 2
 act $OBJ quit; sleep 2
 kill $pid 2>/dev/null; wait $pid 2>/dev/null
 
@@ -66,7 +66,7 @@ grep -q 'file:///srv/other-app/report.pdf' "$X" || { echo "FAIL other applicatio
 # app state files are 0600 and inside the app's own dirs
 while read -r mode user path; do
   case "$path" in
-    '$HOME/.config/gedit-obsidianite/'*|'$HOME/.local/share/gedit-obsidianite/'*)
+    '$HOME/.config/ledit/'*|'$HOME/.local/share/ledit/'*)
       [ "$mode" = 600 ] || { echo "FAIL $path mode $mode"; fail=1; } ;;
     '$DOCS/'*) ;;                                   # the documents themselves (saved by the user)
     '$HOME/.local/share/recently-used.xbel') ;;     # checked above

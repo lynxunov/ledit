@@ -42,7 +42,7 @@ gedit_recent_add_document (GeditDocument *document)
 		return;
 	}
 
-	/* gedit-obsidianite: off by default; when enabled, local files only. */
+	/* ledit: off by default; when enabled, local files only. */
 	if (!gedit_obs_privacy_recent_allowed (location))
 	{
 		return;

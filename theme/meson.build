@@ -11,7 +11,7 @@ obs_style_scheme = custom_target(
   output: 'obsidianite.xml',
   command: [python3, '-I', theme_gen, '--tokens', '@INPUT@', '--scheme', '@OUTPUT@'],
   install: true,
-  install_dir: get_option('datadir') / 'gedit-obsidianite' / 'styles',
+  install_dir: get_option('datadir') / 'ledit' / 'styles',
 )
 
 obs_theme_css = custom_target(

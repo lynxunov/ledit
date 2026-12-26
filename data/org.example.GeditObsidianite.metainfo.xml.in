@@ -4,7 +4,7 @@
   <id>org.example.GeditObsidianite.desktop</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-2.0-or-later</project_license>
-  <name>Obsidianite</name>
+  <name>ledit</name>
   <summary>Private, general-purpose text editor</summary>
   <description>
     <p>
@@ -18,18 +18,23 @@
       yourself.
     </p>
   </description>
-  <url type="homepage">https://example.org/gedit-obsidianite</url>
+  <url type="homepage">https://example.org/ledit</url>
   <developer id="org.example">
-    <name>The gedit-obsidianite contributors</name>
+    <name>The ledit contributors</name>
   </developer>
   <launchable type="desktop-id">org.example.GeditObsidianite.desktop</launchable>
-  <translation type="gettext">gedit-obsidianite</translation>
+  <translation type="gettext">ledit</translation>
   <content_rating type="oars-1.1" />
   <branding>
     <color type="primary" scheme_preference="light">#c9c3e6</color>
     <color type="primary" scheme_preference="dark">#2b2838</color>
   </branding>
   <releases>
+    <release version="1.4.0" date="2026-12-26">
+      <description>
+        <p>The application is now called ledit ("Let's edit"). The command is ledit; gedit-obsidianite still works, and your settings, configuration and document metadata are kept. New vector logos: the dark logo is shown on dark desktops and windows, the light logo on light ones, each drawn to be readable there, rendered at every size from the drawings.</p>
+      </description>
+    </release>
     <release version="1.3.3" date="2026-12-26">
       <description>
         <p>Crisper, more contrasted application icon in small sizes, especially in GNOME panels and taskbars, which show it at 18 pixels.</p>

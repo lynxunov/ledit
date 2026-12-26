@@ -636,7 +636,7 @@ gedit_document_init (GeditDocument *doc)
 	                 G_SETTINGS_BIND_GET | G_SETTINGS_BIND_NO_SENSITIVITY);
 	tepl_settings_binding_group_add (priv->settings_binding_group, "highlight-matching-brackets");
 
-	/* gedit-obsidianite: same as tepl_buffer_connect_style_scheme_settings()
+	/* ledit: same as tepl_buffer_connect_style_scheme_settings()
 	 * unless the Obsidianite theme is on.
 	 */
 	_gedit_obs_theme_connect_buffer (TEPL_BUFFER (doc));

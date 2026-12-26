@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<schemalist gettext-domain="gedit-obsidianite">
+<schemalist gettext-domain="ledit">
   <enum id="org.example.GeditObsidianite.WrapMode">
     <value nick="none" value="0"/>
     <value nick="char" value="1"/>

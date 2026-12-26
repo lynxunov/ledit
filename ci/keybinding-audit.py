@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 gedit-obsidianite contributors
+# SPDX-FileCopyrightText: 2026 ledit contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 """T-UX-2: keybinding conflict audit.
 

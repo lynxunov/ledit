@@ -62,7 +62,7 @@ shared_module(
   include_directories: root_include_dir,
   dependencies: libgedit_dep,
   install: true,
-  install_dir: get_option('libdir') / 'gedit-obsidianite/plugins',
+  install_dir: get_option('libdir') / 'ledit/plugins',
 )
 
 # FIXME: https://github.com/mesonbuild/meson/issues/1687
@@ -109,5 +109,5 @@ custom_target(
   output: 'filebrowser.plugin',
   command: msgfmt_plugin_cmd,
   install: true,
-  install_dir: get_option('libdir') / 'gedit-obsidianite/plugins',
+  install_dir: get_option('libdir') / 'ledit/plugins',
 )

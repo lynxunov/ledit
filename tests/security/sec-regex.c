@@ -1,4 +1,4 @@
-/* SPDX-FileCopyrightText: 2026 gedit-obsidianite contributors
+/* SPDX-FileCopyrightText: 2026 ledit contributors
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * T-SEC-5 (catastrophic regex): runs the search the way gedit's search bar

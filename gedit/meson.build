@@ -144,7 +144,7 @@ elif host_machine.system() == 'windows'
   ]
 endif
 
-headers_install_dir = get_option('includedir') / 'gedit-obsidianite-@0@/gedit/'.format(api_version)
+headers_install_dir = get_option('includedir') / 'ledit-@0@/gedit/'.format(api_version)
 install_headers(
   libgedit_public_headers,
   install_dir: headers_install_dir,
@@ -170,7 +170,7 @@ subdir('obsidianite')
 if host_machine.system() == 'windows'
   libgedit_shared_lib_install_dir = get_option('libdir')
 else
-  libgedit_shared_lib_install_dir = get_option('libdir') / 'gedit-obsidianite'
+  libgedit_shared_lib_install_dir = get_option('libdir') / 'ledit'
 endif
 
 libgedit_shared_lib = shared_library(
@@ -208,8 +208,8 @@ gnome.generate_gir(
   includes: ['Gtk-3.0', 'GtkSource-300', 'Tepl-6'],
   link_with: libgedit_shared_lib,
   install: true,
-  install_dir_gir: get_option('datadir') / 'gedit-obsidianite/gir-1.0',
-  install_dir_typelib: get_option('libdir') / 'gedit-obsidianite/girepository-1.0',
+  install_dir_gir: get_option('datadir') / 'ledit/gir-1.0',
+  install_dir_typelib: get_option('libdir') / 'ledit/girepository-1.0',
 )
 endif
 
@@ -222,10 +222,10 @@ libgedit_dep = declare_dependency(
 
 pkg_config.generate(
   libgedit_shared_lib,
-  filebase: 'gedit-obsidianite',
-  name: 'gedit-obsidianite',
+  filebase: 'ledit',
+  name: 'ledit',
   description: 'Text editor',
-  subdirs: 'gedit-obsidianite-@0@'.format(api_version),
+  subdirs: 'ledit-@0@'.format(api_version),
   libraries: gedit_deps,
   install_dir: get_option('libdir') / 'pkgconfig'
 )
@@ -251,10 +251,26 @@ gedit_enums_xml = custom_target(
 )
 
 executable(
-  'gedit-obsidianite',
+  'ledit',
   sources: gedit_sources,
   dependencies: [libgedit_dep],
   install: true,
-  install_rpath: get_option('prefix') / get_option('libdir') / 'gedit-obsidianite',
+  install_rpath: get_option('prefix') / get_option('libdir') / 'ledit',
   win_subsystem: 'windows',
 )
+
+# 1.4.0 (D-NAME-1): the former command name, for scripts and habits. A
+# small script, not a symbolic link: "meson install" refuses to put a link
+# over the former program file.
+legacy_cmd_conf = configuration_data()
+legacy_cmd_conf.set('bindir', get_option('prefix') / get_option('bindir'))
+# (written under another name: a build folder of an older version lists
+# "gedit-obsidianite" as a former output, which ninja would delete)
+legacy_cmd = configure_file(
+  input: 'gedit-obsidianite.in',
+  output: 'gedit-obsidianite-command',
+  configuration: legacy_cmd_conf)
+install_data(legacy_cmd,
+  rename: 'gedit-obsidianite',
+  install_dir: get_option('bindir'),
+  install_mode: 'rwxr-xr-x')

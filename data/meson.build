@@ -2,15 +2,15 @@ subdir('icons')
 
 # Fonts of the Markdown preview (SIL Open Font License 1.1), loaded by the
 # application only (FcConfigAppFontAddDir), never installed system-wide.
-install_subdir('fonts', install_dir: get_option('datadir') / 'gedit-obsidianite')
+install_subdir('fonts', install_dir: get_option('datadir') / 'ledit')
 # languages for the code blocks of the Markdown preview (typescript.lang)
-install_subdir('language-specs', install_dir: get_option('datadir') / 'gedit-obsidianite')
+install_subdir('language-specs', install_dir: get_option('datadir') / 'ledit')
 # notices of third-party data built into the program (Lucide icon paths)
-install_subdir('licenses', install_dir: get_option('datadir') / 'gedit-obsidianite')
+install_subdir('licenses', install_dir: get_option('datadir') / 'ledit')
 
 # Man page
 
-install_man('gedit-obsidianite.1')
+install_man('ledit.1')
 
 # AppStream metainfo
 

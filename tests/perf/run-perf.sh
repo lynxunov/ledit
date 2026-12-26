@@ -38,20 +38,20 @@ cp "$HERE/../../gedit/gedit-window.c" "$OUT/ordinary.c"
 # T-PERF-5: ordinary file, gedit 51.1 vs fork (default settings)
 hyperfine -N --warmup 3 --runs 30 --export-json "$OUT/t-perf-5-startup.json" \
   -n gedit-51.1 "bash -c 'app $BP gedit $OUT/ordinary.c'" \
-  -n gedit-obsidianite "bash -c 'app $FP gedit-obsidianite $OUT/ordinary.c'" > "$OUT/t-perf-5-hyperfine.txt" 2>&1
+  -n ledit "bash -c 'app $FP ledit $OUT/ordinary.c'" > "$OUT/t-perf-5-hyperfine.txt" 2>&1
 echo "PERF_STEP t-perf-5 rc=$?"
 # Calibration against gedit 51.1: a 64 MiB file is the largest corpus size
 # upstream still opens (max-file-size 80 MB); 1 GiB is refused by upstream.
 head -c 67108864 "$C/mixed-100MiB.txt" > "$OUT/mixed-64MiB.txt"
 hyperfine -N --warmup 1 --runs 5 --export-json "$OUT/calib-64MiB.json" \
   -n gedit-51.1-64MiB "bash -c 'app $BP gedit $OUT/mixed-64MiB.txt'" \
-  -n gedit-obsidianite-64MiB "bash -c 'app $FP gedit-obsidianite $OUT/mixed-64MiB.txt'" \
+  -n ledit-64MiB "bash -c 'app $FP ledit $OUT/mixed-64MiB.txt'" \
   -n gedit-51.1-1GiB-refused "bash -c 'app $BP gedit $C/mixed-1GiB.txt'" > "$OUT/calib-64MiB.txt" 2>&1
 echo "PERF_STEP calib rc=$?"
 rm -f "$OUT/mixed-64MiB.txt"
 # T-PERF-1/2 through the real application, 1 GiB file
 hyperfine -N --warmup 1 --runs 10 --export-json "$OUT/t-perf-1-app.json" \
-  -n gedit-obsidianite-1GiB "bash -c 'app $FP gedit-obsidianite $C/mixed-1GiB.txt'" > "$OUT/t-perf-1-app.txt" 2>&1
+  -n ledit-1GiB "bash -c 'app $FP ledit $C/mixed-1GiB.txt'" > "$OUT/t-perf-1-app.txt" 2>&1
 echo "PERF_STEP t-perf-1-app rc=$?"
 fi
 

@@ -1,4 +1,4 @@
-/* SPDX-FileCopyrightText: 2026 gedit-obsidianite contributors
+/* SPDX-FileCopyrightText: 2026 ledit contributors
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
@@ -564,8 +564,9 @@ theme_variant_changed_cb (GSettings     *settings,
 	hdy_style_manager_set_color_scheme (hdy_style_manager_get_default (), HDY_COLOR_SCHEME_FORCE_DARK);
 }
 
-/* The application's logo follows the windows' variant (1.2.1): the dark
- * logo on light windows, the light logo on dark windows. The default icon
+/* The application's logo follows the windows' variant (1.2.1; 1.3.4,
+ * D-ICON-7: the redrawn logos are made for their own mode): the dark logo
+ * on dark windows, the light logo on light windows. The default icon
  * of GTK is used by every window without an icon of its own. */
 static void
 update_app_icon (void)
@@ -678,14 +679,14 @@ _gedit_obs_theme_init (void)
  * gedit_obs_theme_get_app_icon_name:
  *
  * Returns: the icon name of the application's logo for the current
- * variant of the windows: the light logo while they are dark, the dark
- * logo while they are light.
+ * variant of the windows: the dark logo while they are dark, the light
+ * logo while they are light (1.3.4, D-ICON-7).
  */
 const gchar *
 gedit_obs_theme_get_app_icon_name (void)
 {
 	return hdy_style_manager_get_dark (hdy_style_manager_get_default ()) ?
-	       GEDIT_OBS_APP_ICON_LIGHT : GEDIT_OBS_APP_ICON_DARK;
+	       GEDIT_OBS_APP_ICON_DARK : GEDIT_OBS_APP_ICON_LIGHT;
 }
 
 void

@@ -4,8 +4,9 @@
  *
  * Desktop files have one icon name and icon themes have no variants by
  * color scheme. The logos are installed under their own names,
- * org.example.GeditObsidianite-dark (dark logo, for light desktops) and
- * -light (light logo, for dark desktops); the launcher's name,
+ * org.example.GeditObsidianite-dark (dark logo, for dark desktops) and
+ * -light (light logo, for light desktops; 1.3.4, D-ICON-7: the redrawn
+ * logos are made for their own mode); the launcher's name,
  * org.example.GeditObsidianite, is a symbolic link per size to one of them.
  * install.sh points the links at the right logo after every installation;
  * the application does it again at start and whenever the desktop's color
@@ -137,7 +138,7 @@ _gedit_obs_launcher_icon_sync (const gchar *datadir,
 	{
 		gboolean svg = g_str_equal (sizes[i], "scalable");
 		gchar *name = g_strconcat (ICON_NAME, svg ? ".svg" : ".png", NULL);
-		gchar *target = g_strconcat (ICON_NAME, dark ? "-light" : "-dark", svg ? ".svg" : ".png", NULL);
+		gchar *target = g_strconcat (ICON_NAME, dark ? "-dark" : "-light", svg ? ".svg" : ".png", NULL);
 		gchar *path = g_build_filename (hicolor, sizes[i], "apps", name, NULL);
 		gint r = relink (path, target, FALSE);
 
@@ -213,7 +214,7 @@ sync_user_override (const gchar *datadir,
 		gboolean svg = g_str_equal (sizes[i], "scalable");
 		const gchar *ext = svg ? ".svg" : ".png";
 		gchar *name = g_strconcat (ICON_NAME, ext, NULL);
-		gchar *variant = g_strconcat (ICON_NAME, dark ? "-light" : "-dark", ext, NULL);
+		gchar *variant = g_strconcat (ICON_NAME, dark ? "-dark" : "-light", ext, NULL);
 		gchar *target = g_build_filename (datadir, "icons", "hicolor", sizes[i], "apps", variant, NULL);
 		gchar *dir = g_build_filename (user_hicolor, sizes[i], "apps", NULL);
 		gchar *path = g_build_filename (dir, name, NULL);

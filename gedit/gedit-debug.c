@@ -54,7 +54,7 @@ void
 gedit_debug_init (void)
 {
 #if !OBS_DEBUG_OUTPUT
-	/* gedit-obsidianite: release builds never print debug output; some
+	/* ledit: release builds never print debug output; some
 	 * messages contain document content (e.g. modelines).
 	 */
 	enabled_sections = GEDIT_NO_DEBUG;

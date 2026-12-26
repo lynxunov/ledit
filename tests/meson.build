@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# gedit-obsidianite tests. The upstream test suite (validate-*) stays in data/
+# ledit tests. The upstream test suite (validate-*) stays in data/
 # and plugins/ unchanged.
 
 test_env = environment()

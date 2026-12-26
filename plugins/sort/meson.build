@@ -10,7 +10,7 @@ shared_module(
   include_directories: root_include_dir,
   dependencies: libgedit_dep,
   install: true,
-  install_dir: get_option('libdir') / 'gedit-obsidianite/plugins',
+  install_dir: get_option('libdir') / 'ledit/plugins',
 )
 
 custom_target(
@@ -19,5 +19,5 @@ custom_target(
   output: 'sort.plugin',
   command: msgfmt_plugin_cmd,
   install: true,
-  install_dir: get_option('libdir') / 'gedit-obsidianite/plugins',
+  install_dir: get_option('libdir') / 'ledit/plugins',
 )

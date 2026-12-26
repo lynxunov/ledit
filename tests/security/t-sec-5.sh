@@ -27,7 +27,7 @@ act() { timeout 5 gdbus call --session --dest $ID --object-path $OBJ/window/1 --
 run_case() { # name file cap_mib [action]
   local name=$1 file=$2 cap=$3 action=${4:-} pid t0 up=timeout r1 r2 hwm ok=PASS
   t0=$(date +%s.%N)
-  "$PFX/bin/gedit-obsidianite" "$file" > "$OUT/app-$name.log" 2>&1 &
+  "$PFX/bin/ledit" "$file" > "$OUT/app-$name.log" 2>&1 &
   pid=$!
   for i in $(seq 1 20); do
     if timeout 5 gdbus call --session --dest $ID --object-path $OBJ/window/1 --method org.gtk.Actions.List > /dev/null 2>&1; then

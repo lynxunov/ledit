@@ -8,7 +8,7 @@ BP=$1; FP=$2; OUT=$3; BB=${4:-}; FB=${5:-}
 HERE=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$OUT"
 LIBDIR=lib/x86_64-linux-gnu
-BAPP=$BP/bin/gedit; FAPP=$FP/bin/gedit-obsidianite
+BAPP=$BP/bin/gedit; FAPP=$FP/bin/ledit
 result() { echo "$1 $2" | tee -a "$OUT/summary.txt"; }
 : > "$OUT/summary.txt"
 
@@ -19,7 +19,7 @@ build_harness() { # prefix pcname out
      -Wl,-rpath,$1/$LIBDIR/${4}
 }
 build_harness "$BP" gedit "$OUT/par-baseline" gedit
-build_harness "$FP" gedit-obsidianite "$OUT/par-fork" gedit-obsidianite
+build_harness "$FP" ledit "$OUT/par-fork" ledit
 DATA_DIRS=${XDG_DATA_DIRS:-/usr/local/share:/usr/share}
 # Log lines carry the program name and a timestamp: drop them before comparing.
 run_b() { GSETTINGS_BACKEND=memory GSETTINGS_SCHEMA_DIR=$BP/share/glib-2.0/schemas XDG_DATA_DIRS=$BP/share:$DATA_DIRS xvfb-run -a "$OUT/par-baseline" "$@" 2>&1 | grep -v '^(par-' | grep -v '^$' || true; }
@@ -72,7 +72,7 @@ u=$(cmp -s "$OUT/t-par-4.undo.baseline.txt" "$OUT/t-par-4.undo.fork.txt" && [ -s
 cli=ok
 for args in "--version" "--help" "--list-encodings" "--help-all"; do
   # Expected differences: program name, display name and version number.
-  norm() { sed -E -e 's/gedit-obsidianite/PROG/g' -e 's/\bgedit\b/PROG/g' -e 's/Obsidianite/PROG/g' -e 's/Version [0-9.]+/Version N/'; }
+  norm() { sed -E -e 's/ledit/PROG/g' -e 's/\bgedit\b/PROG/g' -e 's/Obsidianite/PROG/g' -e 's/Version [0-9.]+/Version N/'; }
   b=$(XDG_DATA_DIRS=$BP/share:$DATA_DIRS GSETTINGS_SCHEMA_DIR=$BP/share/glib-2.0/schemas "$BAPP" $args 2>&1 | norm)
   f=$(XDG_DATA_DIRS=$FP/share:$DATA_DIRS GSETTINGS_SCHEMA_DIR=$FP/share/glib-2.0/schemas "$FAPP" $args 2>&1 | norm)
   printf '%s\n' "$b" > "$OUT/t-par-4.cli${args}.baseline.txt"; printf '%s\n' "$f" > "$OUT/t-par-4.cli${args}.fork.txt"

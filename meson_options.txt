@@ -32,7 +32,7 @@ option(
   description: 'Have a GtkHeaderBar'
 )
 
-# ---- gedit-obsidianite ------------------------------------------------------
+# ---- ledit ------------------------------------------------------
 
 option(
   'markdown',
@@ -70,11 +70,17 @@ option(
   description: 'Build libFuzzer harnesses in tests/fuzz (needs clang)'
 )
 
-# gedit-obsidianite: GObject introspection data for libgedit (nothing in the
+# ledit: GObject introspection data for libgedit (nothing in the
 # application needs it at run time; off when the dependencies were built
 # without it, e.g. with a private GLib on older systems).
 option(
   'introspection',
   type: 'boolean', value: true,
   description: 'Build GObject introspection data for libgedit'
+)
+
+option(
+  'deps_datadir',
+  type: 'string', value: '',
+  description: 'Data folder of the private libgedit-* libraries at run time (default: from pkg-config)'
 )

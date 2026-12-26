@@ -12,7 +12,7 @@ shared_module(
   include_directories: root_include_dir,
   dependencies: [libgedit_dep, gspell_dep],
   install: true,
-  install_dir: get_option('libdir') / 'gedit-obsidianite/plugins',
+  install_dir: get_option('libdir') / 'ledit/plugins',
 )
 
 plugin_spell_gschema_file = files('org.example.GeditObsidianite.plugins.spell.gschema.xml')
@@ -39,5 +39,5 @@ custom_target(
   output: 'spell.plugin',
   command: msgfmt_plugin_cmd,
   install: true,
-  install_dir: get_option('libdir') / 'gedit-obsidianite/plugins',
+  install_dir: get_option('libdir') / 'ledit/plugins',
 )

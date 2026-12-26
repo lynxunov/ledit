@@ -473,7 +473,7 @@ gedit_view_dispose (GObject *object)
 	G_OBJECT_CLASS (gedit_view_parent_class)->dispose (object);
 }
 
-/* gedit-obsidianite: the Markdown live preview draws its backgrounds below
+/* ledit: the Markdown live preview draws its backgrounds below
  * the text and its objects above it (D-MD-10). */
 static void
 gedit_view_draw_layer (GtkTextView      *text_view,

@@ -1,35 +1,29 @@
-How to contribute to gedit
-==========================
+# Contributing to ledit
 
-gedit development relies on voluntary contributions and everyone is invited to
-help.
+Thanks for helping! ledit is a fork of gedit 51.1; problems with ledit belong
+here, not in the gedit bug tracker.
 
-If you are interested in helping us to improve gedit, you can contact the
-developers, see the “Getting in Touch” section on the
-[gedit web page](https://gedit-text-editor.org/).
+## Reporting a bug
 
-Software development
---------------------
+Please include:
 
-To get started with gedit development, see the file
-[docs/gedit-development-getting-started.md](docs/gedit-development-getting-started.md).
+- the ledit version (`ledit --version`) and how you installed it (.deb, .rpm,
+  `install.sh`, or a manual build);
+- your distribution and desktop (for example Ubuntu 24.04, GNOME);
+- what you did, what you expected and what happened; for display problems a
+  screenshot, for Markdown problems a small sample file.
 
-Contributions other than software development
----------------------------------------------
+## Changing the code
 
-See: https://welcome.gnome.org/
+- Build and test as described in [README.md](README.md#building-from-source);
+  `ci/run.sh` runs the full set of checks.
+- Code added by the fork lives mostly in `gedit/obsidianite/`,
+  `tests/obsidianite/` and `theme/`; keep the upstream code's style (see
+  [docs/gedit-development-getting-started.md](docs/gedit-development-getting-started.md)).
+- Record design decisions in [DECISIONS.md](DECISIONS.md) and user-visible
+  changes in [CHANGELOG.md](CHANGELOG.md).
+- By contributing you agree that your work is licensed under
+  GPL-2.0-or-later, like the rest of the project.
 
-There are many possible tasks:
-- Doing bug triaging on the bug tracker.
-- Testing the features, reporting any bugs you find.
-- Improving the documentation.
-- Translations.
-- Graphics design.
-- Helping other users.
-- Sharing news and tips about gedit in your native language / local community.
-- Etc.
-
-Useful links
-------------
-
-- https://handbook.gnome.org/
+The upstream gedit contribution guide is kept as
+[docs/CONTRIBUTING.upstream.md](docs/CONTRIBUTING.upstream.md).

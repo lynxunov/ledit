@@ -1,4 +1,4 @@
-/* SPDX-FileCopyrightText: 2026 gedit-obsidianite contributors
+/* SPDX-FileCopyrightText: 2026 ledit contributors
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * T-THM-1: the Obsidianite toggle applies to the UI (GTK CSS), the style
@@ -34,6 +34,43 @@ spin (void)
 		}
 		g_usleep (2000);
 	}
+}
+
+/* The default window icon is the logo NAME: set by name when the icons are
+ * not installed (build tree), else as a list of pixbufs loaded from the icon
+ * theme (D-ICON-5); then the first one must equal NAME at that size. */
+static gboolean
+default_icon_is (const gchar *name)
+{
+	GList *list;
+	GdkPixbuf *got;
+	GdkPixbuf *want;
+	gboolean same = FALSE;
+
+	if (g_strcmp0 (gtk_window_get_default_icon_name (), name) == 0)
+	{
+		return TRUE;
+	}
+	list = gtk_window_get_default_icon_list ();
+	if (list == NULL)
+	{
+		return FALSE;
+	}
+	got = list->data;
+	want = gtk_icon_theme_load_icon (gtk_icon_theme_get_default (), name, gdk_pixbuf_get_width (got),
+	                                 GTK_ICON_LOOKUP_FORCE_SIZE, NULL);
+	if (want != NULL &&
+	    gdk_pixbuf_get_width (want) == gdk_pixbuf_get_width (got) &&
+	    gdk_pixbuf_get_height (want) == gdk_pixbuf_get_height (got) &&
+	    gdk_pixbuf_get_rowstride (want) == gdk_pixbuf_get_rowstride (got) &&
+	    gdk_pixbuf_get_n_channels (want) == gdk_pixbuf_get_n_channels (got))
+	{
+		same = memcmp (gdk_pixbuf_read_pixels (want), gdk_pixbuf_read_pixels (got),
+		               gdk_pixbuf_get_byte_length (got)) == 0;
+	}
+	g_clear_object (&want);
+	g_list_free (list);
+	return same;
 }
 
 /* The palettes are static per compilation unit: compare values. */
@@ -302,8 +339,8 @@ main (int argc, char **argv)
 		gtk_widget_destroy (cw);
 	}
 
-	/* 1.2.1: the light logo on dark windows */
-	CHECK (g_strcmp0 (gtk_window_get_default_icon_name (), GEDIT_OBS_APP_ICON_LIGHT) == 0,
+	/* 1.3.4 (D-ICON-7): the dark logo on dark windows */
+	CHECK (default_icon_is (GEDIT_OBS_APP_ICON_DARK),
 	       "logo on dark windows: %s", gtk_window_get_default_icon_name ());
 
 	/* 1.2: the UI text in its own (brighter) white; the high-contrast
@@ -391,7 +428,8 @@ main (int argc, char **argv)
 	g_free (s);
 	CHECK (!is_obs_palette (), "markdown palette reverted");
 	CHECK (!hdy_style_manager_get_dark (hdy_style_manager_get_default ()), "light variant restored");
-	CHECK (g_strcmp0 (gtk_window_get_default_icon_name (), GEDIT_OBS_APP_ICON_DARK) == 0,
+	/* 1.3.4 (D-ICON-7): the light logo on light windows */
+	CHECK (default_icon_is (GEDIT_OBS_APP_ICON_LIGHT),
 	       "logo on light windows: %s", gtk_window_get_default_icon_name ());
 	bg = window_bg (win);
 	CHECK (g_strcmp0 (bg, bg_system) == 0, "window bg reverted: %s vs %s", bg, bg_system);

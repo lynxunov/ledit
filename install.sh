@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# SPDX-FileCopyrightText: 2026 gedit-obsidianite contributors
+# SPDX-FileCopyrightText: 2026 ledit contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# install.sh: install, upgrade, uninstall gedit-obsidianite (DECISIONS.md D-INST-1).
+# install.sh: install, upgrade, uninstall ledit (DECISIONS.md D-INST-1).
 #
 #   ./install.sh [install]      build and install (for your user, in ~/.local)
 #   ./install.sh upgrade        install this version over an installed one, with
@@ -27,7 +27,7 @@
 #   --dry-run, -n       show what would be done, change nothing
 #   --verbose, -v       show every command
 #
-# Every run is logged to ~/.cache/gedit-obsidianite/install-*.log. Nothing is
+# Every run is logged to ~/.cache/ledit/install-*.log. Nothing is
 # sent anywhere: the only network access is the download of the pinned
 # libraries from archive.ubuntu.com and files.pythonhosted.org (sha256
 # verified, see deps.lock), and your package manager's own.
@@ -35,7 +35,9 @@
 set -Eeuo pipefail
 umask 022
 
-APP=gedit-obsidianite
+APP=ledit
+# the name before 1.4.0 (D-NAME-1): its installation is upgraded and removed
+OLD_APP=gedit-obsidianite
 SCHEMA=org.example.GeditObsidianite
 SRC=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 
@@ -130,6 +132,7 @@ DOWNLOADS=${DOWNLOADS:-$SRC/deps/downloads}
 STATE_DIR=$PREFIX/share/$APP
 MANIFEST=$STATE_DIR/install-manifest.txt
 VERSION_FILE=$STATE_DIR/installed-version
+OLD_STATE_DIR=$PREFIX/share/$OLD_APP
 CACHE=${XDG_CACHE_HOME:-$HOME/.cache}/$APP
 VERSION=$(sed -n "s/^ *version: '\([^']*\)'.*/\1/p" "$SRC/meson.build" | head -n1)
 [ -n "$VERSION" ] || die "cannot read the version from $SRC/meson.build"
@@ -176,8 +179,20 @@ as_owner () {
 installed_version () {
 	if [ -f "$VERSION_FILE" ]; then
 		cat "$VERSION_FILE"
-	elif [ -x "$PREFIX/bin/$APP" ]; then
+	elif [ -f "$OLD_STATE_DIR/installed-version" ]; then
+		cat "$OLD_STATE_DIR/installed-version"
+	elif [ -x "$PREFIX/bin/$APP" ] || [ -x "$PREFIX/bin/$OLD_APP" ]; then
 		echo "unknown (installed without install.sh)"
+	fi
+}
+
+# the manifest of the installed version: this name's, or the one before the
+# rename (1.4.0); empty when there is none
+installed_manifest () {
+	if [ -f "$MANIFEST" ]; then
+		echo "$MANIFEST"
+	elif [ -f "$OLD_STATE_DIR/install-manifest.txt" ]; then
+		echo "$OLD_STATE_DIR/install-manifest.txt"
 	fi
 }
 
@@ -424,17 +439,17 @@ stage () {
 	ok "$(wc -l < "$STAGE/.manifest") files staged"
 }
 
-# The launcher icon follows the desktop's color scheme (D-ICON-3): its links
-# point at the light logo on a dark desktop, else at the dark logo. The
+# The launcher icon follows the desktop's color scheme (D-ICON-3, D-ICON-7):
+# its links point at the dark logo on a dark desktop, else at the light logo. The
 # program does the same at start and when the scheme changes.
 launcher_icon () {
-	local share=$PREFIX/share variant=dark scheme='' theme='' f ext
+	local share=$PREFIX/share variant=light scheme='' theme='' f ext
 	if command -v gsettings > /dev/null; then
 		scheme=$(gsettings get org.gnome.desktop.interface color-scheme 2> /dev/null || true)
 		theme=$(gsettings get org.gnome.desktop.interface gtk-theme 2> /dev/null || true)
 	fi
-	case "$scheme" in *prefer-dark*) variant=light ;; esac
-	case "$(printf '%s' "$theme" | tr '[:upper:]' '[:lower:]')" in *dark*) variant=light ;; esac
+	case "$scheme" in *prefer-dark*) variant=dark ;; esac
+	case "$(printf '%s' "$theme" | tr '[:upper:]' '[:lower:]')" in *dark*) variant=dark ;; esac
 	for f in "$share"/icons/hicolor/*/apps/org.example.GeditObsidianite.png \
 	         "$share"/icons/hicolor/scalable/apps/org.example.GeditObsidianite.svg; do
 		[ -L "$f" ] || continue
@@ -526,7 +541,7 @@ remove_listed () {
 
 # The file list of an installation made without install.sh ("meson install",
 # 1.0.x). Every installed path carries the application's name; inside
-# share/gedit-obsidianite, which with the prefix ~/.local is also the user's
+# share/ledit, which with the prefix ~/.local is also the user's
 # data directory (plugins, styles, metadata), only the files the build
 # installs are listed, never the user's own.
 legacy_manifest () {
@@ -538,23 +553,23 @@ legacy_manifest () {
 		         share/glib-2.0/schemas share/icons/hicolor share/locale share/man/man1 share/help \
 		         share/gtk-doc/html lib/pkgconfig lib/*/pkgconfig lib64/pkgconfig; do
 			[ -d "$d" ] || continue
-			find "$d" \( -type f -o -type l \) \( -path "*$APP*" -o -path "*GeditObsidianite*" \) -print 2> /dev/null
+			find "$d" \( -type f -o -type l \) \( -path "*$OLD_APP*" -o -path "*GeditObsidianite*" \) -print 2> /dev/null
 		done
-		# private libraries, plugins, typelib: lib[64][/<triplet>]/gedit-obsidianite/…
-		for d in lib/$APP lib/*/$APP lib64/$APP; do
+		# private libraries, plugins, typelib: lib[64][/<triplet>]/ledit/…
+		for d in lib/$OLD_APP lib/*/$OLD_APP lib64/$OLD_APP; do
 			[ -d "$d" ] && find "$d" \( -type f -o -type l \) -print 2> /dev/null
 		done
-		for f in "share/$APP/gir-1.0/Gedit-3.0.gir" "share/$APP/styles/obsidianite.xml" \
-		         "share/$APP/plugins/modelines/language-mappings"; do
+		for f in "share/$OLD_APP/gir-1.0/Gedit-3.0.gir" "share/$OLD_APP/styles/obsidianite.xml" \
+		         "share/$OLD_APP/plugins/modelines/language-mappings"; do
 			{ [ -e "$f" ] || [ -L "$f" ]; } && echo "$f"
 		done
 		for f in "$SRC"/data/fonts/*; do
-			[ -e "share/$APP/fonts/${f##*/}" ] && echo "share/$APP/fonts/${f##*/}"
+			[ -e "share/$OLD_APP/fonts/${f##*/}" ] && echo "share/$OLD_APP/fonts/${f##*/}"
 		done
 		exit 0
 	) | sed 's|^\./||' | LC_ALL=C sort -u > "$out"
-	echo "share/$APP/install-manifest.txt" >> "$out"
-	echo "share/$APP/installed-version" >> "$out"
+	echo "share/$OLD_APP/install-manifest.txt" >> "$out"
+	echo "share/$OLD_APP/installed-version" >> "$out"
 }
 
 backup () {
@@ -648,8 +663,8 @@ cmd_install () {
 	local old_list=
 	if [ "$upgrade" = 1 ]; then
 		old_list=$CACHE/previous-manifest.txt
-		if [ -f "$MANIFEST" ]; then
-			cp "$MANIFEST" "$old_list"
+		if [ -n "$(installed_manifest)" ]; then
+			cp "$(installed_manifest)" "$old_list"
 		else
 			# installed by "meson install" (1.0.x)
 			legacy_manifest "$old_list"
@@ -673,7 +688,7 @@ cmd_install () {
 		die "the installed program does not start (see $LOG)"
 	fi
 	ok "$APP $VERSION installed in $PREFIX"
-	if command -v pgrep > /dev/null && pgrep -x "$APP" > /dev/null 2>&1; then
+	if command -v pgrep > /dev/null && { pgrep -x "$APP" || pgrep -x "$OLD_APP"; } > /dev/null 2>&1; then
 		warn "$APP is running: quit it (all windows) and start it again to use $VERSION"
 	fi
 	if [ -n "$BACKUP" ]; then
@@ -690,9 +705,9 @@ cmd_uninstall () {
 	v=$(installed_version)
 	[ -n "$v" ] || { say "$APP is not installed in $PREFIX"; [ "$PURGE_DEPS" = 1 ] || return 0; }
 	if [ -n "$v" ]; then
-		if [ -f "$MANIFEST" ]; then
+		if [ -n "$(installed_manifest)" ]; then
 			list=$CACHE/uninstall-manifest.txt
-			cp "$MANIFEST" "$list"
+			cp "$(installed_manifest)" "$list"
 		else
 			warn "no manifest (installed without install.sh): removing the files named after $APP"
 			list=$CACHE/uninstall-manifest.txt
@@ -712,7 +727,8 @@ cmd_uninstall () {
 			elif command -v dconf > /dev/null; then
 				run dconf reset -f "/org/example/GeditObsidianite/" || true
 			fi
-			run rm -rf -- "${XDG_CONFIG_HOME:-$HOME/.config}/$APP" "${XDG_DATA_HOME:-$HOME/.local/share}/$APP"
+			run rm -rf -- "${XDG_CONFIG_HOME:-$HOME/.config}/$APP" "${XDG_DATA_HOME:-$HOME/.local/share}/$APP" \
+				"${XDG_CONFIG_HOME:-$HOME/.config}/$OLD_APP" "${XDG_DATA_HOME:-$HOME/.local/share}/$OLD_APP"
 			ok "settings and user data removed"
 		fi
 	fi

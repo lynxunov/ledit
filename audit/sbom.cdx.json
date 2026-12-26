@@ -1401,12 +1401,12 @@
     "src:libgedit-tepl@6.15.0",
     "src:meson@1.12.1"
    ],
-   "ref": "gedit-obsidianite@1.3.3"
+   "ref": "ledit@1.4.0"
   }
  ],
  "metadata": {
   "component": {
-   "bom-ref": "gedit-obsidianite@1.3.3",
+   "bom-ref": "ledit@1.4.0",
    "description": "Unofficial fork of gedit 51.1",
    "licenses": [
     {
@@ -1415,9 +1415,9 @@
      }
     }
    ],
-   "name": "gedit-obsidianite",
+   "name": "ledit",
    "type": "application",
-   "version": "1.3.3"
+   "version": "1.4.0"
   },
   "timestamp": "2026-12-26T00:00:00Z",
   "tools": {
@@ -1430,7 +1430,7 @@
    ]
   }
  },
- "serialNumber": "urn:uuid:228abf3d-ab12-5d81-ac75-17852b6f89fe",
+ "serialNumber": "urn:uuid:9a1ee2ae-8872-588a-b5d1-d5b2a5c35bb6",
  "specVersion": "1.5",
  "version": 1
 }

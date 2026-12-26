@@ -11,8 +11,8 @@ G_BEGIN_DECLS
 void     _gedit_obs_launcher_icon_init (void);
 
 /* For tests and install.sh's logic: points the launcher icon of the icon
- * theme below @datadir (…/share) at the light logo when @dark, else at the
- * dark logo. Only the symbolic links installed for it are changed. Returns
+ * theme below @datadir (…/share) at the dark logo when @dark, else at the
+ * light logo (1.3.4). Only the symbolic links installed for it are changed. Returns
  * the number of links changed; -1 when they are there but cannot be changed. */
 gint     _gedit_obs_launcher_icon_sync (const gchar *datadir,
                                         gboolean     dark);

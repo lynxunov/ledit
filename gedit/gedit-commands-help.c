@@ -74,9 +74,9 @@ _gedit_cmd_help_about (GeditWindow *window)
 
 	gtk_show_about_dialog (GTK_WINDOW (window),
 			       "authors", authors,
-			       "program-name", _("Obsidianite"),
+			       "program-name", "ledit",
 			       "comments", _("A general-purpose text editor. Unofficial fork of gedit 51.1, with no telemetry."),
-			       "copyright", "Copyright 1998-2026 – the gedit team (upstream)\nCopyright 2026 – the gedit-obsidianite contributors",
+			       "copyright", "Copyright 1998-2026 – the gedit team (upstream)\nCopyright 2026 – the ledit contributors",
 			       "license-type", GTK_LICENSE_GPL_2_0,
 			       "logo-icon-name", gedit_obs_theme_get_app_icon_name (),
 			       "documenters", documenters,

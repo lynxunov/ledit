@@ -7,7 +7,7 @@ shared_module(
   include_directories: root_include_dir,
   dependencies: libgedit_dep,
   install: true,
-  install_dir: get_option('libdir') / 'gedit-obsidianite/plugins',
+  install_dir: get_option('libdir') / 'ledit/plugins',
 )
 
 plugin_drawspaces_gschema_file = files('org.example.GeditObsidianite.plugins.drawspaces.gschema.xml')
@@ -34,5 +34,5 @@ drawspaces_plugin = custom_target(
   output: 'drawspaces.plugin',
   command: msgfmt_plugin_cmd,
   install: true,
-  install_dir: get_option('libdir') / 'gedit-obsidianite/plugins',
+  install_dir: get_option('libdir') / 'ledit/plugins',
 )

@@ -11,6 +11,7 @@
 /_build/
 /dist/
 /dist-out/
+/_pkgbuild/
 /deps/downloads/
 /deps/build/
 /deps/fetch.log

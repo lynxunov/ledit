@@ -1,4 +1,4 @@
-Fonts of the Markdown live preview of gedit-obsidianite.
+Fonts of the Markdown live preview of ledit.
 
 They are loaded by the application only (FcConfigAppFontAddDir when the
 first Markdown document is shown), never installed for the whole system, and

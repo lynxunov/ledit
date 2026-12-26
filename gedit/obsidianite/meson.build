@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# gedit-obsidianite additions.
+# ledit additions.
 
 # Core (no GTK): large-document engine, URI policy, Markdown live-preview model.
 # Static and PIC: linked into libgedit, the tests and the fuzz harnesses.

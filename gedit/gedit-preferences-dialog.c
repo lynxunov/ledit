@@ -64,7 +64,7 @@ reset_all_preferences (void)
 	g_settings_reset (ui_settings, GEDIT_SETTINGS_STATUSBAR_VISIBLE);
 	g_settings_reset (ui_settings, GEDIT_SETTINGS_THEME_VARIANT);
 
-	/* gedit-obsidianite */
+	/* ledit */
 	{
 		GSettings *obs = g_settings_new (GEDIT_OBS_SCHEMA);
 
@@ -91,7 +91,7 @@ create_obs_privacy_component (void)
 	return check;
 }
 
-/* gedit-obsidianite: the font of the rendered Markdown, apart from the
+/* ledit: the font of the rendered Markdown, apart from the
  * editor font (which the Markdown source keeps) */
 static GtkWidget *
 create_obs_markdown_component (void)
@@ -447,7 +447,7 @@ create_view_page (GeditPreferencesDialog *dialog)
 	right_margin = tepl_prefs_create_right_margin_component (editor_settings,
 								 GEDIT_SETTINGS_DISPLAY_RIGHT_MARGIN,
 								 GEDIT_SETTINGS_RIGHT_MARGIN_POSITION);
-	/* gedit-obsidianite: Tepl's spin button has no accessible name (found
+	/* ledit: Tepl's spin button has no accessible name (found
 	 * by the AT-SPI audit, tests/ux) */
 	obs_name_spin_buttons (right_margin, _("Right margin position"));
 	gtk_container_add (GTK_CONTAINER (misc_items_vgrid), right_margin);
@@ -489,7 +489,7 @@ create_font_and_colors_page (void)
 							     GEDIT_SETTINGS_USE_DEFAULT_FONT,
 							     GEDIT_SETTINGS_EDITOR_FONT));
 	gtk_container_add (GTK_CONTAINER (page_vgrid), create_obs_markdown_component ());
-	/* gedit-obsidianite: Obsidianite is one of the color schemes; choosing
+	/* ledit: Obsidianite is one of the color schemes; choosing
 	 * it applies the whole theme (D-THM-6) */
 	gtk_container_add (GTK_CONTAINER (page_vgrid),
 			   tepl_prefs_create_theme_variant_combo_box (ui_settings,

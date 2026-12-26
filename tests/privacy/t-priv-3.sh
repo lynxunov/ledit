@@ -43,18 +43,18 @@ $\href{https://example.com/m}{x} + \url{https://example.com/u} + \includegraphic
 [x][ref] ![img ref][ref]
 MD
 seq 1 700000 > "$DOCS/big.txt"
-"$PFX/bin/gedit-obsidianite" --version > /dev/null
+"$PFX/bin/ledit" --version > /dev/null
 # Remote GIO locations would be fetched by the GVFS daemons, not by the
 # editor process: record every session-bus message that mentions a remote URI.
 dbus-monitor --session > "$OUT/dbus-monitor.log" 2>&1 &
 mon=$!
 strace -f -qq -e trace=connect,sendto,sendmsg -o "$OUT/connect.log" \
-  "$PFX/bin/gedit-obsidianite" "$DOCS/remote.md" > "$OUT/app-t-priv-3.log" 2>&1 &
+  "$PFX/bin/ledit" "$DOCS/remote.md" > "$OUT/app-t-priv-3.log" 2>&1 &
 pid=$!
 for i in $(seq 1 60); do gdbus introspect --session --dest $ID --object-path $OBJ/window/1 > /dev/null 2>&1 && break; sleep 0.5; done
 sleep 1
 act $OBJ/window/1 markdown-source-mode; act $OBJ/window/1 markdown-source-mode; sleep 2
-"$PFX/bin/gedit-obsidianite" "$DOCS/big.txt" >> "$OUT/app-t-priv-3.log" 2>&1; sleep 3
+"$PFX/bin/ledit" "$DOCS/big.txt" >> "$OUT/app-t-priv-3.log" 2>&1; sleep 3
 act $OBJ/window/1 goto-line; sleep 1
 act $OBJ/window/1 markdown-source-mode; act $OBJ/window/1 markdown-source-mode; sleep 1
 act $OBJ quit; sleep 2

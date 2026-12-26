@@ -18,7 +18,7 @@ struct _GeditHeaderBarPrivate
 	GtkMenuButton *open_recent_menu_button;
 	GtkMenuButton *hamburger_menu_button;
 
-	/* gedit-obsidianite: Markdown source-mode toggle */
+	/* ledit: Markdown source-mode toggle */
 	GtkWidget *markdown_button;
 };
 
@@ -142,7 +142,7 @@ add_new_tab_button (GeditHeaderBar *bar)
 
 	button = gtk_button_new_from_icon_name ("tab-new-symbolic", GTK_ICON_SIZE_BUTTON);
 	gtk_widget_set_tooltip_text (button, _("Create a new document"));
-	/* gedit-obsidianite: accessible name for the icon-only button (T-UX-1). */
+	/* ledit: accessible name for the icon-only button (T-UX-1). */
 	atk_object_set_name (gtk_widget_get_accessible (button), _("Create a new document"));
 	gtk_actionable_set_action_name (GTK_ACTIONABLE (button), "win.new-tab");
 	gtk_widget_show (button);
@@ -199,7 +199,7 @@ add_save_button (GeditHeaderBar *bar)
 	gtk_header_bar_pack_end (GTK_HEADER_BAR (bar), button);
 }
 
-/* gedit-obsidianite: shown for Markdown documents; toggles between the live
+/* ledit: shown for Markdown documents; toggles between the live
  * preview (default) and the raw Markdown source, in the same view. */
 static void
 add_markdown_button (GeditHeaderBar *bar)

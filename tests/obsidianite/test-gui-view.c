@@ -144,23 +144,24 @@ main (int argc, char **argv)
 			}
 			else
 			{
-				t = g_strdup_printf ("org.example.GeditObsidianite-dark.%s", ext);
+				/* as installed (1.3.4: the light logo by default) */
+				t = g_strdup_printf ("org.example.GeditObsidianite-light.%s", ext);
 				CHECK (symlink (t, f) == 0, "symlink");
 				g_free (t);
 			}
 			g_free (f);
 			g_free (d);
 		}
-		CHECK (_gedit_obs_launcher_icon_sync (share, TRUE) == 5, "dark desktop: 5 links to the light logo");
+		CHECK (_gedit_obs_launcher_icon_sync (share, TRUE) == 5, "dark desktop: 5 links to the dark logo");
 		CHECK (_gedit_obs_launcher_icon_sync (share, TRUE) == 0, "second sync changes nothing");
 		p = g_build_filename (share, "icons/hicolor/48x48/apps/org.example.GeditObsidianite.png", NULL);
 		t = g_file_read_link (p, NULL);
-		CHECK (g_strcmp0 (t, "org.example.GeditObsidianite-light.png") == 0, "48 px link: %s", t);
+		CHECK (g_strcmp0 (t, "org.example.GeditObsidianite-dark.png") == 0, "48 px link: %s", t);
 		g_free (t);
 		g_free (p);
 		p = g_build_filename (share, "icons/hicolor/scalable/apps/org.example.GeditObsidianite.svg", NULL);
 		t = g_file_read_link (p, NULL);
-		CHECK (g_strcmp0 (t, "org.example.GeditObsidianite-light.svg") == 0, "svg link: %s", t);
+		CHECK (g_strcmp0 (t, "org.example.GeditObsidianite-dark.svg") == 0, "svg link: %s", t);
 		g_free (t);
 		g_free (p);
 		p = g_build_filename (share, "icons/hicolor/22x22/apps/org.example.GeditObsidianite.png", NULL);
@@ -171,7 +172,7 @@ main (int argc, char **argv)
 		CHECK (g_strcmp0 (t, "/etc/hostname") == 0, "a foreign link was changed: %s", t);
 		g_free (t);
 		g_free (p);
-		CHECK (_gedit_obs_launcher_icon_sync (share, FALSE) == 5, "light desktop: back to the dark logo");
+		CHECK (_gedit_obs_launcher_icon_sync (share, FALSE) == 5, "light desktop: back to the light logo");
 		/* read-only installation: reported, nothing changed */
 		p = g_build_filename (share, "icons/hicolor/48x48/apps", NULL);
 		g_chmod (p, 0555);

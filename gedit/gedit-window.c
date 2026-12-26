@@ -523,7 +523,7 @@ extension_update_state (PeasExtensionSet *extensions,
 	gedit_window_activatable_update_state (GEDIT_WINDOW_ACTIVATABLE (exten));
 }
 
-/* gedit-obsidianite: "win.markdown-source-mode" mirrors the global
+/* ledit: "win.markdown-source-mode" mirrors the global
  * markdown-source-mode setting; it is enabled (and the header-bar "Source"
  * toggle and the View menu item are shown) for Markdown documents only. */
 #if OBS_ENABLE_MARKDOWN
@@ -798,7 +798,7 @@ update_actions_sensitivity (GeditWindow *window)
 	                             !(window->priv->state & GEDIT_WINDOW_STATE_PRINTING) &&
 	                             num_tabs > 0);
 
-	/* gedit-obsidianite: read-only large documents and the Markdown preview. */
+	/* ledit: read-only large documents and the Markdown preview. */
 	{
 		static const gchar * const disabled_for_large[] = {
 			"save", "save-as", "revert", "print", "undo", "redo", "cut", "copy",

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 gedit-obsidianite contributors
+# SPDX-FileCopyrightText: 2026 ledit contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""CycloneDX 1.5 SBOM for a gedit-obsidianite build.
+"""CycloneDX 1.5 SBOM for a ledit build.
 
 Components:
   * pinned source dependencies from deps.lock (sha256, download URL, patches);
@@ -71,7 +71,7 @@ def linked_packages(build):
     for root, _, files in os.walk(build):
         for fn in files:
             p = os.path.join(root, fn)
-            if fn == 'gedit-obsidianite' or (fn.endswith('.so') and ('/gedit/' in p or '/plugins/' in p)):
+            if fn == 'ledit' or (fn.endswith('.so') and ('/gedit/' in p or '/plugins/' in p)):
                 targets.append(p)
     libs = set()
     for t in sorted(targets):
@@ -171,15 +171,15 @@ def main():
             'tools': {'components': [{'type': 'application', 'name': 'ci/sbom.py', 'version': '1.0.0'}]},
             'component': {
                 'type': 'application',
-                'bom-ref': 'gedit-obsidianite@1.3.3',
-                'name': 'gedit-obsidianite',
-                'version': '1.3.3',
+                'bom-ref': 'ledit@1.4.0',
+                'name': 'ledit',
+                'version': '1.4.0',
                 'licenses': [{'license': {'id': 'GPL-2.0-or-later'}}],
                 'description': 'Unofficial fork of gedit 51.1',
             },
         },
         'components': components,
-        'dependencies': [{'ref': 'gedit-obsidianite@1.3.3', 'dependsOn': sorted(c['bom-ref'] for c in components)}],
+        'dependencies': [{'ref': 'ledit@1.4.0', 'dependsOn': sorted(c['bom-ref'] for c in components)}],
     }
     body = json.dumps(bom, sort_keys=True, indent=1)
     bom['serialNumber'] = 'urn:uuid:' + str(uuid.uuid5(uuid.NAMESPACE_URL, hashlib.sha256(body.encode()).hexdigest()))

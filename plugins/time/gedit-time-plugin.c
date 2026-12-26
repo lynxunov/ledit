@@ -242,7 +242,7 @@ update_ui (GeditTimePlugin *plugin)
 
 	view = gedit_window_get_active_view (plugin->priv->window);
 
-	gedit_debug_message (DEBUG_PLUGINS, "View: %p", (void *) view); /* gedit-obsidianite: -Wformat (pedantic) */
+	gedit_debug_message (DEBUG_PLUGINS, "View: %p", (void *) view); /* ledit: -Wformat (pedantic) */
 
 	g_simple_action_set_enabled (plugin->priv->action,
 	                             (view != NULL) &&

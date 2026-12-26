@@ -6,7 +6,7 @@
  * Under callgrind the statistics are zeroed when scrolling starts.
  * Build: cc -O2 -shared -fPIC -o scroll-probe.so scroll-probe.c $(pkg-config
  *   --cflags --libs gtk+-3.0 libgedit-gtksourceview-300)
- * Run:   SB_ON=1 LD_PRELOAD=./scroll-probe.so gedit-obsidianite --standalone FILE
+ * Run:   SB_ON=1 LD_PRELOAD=./scroll-probe.so ledit --standalone FILE
  */
 /* dev tool, LD_PRELOAD: scrolls the first GtkSourceView by SB_STEP px per frame
  * (wheel-like), SB_FRAMES frames, then jumps (scrollbar drag) SB_JUMPS times;
