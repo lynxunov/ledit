@@ -1,3 +1,22 @@
+gedit-obsidianite 1.3.2 (2026-12-26)
+====================================
+
+Fixed
+- The taskbar icon was still jagged after 1.3.1. Cause: icon themes use the
+  scalable icon for every size without a PNG of its own (Zorin Taskbar asks
+  for 18 px; checked against Papirus-Dark and hicolor), and the scalable
+  icon only wraps the 1254 px logo, which librsvg shrinks without
+  smoothing. The screenshot of the report matches that rendering exactly.
+  Now every size of the hicolor theme is installed as a PNG made from the
+  full-resolution logo (16, 22, 24, 32, 36, 48, 64, 72, 96, 128, 192, 256,
+  512 px; up to 48 px cut close to the drawing), and no scalable app icon
+  is installed (an update removes the old one). An 18 px request now gets
+  the 22 px icon, reduced smoothly.
+- The window's own icons (window switcher, a taskbar that shows window
+  icons) are seven exact sizes loaded by the application, instead of every
+  installed size and the 1254 px SVG.
+- The light/dark switching of the launcher icon covers all sizes.
+
 gedit-obsidianite 1.3.1 (2026-12-26)
 ====================================
 

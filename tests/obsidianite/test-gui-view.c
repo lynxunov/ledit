@@ -192,6 +192,97 @@ main (int argc, char **argv)
 		g_free (share);
 		g_free (root);
 	}
+
+	/* T-ICON-2 (1.3.2, D-ICON-5): the icons as installed (all hicolor
+	 * sizes, no scalable icon), looked up by GTK at the sizes panels use:
+	 * always a PNG of the logo, never scaled up by more than 2 px (the
+	 * scalable icon, a 1254 px raster in an SVG, was chosen at 18 px and
+	 * reduced by librsvg with heavy aliasing) */
+	{
+		static const gint installed[] = { 16, 22, 24, 32, 36, 48, 64, 72, 96, 128, 192, 256, 512 };
+		const gchar *src = g_getenv ("OBS_TEST_ICON_SRC");
+		gchar *root = g_dir_make_tmp ("obs-icon2-XXXXXX", NULL);
+		gchar *icons = g_build_filename (root, "icons", NULL);
+		gchar *index = g_build_filename (icons, "hicolor", "index.theme", NULL);
+		gchar *sys_index = NULL;
+		gint before = failures;
+		guint i;
+		gint size;
+
+		/* hicolor's index from the system (the shared-mime/hicolor package) */
+		{
+			const gchar *const *dirs = g_get_system_data_dirs ();
+
+			for (i = 0; dirs[i] != NULL && sys_index == NULL; i++)
+			{
+				gchar *f = g_build_filename (dirs[i], "icons", "hicolor", "index.theme", NULL);
+
+				if (g_file_test (f, G_FILE_TEST_EXISTS))
+				{
+					sys_index = f;
+				}
+				else
+				{
+					g_free (f);
+				}
+			}
+		}
+		if (src == NULL || sys_index == NULL)
+		{
+			g_print ("T-ICON-2 SKIP (no icon sources or no hicolor index.theme)\n");
+		}
+		else
+		{
+			GtkIconTheme *theme = gtk_icon_theme_new ();
+			gchar *contents = NULL;
+			gsize len = 0;
+			const gchar *path[1];
+
+			for (i = 0; i < G_N_ELEMENTS (installed); i++)
+			{
+				gchar *d = g_strdup_printf ("%s/hicolor/%dx%d/apps", icons, installed[i], installed[i]);
+				gchar *from = g_strdup_printf ("%s/org.example.GeditObsidianite-light-%dx%d.png", src, installed[i], installed[i]);
+				gchar *to = g_build_filename (d, "org.example.GeditObsidianite-light.png", NULL);
+				gchar *data = NULL;
+				gsize dl = 0;
+
+				g_mkdir_with_parents (d, 0755);
+				CHECK (g_file_get_contents (from, &data, &dl, NULL) && g_file_set_contents (to, data, dl, NULL),
+				       "icon %d px missing in the sources", installed[i]);
+				g_free (data);
+				g_free (to);
+				g_free (from);
+				g_free (d);
+			}
+			CHECK (g_file_get_contents (sys_index, &contents, &len, NULL) && g_file_set_contents (index, contents, len, NULL),
+			       "index.theme");
+			g_free (contents);
+			path[0] = icons;
+			gtk_icon_theme_set_search_path (theme, path, 1);
+			gtk_icon_theme_set_custom_theme (theme, "hicolor");
+			for (size = 12; size <= 160; size++)
+			{
+				GtkIconInfo *info = gtk_icon_theme_lookup_icon (theme, "org.example.GeditObsidianite-light", size, 0);
+				const gchar *file = info != NULL ? gtk_icon_info_get_filename (info) : NULL;
+
+				CHECK (file != NULL && g_str_has_suffix (file, ".png"), "size %d: %s", size, file != NULL ? file : "none");
+				CHECK (info == NULL || gtk_icon_info_get_base_size (info) + 2 >= size,
+				       "size %d: from %d px, scaled up", size, info != NULL ? gtk_icon_info_get_base_size (info) : 0);
+				g_clear_object (&info);
+			}
+			g_object_unref (theme);
+			{
+				gchar *rm[] = { (gchar *) "rm", (gchar *) "-r", root, NULL };
+
+				g_spawn_sync (NULL, rm, NULL, G_SPAWN_SEARCH_PATH, NULL, NULL, NULL, NULL, NULL, NULL);
+			}
+			g_print ("T-ICON-2 %s\n", failures == before ? "PASS" : "FAIL");
+		}
+		g_free (sys_index);
+		g_free (index);
+		g_free (icons);
+		g_free (root);
+	}
 	gtk_widget_destroy (w1);
 	gtk_widget_destroy (w2);
 	g_object_unref (view);

@@ -570,7 +570,35 @@ theme_variant_changed_cb (GSettings     *settings,
 static void
 update_app_icon (void)
 {
-	gtk_window_set_default_icon_name (gedit_obs_theme_get_app_icon_name ());
+	/* 1.3.2 (D-ICON-5): a few sizes, each one exact, rather than the icon
+	 * name: GTK would load every installed size (13 since 1.3.2) for the
+	 * window's icon list. Window managers take the size nearest to theirs
+	 * (Mutter: 96 px → from 128) and scale it. */
+	static const gint sizes[] = { 16, 24, 32, 48, 64, 128, 256 };
+	const gchar *name = gedit_obs_theme_get_app_icon_name ();
+	GtkIconTheme *theme = gtk_icon_theme_get_default ();
+	GList *list = NULL;
+	guint i;
+
+	for (i = 0; i < G_N_ELEMENTS (sizes); i++)
+	{
+		GdkPixbuf *p = gtk_icon_theme_load_icon (theme, name, sizes[i], GTK_ICON_LOOKUP_FORCE_SIZE, NULL);
+
+		if (p != NULL)
+		{
+			list = g_list_append (list, p);
+		}
+	}
+	if (list != NULL)
+	{
+		gtk_window_set_default_icon_list (list);
+		g_list_free_full (list, g_object_unref);
+	}
+	else
+	{
+		/* not installed (tests, a build tree): the name, as before */
+		gtk_window_set_default_icon_name (name);
+	}
 }
 
 static void

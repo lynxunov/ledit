@@ -25,7 +25,10 @@
 
 #define ICON_NAME "org.example.GeditObsidianite"
 
-static const gchar *const sizes[] = { "16x16", "22x22", "24x24", "32x32", "48x48", "256x256", "scalable" };
+/* the installed sizes (1.3.2: all of the hicolor theme); "scalable" for
+ * links of older installations */
+static const gchar *const sizes[] = { "16x16", "22x22", "24x24", "32x32", "36x36", "48x48", "64x64", "72x72",
+                                      "96x96", "128x128", "192x192", "256x256", "512x512", "scalable" };
 
 static GSettings *interface_settings;
 static guint sync_idle_id;
@@ -220,6 +223,20 @@ sync_user_override (const gchar *datadir,
 			gint r = relink (path, target, create);
 
 			changed += MAX (r, 0);
+		}
+		else if (!g_file_test (target, G_FILE_TEST_EXISTS) && g_file_test (path, G_FILE_TEST_IS_SYMLINK))
+		{
+			/* an override of a size no longer installed (the scalable
+			 * icon before 1.3.2): only a link of ours into @datadir */
+			gchar *cur = g_file_read_link (path, NULL);
+			gchar *prefix = g_build_filename (datadir, "icons", "hicolor", NULL);
+
+			if (cur != NULL && ours (cur) && g_str_has_prefix (cur, prefix) && g_unlink (path) == 0)
+			{
+				changed++;
+			}
+			g_free (prefix);
+			g_free (cur);
 		}
 		g_free (path);
 		g_free (dir);

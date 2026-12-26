@@ -37,6 +37,7 @@ gui_env.set('GSETTINGS_SCHEMA_DIR', meson.current_build_dir())
 gui_env.set('GEDIT_OBSIDIANITE_STYLES_DIR', theme_build_dir)
 gui_env.set('NO_AT_BRIDGE', '1')
 gui_env.set('GEDIT_OBSIDIANITE_FONTS_DIR', meson.project_source_root() / 'data' / 'fonts')
+gui_env.set('OBS_TEST_ICON_SRC', meson.project_source_root() / 'data' / 'icons')
 
 foreach t : gui_tests
   exe = executable(t[0], t[0] + '.c', test_schemas,
