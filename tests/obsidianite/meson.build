@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Unit and property tests (no display needed).
+test_large_core = executable('test-large-core', 'test-large-core.c',
+  dependencies: obs_core_dep)
+test('obs-large-core', test_large_core,
+  env: test_env, suite: ['obsidianite', 'lazy'], timeout: 1800, is_parallel: false)
+
+test_md_live = executable('test-md-live', 'test-md-live.c',
+  dependencies: obs_core_dep)
+test('obs-md-live', test_md_live,
+  env: test_env, suite: ['obsidianite', 'markdown'], timeout: 120)
+
+math_env = environment()
+math_env.set('GEDIT_OBSIDIANITE_FONTS_DIR', meson.project_source_root() / 'data' / 'fonts')
+test_math = executable('test-math', 'test-math.c',
+  dependencies: [obs_math_dep, dependency('fontconfig'), libm_dep])
+test('obs-math', test_math,
+  env: math_env, suite: ['obsidianite', 'markdown'], timeout: 120)
+
+# GUI tests: need a display (run with xvfb-run: meson test --suite gui).
+gui_tests = [
+  ['test-gui-md-live', 'gui-md-live'],
+  ['test-gui-theme', 'gui-theme'],
+  ['test-gui-large-view', 'gui-large-view'],
+  ['test-gui-view', 'gui-view'],
+]
+
+test_schemas = custom_target('obsidianite-test-schemas',
+  input: [gschema_file, gedit_enums_xml],
+  output: 'gschemas.compiled',
+  command: [find_program('sh'), files('compile-schemas.sh'), '@OUTDIR@', '@INPUT@'],
+)
+
+gui_env = environment()
+gui_env.set('GSETTINGS_BACKEND', 'memory')
+gui_env.set('GSETTINGS_SCHEMA_DIR', meson.current_build_dir())
+gui_env.set('GEDIT_OBSIDIANITE_STYLES_DIR', theme_build_dir)
+gui_env.set('NO_AT_BRIDGE', '1')
+gui_env.set('GEDIT_OBSIDIANITE_FONTS_DIR', meson.project_source_root() / 'data' / 'fonts')
+
+foreach t : gui_tests
+  exe = executable(t[0], t[0] + '.c', test_schemas,
+    dependencies: [libgedit_dep, obs_core_dep, dependency('fontconfig')],
+    build_rpath: meson.project_build_root() / 'gedit')
+  test(t[1], exe, env: gui_env, suite: ['gui'], timeout: 600, is_parallel: false)
+endforeach
+
+# Gate D1 spike (not a test): chunked vs whole-document highlighting.
+executable('spike-d1-highlight', 'spike-d1-highlight.c', dependencies: libgedit_dep)
+
+# Driver of the large-document core for the scripted T-LAZY tests.
+obs_large_cli = executable('obs-large-cli', 'obs-large-cli.c', dependencies: obs_core_dep)
