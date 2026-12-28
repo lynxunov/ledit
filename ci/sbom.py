@@ -171,15 +171,15 @@ def main():
             'tools': {'components': [{'type': 'application', 'name': 'ci/sbom.py', 'version': '1.0.0'}]},
             'component': {
                 'type': 'application',
-                'bom-ref': 'ledit@1.5.0',
+                'bom-ref': 'ledit@1.6.0',
                 'name': 'ledit',
-                'version': '1.5.0',
+                'version': '1.6.0',
                 'licenses': [{'license': {'id': 'GPL-2.0-or-later'}}],
                 'description': 'Unofficial fork of gedit 51.1',
             },
         },
         'components': components,
-        'dependencies': [{'ref': 'ledit@1.5.0', 'dependsOn': sorted(c['bom-ref'] for c in components)}],
+        'dependencies': [{'ref': 'ledit@1.6.0', 'dependsOn': sorted(c['bom-ref'] for c in components)}],
     }
     body = json.dumps(bom, sort_keys=True, indent=1)
     bom['serialNumber'] = 'urn:uuid:' + str(uuid.uuid5(uuid.NAMESPACE_URL, hashlib.sha256(body.encode()).hexdigest()))

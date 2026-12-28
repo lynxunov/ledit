@@ -12,11 +12,15 @@
 #include <sys/stat.h>
 #include <unistd.h>
 #include <glib/gstdio.h>
+#include <stdlib.h>
+#ifdef __SSE2__
+#include <emmintrin.h>
+#endif
 
 G_DEFINE_QUARK (obs-error-quark, obs_error)
 
 #define DETECT_WINDOW  ((gsize) 65536)
-#define SEARCH_CHUNK   ((gsize) 4 << 20)
+#define SEARCH_CHUNK   ((gsize) 32 << 20)
 #define SCAN_CHUNK     ((gsize) 1 << 20)
 
 /* ======================================================================== */
@@ -436,6 +440,285 @@ obs_row_to_utf8 (ObsEncoding   enc,
 	return g_string_free (out, FALSE);
 }
 
+/* ---- 1.6.0: display index <-> source offset (selection) ------------------- */
+
+/* The input part obs_row_to_utf8() converts: capped, a trailing CR off. */
+static gsize
+row_effective_len (ObsEncoding   enc,
+                   const guint8 *data,
+                   gsize         len)
+{
+	guint unit = obs_encoding_unit (enc);
+
+	if (len > OBS_RENDER_LINE_CAP)
+	{
+		len = OBS_RENDER_LINE_CAP;
+	}
+	if (unit == 2)
+	{
+		len &= ~(gsize) 1;
+	}
+	if (enc == OBS_ENC_UTF16LE && len >= 2 && data[len - 2] == '\r' && data[len - 1] == 0)
+	{
+		len -= 2;
+	}
+	else if (enc == OBS_ENC_UTF16BE && len >= 2 && data[len - 2] == 0 && data[len - 1] == '\r')
+	{
+		len -= 2;
+	}
+	else if (unit == 1 && len >= 1 && data[len - 1] == '\r')
+	{
+		len -= 1;
+	}
+	return len;
+}
+
+static inline guint
+utf16_unit (ObsEncoding   enc,
+            const guint8 *p)
+{
+	return enc == OBS_ENC_UTF16LE ? (guint) p[0] | ((guint) p[1] << 8)
+	                              : ((guint) p[0] << 8) | (guint) p[1];
+}
+
+static gboolean
+utf16_valid (ObsEncoding   enc,
+             const guint8 *data,
+             gsize         len)
+{
+	gsize p;
+
+	for (p = 0; p + 1 < len; p += 2)
+	{
+		guint u = utf16_unit (enc, data + p);
+
+		if (u >= 0xD800 && u <= 0xDBFF)
+		{
+			guint v;
+
+			if (p + 3 >= len)
+			{
+				return FALSE;
+			}
+			v = utf16_unit (enc, data + p + 2);
+			if (v < 0xDC00 || v > 0xDFFF)
+			{
+				return FALSE;
+			}
+			p += 2;
+		}
+		else if (u >= 0xDC00 && u <= 0xDFFF)
+		{
+			return FALSE;
+		}
+	}
+	return TRUE;
+}
+
+/* One display character at data[p]: its source length and display length. */
+static inline void
+row_char (ObsEncoding   enc,
+          const guint8 *data,
+          gsize         len,
+          gsize         p,
+          gsize        *src_len,
+          gsize        *out_len)
+{
+	if (enc == OBS_ENC_UTF16LE || enc == OBS_ENC_UTF16BE)
+	{
+		guint u = utf16_unit (enc, data + p);
+
+		if (u >= 0xD800 && u <= 0xDBFF)
+		{
+			*src_len = 4;
+			*out_len = 4;
+		}
+		else
+		{
+			*src_len = 2;
+			*out_len = (u == 0 || u == '\n' || u == '\r') ? 3 : u < 0x80 ? 1 : u < 0x800 ? 2 : 3;
+		}
+		return;
+	}
+
+	{
+		guint8 c = data[p];
+
+		*src_len = 1;
+		if (c == 0 || c == '\n' || c == '\r')
+		{
+			*out_len = 3;
+		}
+		else if (c < 0x80)
+		{
+			*out_len = 1;
+		}
+		else if (enc != OBS_ENC_UTF8)
+		{
+			*out_len = 2;    /* Latin-1 */
+		}
+		else
+		{
+			/* g_utf8_make_valid(): a valid character as is, else one
+			 * U+FFFD per byte */
+			gunichar ch = g_utf8_get_char_validated ((const gchar *) data + p, (gssize) (len - p));
+
+			if (ch == (gunichar) -1 || ch == (gunichar) -2)
+			{
+				*out_len = 3;
+			}
+			else
+			{
+				*src_len = (gsize) g_utf8_skip[c];
+				*out_len = *src_len;
+			}
+		}
+	}
+}
+
+gsize
+obs_row_index_to_offset (ObsEncoding   enc,
+                         const guint8 *data,
+                         gsize         len,
+                         gsize         index)
+{
+	gsize eff = row_effective_len (enc, data, len);
+	gsize p = 0;
+	gsize out = 0;
+
+	if ((enc == OBS_ENC_UTF16LE || enc == OBS_ENC_UTF16BE) && !utf16_valid (enc, data, eff))
+	{
+		return index == 0 ? 0 : eff;   /* shown as one U+FFFD */
+	}
+	while (p < eff)
+	{
+		gsize sl;
+		gsize ol;
+
+		row_char (enc, data, eff, p, &sl, &ol);
+		if (out + ol > index)
+		{
+			return p;
+		}
+		out += ol;
+		p += sl;
+	}
+	return eff;
+}
+
+gsize
+obs_row_offset_to_index (ObsEncoding   enc,
+                         const guint8 *data,
+                         gsize         len,
+                         gsize         offset)
+{
+	gsize eff = row_effective_len (enc, data, len);
+	gsize p = 0;
+	gsize out = 0;
+
+	if ((enc == OBS_ENC_UTF16LE || enc == OBS_ENC_UTF16BE) && !utf16_valid (enc, data, eff))
+	{
+		return offset == 0 ? 0 : 3;
+	}
+	while (p < eff)
+	{
+		gsize sl;
+		gsize ol;
+
+		row_char (enc, data, eff, p, &sl, &ol);
+		if (p + sl > offset)
+		{
+			return out;
+		}
+		out += ol;
+		p += sl;
+	}
+	return out;
+}
+
+gchar *
+obs_bytes_to_utf8 (ObsEncoding   enc,
+                   const guint8 *data,
+                   gsize         len)
+{
+	GString *out;
+
+	if (enc == OBS_ENC_UTF8)
+	{
+		const guint8 *nul;
+		gsize i = 0;
+
+		out = g_string_sized_new (len + 16);
+		while (i < len)
+		{
+			gsize seg;
+
+			nul = memchr (data + i, '\0', len - i);
+			seg = nul != NULL ? (gsize) (nul - (data + i)) : len - i;
+			if (seg > 0)
+			{
+				const gchar *end;
+
+				if (g_utf8_validate ((const gchar *) data + i, (gssize) seg, &end))
+				{
+					g_string_append_len (out, (const gchar *) data + i, (gssize) seg);
+				}
+				else
+				{
+					gchar *v = g_utf8_make_valid ((const gchar *) data + i, (gssize) seg);
+					g_string_append (out, v);
+					g_free (v);
+				}
+			}
+			if (nul != NULL)
+			{
+				g_string_append (out, "\xE2\x90\x80");
+				seg++;
+			}
+			i += seg;
+		}
+		return g_string_free (out, FALSE);
+	}
+
+	{
+		gsize w = 0;
+		gchar *conv = g_convert_with_fallback ((const gchar *) data, (gssize) len, "UTF-8",
+		                                       obs_encoding_to_charset (enc), "\xEF\xBF\xBD", NULL, &w, NULL);
+		gsize i;
+
+		if (conv == NULL)
+		{
+			/* invalid UTF-16: unit by unit */
+			out = g_string_sized_new (len + 16);
+			for (i = 0; i + 1 < len; i += 2)
+			{
+				gchar *c = g_convert_with_fallback ((const gchar *) data + i, 2, "UTF-8",
+				                                    obs_encoding_to_charset (enc), "\xEF\xBF\xBD",
+				                                    NULL, NULL, NULL);
+				g_string_append (out, c != NULL ? c : "\xEF\xBF\xBD");
+				g_free (c);
+			}
+		}
+		else
+		{
+			out = g_string_sized_new (w + 16);
+			for (i = 0; i < w; i++)
+			{
+				if (conv[i] == '\0')
+				{
+					g_string_append (out, "\xE2\x90\x80");
+				}
+				else
+				{
+					g_string_append_c (out, conv[i]);
+				}
+			}
+			g_free (conv);
+		}
+		return g_string_free (out, FALSE);
+	}
+}
+
 /* ======================================================================== */
 /* Line index                                                                */
 /* ======================================================================== */
@@ -521,6 +804,224 @@ obs_line_index_free (ObsLineIndex *idx)
 	g_free (idx);
 }
 
+/* ---- 1.6.0 (D-LAZY-7): SIMD newline scanning ---------------------------- */
+
+/* 64-bit mask of the 0x0A bytes in p[0..64). */
+static inline guint64
+nl_mask64 (const guint8 *p)
+{
+#ifdef __SSE2__
+	const __m128i nl = _mm_set1_epi8 ('\n');
+
+	return (guint64) (guint32) _mm_movemask_epi8 (_mm_cmpeq_epi8 (_mm_loadu_si128 ((const __m128i *) p), nl)) |
+	       ((guint64) (guint32) _mm_movemask_epi8 (_mm_cmpeq_epi8 (_mm_loadu_si128 ((const __m128i *) (p + 16)), nl)) << 16) |
+	       ((guint64) (guint32) _mm_movemask_epi8 (_mm_cmpeq_epi8 (_mm_loadu_si128 ((const __m128i *) (p + 32)), nl)) << 32) |
+	       ((guint64) (guint32) _mm_movemask_epi8 (_mm_cmpeq_epi8 (_mm_loadu_si128 ((const __m128i *) (p + 48)), nl)) << 48);
+#else
+	guint64 m = 0;
+	guint b;
+
+	for (b = 0; b < 64; b++)
+	{
+		m |= (guint64) (p[b] == '\n') << b;
+	}
+	return m;
+#endif
+}
+
+/* Mask of the 0x0A bytes in p[0..len), len < 64. */
+static inline guint64
+nl_mask_tail (const guint8 *p,
+              gsize         len)
+{
+	guint64 m = 0;
+	gsize b;
+
+	for (b = 0; b < len; b++)
+	{
+		m |= (guint64) (p[b] == '\n') << b;
+	}
+	return m;
+}
+
+/* Iterator over the positions of 0x0A bytes in buf[0..n), 64 bytes at a time. */
+typedef struct
+{
+	const guint8 *buf;
+	gsize n;
+	gsize next;     /* first byte not yet loaded into mask */
+	gsize base;     /* position of bit 0 of mask */
+	guint64 mask;
+} NlIter;
+
+static inline void
+nl_iter_init (NlIter       *it,
+              const guint8 *buf,
+              gsize         n)
+{
+	it->buf = buf;
+	it->n = n;
+	it->next = 0;
+	it->base = 0;
+	it->mask = 0;
+}
+
+static inline gboolean
+nl_iter_next (NlIter *it,
+              gsize  *pos)
+{
+	while (it->mask == 0)
+	{
+		if (it->next >= it->n)
+		{
+			return FALSE;
+		}
+		it->base = it->next;
+		if (it->next + 64 <= it->n)
+		{
+			it->mask = nl_mask64 (it->buf + it->next);
+			it->next += 64;
+		}
+		else
+		{
+			it->mask = nl_mask_tail (it->buf + it->next, it->n - it->next);
+			it->next = it->n;
+		}
+	}
+	*pos = it->base + (gsize) __builtin_ctzll (it->mask);
+	it->mask &= it->mask - 1;
+	return TRUE;
+}
+
+/* ---- Parallel index build ------------------------------------------------ */
+
+typedef struct
+{
+	guint64 count;       /* newline units in the block */
+	guint64 first_start; /* start of the first newline unit */
+	guint64 last_after;  /* offset just after the last newline unit */
+	guint64 inner_max;   /* longest line between two newline units of the block */
+	guint64 len;         /* bytes read (short at EOF or if the file shrank) */
+	gint done;           /* atomic */
+} BlockStat;
+
+typedef struct
+{
+	ObsLineIndex *idx;
+	GCancellable *cancellable;
+	BlockStat *st;
+	gint n_blocks;
+	gint next;           /* atomic: next unclaimed block */
+	gint stop;           /* atomic */
+	GMutex m;
+	GCond cond;
+} BuildCtx;
+
+guint
+obs_large_threads (void)
+{
+	static gsize once = 0;
+	static guint n = 1;
+
+	if (g_once_init_enter (&once))
+	{
+		const gchar *env = g_getenv ("OBS_LARGE_THREADS");
+		gint v = env != NULL ? (gint) g_ascii_strtoll (env, NULL, 10) : 0;
+
+		n = v > 0 ? (guint) v : g_get_num_processors ();
+		n = CLAMP (n, 1, 16);
+		g_once_init_leave (&once, 1);
+	}
+	return n;
+}
+
+static void
+scan_block (ObsLineIndex *idx,
+            gint          k,
+            guint8       *buf,
+            BlockStat    *st)
+{
+	ObsSource *src = idx->src;
+	ObsEncoding enc = src->enc;
+	guint64 off = (guint64) k * OBS_CHECKPOINT_INTERVAL;
+	gsize block_len = (gsize) MIN (OBS_CHECKPOINT_INTERVAL, src->size - off);
+	gsize n = obs_source_read (src, off, buf, block_len + 1);
+	gboolean eight_bit = obs_encoding_unit (enc) == 1;
+	guint64 prev_after = 0;
+	NlIter it;
+	gsize pos;
+
+	if (n < block_len)
+	{
+		block_len = n; /* file shrank underneath us: index what we have */
+	}
+
+	st->count = 0;
+	st->inner_max = 0;
+	st->len = block_len;
+
+	nl_iter_init (&it, buf, block_len);
+	while (nl_iter_next (&it, &pos))
+	{
+		guint64 abs = off + pos;
+		guint64 start;
+
+		if (abs < src->bom_len || (!eight_bit && !is_newline_unit (enc, buf, off, n, abs)))
+		{
+			continue;
+		}
+		start = newline_unit_start (enc, abs);
+		if (st->count == 0)
+		{
+			st->first_start = start;
+		}
+		else if (start - prev_after > st->inner_max)
+		{
+			st->inner_max = start - prev_after;
+		}
+		prev_after = start + idx->unit;
+		st->count++;
+	}
+	st->last_after = prev_after;
+}
+
+static gpointer
+build_worker (gpointer data)
+{
+	BuildCtx *ctx = data;
+	guint8 *buf = g_malloc (OBS_CHECKPOINT_INTERVAL + 1);
+
+	while (!g_atomic_int_get (&ctx->stop))
+	{
+		gint k = g_atomic_int_add (&ctx->next, 1);
+
+		if (k >= ctx->n_blocks)
+		{
+			break;
+		}
+		scan_block (ctx->idx, k, buf, &ctx->st[k]);
+		g_mutex_lock (&ctx->m);
+		g_atomic_int_set (&ctx->st[k].done, 1);
+		g_cond_broadcast (&ctx->cond);
+		g_mutex_unlock (&ctx->m);
+
+		if (g_cancellable_is_cancelled (ctx->cancellable))
+		{
+			g_atomic_int_set (&ctx->stop, 1);
+		}
+	}
+
+	g_mutex_lock (&ctx->m);
+	g_cond_broadcast (&ctx->cond);
+	g_mutex_unlock (&ctx->m);
+	g_free (buf);
+	return NULL;
+}
+
+/* Blocks are scanned by all threads in (roughly) file order and published by
+ * the calling thread strictly in order, so checkpoints, the newline count and
+ * the progress callback advance exactly as with a sequential scan.
+ */
 void
 obs_line_index_build (ObsLineIndex    *idx,
                       GCancellable    *cancellable,
@@ -528,97 +1029,141 @@ obs_line_index_build (ObsLineIndex    *idx,
                       gpointer         user_data)
 {
 	ObsSource *src = idx->src;
-	ObsEncoding enc = src->enc;
+	BuildCtx ctx = { 0 };
+	GThread *helpers[16];
+	guint n_helpers = 0;
+	guint n_threads;
 	guint8 *buf;
 	guint64 count = 0;
 	guint64 line_start = src->bom_len;
 	guint64 max_len = 0;
-	guint64 off;
-	gint k = 0;
+	gboolean truncated = FALSE;
+	gint pub = 0;
+	guint i;
 
 	if (g_atomic_int_get (&idx->complete))
 	{
 		return;
 	}
 
+	ctx.idx = idx;
+	ctx.cancellable = cancellable;
+	ctx.n_blocks = (gint) ((src->size + OBS_CHECKPOINT_INTERVAL - 1) / OBS_CHECKPOINT_INTERVAL);
+	ctx.st = g_new0 (BlockStat, ctx.n_blocks);
+	g_mutex_init (&ctx.m);
+	g_cond_init (&ctx.cond);
 	buf = g_malloc (OBS_CHECKPOINT_INTERVAL + 1);
 
-	for (off = 0; off < src->size; off += OBS_CHECKPOINT_INTERVAL, k++)
+	/* Helpers only pay off beyond a few blocks. */
+	n_threads = ctx.n_blocks >= 8 ? MIN (obs_large_threads (), (guint) ctx.n_blocks / 4) : 1;
+	for (i = 1; i < n_threads && n_helpers < G_N_ELEMENTS (helpers); i++)
 	{
-		gsize block_len = (gsize) MIN (OBS_CHECKPOINT_INTERVAL, src->size - off);
-		gsize n = obs_source_read (src, off, buf, block_len + 1);
-		gsize i = 0;
+		GThread *t = g_thread_try_new ("obs-index", build_worker, &ctx, NULL);
 
-		if (n < block_len)
+		if (t == NULL)
 		{
-			block_len = n; /* file shrank underneath us: index what we have */
+			break;
+		}
+		helpers[n_helpers++] = t;
+	}
+
+	while (pub < ctx.n_blocks)
+	{
+		gint k;
+
+		if (g_cancellable_is_cancelled (cancellable))
+		{
+			break;
 		}
 
-		while (i < block_len)
+		/* Work on a block when there is one left, else wait for the next
+		 * one to publish.
+		 */
+		k = g_atomic_int_get (&ctx.stop) ? ctx.n_blocks : g_atomic_int_add (&ctx.next, 1);
+		if (k < ctx.n_blocks)
 		{
-			const guint8 *hit = memchr (buf + i, '\n', block_len - i);
-			guint64 abs;
-
-			if (hit == NULL)
+			scan_block (idx, k, buf, &ctx.st[k]);
+			g_atomic_int_set (&ctx.st[k].done, 1);
+		}
+		else
+		{
+			g_mutex_lock (&ctx.m);
+			while (!g_atomic_int_get (&ctx.st[pub].done) && !g_cancellable_is_cancelled (cancellable))
 			{
+				/* bounded wait: cancellation does not signal the cond */
+				g_cond_wait_until (&ctx.cond, &ctx.m, g_get_monotonic_time () + 20 * G_TIME_SPAN_MILLISECOND);
+			}
+			g_mutex_unlock (&ctx.m);
+		}
+
+		while (pub < ctx.n_blocks && g_atomic_int_get (&ctx.st[pub].done))
+		{
+			BlockStat *st = &ctx.st[pub];
+			guint64 off = (guint64) pub * OBS_CHECKPOINT_INTERVAL;
+			guint64 expect = MIN (OBS_CHECKPOINT_INTERVAL, src->size - off);
+
+			if (st->count > 0)
+			{
+				max_len = MAX (max_len, st->first_start - line_start);
+				max_len = MAX (max_len, st->inner_max);
+				line_start = st->last_after;
+				count += st->count;
+			}
+
+			/* The current (unterminated) line also counts, so that byte
+			 * addressing can be selected before the scan completes.
+			 */
+			if (off + st->len >= line_start && off + st->len - line_start > max_len)
+			{
+				max_len = off + st->len - line_start;
+			}
+
+			g_mutex_lock (&idx->lock);
+			idx->indexed_bytes = off + st->len;
+			idx->newlines_so_far = count;
+			idx->max_line_len = max_len;
+			g_mutex_unlock (&idx->lock);
+
+			if (pub + 1 < idx->n_cp_alloc && off + OBS_CHECKPOINT_INTERVAL < src->size)
+			{
+				idx->cp[pub + 1].byte_off = off + OBS_CHECKPOINT_INTERVAL;
+				idx->cp[pub + 1].line_no = count;
+				g_atomic_int_set (&idx->n_cp, pub + 2);
+			}
+
+			if (progress != NULL)
+			{
+				progress (off + st->len, src->size, user_data);
+			}
+
+			pub++;
+			if (st->len < expect)
+			{
+				truncated = TRUE;
 				break;
 			}
-
-			abs = off + (guint64) (hit - buf);
-			i = (gsize) (hit - buf) + 1;
-
-			if (abs < src->bom_len || !is_newline_unit (enc, buf, off, n, abs))
-			{
-				continue;
-			}
-
-			{
-				guint64 start = newline_unit_start (enc, abs);
-
-				if (start - line_start > max_len)
-				{
-					max_len = start - line_start;
-				}
-				line_start = start + idx->unit;
-				count++;
-			}
 		}
 
-		/* The current (unterminated) line also counts, so that byte
-		 * addressing can be selected before the scan completes.
-		 */
-		if (off + block_len - line_start > max_len && off + block_len >= line_start)
+		if (truncated)
 		{
-			max_len = off + block_len - line_start;
-		}
-
-		g_mutex_lock (&idx->lock);
-		idx->indexed_bytes = off + block_len;
-		idx->newlines_so_far = count;
-		idx->max_line_len = max_len;
-		g_mutex_unlock (&idx->lock);
-
-		if (k + 1 < idx->n_cp_alloc && off + OBS_CHECKPOINT_INTERVAL < src->size)
-		{
-			idx->cp[k + 1].byte_off = off + OBS_CHECKPOINT_INTERVAL;
-			idx->cp[k + 1].line_no = count;
-			g_atomic_int_set (&idx->n_cp, k + 2);
-		}
-
-		if (progress != NULL)
-		{
-			progress (off + block_len, src->size, user_data);
-		}
-
-		if (g_cancellable_is_cancelled (cancellable) || block_len < MIN (OBS_CHECKPOINT_INTERVAL, src->size - off))
-		{
-			g_free (buf);
-			return;
+			break;
 		}
 	}
 
+	g_atomic_int_set (&ctx.stop, 1);
+	for (i = 0; i < n_helpers; i++)
+	{
+		g_thread_join (helpers[i]);
+	}
+	g_cond_clear (&ctx.cond);
+	g_mutex_clear (&ctx.m);
+	g_free (ctx.st);
 	g_free (buf);
-	g_atomic_int_set (&idx->complete, 1);
+
+	if (pub == ctx.n_blocks && !truncated && !g_cancellable_is_cancelled (cancellable))
+	{
+		g_atomic_int_set (&idx->complete, 1);
+	}
 }
 
 gboolean
@@ -705,6 +1250,8 @@ scan_newlines (ObsSource *src,
 	guint64 off = start;
 	guint64 end = (limit == G_MAXUINT64 || start + limit > src->size) ? src->size : start + limit;
 	gboolean found = FALSE;
+	NlIter it;
+	gsize pos;
 
 	/* Adaptive read size: most lookups end within a few KiB. */
 	while (off < end && !found)
@@ -719,19 +1266,28 @@ scan_newlines (ObsSource *src,
 		}
 		chunk = MIN (chunk, n);
 
-		while (i < chunk)
+		/* 8-bit encodings: skip whole 64-byte groups by popcount */
+		if (unit == 1 && off >= src->bom_len)
 		{
-			const guint8 *hit = memchr (buf + i, '\n', chunk - i);
-			guint64 abs;
-
-			if (hit == NULL)
+			while (i + 64 <= chunk)
 			{
-				break;
-			}
-			abs = off + (guint64) (hit - buf);
-			i = (gsize) (hit - buf) + 1;
+				guint pc = (guint) __builtin_popcountll (nl_mask64 (buf + i));
 
-			if (abs < src->bom_len || !is_newline_unit (enc, buf, off, n, abs))
+				if (pc >= need)
+				{
+					break;
+				}
+				need -= pc;
+				i += 64;
+			}
+		}
+
+		nl_iter_init (&it, buf + i, chunk - i);
+		while (nl_iter_next (&it, &pos))
+		{
+			guint64 abs = off + i + pos;
+
+			if (abs < src->bom_len || (unit != 1 && !is_newline_unit (enc, buf, off, n, abs)))
 			{
 				continue;
 			}
@@ -825,6 +1381,8 @@ count_newlines (ObsSource *src,
 	guint8 *buf = g_malloc (step + 1);
 	guint64 off = start;
 	guint64 count = 0;
+	NlIter it;
+	gsize pos;
 
 	while (off < end)
 	{
@@ -838,17 +1396,30 @@ count_newlines (ObsSource *src,
 		}
 		chunk = MIN (chunk, n);
 
-		while (i < chunk)
+		if (obs_encoding_unit (enc) == 1 && off >= src->bom_len)
 		{
-			const guint8 *hit = memchr (buf + i, '\n', chunk - i);
-			guint64 abs;
-
-			if (hit == NULL)
+			/* 8-bit encodings: every 0x0A is a newline */
+			for (; i + 64 <= chunk; i += 64)
 			{
-				break;
+				count += (guint64) __builtin_popcountll (nl_mask64 (buf + i));
 			}
-			abs = off + (guint64) (hit - buf);
-			i = (gsize) (hit - buf) + 1;
+			for (; i < chunk; i++)
+			{
+				count += buf[i] == '\n';
+			}
+			off += chunk;
+			if (step < SCAN_CHUNK)
+			{
+				step *= 2;
+				buf = g_realloc (buf, step + 1);
+			}
+			continue;
+		}
+
+		nl_iter_init (&it, buf, chunk);
+		while (nl_iter_next (&it, &pos))
+		{
+			guint64 abs = off + pos;
 
 			if (abs < src->bom_len || !is_newline_unit (enc, buf, off, n, abs))
 			{
@@ -998,6 +1569,302 @@ aligned (ObsSource *src,
 	return TRUE;
 }
 
+/* ---- 1.6.0 (D-LAZY-7): SIMD candidate filter + parallel windows ---------- */
+
+typedef struct
+{
+	const guint8 *needle;  /* folded when fold */
+	gsize nlen;
+	gboolean fold;
+	guint8 f1, f2;         /* both cases of the first byte */
+	guint8 l1, l2;         /* both cases of the last byte */
+} Needle;
+
+static void
+needle_init (Needle       *nd,
+             const guint8 *needle,
+             gsize         nlen,
+             gboolean      fold)
+{
+	nd->needle = needle;
+	nd->nlen = nlen;
+	nd->fold = fold;
+	nd->f1 = needle[0];
+	nd->l1 = needle[nlen - 1];
+	nd->f2 = fold ? (guint8) g_ascii_toupper (nd->f1) : nd->f1;
+	nd->l2 = fold ? (guint8) g_ascii_toupper (nd->l1) : nd->l1;
+}
+
+static inline gboolean
+needle_eq (const Needle *nd,
+           const guint8 *p)
+{
+	gsize i;
+
+	if (!nd->fold)
+	{
+		return memcmp (p, nd->needle, nd->nlen) == 0;
+	}
+	for (i = 0; i < nd->nlen; i++)
+	{
+		if ((guint8) g_ascii_tolower (p[i]) != nd->needle[i])
+		{
+			return FALSE;
+		}
+	}
+	return TRUE;
+}
+
+/* Candidate mask for the 64 start positions p[0..64): first and last needle
+ * bytes match. Reads p[0 .. 64 + nlen - 1).
+ */
+static inline guint64
+cand_mask64 (const Needle *nd,
+             const guint8 *p)
+{
+#ifdef __SSE2__
+	const __m128i f1 = _mm_set1_epi8 ((char) nd->f1), f2 = _mm_set1_epi8 ((char) nd->f2);
+	const __m128i l1 = _mm_set1_epi8 ((char) nd->l1), l2 = _mm_set1_epi8 ((char) nd->l2);
+	const guint8 *q = p + nd->nlen - 1;
+	guint64 m = 0;
+	guint j;
+
+	for (j = 0; j < 64; j += 16)
+	{
+		__m128i a = _mm_loadu_si128 ((const __m128i *) (p + j));
+		__m128i z = _mm_loadu_si128 ((const __m128i *) (q + j));
+		__m128i e = _mm_and_si128 (_mm_or_si128 (_mm_cmpeq_epi8 (a, f1), _mm_cmpeq_epi8 (a, f2)),
+		                           _mm_or_si128 (_mm_cmpeq_epi8 (z, l1), _mm_cmpeq_epi8 (z, l2)));
+
+		m |= (guint64) (guint32) _mm_movemask_epi8 (e) << j;
+	}
+	return m;
+#else
+	const guint8 *q = p + nd->nlen - 1;
+	guint64 m = 0;
+	guint j;
+
+	for (j = 0; j < 64; j++)
+	{
+		m |= (guint64) ((p[j] == nd->f1 || p[j] == nd->f2) && (q[j] == nd->l1 || q[j] == nd->l2)) << j;
+	}
+	return m;
+#endif
+}
+
+static inline gboolean
+cand_at (const Needle *nd,
+         const guint8 *p)
+{
+	return (p[0] == nd->f1 || p[0] == nd->f2) &&
+	       (p[nd->nlen - 1] == nd->l1 || p[nd->nlen - 1] == nd->l2) &&
+	       needle_eq (nd, p);
+}
+
+/* First (or last, @backward) start position s in [0, n_starts) of a match
+ * in buf, buf holding at least n_starts + nlen - 1 bytes, such that
+ * base + s is aligned. Returns -1 if none.
+ */
+static gssize
+find_in (ObsSource    *src,
+         const Needle *nd,
+         const guint8 *buf,
+         gsize         n_starts,
+         guint64       base,
+         gboolean      backward)
+{
+	gsize groups = n_starts / 64;
+	gsize g;
+	gsize s;
+
+	if (!backward)
+	{
+		for (g = 0; g < groups; g++)
+		{
+			guint64 m = cand_mask64 (nd, buf + g * 64);
+
+			while (m != 0)
+			{
+				s = g * 64 + (gsize) __builtin_ctzll (m);
+				m &= m - 1;
+				if (needle_eq (nd, buf + s) && aligned (src, base + s))
+				{
+					return (gssize) s;
+				}
+			}
+		}
+		for (s = groups * 64; s < n_starts; s++)
+		{
+			if (cand_at (nd, buf + s) && aligned (src, base + s))
+			{
+				return (gssize) s;
+			}
+		}
+		return -1;
+	}
+
+	for (s = n_starts; s > groups * 64; s--)
+	{
+		if (cand_at (nd, buf + s - 1) && aligned (src, base + s - 1))
+		{
+			return (gssize) (s - 1);
+		}
+	}
+	for (g = groups; g > 0; g--)
+	{
+		guint64 m = cand_mask64 (nd, buf + (g - 1) * 64);
+
+		while (m != 0)
+		{
+			guint b = 63 - (guint) __builtin_clzll (m);
+
+			s = (g - 1) * 64 + b;
+			m &= ~((guint64) 1 << b);
+			if (needle_eq (nd, buf + s) && aligned (src, base + s))
+			{
+				return (gssize) s;
+			}
+		}
+	}
+	return -1;
+}
+
+#define SEARCH_SUB ((gsize) 1 << 20)
+
+typedef struct
+{
+	ObsSource *src;
+	const Needle *nd;
+	guint64 a, b;        /* start positions [a, b) */
+	gint *abort_before;  /* forward: a segment ahead found a match; backward: one behind */
+	guint64 hit;
+	gboolean backward;
+	gint seg;
+	gboolean found;
+} SearchSeg;
+
+/* Searches the starts [a, b) in sub-windows of SEARCH_SUB, nearest first. */
+static gpointer
+search_seg (gpointer data)
+{
+	SearchSeg *sg = data;
+	guint8 *buf = g_malloc (SEARCH_SUB + sg->nd->nlen);
+	guint64 lo = sg->a, hi = sg->b;
+
+	while (lo < hi)
+	{
+		guint64 w0 = sg->backward ? (hi - lo > SEARCH_SUB ? hi - SEARCH_SUB : lo) : lo;
+		guint64 w1 = sg->backward ? hi : MIN (hi, lo + SEARCH_SUB);
+		gsize want = (gsize) MIN ((w1 - w0) + sg->nd->nlen - 1, sg->src->size - w0);
+		gsize n = obs_source_read (sg->src, w0, buf, want);
+		gssize s;
+
+		if (n < sg->nd->nlen)
+		{
+			break;
+		}
+		s = find_in (sg->src, sg->nd, buf, MIN ((gsize) (w1 - w0), n - sg->nd->nlen + 1), w0, sg->backward);
+		if (s >= 0)
+		{
+			sg->hit = w0 + (guint64) s;
+			sg->found = TRUE;
+			if (sg->abort_before != NULL)
+			{
+				/* segments farther away than this one can stop */
+				gint cur;
+
+				do
+				{
+					cur = g_atomic_int_get (sg->abort_before);
+				}
+				while ((sg->backward ? sg->seg > cur : sg->seg < cur) &&
+				       !g_atomic_int_compare_and_exchange (sg->abort_before, cur, sg->seg));
+			}
+			break;
+		}
+		if (sg->abort_before != NULL &&
+		    (sg->backward ? g_atomic_int_get (sg->abort_before) > sg->seg
+		                  : g_atomic_int_get (sg->abort_before) < sg->seg))
+		{
+			break;
+		}
+		if (sg->backward)
+		{
+			hi = w0;
+		}
+		else
+		{
+			lo = w1;
+		}
+	}
+
+	g_free (buf);
+	return NULL;
+}
+
+/* Starts [a, b), split over the worker threads when it is large. */
+static gboolean
+search_window (ObsSource    *src,
+               const Needle *nd,
+               guint64       a,
+               guint64       b,
+               gboolean      backward,
+               guint64      *hit)
+{
+	guint nt = obs_large_threads ();
+	SearchSeg seg[16];
+	GThread *th[16] = { NULL };
+	gint abort_mark;
+	guint64 span = b - a;
+	guint64 per;
+	guint i;
+
+	if (nt > 1 && span >= (guint64) 2 * SEARCH_SUB * 2)
+	{
+		nt = (guint) MIN ((guint64) nt, span / (2 * SEARCH_SUB));
+	}
+	else
+	{
+		nt = 1;
+	}
+	per = (span + nt - 1) / nt;
+	abort_mark = backward ? -1 : (gint) nt;
+
+	for (i = 0; i < nt; i++)
+	{
+		seg[i] = (SearchSeg) { src, nd, a + i * per, MIN (b, a + (i + 1) * per),
+		                       nt > 1 ? &abort_mark : NULL, 0, backward, (gint) i, FALSE };
+	}
+	for (i = 1; i < nt; i++)
+	{
+		th[i] = g_thread_try_new ("obs-search", search_seg, &seg[i], NULL);
+		if (th[i] == NULL)
+		{
+			search_seg (&seg[i]);
+		}
+	}
+	search_seg (&seg[0]);
+	for (i = 1; i < nt; i++)
+	{
+		if (th[i] != NULL)
+		{
+			g_thread_join (th[i]);
+		}
+	}
+
+	for (i = 0; i < nt; i++)
+	{
+		guint k = backward ? nt - 1 - i : i;
+
+		if (seg[k].found)
+		{
+			*hit = seg[k].hit;
+			return TRUE;
+		}
+	}
+	return FALSE;
+}
+
 gboolean
 obs_search (ObsSource    *src,
             const gchar  *needle_utf8,
@@ -1011,9 +1878,10 @@ obs_search (ObsSource    *src,
 	gboolean fold = case_insensitive && src->enc != OBS_ENC_UTF16LE && src->enc != OBS_ENC_UTF16BE;
 	guint8 *needle = NULL;
 	gsize nlen = 0;
-	guint8 *buf;
 	gboolean found = FALSE;
 	guint64 begin = src->bom_len;
+	guint64 hit = 0;
+	Needle nd;
 
 	if (!encode_needle (src, needle_utf8, fold, &needle, &nlen))
 	{
@@ -1024,55 +1892,25 @@ obs_search (ObsSource    *src,
 		g_free (needle);
 		return FALSE;
 	}
-
-	buf = g_malloc (SEARCH_CHUNK + nlen);
+	needle_init (&nd, needle, nlen, fold);
 
 	if (!backward)
 	{
-		guint64 pos = MAX (from, begin);
-		gsize step = 65536;
-
-		/* Adaptive window: consecutive matches are usually close, so the
-		 * cost per match stays small; far matches grow the window up to
-		 * SEARCH_CHUNK.
+		/* Match starts in [pos, last]; adaptive window: consecutive
+		 * matches are usually close, so the cost per match stays small;
+		 * far matches grow the window up to SEARCH_CHUNK.
 		 */
-		while (pos < src->size && !found)
+		guint64 pos = MAX (from, begin);
+		guint64 last = src->size - nlen + 1;   /* exclusive bound of starts */
+		guint64 step = 65536;
+
+		while (pos < last && !found)
 		{
-			gsize want = (gsize) MIN ((guint64) step + nlen - 1, src->size - pos);
-			gsize n = obs_source_read (src, pos, buf, want);
-			gsize i = 0;
+			guint64 w1 = MIN (last, pos + step);
 
-			if (n < nlen)
-			{
-				break;
-			}
-			if (fold)
-			{
-				ascii_fold (buf, n);
-			}
-
-			while (i + nlen <= n)
-			{
-				const guint8 *hit = memmem (buf + i, n - i, needle, nlen);
-				guint64 abs;
-
-				if (hit == NULL)
-				{
-					break;
-				}
-				abs = pos + (guint64) (hit - buf);
-				if (aligned (src, abs))
-				{
-					*match_off = abs;
-					*match_len = nlen;
-					found = TRUE;
-					break;
-				}
-				i = (gsize) (hit - buf) + 1;
-			}
-
-			pos += step;
-			step = MIN (step * 2, SEARCH_CHUNK);
+			found = search_window (src, &nd, pos, w1, FALSE, &hit);
+			pos = w1;
+			step = MIN (step * 2, (guint64) SEARCH_CHUNK);
 			if (g_cancellable_is_cancelled (cancellable))
 			{
 				break;
@@ -1082,44 +1920,16 @@ obs_search (ObsSource    *src,
 	else
 	{
 		/* Last match with start < from. Windows walk backwards. */
-		guint64 end = MIN (from, src->size);
+		guint64 end = MIN (MIN (from, src->size), src->size - nlen + 1);
+		guint64 step = 65536;
 
 		while (end > begin && !found)
 		{
-			guint64 wstart = end > begin + SEARCH_CHUNK ? end - SEARCH_CHUNK : begin;
-			gsize want = (gsize) MIN ((guint64) (end - wstart) + nlen - 1, src->size - wstart);
-			gsize n = obs_source_read (src, wstart, buf, want);
-			gsize i = 0;
+			guint64 w0 = end > begin + step ? end - step : begin;
 
-			if (fold)
-			{
-				ascii_fold (buf, n);
-			}
-
-			while (i + nlen <= n)
-			{
-				const guint8 *hit = memmem (buf + i, n - i, needle, nlen);
-				guint64 abs;
-
-				if (hit == NULL)
-				{
-					break;
-				}
-				abs = wstart + (guint64) (hit - buf);
-				if (abs >= end)
-				{
-					break;
-				}
-				if (aligned (src, abs))
-				{
-					*match_off = abs;
-					*match_len = nlen;
-					found = TRUE;
-				}
-				i = (gsize) (hit - buf) + 1;
-			}
-
-			end = wstart;
+			found = search_window (src, &nd, w0, end, TRUE, &hit);
+			end = w0;
+			step = MIN (step * 2, (guint64) SEARCH_CHUNK);
 			if (g_cancellable_is_cancelled (cancellable))
 			{
 				break;
@@ -1127,7 +1937,11 @@ obs_search (ObsSource    *src,
 		}
 	}
 
-	g_free (buf);
+	if (found)
+	{
+		*match_off = hit;
+		*match_len = nlen;
+	}
 	g_free (needle);
 	return found;
 }

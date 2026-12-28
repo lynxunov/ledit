@@ -56,7 +56,7 @@ _gedit_cmd_file_new (GSimpleAction *action,
 
 	gedit_debug (DEBUG_COMMANDS);
 
-	gedit_window_create_tab (window, TRUE);
+	_gedit_document_apply_new_document_language (gedit_tab_get_document (gedit_window_create_tab (window, TRUE)));
 }
 
 static GeditTab *

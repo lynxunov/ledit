@@ -10,6 +10,7 @@ want() { case " $SECTIONS " in *" $1 "*) return 0;; esac; return 1; }
 HERE=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$OUT"
 PROBE=$OUT/startup-probe.so
+# shellcheck disable=SC2046 # the flags are meant to be split
 cc -O2 -shared -fPIC -o "$PROBE" "$HERE/startup-probe.c" $(pkg-config --cflags --libs gtk+-3.0)
 export NO_AT_BRIDGE=1 GSETTINGS_BACKEND=memory
 DATA=${XDG_DATA_DIRS:-/usr/local/share:/usr/share}

@@ -660,6 +660,10 @@ gedit_view_init (GeditView *view)
 
 	/* Useful for on screen keyboards */
 	gtk_text_view_set_input_hints (GTK_TEXT_VIEW (view), GTK_INPUT_HINT_WORD_COMPLETION);
+
+	/* ledit 1.6.0: room between the line numbers and the text */
+	gtk_text_view_set_left_margin (GTK_TEXT_VIEW (view), 8);
+	gtk_text_view_set_right_margin (GTK_TEXT_VIEW (view), 4);
 }
 
 /**

@@ -1970,13 +1970,13 @@ do_rule (Ctx *c, cmark_node *n)
 /* the cells of a table row line, split at unescaped pipes outside code spans
  * and math (from the masked copy), taken from the document */
 static GPtrArray *
-split_row (Ctx *c, guint l)
+split_row (Ctx *c, guint l, gsize prefix)
 {
 	GPtrArray *cells = g_ptr_array_new_with_free_func (g_free);
 	const gchar *s = c->text + line_start (c, l);
 	const guint8 *k = c->cls + line_start (c, l);
 	gsize n = line_len (c, l);
-	gsize i = 0;
+	gsize i = MIN (prefix, n);
 	gsize start;
 
 	while (i < n && (s[i] == ' ' || s[i] == '\t'))
@@ -2009,6 +2009,60 @@ split_row (Ctx *c, guint l)
 	return cells;
 }
 
+/* 1.6.0: the length of the quote markers ("> ", @depth of them) that start
+ * line @l of a table in a quote or callout */
+static gsize
+quote_prefix (Ctx *c, guint l, guint depth)
+{
+	const gchar *s = c->text + line_start (c, l);
+	gsize n = line_len (c, l);
+	gsize i = 0;
+	guint d;
+
+	for (d = 0; d < depth; d++)
+	{
+		gsize sp = 0;
+
+		while (i < n && s[i] == ' ' && sp < 3)
+		{
+			i++;
+			sp++;
+		}
+		if (i >= n || s[i] != '>')
+		{
+			break;
+		}
+		i++;
+		if (i < n && (s[i] == ' ' || s[i] == '\t'))
+		{
+			i++;
+		}
+	}
+	return i;
+}
+
+static gboolean
+is_delim_row (Ctx *c, guint l, gsize prefix)
+{
+	const gchar *s = c->text + line_start (c, l);
+	gsize n = line_len (c, l);
+	gsize i;
+	gboolean dash = FALSE;
+
+	for (i = prefix; i < n; i++)
+	{
+		if (s[i] == '-')
+		{
+			dash = TRUE;
+		}
+		else if (strchr ("|: \t", s[i]) == NULL)
+		{
+			return FALSE;
+		}
+	}
+	return dash;
+}
+
 static void
 do_table (Ctx *c, cmark_node *n)
 {
@@ -2021,6 +2075,8 @@ do_table (Ctx *c, cmark_node *n)
 	guint8 *aligns = cmark_gfm_extensions_get_table_alignments (n);
 	GArray *rows = g_array_new (FALSE, FALSE, sizeof (guint));
 	guint delim = G_MAXUINT;
+	guint depth = 0;
+	guint header;
 	guint r;
 	guint i;
 
@@ -2029,7 +2085,58 @@ do_table (Ctx *c, cmark_node *n)
 		g_array_unref (rows);
 		return;
 	}
-	style_lines (c, OBS_MD_TABLE, p.sl, p.el, 0);
+
+	/* 1.6.0 (D-MD-31): the rows are found from the delimiter row rather
+	 * than from cmark-gfm's row positions, which are off inside containers
+	 * (a table after a callout's title line got the title as its header);
+	 * the quote markers of a table in a quote or callout are skipped */
+	{
+		gboolean in_callout = FALSE;
+
+		for (row = cmark_node_parent (n); row != NULL; row = cmark_node_parent (row))
+		{
+			if (cmark_node_get_type (row) == CMARK_NODE_BLOCK_QUOTE)
+			{
+				Pos qp;
+
+				depth++;
+				/* a callout ("> [!type]"): its box does not lay out
+				 * the rows of a grid yet; the table stays source */
+				if (node_pos (c, row, &qp))
+				{
+					gsize qpre = quote_prefix (c, qp.sl, 1);
+
+					if (line_len (c, qp.sl) > qpre + 1 && c->text[line_start (c, qp.sl) + qpre] == '[' &&
+					    c->text[line_start (c, qp.sl) + qpre + 1] == '!')
+					{
+						in_callout = TRUE;
+					}
+				}
+			}
+		}
+		if (in_callout)
+		{
+			style_lines (c, OBS_MD_TABLE, p.sl, p.el, 0);
+			g_array_unref (rows);
+			return;
+		}
+	}
+	for (l = p.sl + 1; l <= p.el; l++)
+	{
+		if (is_delim_row (c, (guint) l, quote_prefix (c, (guint) l, depth)))
+		{
+			delim = (guint) l;
+			break;
+		}
+	}
+	if (delim == G_MAXUINT)
+	{
+		style_lines (c, OBS_MD_TABLE, p.sl, p.el, 0);
+		g_array_unref (rows);
+		return;
+	}
+	header = delim - 1;
+	style_lines (c, OBS_MD_TABLE, header, p.el, 0);
 
 	/* A table too large to lay out as a grid quickly stays source (with the
 	 * table style): no pipe spans, no object (T-SEC-5: 6 000 × 100 cells
@@ -2049,27 +2156,28 @@ do_table (Ctx *c, cmark_node *n)
 		}
 	}
 
-	for (row = cmark_node_first_child (n); row != NULL; row = cmark_node_next (row))
 	{
-		Pos rp;
+		gsize hp = quote_prefix (c, header, depth);
 
-		if (!node_pos (c, row, &rp) || rp.sl != rp.el || rows->len >= OBS_MD_TABLE_MAX_ROWS)
-		{
-			continue;
-		}
-		if (cmark_gfm_extensions_get_table_row_is_header (row))
-		{
-			add_span (c, OBS_MD_SPAN_STYLE, OBS_MD_TABLE_HEADER, rp.sl, rp.sc, rp.el, rp.ec, rp.sl, rp.el, 0);
-			delim = rp.el + 1;
-		}
-		g_array_append_val (rows, rp.sl);
+		add_span (c, OBS_MD_SPAN_STYLE, OBS_MD_TABLE_HEADER, header, hp, header, line_len (c, header), header, header, 0);
+		g_array_append_val (rows, header);
 	}
-	for (l = p.sl; l <= p.el; l++)
+	for (l = (gint) delim + 1; l <= p.el && rows->len < OBS_MD_TABLE_MAX_ROWS; l++)
+	{
+		gsize lp = quote_prefix (c, (guint) l, depth);
+
+		if (line_len (c, (guint) l) <= lp)
+		{
+			break;   /* a blank line ends the table */
+		}
+		g_array_append_val (rows, l);
+	}
+	for (l = (gint) header; l <= p.el; l++)
 	{
 		gsize k;
 		gsize ll = line_len (c, l);
 
-		for (k = 0; k < ll; k++)
+		for (k = quote_prefix (c, (guint) l, depth); k < ll; k++)
 		{
 			if (c->text[line_start (c, l) + k] == '|' && c->cls[line_start (c, l) + k] == B_TEXT &&
 			    (k == 0 || c->text[line_start (c, l) + k - 1] != '\\'))
@@ -2097,7 +2205,7 @@ do_table (Ctx *c, cmark_node *n)
 	}
 	for (r = 0; r < rows->len; r++)
 	{
-		GPtrArray *cells = split_row (c, g_array_index (rows, guint, r));
+		GPtrArray *cells = split_row (c, g_array_index (rows, guint, r), quote_prefix (c, g_array_index (rows, guint, r), depth));
 
 		for (i = 0; i < b->n_cols; i++)
 		{
@@ -2113,10 +2221,10 @@ do_table (Ctx *c, cmark_node *n)
 		guint rl = g_array_index (rows, guint, r);
 
 		add_span_full (c, OBS_MD_SPAN_RENDER, OBS_MD_TABLE_ROW, rl, 0, rl, line_len (c, rl),
-		               p.sl, p.el, idx, r, b->hash + r);
+		               header, p.el, idx, r, b->hash + r);
 	}
 	add_span_full (c, OBS_MD_SPAN_RENDER, OBS_MD_TABLE_DELIM, delim, 0, delim, line_len (c, delim),
-	               p.sl, p.el, idx, 0, b->hash);
+	               header, p.el, idx, 0, b->hash);
 	g_array_unref (rows);
 }
 
@@ -4018,7 +4126,14 @@ markup_only_bytes (const ObsMdSpan *span,
 				{
 					return FALSE;
 				}
-				for (k = a; k < b; k++)
+				/* 1.6.0: a table in a quote or callout: its "> " markers
+				 * come first */
+				k = a;
+				while (k < b && (text[k] == '>' || text[k] == ' ' || text[k] == '\t'))
+				{
+					k++;
+				}
+				for (; k < b; k++)
 				{
 					if (strchr ("|:- \t", text[k]) == NULL || text[k] == '\0')
 					{

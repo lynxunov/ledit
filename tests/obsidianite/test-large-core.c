@@ -67,6 +67,113 @@ test_row_to_utf8 (void)
 	g_free (s);
 }
 
+/* 1.6.0: index <-> offset mapping agrees with obs_row_to_utf8 on every
+ * character start, for random rows of every encoding (invalid bytes, NUL,
+ * CR, LF in byte rows, multi-byte characters). */
+static void
+check_row_mapping (ObsEncoding enc, const guint8 *d, gsize len)
+{
+	gboolean t;
+	gchar *full = obs_row_to_utf8 (enc, d, len, &t);
+	gsize flen = strlen (full);
+	gsize idx;
+	gsize prev_off = 0;
+
+	g_assert_cmpuint (obs_row_index_to_offset (enc, d, len, 0), ==, 0);
+	for (idx = 0; idx <= flen + 3; idx++)
+	{
+		gsize off = obs_row_index_to_offset (enc, d, len, idx);
+		gsize back = obs_row_offset_to_index (enc, d, len, off);
+
+		g_assert_cmpuint (off, >=, prev_off);
+		g_assert_cmpuint (back, <=, MAX (idx, back));
+		if (idx < flen && (((guchar) full[idx]) & 0xC0) != 0x80)
+		{
+			/* a character start: exact round trip, and the prefix converts
+			 * to exactly the display prefix */
+			g_assert_cmpuint (back, ==, idx);
+			if (off > 0 && d[off - 1] != '\r' && !(obs_encoding_unit (enc) == 2 && d[off - 2 + (enc == OBS_ENC_UTF16LE ? 0 : 1)] == '\r'))
+			{
+				gchar *pre = obs_row_to_utf8 (enc, d, off, &t);
+
+				g_assert_cmpuint (strlen (pre), ==, idx);
+				g_assert_true (memcmp (pre, full, idx) == 0);
+				g_free (pre);
+			}
+		}
+		prev_off = off;
+	}
+	g_free (full);
+}
+
+static void
+test_row_mapping (void)
+{
+	GRand *r = g_rand_new_with_seed (77);
+	const guint8 pool8[] = { 'a', 'Z', ' ', '\t', 0, '\r', '\n', 0xC3, 0xA9, 0xE2, 0x82, 0xAC, 0xF0, 0x9F, 0x98, 0x80, 0xFF, 0x80 };
+	guint k;
+
+	for (k = 0; k < 3000; k++)
+	{
+		guint8 d[64];
+		gsize len = (gsize) g_rand_int_range (r, 0, 40);
+		gsize i;
+		ObsEncoding enc = (ObsEncoding) (k % 3 == 0 ? OBS_ENC_UTF8 : k % 3 == 1 ? OBS_ENC_LATIN1 : (k & 1 ? OBS_ENC_UTF16LE : OBS_ENC_UTF16BE));
+
+		if (enc == OBS_ENC_UTF16LE || enc == OBS_ENC_UTF16BE)
+		{
+			static const guint units[] = { 'a', 0xE9, 0x20AC, 0, '\r', '\n', 0xD83D, 0xDE00, 'x' };
+
+			len &= ~(gsize) 1;
+			for (i = 0; i + 1 < len; i += 2)
+			{
+				guint u = units[g_rand_int_range (r, 0, k % 7 == 0 ? 9 : 6)];
+
+				/* mostly valid pairs */
+				if (u == 0xD83D && i + 3 < len && k % 7 != 0)
+				{
+					u = 'q';
+				}
+				d[i + (enc == OBS_ENC_UTF16LE ? 0 : 1)] = (guint8) (u & 0xFF);
+				d[i + (enc == OBS_ENC_UTF16LE ? 1 : 0)] = (guint8) (u >> 8);
+			}
+		}
+		else
+		{
+			for (i = 0; i < len; i++)
+			{
+				d[i] = pool8[g_rand_int_range (r, 0, G_N_ELEMENTS (pool8))];
+			}
+		}
+		check_row_mapping (enc, d, len);
+	}
+
+	/* explicit: "é€x" in UTF-8 */
+	{
+		const guint8 s[] = { 0xC3, 0xA9, 0xE2, 0x82, 0xAC, 'x', '\r' };
+
+		g_assert_cmpuint (obs_row_index_to_offset (OBS_ENC_UTF8, s, 7, 2), ==, 2);
+		g_assert_cmpuint (obs_row_index_to_offset (OBS_ENC_UTF8, s, 7, 3), ==, 2);
+		g_assert_cmpuint (obs_row_index_to_offset (OBS_ENC_UTF8, s, 7, 5), ==, 5);
+		g_assert_cmpuint (obs_row_index_to_offset (OBS_ENC_UTF8, s, 7, 99), ==, 6);
+		g_assert_cmpuint (obs_row_offset_to_index (OBS_ENC_UTF8, s, 7, 5), ==, 5);
+	}
+	/* clipboard conversion */
+	{
+		gchar *c = obs_bytes_to_utf8 (OBS_ENC_UTF8, (const guint8 *) "a\0b\xFFz\r\n", 7);
+
+		g_assert_cmpstr (c, ==, "a\xE2\x90\x80" "b\xEF\xBF\xBDz\r\n");
+		g_free (c);
+		c = obs_bytes_to_utf8 (OBS_ENC_LATIN1, (const guint8 *) "caf\xE9\n", 5);
+		g_assert_cmpstr (c, ==, "caf\xC3\xA9\n");
+		g_free (c);
+		c = obs_bytes_to_utf8 (OBS_ENC_UTF16LE, (const guint8 *) "h\0\x3D\xD8i\0", 6);
+		g_assert_cmpstr (c, ==, "h\xEF\xBF\xBDi");
+		g_free (c);
+	}
+	g_rand_free (r);
+}
+
 /* ---- line index ------------------------------------------------------------ */
 
 static void
@@ -166,6 +273,104 @@ test_index_multi_block (void)
 
 	g_free (data);
 	g_rand_free (r);
+}
+
+/* 1.6.0 (D-LAZY-7): >= 8 blocks, so the parallel indexer runs (meson also
+ * runs this with OBS_LARGE_THREADS=5); every encoding, newlines on block
+ * edges, a line longer than a block and a CRLF/0x0A-in-unit mix. */
+static void
+test_index_parallel (void)
+{
+	GRand *r = g_rand_new_with_seed (4321);
+	gsize len = 21 * OBS_CHECKPOINT_INTERVAL + 777;
+	guint8 *data = g_malloc (len);
+	gsize i;
+	guint k;
+
+	for (i = 0; i < len; i++)
+	{
+		guint32 v = g_rand_int_range (r, 0, 100);
+		data[i] = v < 2 ? '\n' : v == 2 ? '\r' : (guint8) ('a' + v % 26);
+	}
+	for (k = 1; k < 21; k += 3)
+	{
+		data[k * OBS_CHECKPOINT_INTERVAL - 1] = '\n';
+		data[k * OBS_CHECKPOINT_INTERVAL] = '\n';
+	}
+	memset (data + 7 * OBS_CHECKPOINT_INTERVAL - 5, 'z', 2 * OBS_CHECKPOINT_INTERVAL);
+	check_index_against_naive (data, len);
+
+	/* UTF-8 BOM */
+	memcpy (data, "\xEF\xBB\xBF", 3);
+	check_index_against_naive (data, len);
+
+	/* UTF-16LE and BE with BOM, stray 0x0A bytes inside other units */
+	for (k = 0; k < 2; k++)
+	{
+		data[0] = k == 0 ? 0xFF : 0xFE;
+		data[1] = k == 0 ? 0xFE : 0xFF;
+		for (i = 2; i + 1 < len; i += 2)
+		{
+			guint32 v = g_rand_int_range (r, 0, 100);
+			guint8 lo = v < 3 ? '\n' : (guint8) ('a' + v % 26);
+			guint8 hi = v == 50 || v == 51 ? '\n' : 0;
+
+			data[i + (k == 0 ? 0 : 1)] = lo;
+			data[i + (k == 0 ? 1 : 0)] = hi;
+		}
+		check_index_against_naive (data, len & ~(gsize) 1);
+	}
+
+	g_free (data);
+	g_rand_free (r);
+}
+
+/* Cancelling mid-build leaves an incomplete but consistent index. */
+static gboolean cancel_after_cb_fired;
+static void
+cancel_progress (guint64 done, guint64 total, gpointer user_data)
+{
+	if (done >= 3 * OBS_CHECKPOINT_INTERVAL && !cancel_after_cb_fired)
+	{
+		cancel_after_cb_fired = TRUE;
+		g_cancellable_cancel (G_CANCELLABLE (user_data));
+	}
+}
+
+static void
+test_index_cancel (void)
+{
+	gsize len = 40 * OBS_CHECKPOINT_INTERVAL;
+	guint8 *data = g_malloc (len);
+	GCancellable *c = g_cancellable_new ();
+	ObsSource *src;
+	ObsLineIndex *idx;
+	guint64 off;
+	gsize i;
+
+	for (i = 0; i < len; i++)
+	{
+		data[i] = i % 100 == 99 ? '\n' : 'x';
+	}
+	src = obs_source_new_from_data (data, len);
+	idx = obs_line_index_new (src);
+	cancel_after_cb_fired = FALSE;
+	obs_line_index_build (idx, c, cancel_progress, c);
+	g_assert_true (cancel_after_cb_fired);
+	g_assert_false (obs_line_index_is_complete (idx));
+	g_assert_cmpuint (obs_line_index_get_indexed_bytes (idx), >=, 3 * OBS_CHECKPOINT_INTERVAL);
+	g_assert_true (obs_line_index_line_to_offset (idx, 100, &off));
+	g_assert_cmpuint (off, ==, 100 * 100);
+
+	/* a second build completes it */
+	obs_line_index_build (idx, NULL, NULL, NULL);
+	g_assert_true (obs_line_index_is_complete (idx));
+	g_assert_cmpuint (obs_line_index_get_n_lines (idx), ==, len / 100 + 1);
+
+	obs_line_index_free (idx);
+	obs_source_unref (src);
+	g_object_unref (c);
+	g_free (data);
 }
 
 static void
@@ -290,6 +495,116 @@ test_search_chunk_boundary (void)
 	g_assert_cmpuint (off, ==, pos);
 	obs_source_unref (src);
 	g_free (data);
+}
+
+/* 1.6.0 (D-LAZY-7): forward and backward iteration over all matches of a
+ * 40 MiB buffer (windows large enough for the parallel split) equals a naive
+ * scan, case-sensitive and -insensitive, matches on window/segment edges. */
+static gboolean
+naive_eq (const guint8 *p, const gchar *n, gsize nl, gboolean fold)
+{
+	gsize i;
+
+	for (i = 0; i < nl; i++)
+	{
+		if ((fold ? g_ascii_tolower (p[i]) : p[i]) != (fold ? g_ascii_tolower (n[i]) : n[i]))
+		{
+			return FALSE;
+		}
+	}
+	return TRUE;
+}
+
+static void
+test_search_parallel (void)
+{
+	GRand *r = g_rand_new_with_seed (99);
+	gsize len = 40u << 20;
+	guint8 *data = g_malloc (len);
+	const gchar *needles[] = { "Needle", "q", "abcabc", "x\ny" };
+	ObsSource *src;
+	gsize i;
+	guint k;
+
+	for (i = 0; i < len; i++)
+	{
+		data[i] = (guint8) "abcxyz\n "[g_rand_int_range (r, 0, 8)];
+	}
+	for (k = 0; k < 60; k++)
+	{
+		gsize pos = k < 30 ? (gsize) g_rand_int_range (r, 0, (gint32) (len - 8))
+		                   : ((gsize) (k - 29) << 20) - 3 + k % 5;
+
+		memcpy (data + pos, k % 2 ? "NEEDLE" : "needle", 6);
+		data[(gsize) g_rand_int_range (r, 0, (gint32) len)] = k % 2 ? 'Q' : 'q';
+	}
+	memcpy (data + len - 6, "Needle", 6);
+	src = obs_source_new_from_data (data, len);
+
+	for (k = 0; k < G_N_ELEMENTS (needles) * 2; k++)
+	{
+		const gchar *n = needles[k / 2];
+		gboolean fold = k % 2;
+		gsize nl = strlen (n);
+		GArray *expect = g_array_new (FALSE, FALSE, sizeof (guint64));
+		guint64 from = 0;
+		guint64 off;
+		guint64 mlen;
+		guint j = 0;
+
+		for (i = 0; i + nl <= len;)
+		{
+			if (naive_eq (data + i, n, nl, fold))
+			{
+				guint64 v = i;
+				g_array_append_val (expect, v);
+				i += nl;
+			}
+			else
+			{
+				i++;
+			}
+		}
+		/* dense needles: check only a prefix and the last match */
+		while (j < MIN (expect->len, 2000u) && obs_search (src, n, from, FALSE, fold, NULL, &off, &mlen))
+		{
+			g_assert_cmpuint (off, ==, g_array_index (expect, guint64, j));
+			g_assert_cmpuint (mlen, ==, nl);
+			from = off + mlen;
+			j++;
+		}
+		g_assert_cmpuint (j, ==, MIN (expect->len, 2000u));
+		if (expect->len <= 2000)
+		{
+			g_assert_false (obs_search (src, n, from, FALSE, fold, NULL, &off, &mlen));
+		}
+
+		/* backward from the end: the last non-overlapping-from-start match
+		 * may differ for self-overlapping needles, so compare with the
+		 * last start position instead */
+		{
+			gssize last = -1;
+
+			for (i = len - nl + 1; i > 0; i--)
+			{
+				if (naive_eq (data + i - 1, n, nl, fold))
+				{
+					last = (gssize) (i - 1);
+					break;
+				}
+			}
+			g_assert_true (obs_search (src, n, len, TRUE, fold, NULL, &off, &mlen));
+			g_assert_cmpint ((gssize) off, ==, last);
+			/* and from just after the first expected match */
+			g_assert_true (obs_search (src, n, g_array_index (expect, guint64, 0) + 1, TRUE, fold, NULL, &off, &mlen));
+			g_assert_cmpuint (off, ==, g_array_index (expect, guint64, 0));
+		}
+		g_array_unref (expect);
+	}
+
+	obs_source_unref (src);
+	g_free (data);
+	g_rand_free (r);
 }
 
 static void
@@ -559,12 +874,16 @@ main (int argc, char **argv)
 
 	g_test_add_func ("/large/detect", test_detect);
 	g_test_add_func ("/large/row-to-utf8", test_row_to_utf8);
+	g_test_add_func ("/large/row-mapping", test_row_mapping);
 	g_test_add_func ("/large/index/small", test_index_small);
 	g_test_add_func ("/large/index/multi-block", test_index_multi_block);
+	g_test_add_func ("/large/index/parallel", test_index_parallel);
+	g_test_add_func ("/large/index/cancel", test_index_cancel);
 	g_test_add_func ("/large/index/no-newline", test_index_no_newline_long);
 	g_test_add_func ("/large/index/concurrent", test_index_concurrent);
 	g_test_add_func ("/large/search/basic", test_search);
 	g_test_add_func ("/large/search/chunk-boundary", test_search_chunk_boundary);
+	g_test_add_func ("/large/search/parallel", test_search_parallel);
 	g_test_add_func ("/large/search/utf16", test_search_utf16);
 	g_test_add_func ("/large/piece-table/basic", test_piece_table_basic);
 	g_test_add_func ("/large/piece-table/property", test_piece_table_property);

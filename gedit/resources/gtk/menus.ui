@@ -94,6 +94,16 @@
                 <attribute name="action">app.theme</attribute>
                 <attribute name="target">obsidianite</attribute>
               </item>
+              <item>
+                <attribute name="label" translatable="yes">ledit _Midnight (very dark)</attribute>
+                <attribute name="action">app.theme</attribute>
+                <attribute name="target">obsidianite-midnight</attribute>
+              </item>
+              <item>
+                <attribute name="label" translatable="yes">ledit _OLED Black</attribute>
+                <attribute name="action">app.theme</attribute>
+                <attribute name="target">obsidianite-oled</attribute>
+              </item>
             </section>
             <section>
               <attribute name="label" translatable="yes">Native Colors</attribute>

@@ -16,6 +16,8 @@
 #include <handy.h>
 #include "gedit-view.h"
 #include "gedit-document.h"
+#include "gedit-document-private.h"
+#include "gedit-obs-settings.h"
 #include "gedit-dirs.h"
 #include "gedit-obs-launcher-icon.h"
 #include <glib/gstdio.h>
@@ -288,5 +290,40 @@ main (int argc, char **argv)
 	gtk_widget_destroy (w2);
 	g_object_unref (view);
 	g_object_unref (doc);
+	/* T-NEWDOC-1 (1.6.0): new documents start with the configured type;
+	 * plain text by default; nothing changes for a document with a file */
+	{
+		guint before = failures;
+		GSettings *obs = g_settings_new (GEDIT_OBS_SCHEMA);
+		GeditDocument *d = gedit_document_new ();
+		GtkSourceLanguage *l;
+
+		_gedit_document_apply_new_document_language (d);
+		CHECK (gtk_source_buffer_get_language (GTK_SOURCE_BUFFER (d)) == NULL, "plain text by default");
+		g_settings_set_string (obs, GEDIT_OBS_KEY_NEW_DOC_LANGUAGE, "markdown");
+		_gedit_document_apply_new_document_language (d);
+		l = gtk_source_buffer_get_language (GTK_SOURCE_BUFFER (d));
+		CHECK (l != NULL && g_str_equal (gtk_source_language_get_id (l), "markdown"), "markdown new document");
+		_gedit_document_clear_new_document_language (d);
+		CHECK (gtk_source_buffer_get_language (GTK_SOURCE_BUFFER (d)) == NULL, "cleared before a load");
+		g_settings_set_string (obs, GEDIT_OBS_KEY_NEW_DOC_LANGUAGE, "no-such-language");
+		_gedit_document_apply_new_document_language (d);
+		CHECK (gtk_source_buffer_get_language (GTK_SOURCE_BUFFER (d)) == NULL, "unknown id: plain text");
+		g_settings_set_string (obs, GEDIT_OBS_KEY_NEW_DOC_LANGUAGE, "python3");
+		{
+			GFile *f = g_file_new_for_path ("/tmp/x.c");
+
+			gtk_source_file_set_location (gedit_document_get_file (d), f);
+			_gedit_document_apply_new_document_language (d);
+			l = gtk_source_buffer_get_language (GTK_SOURCE_BUFFER (d));
+			CHECK (l == NULL || !g_str_equal (gtk_source_language_get_id (l), "python3"), "a document with a file keeps its type");
+			g_object_unref (f);
+		}
+		g_settings_reset (obs, GEDIT_OBS_KEY_NEW_DOC_LANGUAGE);
+		g_object_unref (d);
+		g_object_unref (obs);
+		g_print ("T-NEWDOC-1 %s\n", failures == before ? "PASS" : "FAIL");
+	}
+
 	return failures == 0 ? 0 : 1;
 }

@@ -21,6 +21,7 @@
 
 #include "gedit-app.h"
 #include "gedit-app-private.h"
+#include "gedit-document-private.h"
 
 #include <string.h>
 #include <unistd.h>
@@ -377,6 +378,7 @@ open_files (GApplication            *application,
 	{
 		gedit_debug_message (DEBUG_APP, "Create tab");
 		tab = gedit_window_create_tab (window, TRUE);
+		_gedit_document_apply_new_document_language (gedit_tab_get_document (tab));
 
 		if (command_line)
 		{
@@ -403,7 +405,7 @@ new_window_activated (GSimpleAction *action,
 	gtk_widget_show (GTK_WIDGET (window));
 
 	gedit_debug_message (DEBUG_APP, "Create tab");
-	gedit_window_create_tab (window, TRUE);
+	_gedit_document_apply_new_document_language (gedit_tab_get_document (gedit_window_create_tab (window, TRUE)));
 
 	gtk_window_present (GTK_WINDOW (window));
 }

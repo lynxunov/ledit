@@ -4,6 +4,84 @@ All notable changes to ledit (formerly gedit-obsidianite). ledit is a fork of
 [gedit](https://gedit-text-editor.org/) 51.1; the upstream history before the
 fork is kept at the end of this file.
 
+## 1.6.0 — 2026-12-28
+
+The large-file viewer learns selection and copy and gets several times
+faster; two new theme variants and higher contrast; the type of new
+documents can be chosen.
+
+### Added
+- **Selection and copy in the large-file viewer**: drag with the mouse,
+  double click (word), triple click (line), Shift+click, Shift+arrows /
+  Page Up / Page Down / Ctrl+Shift+Home / End, Ctrl+A; Ctrl+C (and Edit →
+  Copy / Select All) copies up to 256 MiB in the background, middle-click
+  paste up to 4 MiB; a context menu (Copy, Select All, Find Selection,
+  Find, Go to Line, Open Editable Copy). A search match is selected, so it
+  can be copied at once. Text is copied as UTF-8 whatever the file's
+  encoding (UTF-16 and Latin-1 included).
+- **Sideways scrolling** in the large-file viewer (horizontal scrollbar,
+  Shift+wheel, touchpad, Left/Right, Home/End); a search scrolls to a match
+  that is out of sight.
+- The viewer's bar shows the position ("Line 1 234 of 15 800 001") and the
+  size of the selection; a search reports the line of the match.
+- **Two theme variants**: *Obsidianite Midnight* (very dark) and
+  *Obsidianite OLED Black* (true black, #000000, for OLED screens), each
+  with its high-contrast form. Choose them as color schemes in Preferences
+  or in View → Theme (*ledit Midnight*, *ledit OLED Black*); setting
+  `obsidianite-variant`.
+- **Type of new documents** (Preferences → Editor → New Documents), for
+  example Markdown; files you open keep the type of their name and content
+  (setting `new-document-language`).
+- Preferences → Editor → **Large Files**: the size and line count from
+  which files open in the fast viewer.
+- `obs-large-cli bench FILE NEEDLE` times indexing and searching; the view
+  test can draw a picture of the viewer (`--shot`).
+
+### Changed
+- **Indexing and search of large files** use vector instructions (SSE2: 64
+  bytes per step) and all processor cores; case-insensitive search no
+  longer converts the whole file first. 1 GB, two cores: index 0.32 →
+  0.13 s, search 0.24 → 0.10 s, case-insensitive search 1.11 → 0.10 s
+  (`audit/perf-1.6.0/`). Going to a line counts newlines 64 bytes at a time.
+- The viewer's row cache is a real least-recently-used cache (rows used
+  again stay; it evicted in insertion order).
+- Files from **16 MiB or 250 000 lines** (were 32 MiB / 500 000) open in
+  the fast viewer by default: GTK lays out every line of a document in the
+  background and GtkSourceView analyses all of it, which kept one core busy
+  for ≈ 12–15 s after opening a 12–24 MB file in the editor. Change it in
+  Preferences → Editor → Large Files.
+- **Higher contrast** of the Obsidianite text and code colors: text
+  #bebebe → #d4d4da (10.3 → 13.0:1), strings, keywords, types, constants,
+  comments and Markdown colors brighter; every syntax color is at least 7:1
+  (WCAG AAA) in all three variants, checked by the new `theme-contrast`
+  test.
+- Interface polish: rounded buttons, entries, popovers and tooltips,
+  hover and focus transitions, a visible keyboard focus ring in the accent
+  color, slimmer scrollbars that widen on hover, tab padding, a line above
+  the status bar; room between the line numbers and the text in the editor
+  (8 px).
+- Large-file viewer: right-aligned line numbers on an opaque gutter (text
+  scrolled sideways passes under it), numbers of selected rows highlighted,
+  a text cursor over the text, the selection and search colors of the
+  color scheme; the status bar names the file's language (it said "Plain
+  Text") and hides the indicators that only apply to the editor (cursor
+  position, overwrite mode, tab width); shorter information bar.
+- Peak memory while typing in very long Markdown notes: at most two malloc
+  arenas, and the preview's worker returns the freed parse tree to the
+  system (8 MB note 888 → 731 MB).
+
+### Fixed
+- **Tables inside quotes** are drawn as a grid (they stayed source: the
+  `> ` markers of the delimiter row failed the safety check). The rows of a
+  table are now found from its delimiter row: inside quotes and callouts
+  cmark-gfm reported the line before the table as its header. Tables inside
+  callouts stay source (styled) for now.
+
+### Not changed
+- The `.rpm` package is built and checked by installing it into a scratch
+  root, but still not run on Fedora or openSUSE (their mirrors cannot be
+  reached from the build machine).
+
 ## 1.5.0 — 2026-12-26
 
 Speed, the large-file view and Markdown edge cases. From this release on,

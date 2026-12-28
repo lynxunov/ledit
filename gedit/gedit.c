@@ -34,6 +34,7 @@
 
 #include "gedit-dirs.h"
 #include "obsidianite/gedit-obs-privacy.h"
+#include "obsidianite/gedit-obs-md-live.h"
 #include "gedit-debug.h"
 #include "gedit-factory.h"
 #include "gedit-settings.h"
@@ -199,6 +200,7 @@ main (int argc, char *argv[])
 	/* 1.4.0 (D-NAME-1): the program is "ledit" (window class, process
 	 * name) also when started by its former name */
 	g_set_prgname ("ledit");
+	gedit_obs_md_live_tune_memory ();
 	obs_restore_library_path ();
 	obs_setup_data_dirs ();
 	gedit_dirs_init ();

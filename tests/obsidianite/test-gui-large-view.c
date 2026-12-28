@@ -258,18 +258,48 @@ perf (const gchar *path)
 			guint64 rows = gedit_obs_large_view_get_n_rows (GEDIT_OBS_LARGE_VIEW (view));
 
 			gedit_obs_large_view_set_highlight (GEDIT_OBS_LARGE_VIEW (view), lang, scheme);
+			pump ();
+			/* 1.6.0: a jump is measured from the jump on (no event
+			 * processing in between, so the idle highlighter cannot run
+			 * first), and page-down scrolling separately */
 			for (j = 0; j < 20; j++)
 			{
 				gint64 h0;
 				gdouble d;
 
-				gedit_obs_large_view_goto_line (GEDIT_OBS_LARGE_VIEW (view), rows / 21 * (guint64) (j + 1));
-				pump ();
 				h0 = g_get_monotonic_time ();
+				gedit_obs_large_view_goto_line (GEDIT_OBS_LARGE_VIEW (view), rows / 21 * (guint64) (j + 1));
 				gedit_obs_large_view_highlight_now (GEDIT_OBS_LARGE_VIEW (view));
 				d = (g_get_monotonic_time () - h0) / 1000.0;
 				worst = MAX (worst, d);
 				sum += d;
+				if (g_getenv ("LV_PERF_VERBOSE") != NULL)
+				{
+					g_print ("  jump %d: %.1f ms\n", j, d);
+				}
+				pump ();
+			}
+			{
+				gdouble sworst = 0;
+				gdouble ssum = 0;
+				gint page = gtk_widget_get_allocated_height (view) / 18;
+
+				gedit_obs_large_view_goto_line (GEDIT_OBS_LARGE_VIEW (view), rows / 3);
+				gedit_obs_large_view_highlight_now (GEDIT_OBS_LARGE_VIEW (view));
+				pump ();
+				for (j = 0; j < 60; j++)
+				{
+					gint64 h0 = g_get_monotonic_time ();
+					gdouble d;
+
+					gedit_obs_large_view_scroll_rows (GEDIT_OBS_LARGE_VIEW (view), MAX (page, 10));
+					gedit_obs_large_view_highlight_now (GEDIT_OBS_LARGE_VIEW (view));
+					d = (g_get_monotonic_time () - h0) / 1000.0;
+					sworst = MAX (sworst, d);
+					ssum += d;
+					pump ();
+				}
+				g_print ("highlight-scroll %s: mean %.2f ms, max %.2f ms per page down\n", base, ssum / 60, sworst);
 			}
 			g_print ("highlight %s: mean %.1f ms, max %.1f ms per screen\n", base, sum / 20, worst);
 		}
@@ -306,6 +336,238 @@ make_file (const gchar *dir, const gchar *name, const gchar *data, gsize len)
 	gchar *p = g_build_filename (dir, name, NULL);
 	g_assert_true (g_file_set_contents (p, data, (gssize) len, NULL));
 	return p;
+}
+
+/* ---- 1.6.0: selection and clipboard ---- */
+
+static void
+find_area_cb (GtkWidget *w, gpointer data)
+{
+	GtkWidget **out = data;
+
+	if (*out != NULL)
+	{
+		return;
+	}
+	if (GTK_IS_DRAWING_AREA (w))
+	{
+		*out = w;
+	}
+	else if (GTK_IS_CONTAINER (w))
+	{
+		gtk_container_forall (GTK_CONTAINER (w), find_area_cb, data);
+	}
+}
+
+static GtkWidget *
+view_area (GtkWidget *view)
+{
+	GtkWidget *area = NULL;
+
+	gtk_container_forall (GTK_CONTAINER (view), find_area_cb, &area);
+	return area;
+}
+
+static void
+send_button (GtkWidget *area, GdkEventType type, guint button, gdouble x, gdouble y, guint state)
+{
+	GdkEvent *ev = gdk_event_new (type);
+
+	ev->button.window = g_object_ref (gtk_widget_get_window (area));
+	ev->button.send_event = TRUE;
+	ev->button.time = GDK_CURRENT_TIME;
+	ev->button.x = x;
+	ev->button.y = y;
+	ev->button.button = button;
+	ev->button.state = state;
+	gdk_event_set_device (ev, gdk_seat_get_pointer (gdk_display_get_default_seat (gtk_widget_get_display (area))));
+	gtk_widget_event (area, ev);
+	gdk_event_free (ev);
+}
+
+static void
+send_motion (GtkWidget *area, gdouble x, gdouble y)
+{
+	GdkEvent *ev = gdk_event_new (GDK_MOTION_NOTIFY);
+
+	ev->motion.window = g_object_ref (gtk_widget_get_window (area));
+	ev->motion.send_event = TRUE;
+	ev->motion.x = x;
+	ev->motion.y = y;
+	ev->motion.state = GDK_BUTTON1_MASK;
+	gdk_event_set_device (ev, gdk_seat_get_pointer (gdk_display_get_default_seat (gtk_widget_get_display (area))));
+	gtk_widget_event (area, ev);
+	gdk_event_free (ev);
+}
+
+static void
+send_key (GtkWidget *area, guint keyval, guint state)
+{
+	GdkEvent *ev = gdk_event_new (GDK_KEY_PRESS);
+
+	ev->key.window = g_object_ref (gtk_widget_get_window (area));
+	ev->key.send_event = TRUE;
+	ev->key.keyval = keyval;
+	ev->key.state = state;
+	gdk_event_set_device (ev, gdk_seat_get_keyboard (gdk_display_get_default_seat (gtk_widget_get_display (area))));
+	gtk_widget_event (area, ev);
+	gdk_event_free (ev);
+}
+
+/* copies the selection and waits for the clipboard */
+static gchar *
+copy_and_read (GtkWidget *view)
+{
+	GtkClipboard *cb = gtk_clipboard_get (GDK_SELECTION_CLIPBOARD);
+	gint64 end = g_get_monotonic_time () + 5 * G_USEC_PER_SEC;
+	gchar *text = NULL;
+
+	gtk_clipboard_set_text (cb, "\x01sentinel", -1);
+	pump ();
+	gedit_obs_large_view_copy (GEDIT_OBS_LARGE_VIEW (view));
+	while (g_get_monotonic_time () < end)
+	{
+		gtk_main_iteration_do (FALSE);
+		g_free (text);
+		text = gtk_clipboard_wait_for_text (cb);
+		if (text != NULL && g_strcmp0 (text, "\x01sentinel") != 0)
+		{
+			return text;
+		}
+		g_usleep (2000);
+	}
+	g_free (text);
+	return NULL;
+}
+
+static void
+selection_tests (const gchar *dir)
+{
+	GString *s = g_string_new (NULL);
+	gchar *path;
+	GtkWidget *win;
+	GtkWidget *view;
+	GtkWidget *area;
+	GeditObsLargeView *lv;
+	guint64 a;
+	guint64 b;
+	gchar *text;
+	guint i;
+
+	for (i = 0; i < 5000; i++)
+	{
+		g_string_append_printf (s, "line %04u: the quick brown fox\n", i);
+	}
+	path = make_file (dir, "sel.txt", s->str, s->len);
+	view = open_in_window (path, &win);
+	lv = GEDIT_OBS_LARGE_VIEW (view);
+	gedit_obs_large_view_wait_index (lv);
+	pump ();
+	area = view_area (view);
+	CHECK (area != NULL, "drawing area found");
+	gtk_widget_grab_focus (area);
+	pump ();
+	/* 31 bytes per line */
+	CHECK (gedit_obs_large_view_select_range (lv, 31 * 5 + 5, 31 * 7 + 9), "select range");
+	text = copy_and_read (view);
+	CHECK (g_strcmp0 (text, "0005: the quick brown fox\nline 0006: the quick brown fox\nline 0007") == 0, "copy range: %s", text);
+	g_free (text);
+
+	/* clicks: rows are line_h high; x = 1 is in the gutter (index 0) */
+	gedit_obs_large_view_goto_line (lv, 0);
+	pump ();
+	send_button (area, GDK_BUTTON_PRESS, 1, 1, 2, 0);
+	send_button (area, GDK_2BUTTON_PRESS, 1, 1, 2, 0);
+	send_button (area, GDK_BUTTON_RELEASE, 1, 1, 2, 0);
+	pump ();
+	CHECK (gedit_obs_large_view_get_selection (lv, &a, &b) && a == 0 && b == 4,
+	       "double click selects the word: %" G_GUINT64_FORMAT "-%" G_GUINT64_FORMAT, a, b);
+	send_button (area, GDK_BUTTON_PRESS, 1, 1, 2, 0);
+	send_button (area, GDK_2BUTTON_PRESS, 1, 1, 2, 0);
+	send_button (area, GDK_3BUTTON_PRESS, 1, 1, 2, 0);
+	send_button (area, GDK_BUTTON_RELEASE, 1, 1, 2, 0);
+	pump ();
+	CHECK (gedit_obs_large_view_get_selection (lv, &a, &b) && a == 0 && b == 31,
+	       "triple click selects the row: %" G_GUINT64_FORMAT "-%" G_GUINT64_FORMAT, a, b);
+	/* drag from row 0 (x in the gutter) to far right of row 2 */
+	send_button (area, GDK_BUTTON_PRESS, 1, 1, 2, 0);
+	{
+		gint row_h = 0;
+		gint k;
+
+		/* find the row height: the first y where the row under the
+		 * pointer changes */
+		for (k = 2; k < 200 && row_h == 0; k++)
+		{
+			send_motion (area, 1, k);
+			if (gedit_obs_large_view_get_selection (lv, &a, &b) && b == 31)
+			{
+				row_h = k;
+			}
+		}
+		CHECK (row_h > 4, "row height found: %d", row_h);
+		send_motion (area, 3000, row_h * 2 + row_h / 2);
+		send_button (area, GDK_BUTTON_RELEASE, 1, 3000, row_h * 2 + row_h / 2, 0);
+		pump ();
+		CHECK (gedit_obs_large_view_get_selection (lv, &a, &b) && a == 0 && b == 31 * 3 - 1,
+		       "drag to the end of row 2: %" G_GUINT64_FORMAT "-%" G_GUINT64_FORMAT, a, b);
+		/* Shift+Down: one row more, same column */
+		send_key (area, GDK_KEY_Down, GDK_SHIFT_MASK);
+		CHECK (gedit_obs_large_view_get_selection (lv, &a, &b) && a == 0 && b == 31 * 4 - 1,
+		       "shift+down: %" G_GUINT64_FORMAT "-%" G_GUINT64_FORMAT, a, b);
+		/* a right click opens the context menu (and keeps the selection) */
+		send_button (area, GDK_BUTTON_PRESS, 3, 10, 2, 0);
+		pump ();
+		{
+			GList *menus = gtk_menu_get_for_attach_widget (area);
+
+			CHECK (menus != NULL && gtk_widget_get_visible (menus->data), "context menu shown");
+			if (menus != NULL)
+			{
+				gtk_menu_popdown (GTK_MENU (menus->data));
+			}
+		}
+		pump ();
+		CHECK (gedit_obs_large_view_get_selection (lv, &a, &b) && b == 31 * 4 - 1, "selection kept by the menu");
+	}
+	gtk_widget_grab_focus (area);
+	send_key (area, GDK_KEY_Escape, 0);
+	CHECK (!gedit_obs_large_view_get_selection (lv, &a, &b), "escape clears the selection");
+	send_key (area, GDK_KEY_a, GDK_CONTROL_MASK);
+	CHECK (gedit_obs_large_view_get_selection (lv, &a, &b) && a == 0 && b == s->len, "ctrl+a");
+	text = copy_and_read (view);
+	CHECK (text != NULL && strlen (text) == s->len && memcmp (text, s->str, s->len) == 0, "copy all");
+	g_free (text);
+	/* search selects the match */
+	gtk_widget_destroy (win);
+	g_free (path);
+
+	/* UTF-16LE with BOM: copied as UTF-8, BOM left out */
+	{
+		const gchar utf16[] = "\xFF\xFE" "a\0b\0\r\0\n\0" "c\0\xE9\0\r\0\n\0";
+
+		path = make_file (dir, "u16sel.txt", utf16, sizeof utf16 - 1);
+		view = open_in_window (path, &win);
+		lv = GEDIT_OBS_LARGE_VIEW (view);
+		gedit_obs_large_view_wait_index (lv);
+		pump ();
+		gedit_obs_large_view_select_all (lv);
+		text = copy_and_read (view);
+		/* GTK may hand clipboard text back with LF line ends */
+		if (text != NULL)
+		{
+			gchar **parts = g_strsplit (text, "\r", -1);
+
+			g_free (text);
+			text = g_strjoinv ("", parts);
+			g_strfreev (parts);
+		}
+		CHECK (g_strcmp0 (text, "ab\nc\xC3\xA9\n") == 0, "utf-16 copy: %s", text);
+		g_free (text);
+		gtk_widget_destroy (win);
+		g_free (path);
+	}
+	g_string_free (s, TRUE);
 }
 
 static void
@@ -493,6 +755,9 @@ behaviour (void)
 		g_string_free (c, TRUE);
 	}
 
+	/* 6. selection, mouse, keys and clipboard (1.6.0) */
+	selection_tests (dir);
+
 	/* 4. Not a regular file is refused */
 	{
 		GError *error = NULL;
@@ -513,11 +778,86 @@ behaviour (void)
 	g_free (dir);
 }
 
+/* --shot FILE OUT.png [SCHEME]: a picture of the view with rows 3-6 partly
+ * selected and a search match (development aid for 1.6.0) */
+static int
+shot (const gchar *path, const gchar *out, const gchar *scheme_id)
+{
+	GtkWidget *win;
+	GtkWidget *view = open_in_window (path, &win);
+	GeditObsLargeView *lv = GEDIT_OBS_LARGE_VIEW (view);
+	gchar *base = g_path_get_basename (path);
+	GtkSourceLanguage *lang = gtk_source_language_manager_guess_language (
+		gtk_source_language_manager_get_default (), base, NULL);
+	GtkSourceStyleScheme *scheme = gtk_source_style_scheme_manager_get_scheme (
+		gtk_source_style_scheme_manager_get_default (), scheme_id != NULL ? scheme_id : "obsidianite");
+	cairo_surface_t *surf;
+	cairo_t *cr;
+	gchar *r3;
+
+	gedit_obs_large_view_wait_index (lv);
+	pump ();
+	if (lang != NULL && scheme != NULL)
+	{
+		gedit_obs_large_view_set_highlight (lv, lang, scheme);
+	}
+	r3 = gedit_obs_large_view_get_row_text (lv, 2);
+	{
+		guint64 a = 0;
+		guint64 b = 0;
+		guint64 k;
+
+		/* start 4 bytes into row 3 (index 2), end 6 bytes into row 6 */
+		for (k = 0; k < 2; k++)
+		{
+			gchar *t = gedit_obs_large_view_get_row_text (lv, k);
+			a += strlen (t) + 1;
+			g_free (t);
+		}
+		b = a;
+		for (k = 2; k < 5; k++)
+		{
+			gchar *t = gedit_obs_large_view_get_row_text (lv, k);
+			b += strlen (t) + 1;
+			g_free (t);
+		}
+		gedit_obs_large_view_select_range (lv, a + 4, b + 6);
+	}
+	g_free (r3);
+	gtk_widget_grab_focus (view);
+	pump ();
+	gedit_obs_large_view_highlight_now (lv);
+	gtk_widget_queue_draw (view);
+	{
+		gint k;
+
+		for (k = 0; k < 30; k++)
+		{
+			pump ();
+			g_usleep (10000);
+		}
+	}
+	surf = cairo_image_surface_create (CAIRO_FORMAT_RGB24, gtk_widget_get_allocated_width (win),
+	                                   gtk_widget_get_allocated_height (win));
+	cr = cairo_create (surf);
+	gtk_widget_draw (win, cr);
+	cairo_surface_write_to_png (surf, out);
+	cairo_destroy (cr);
+	cairo_surface_destroy (surf);
+	gtk_widget_destroy (win);
+	g_free (base);
+	return 0;
+}
+
 int
 main (int argc, char **argv)
 {
 	gtk_init (&argc, &argv);
 
+	if (argc >= 4 && g_str_equal (argv[1], "--shot"))
+	{
+		return shot (argv[2], argv[3], argc > 4 ? argv[4] : NULL);
+	}
 	if (argc == 3 && g_str_equal (argv[1], "--perf"))
 	{
 		return perf (argv[2]);

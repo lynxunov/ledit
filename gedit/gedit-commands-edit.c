@@ -30,6 +30,8 @@
 #include "gedit-window.h"
 #include "gedit-debug.h"
 #include "gedit-view.h"
+#include "gedit-tab-private.h"
+#include "obsidianite/gedit-obs-large-view.h"
 
 void
 _gedit_cmd_edit_undo (GSimpleAction *action,
@@ -105,6 +107,13 @@ _gedit_cmd_edit_copy (GSimpleAction *action,
 
 	gedit_debug (DEBUG_COMMANDS);
 
+	/* 1.6.0: the large-file view copies its selection */
+	if (gedit_window_get_active_tab (window) != NULL && _gedit_tab_is_large (gedit_window_get_active_tab (window)))
+	{
+		gedit_obs_large_view_copy (GEDIT_OBS_LARGE_VIEW (_gedit_tab_get_large_view (gedit_window_get_active_tab (window))));
+		return;
+	}
+
 	active_view = gedit_window_get_active_view (window);
 	g_return_if_fail (active_view != NULL);
 
@@ -158,6 +167,12 @@ _gedit_cmd_edit_select_all (GSimpleAction *action,
 	GeditView *active_view;
 
 	gedit_debug (DEBUG_COMMANDS);
+
+	if (gedit_window_get_active_tab (window) != NULL && _gedit_tab_is_large (gedit_window_get_active_tab (window)))
+	{
+		gedit_obs_large_view_select_all (GEDIT_OBS_LARGE_VIEW (_gedit_tab_get_large_view (gedit_window_get_active_tab (window))));
+		return;
+	}
 
 	active_view = gedit_window_get_active_view (window);
 	g_return_if_fail (active_view != NULL);

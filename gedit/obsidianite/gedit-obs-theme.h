@@ -37,6 +37,8 @@ gboolean                 gedit_obs_theme_is_high_contrast     (GeditObsTheme *th
 #define GEDIT_OBS_APP_ICON_LIGHT "org.example.GeditObsidianite-light"
 const gchar *            gedit_obs_theme_get_app_icon_name    (void);
 const GeditObsMdPalette *gedit_obs_theme_get_md_palette     (GeditObsTheme *theme);
+const GeditObsThemeColors *gedit_obs_theme_get_colors       (GeditObsTheme *theme);
+const gchar *            gedit_obs_theme_get_scheme_id      (GeditObsTheme *theme);
 
 /* Replaces tepl_buffer_connect_style_scheme_settings() for documents: applies
  * the Obsidianite scheme while the theme is on, the user's scheme otherwise.

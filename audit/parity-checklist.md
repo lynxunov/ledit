@@ -26,5 +26,5 @@ none of them was signed off during this build session.
 Expected, intended differences (not regressions): application name, id, icon,
 version, About dialog; the Obsidianite theme is on by default (turn it off in
 Preferences → Font & Colors to get the upstream look); recently-used list off
-by default; Markdown Preview menu item; large files (≥ 32 MiB or ≥ 500 000
+by default; Markdown Preview menu item; large files (≥ 16 MiB or ≥ 250 000 (1.6.0; were 32 MiB / 500 000)
 lines) open in the read-only large view instead of the editable view (D-LAZY-1).

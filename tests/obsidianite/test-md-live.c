@@ -1040,6 +1040,67 @@ test_limits_1_1 (void)
 
 /* 1.5.0 edge cases: partly used delimiter runs, inline footnotes,
  * Obsidian's alternative task states, block identifiers, e-mail autolinks */
+/* 1.6.0 (D-MD-31): tables in quotes are grids (rows found from the
+ * delimiter row, cells without the "> " markers); in callouts they stay
+ * source; a paragraph line before a quoted table is not its header */
+static void
+test_quoted_tables_1_6 (void)
+{
+	const gchar *md = "> | a | b |\n"
+	                  "> |---|---|\n"
+	                  "> | 1 | 2 |\n"
+	                  "\n"
+	                  "> lead\n"
+	                  "> | x | y |\n"
+	                  "> | - | - |\n"
+	                  "> | 3 | 4 |\n"
+	                  "\n"
+	                  "> [!note] Title\n"
+	                  "> | p | q |\n"
+	                  "> | - | - |\n"
+	                  "> | 5 | 6 |\n";
+	const Want w[] = {
+		{ R, OBS_MD_TABLE_ROW, "> | a | b |", 0 },
+		{ R, OBS_MD_TABLE_DELIM, "> |---|---|", 1 },
+		{ R, OBS_MD_TABLE_ROW, "> | 1 | 2 |", 2 },
+		{ S, OBS_MD_TABLE_HEADER, "| a | b |", 0 },
+		{ R, OBS_MD_TABLE_ROW, "> | x | y |", 5 },
+		{ R, OBS_MD_TABLE_DELIM, "> | - | - |", 6 },
+		{ S, OBS_MD_TABLE_HEADER, "| x | y |", 5 },
+	};
+	ObsMdLive *live;
+	guint i;
+	guint tables = 0;
+
+	expect (md, w, G_N_ELEMENTS (w));
+	live = compute_checked (md);
+	for (i = 0; i < live->spans->len; i++)
+	{
+		const ObsMdSpan *sp = &g_array_index (live->spans, ObsMdSpan, i);
+
+		/* the lead line and the callout keep no grid */
+		g_assert_false (sp->kind == OBS_MD_SPAN_RENDER && sp->what == OBS_MD_TABLE_ROW &&
+		                (sp->start_line == 4 || sp->start_line >= 9));
+		g_assert_false (sp->what == OBS_MD_TABLE_HEADER && sp->start_line == 4);
+	}
+	for (i = 0; i < live->blocks->len; i++)
+	{
+		ObsMdBlock *b = g_ptr_array_index (live->blocks, i);
+
+		if (b->type == OBS_MD_BLOCK_TABLE)
+		{
+			/* cells without the quote markers */
+			g_assert_cmpuint (b->n_cols, ==, 2);
+			g_assert_true (strstr (g_ptr_array_index (b->cells, 0), ">") == NULL);
+			g_assert_true (strstr (g_ptr_array_index (b->cells, 0), "a") != NULL ||
+			               strstr (g_ptr_array_index (b->cells, 0), "x") != NULL);
+			tables++;
+		}
+	}
+	g_assert_cmpuint (tables, ==, 2);
+	obs_md_live_free (live);
+}
+
 static void
 test_edge_1_5 (void)
 {
@@ -1117,5 +1178,6 @@ main (int argc, char **argv)
 	g_test_add_func ("/md-live/obsidian-1.2", test_obsidian_1_2);
 	g_test_add_func ("/md-live/multiline-1.3", test_multiline_1_3);
 	g_test_add_func ("/md-live/edge-1.5", test_edge_1_5);
+	g_test_add_func ("/md-live/quoted-tables-1.6", test_quoted_tables_1_6);
 	return g_test_run ();
 }

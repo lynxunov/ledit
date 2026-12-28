@@ -338,18 +338,33 @@
       <summary>Interface theme</summary>
       <description>“system” uses the system theme and the configured style scheme. “obsidianite” applies the Obsidianite theme to the window, the text and the Markdown preview.</description>
     </key>
+    <key name="obsidianite-variant" type="s">
+      <choices>
+        <choice value="obsidianite"/>
+        <choice value="midnight"/>
+        <choice value="oled"/>
+      </choices>
+      <default>'obsidianite'</default>
+      <summary>Variant of the Obsidianite theme</summary>
+      <description>“obsidianite”: the original colors; “midnight”: very dark; “oled”: true black (#000000) for OLED screens. Chosen with the style schemes “Obsidianite”, “Obsidianite Midnight” and “Obsidianite OLED Black”.</description>
+    </key>
     <key name="recent-files-enabled" type="b">
       <default>false</default>
       <summary>Remember recently used files</summary>
       <description>Whether opened and saved local files are added to the recently used list. Remote locations are never added.</description>
     </key>
+    <key name="new-document-language" type="s">
+      <default>''</default>
+      <summary>Type of new documents</summary>
+      <description>The language (GtkSourceView id, e.g. "markdown") new untitled documents start with. Empty: plain text. Opened and saved files take the type of their name and content.</description>
+    </key>
     <key name="large-doc-threshold-bytes" type="t">
-      <default>33554432</default>
+      <default>16777216</default>
       <summary>Large document threshold (bytes)</summary>
       <description>Local files of at least this size open in the read-only large-document view. 0 disables the size criterion.</description>
     </key>
     <key name="large-doc-threshold-lines" type="t">
-      <default>500000</default>
+      <default>250000</default>
       <summary>Large document threshold (lines)</summary>
       <description>Local files with at least this many lines open in the read-only large-document view. 0 disables the line criterion.</description>
     </key>

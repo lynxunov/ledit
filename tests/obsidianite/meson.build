@@ -4,6 +4,13 @@ test_large_core = executable('test-large-core', 'test-large-core.c',
   dependencies: obs_core_dep)
 test('obs-large-core', test_large_core,
   env: test_env, suite: ['obsidianite', 'lazy'], timeout: 1800, is_parallel: false)
+# 1.6.0: the parallel indexer and search with more threads than cores
+mt_env = environment()
+mt_env.set('G_DEBUG', 'fatal-criticals')
+mt_env.set('OBS_LARGE_THREADS', '5')
+test('obs-large-core-mt', test_large_core,
+  args: ['-p', '/large/index', '-p', '/large/search'],
+  env: mt_env, suite: ['obsidianite', 'lazy'], timeout: 600, is_parallel: false)
 
 test_md_live = executable('test-md-live', 'test-md-live.c',
   dependencies: obs_core_dep)
@@ -36,6 +43,8 @@ gui_env.set('GSETTINGS_BACKEND', 'memory')
 gui_env.set('GSETTINGS_SCHEMA_DIR', meson.current_build_dir())
 gui_env.set('GEDIT_OBSIDIANITE_STYLES_DIR', theme_build_dir)
 gui_env.set('NO_AT_BRIDGE', '1')
+# clipboard text with non-ASCII characters (1.6.0 copy tests)
+gui_env.set('LC_ALL', 'C.UTF-8')
 gui_env.set('GEDIT_OBSIDIANITE_FONTS_DIR', meson.project_source_root() / 'data' / 'fonts')
 gui_env.set('OBS_TEST_ICON_SRC', meson.project_source_root() / 'data' / 'icons')
 

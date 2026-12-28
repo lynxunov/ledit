@@ -11,6 +11,8 @@
 #include <gtksourceview/gtksource.h>
 
 #define LAYOUT_CACHE_MAX   512
+#define COPY_MAX           ((guint64) 256 << 20)   /* clipboard copies up to this */
+#define PRIMARY_MAX        ((guint64) 4 << 20)     /* middle-click paste up to this */
 #define WARN_SIZE          ((guint64) 4 << 30)
 
 typedef struct
@@ -24,18 +26,19 @@ typedef struct
 	PangoAttrList *attrs;   /* syntax highlighting, for hl_serial */
 	guint hl_serial;        /* 0: not highlighted */
 	gboolean attrs_set;     /* attrs given to the layout */
+	GList lru_link;         /* 1.6.0: in self->lru, data = this entry */
 } RowEntry;
 
 struct _GeditObsLargeView
 {
 	GtkBox parent_instance;
 
+	/* 1.6.0: pointers and 64-bit fields first, then the 32-bit ones (no
+	 * padding holes) */
 	ObsSource *src;
 	ObsLineIndex *idx;
 	GThread *worker;
 	GCancellable *cancellable;
-	gint progress_pending;     /* atomic */
-	gint worker_done;          /* atomic */
 
 	GtkWidget *info_bar;
 	GtkWidget *info_label;
@@ -47,18 +50,12 @@ struct _GeditObsLargeView
 	GtkWidget *line_entry;
 
 	PangoFontDescription *font;
-	gint line_h;
-	gint char_w;
-
-	GHashTable *cache;         /* guint64* row → RowEntry* */
-	GQueue *lru;               /* guint64* rows, most recent at head */
-
-	gboolean byte_mode;
+	GHashTable *cache;         /* &RowEntry.row → RowEntry* */
+	GQueue lru;                /* RowEntry links, most recently used at head (1.6.0: was FIFO) */
 	guint64 n_rows;
 
 	/* search */
 	GCancellable *search_cancellable;
-	gboolean have_match;
 	guint64 match_off;
 	guint64 match_len;
 
@@ -70,17 +67,49 @@ struct _GeditObsLargeView
 	GtkSourceLanguage *hl_lang;
 	GtkSourceStyleScheme *hl_scheme;
 	GtkSourceBuffer *hl_buf;
-	guint hl_serial;
-	guint hl_buf_serial;       /* hl_serial of the buffer's content */
 	guint64 hl_start;          /* rows in the buffer: [hl_start, hl_end) */
 	guint64 hl_end;
+	PangoLayout *num_layout;
+	GdkRGBA hl_fg;
+	GdkRGBA hl_bg;
+
+	/* 1.6.0 (D-LAZY-8): selection (source byte offsets), clipboard,
+	 * horizontal scrolling */
+	guint64 sel_anchor;
+	guint64 sel_cursor;
+	guint64 drag_lo;           /* the word/row clicked first (2, 3) */
+	guint64 drag_hi;
+	gdouble drag_x;
+	gdouble drag_y;
+	GCancellable *copy_cancellable;
+	GtkAdjustment *hadj;
+	GtkWidget *hscrollbar;
+	GtkWidget *pos_label;
+	GtkWidget *menu;
+	GdkRGBA sel_bg;
+	GdkRGBA sel_fg;
+	GdkRGBA match_bg;
+
+	gint progress_pending;     /* atomic */
+	gint worker_done;          /* atomic */
+	gint line_h;
+	gint char_w;
+	gboolean byte_mode;
+	gboolean have_match;
+	guint hl_serial;
+	guint hl_buf_serial;       /* hl_serial of the buffer's content */
 	guint hl_idle;
 	gboolean hl_have_fg;
 	gboolean hl_have_bg;
-	GdkRGBA hl_fg;
-	GdkRGBA hl_bg;
-	PangoLayout *num_layout;
-
+	gboolean have_sel;
+	gboolean dragging;
+	gint drag_click;           /* 1, 2 (words) or 3 (rows) */
+	guint autoscroll_id;
+	gint max_text_w;           /* widest row drawn (pixels) */
+	gint gutter_w;
+	guint hbar_idle;
+	gboolean have_sel_color;
+	gboolean have_match_color;
 	gboolean disposed;
 };
 
@@ -108,8 +137,9 @@ row_entry_free (gpointer p)
 static void
 cache_clear (GeditObsLargeView *self)
 {
+	/* the links are embedded in the entries: unlink all, then free */
+	g_queue_init (&self->lru);
 	g_hash_table_remove_all (self->cache);
-	g_queue_clear_full (self->lru, g_free);
 }
 
 /* ---- geometry -------------------------------------------------------------- */
@@ -153,6 +183,8 @@ update_rows (GeditObsLargeView *self)
 	}
 }
 
+static gchar *group_digits (guint64 v);
+
 static void
 update_info (GeditObsLargeView *self)
 {
@@ -166,7 +198,7 @@ update_info (GeditObsLargeView *self)
 	}
 	else if (obs_line_index_is_complete (self->idx))
 	{
-		gchar *n = g_strdup_printf ("%" G_GUINT64_FORMAT, obs_line_index_get_n_lines (self->idx));
+		gchar *n = group_digits (obs_line_index_get_n_lines (self->idx));
 
 		/* Translators: %s is a number of lines. */
 		lines = g_strdup_printf (_("%s lines"), n);
@@ -179,7 +211,9 @@ update_info (GeditObsLargeView *self)
 		lines = g_strdup_printf (_("indexing lines… %u%%"), (guint) (done * 100 / total));
 	}
 
-	msg = g_strdup_printf (_("Large file (%s, %s, %s). Shown read-only to stay fast."),
+	/* Translators: the first %s is a size, the second a number of lines, the
+	 * third an encoding. */
+	msg = g_strdup_printf (_("Large file (%s, %s, %s) in the fast read-only viewer"),
 	                       size, lines, obs_encoding_to_charset (obs_source_get_encoding (self->src)));
 	gtk_label_set_text (GTK_LABEL (self->info_label), msg);
 
@@ -348,6 +382,12 @@ get_row (GeditObsLargeView *self,
 
 	if (e != NULL)
 	{
+		/* least recently used order: a hit moves to the head */
+		if (self->lru.head != &e->lru_link)
+		{
+			g_queue_unlink (&self->lru, &e->lru_link);
+			g_queue_push_head_link (&self->lru, &e->lru_link);
+		}
 		return e;
 	}
 
@@ -357,19 +397,26 @@ get_row (GeditObsLargeView *self,
 		return NULL;
 	}
 
-	{
-		guint64 *key = g_new (guint64, 1);
+	e->lru_link.data = e;
+	g_hash_table_insert (self->cache, &e->row, e);
+	g_queue_push_head_link (&self->lru, &e->lru_link);
 
-		*key = row;
-		g_hash_table_insert (self->cache, key, e);
-		g_queue_push_head (self->lru, g_memdup2 (&row, sizeof row));
-	}
-
-	while (g_queue_get_length (self->lru) > LAYOUT_CACHE_MAX)
+	while (self->lru.length > LAYOUT_CACHE_MAX)
 	{
-		guint64 *old = g_queue_pop_tail (self->lru);
-		g_hash_table_remove (self->cache, old);
-		g_free (old);
+		GList *old = g_queue_pop_tail_link (&self->lru);
+		RowEntry *victim = old->data;
+
+		if (victim == prev)
+		{
+			/* still needed by the caller: keep it, evict the next */
+			g_queue_push_head_link (&self->lru, old);
+			if (self->lru.length <= LAYOUT_CACHE_MAX + 1)
+			{
+				break;
+			}
+			continue;
+		}
+		g_hash_table_remove (self->cache, &victim->row);
 	}
 
 	return e;
@@ -732,6 +779,20 @@ gedit_obs_large_view_set_highlight (GeditObsLargeView    *self,
 		self->hl_have_bg = style->use_background_color;
 		self->hl_bg = style->background_color;
 	}
+	/* 1.6.0: selection and search matches in the scheme's colors too */
+	style = scheme != NULL ? gtk_source_style_scheme_get_style (scheme, "selection") : NULL;
+	self->have_sel_color = style != NULL && style->use_background_color;
+	if (self->have_sel_color)
+	{
+		self->sel_bg = style->background_color;
+	}
+	style = scheme != NULL ? gtk_source_style_scheme_get_style (scheme, "search-match") : NULL;
+	self->have_match_color = style != NULL && style->use_background_color;
+	if (self->have_match_color)
+	{
+		self->match_bg = style->background_color;
+		self->match_bg.alpha = 0.85;
+	}
 	gtk_widget_queue_draw (self->area);
 }
 
@@ -852,6 +913,681 @@ update_page_size (GeditObsLargeView *self)
 	                          1, MAX (1, vis - 1), vis);
 }
 
+/* ---- selection (1.6.0, D-LAZY-8) ------------------------------------------------ */
+
+static void
+ensure_layout (GeditObsLargeView *self,
+               RowEntry          *e)
+{
+	if (e->layout == NULL)
+	{
+		e->layout = gtk_widget_create_pango_layout (self->area, e->text);
+		if (self->font != NULL)
+		{
+			pango_layout_set_font_description (e->layout, self->font);
+		}
+		e->attrs_set = FALSE;
+	}
+}
+
+/* the raw bytes of a row (NULL for an empty row) */
+static const guint8 *
+row_bytes (GeditObsLargeView *self,
+           RowEntry          *e,
+           gsize             *len)
+{
+	*len = (gsize) (e->end - e->start);
+	return *len > 0 ? obs_source_peek (self->src, e->start, *len) : NULL;
+}
+
+/* index in e->text where the row's own text ends (a truncation note follows) */
+static gsize
+row_text_end (GeditObsLargeView *self,
+              RowEntry          *e)
+{
+	gsize len;
+	const guint8 *p = row_bytes (self, e, &len);
+
+	return p != NULL ? MIN (strlen (e->text), obs_row_offset_to_index (obs_source_get_encoding (self->src), p, len, len)) : 0;
+}
+
+static guint64
+row_index_to_abs (GeditObsLargeView *self,
+                  RowEntry          *e,
+                  gsize              index)
+{
+	gsize len;
+	const guint8 *p = row_bytes (self, e, &len);
+
+	return e->start + (p != NULL ? obs_row_index_to_offset (obs_source_get_encoding (self->src), p, len, index) : 0);
+}
+
+static gsize
+row_abs_to_index (GeditObsLargeView *self,
+                  RowEntry          *e,
+                  guint64            abs)
+{
+	gsize len;
+	const guint8 *p = row_bytes (self, e, &len);
+
+	if (p == NULL || abs <= e->start)
+	{
+		return 0;
+	}
+	return obs_row_offset_to_index (obs_source_get_encoding (self->src), p, len, (gsize) (abs - e->start));
+}
+
+/* the offset just after a row: its line break included */
+static guint64
+row_after (GeditObsLargeView *self,
+           RowEntry          *e)
+{
+	guint64 size = obs_source_get_size (self->src);
+
+	if (self->byte_mode || !e->complete || e->end >= size)
+	{
+		return e->end;
+	}
+	return MIN (size, e->end + unit_of (self));
+}
+
+static gboolean
+sel_bounds (GeditObsLargeView *self,
+            guint64           *lo,
+            guint64           *hi)
+{
+	if (!self->have_sel || self->sel_anchor == self->sel_cursor)
+	{
+		return FALSE;
+	}
+	*lo = MIN (self->sel_anchor, self->sel_cursor);
+	*hi = MAX (self->sel_anchor, self->sel_cursor);
+	return TRUE;
+}
+
+/* row under widget coordinate y (clamped to the document) */
+static guint64
+row_at_y (GeditObsLargeView *self,
+          gdouble            y)
+{
+	gdouble value = gtk_adjustment_get_value (self->vadj);
+	gdouble r;
+
+	ensure_metrics (self);
+	r = floor (value + y / self->line_h);
+	if (r < 0 || self->n_rows == 0)
+	{
+		return 0;
+	}
+	return MIN ((guint64) r, self->n_rows - 1);
+}
+
+/* the display index under widget coordinate x in row @e */
+static gsize
+index_at_x (GeditObsLargeView *self,
+            RowEntry          *e,
+            gdouble            x)
+{
+	gdouble tx = x - (self->gutter_w + self->char_w) + gtk_adjustment_get_value (self->hadj);
+	gint index = 0;
+	gint trailing = 0;
+
+	ensure_layout (self, e);
+	if (tx <= 0)
+	{
+		return 0;
+	}
+	pango_layout_xy_to_index (e->layout, (gint) (tx * PANGO_SCALE), 0, &index, &trailing);
+	if (trailing > 0 && e->text[index] != '\0')
+	{
+		index = (gint) (g_utf8_next_char (e->text + index) - e->text);
+	}
+	return MIN ((gsize) index, row_text_end (self, e));
+}
+
+static gboolean
+point_to_offset (GeditObsLargeView *self,
+                 gdouble            x,
+                 gdouble            y,
+                 guint64           *off,
+                 RowEntry         **row)
+{
+	RowEntry *e = get_row (self, row_at_y (self, y), NULL);
+
+	if (e == NULL)
+	{
+		return FALSE;
+	}
+	if (y < 0)
+	{
+		*off = e->start;
+	}
+	else if (y >= gtk_widget_get_allocated_height (self->area) && row_at_y (self, y) + 1 >= self->n_rows)
+	{
+		*off = row_index_to_abs (self, e, row_text_end (self, e));
+	}
+	else
+	{
+		*off = row_index_to_abs (self, e, index_at_x (self, e, x));
+	}
+	if (row != NULL)
+	{
+		*row = e;
+	}
+	return TRUE;
+}
+
+static gint
+char_class (gunichar c)
+{
+	if (g_unichar_isspace (c))
+	{
+		return 0;
+	}
+	if (g_unichar_isalnum (c) || c == '_')
+	{
+		return 1;
+	}
+	return 2;
+}
+
+/* the run of same-class characters around display index @at */
+static void
+word_bounds (GeditObsLargeView *self,
+             RowEntry          *e,
+             gsize              at,
+             guint64           *lo,
+             guint64           *hi)
+{
+	gsize end = row_text_end (self, e);
+	const gchar *t = e->text;
+	gsize a = MIN (at, end);
+	gsize b;
+	gint cls;
+
+	if (a == end && a > 0)
+	{
+		a = (gsize) (g_utf8_prev_char (t + a) - t);
+	}
+	if (end == 0)
+	{
+		*lo = *hi = e->start;
+		return;
+	}
+	cls = char_class (g_utf8_get_char (t + a));
+	b = (gsize) (g_utf8_next_char (t + a) - t);
+	while (a > 0)
+	{
+		gsize p = (gsize) (g_utf8_prev_char (t + a) - t);
+
+		if (char_class (g_utf8_get_char (t + p)) != cls)
+		{
+			break;
+		}
+		a = p;
+	}
+	while (b < end && char_class (g_utf8_get_char (t + b)) == cls)
+	{
+		b = (gsize) (g_utf8_next_char (t + b) - t);
+	}
+	*lo = row_index_to_abs (self, e, a);
+	*hi = row_index_to_abs (self, e, MIN (b, end));
+	if (*hi <= *lo)
+	{
+		*hi = MIN (row_after (self, e), *lo + 1);
+	}
+}
+
+static void update_status (GeditObsLargeView *self);
+static void claim_primary (GeditObsLargeView *self);
+
+static void
+selection_changed (GeditObsLargeView *self)
+{
+	update_status (self);
+	gtk_widget_queue_draw (self->area);
+}
+
+/* the row that holds @off and the display index of @off in it */
+static gboolean
+offset_to_row (GeditObsLargeView *self,
+               guint64            off,
+               guint64           *row)
+{
+	if (self->byte_mode)
+	{
+		guint64 bom = obs_source_get_bom_len (self->src);
+
+		*row = (off - MIN (off, bom)) / OBS_BYTE_ROW_WIDTH;
+		*row = MIN (*row, self->n_rows > 0 ? self->n_rows - 1 : 0);
+		return TRUE;
+	}
+	return obs_line_index_offset_to_line (self->idx, off, row);
+}
+
+static void
+scroll_row_into_view (GeditObsLargeView *self,
+                      guint64            row)
+{
+	gdouble v = gtk_adjustment_get_value (self->vadj);
+	gdouble page = gtk_adjustment_get_page_size (self->vadj);
+
+	if ((gdouble) row < v)
+	{
+		gtk_adjustment_set_value (self->vadj, (gdouble) row);
+	}
+	else if ((gdouble) row + 1 > v + page - 1)
+	{
+		gtk_adjustment_set_value (self->vadj, (gdouble) row + 2 - page);
+	}
+}
+
+/* moves the selection's moving end by @rows rows (Shift+arrows) */
+static void
+extend_by_rows (GeditObsLargeView *self,
+                gint64             rows)
+{
+	guint64 row;
+	guint64 target;
+	RowEntry *e;
+	gsize col;
+
+	if (!self->have_sel)
+	{
+		/* from the first row on screen */
+		RowEntry *f = get_row (self, (guint64) gtk_adjustment_get_value (self->vadj), NULL);
+
+		if (f == NULL)
+		{
+			return;
+		}
+		self->have_sel = TRUE;
+		self->sel_anchor = self->sel_cursor = f->start;
+	}
+	if (!offset_to_row (self, self->sel_cursor, &row) || (e = get_row (self, row, NULL)) == NULL)
+	{
+		return;
+	}
+	col = row_abs_to_index (self, e, self->sel_cursor);
+	if (rows < 0)
+	{
+		target = (guint64) -rows > row ? 0 : row - (guint64) -rows;
+	}
+	else
+	{
+		target = MIN (row + (guint64) rows, self->n_rows > 0 ? self->n_rows - 1 : 0);
+	}
+	if (target == row && rows != 0)
+	{
+		/* first or last row: to its start or end */
+		self->sel_cursor = rows < 0 ? e->start : row_index_to_abs (self, e, row_text_end (self, e));
+	}
+	else if ((e = get_row (self, target, NULL)) != NULL)
+	{
+		self->sel_cursor = row_index_to_abs (self, e, MIN (col, row_text_end (self, e)));
+	}
+	scroll_row_into_view (self, target);
+	claim_primary (self);
+	selection_changed (self);
+}
+
+void
+gedit_obs_large_view_select_all (GeditObsLargeView *self)
+{
+	g_return_if_fail (GEDIT_IS_OBS_LARGE_VIEW (self));
+
+	self->have_sel = TRUE;
+	self->sel_anchor = obs_source_get_bom_len (self->src);
+	self->sel_cursor = obs_source_get_size (self->src);
+	claim_primary (self);
+	selection_changed (self);
+}
+
+gboolean
+gedit_obs_large_view_select_range (GeditObsLargeView *self,
+                                   guint64            start,
+                                   guint64            end)
+{
+	guint64 size;
+
+	g_return_val_if_fail (GEDIT_IS_OBS_LARGE_VIEW (self), FALSE);
+	size = obs_source_get_size (self->src);
+	if (start > size || end > size)
+	{
+		return FALSE;
+	}
+	self->have_sel = start != end;
+	self->sel_anchor = start;
+	self->sel_cursor = end;
+	selection_changed (self);
+	return TRUE;
+}
+
+gboolean
+gedit_obs_large_view_get_selection (GeditObsLargeView *self,
+                                    guint64           *start,
+                                    guint64           *end)
+{
+	g_return_val_if_fail (GEDIT_IS_OBS_LARGE_VIEW (self), FALSE);
+	return sel_bounds (self, start, end);
+}
+
+/* ---- clipboard ---- */
+
+/* the text of [lo, hi): NULL if it could not be read */
+static gchar *
+range_text (ObsSource    *src,
+            guint64       lo,
+            guint64       hi,
+            GCancellable *cancellable)
+{
+	gsize len = (gsize) (hi - lo);
+	guint8 *buf = g_try_malloc (len + 1);
+	gchar *text;
+
+	if (buf == NULL)
+	{
+		return NULL;
+	}
+	if (obs_source_read (src, lo, buf, len) != len || g_cancellable_is_cancelled (cancellable))
+	{
+		g_free (buf);
+		return NULL;
+	}
+	text = obs_bytes_to_utf8 (obs_source_get_encoding (src), buf, len);
+	g_free (buf);
+	return text;
+}
+
+typedef struct
+{
+	ObsSource *src;
+	guint64 lo;
+	guint64 hi;
+	gchar *text;
+} CopyJob;
+
+static void
+copy_job_free (CopyJob *j)
+{
+	obs_source_unref (j->src);
+	g_free (j->text);
+	g_free (j);
+}
+
+static void
+copy_thread (GTask        *task,
+             gpointer      source_object,
+             gpointer      task_data,
+             GCancellable *cancellable)
+{
+	CopyJob *j = task_data;
+
+	j->text = range_text (j->src, j->lo, j->hi, cancellable);
+	g_task_return_boolean (task, j->text != NULL);
+}
+
+static void
+copy_done_cb (GObject      *source_object,
+              GAsyncResult *result,
+              gpointer      user_data)
+{
+	GeditObsLargeView *self = GEDIT_OBS_LARGE_VIEW (source_object);
+	CopyJob *j = g_task_get_task_data (G_TASK (result));
+	GCancellable *c = g_task_get_cancellable (G_TASK (result));
+
+	if (self->disposed || (c != NULL && g_cancellable_is_cancelled (c)))
+	{
+		return;
+	}
+	if (j->text != NULL)
+	{
+		gchar *size = g_format_size (j->hi - j->lo);
+		gchar *msg;
+
+		gtk_clipboard_set_text (gtk_widget_get_clipboard (GTK_WIDGET (self), GDK_SELECTION_CLIPBOARD), j->text, -1);
+		/* Translators: %s is a size, e.g. "1.2 MB". */
+		msg = g_strdup_printf (_("Copied %s"), size);
+		gtk_label_set_text (GTK_LABEL (self->status_label), msg);
+		g_free (msg);
+		g_free (size);
+	}
+	else
+	{
+		gtk_label_set_text (GTK_LABEL (self->status_label), _("Could not copy: not enough memory"));
+	}
+}
+
+void
+gedit_obs_large_view_copy (GeditObsLargeView *self)
+{
+	guint64 lo;
+	guint64 hi;
+	CopyJob *j;
+	GTask *task;
+
+	g_return_if_fail (GEDIT_IS_OBS_LARGE_VIEW (self));
+	if (!sel_bounds (self, &lo, &hi))
+	{
+		return;
+	}
+	if (hi - lo > COPY_MAX)
+	{
+		gchar *size = g_format_size (hi - lo);
+		gchar *max = g_format_size (COPY_MAX);
+		/* Translators: both %s are sizes. */
+		gchar *msg = g_strdup_printf (_("Selection too large to copy (%s; at most %s)"), size, max);
+
+		gtk_label_set_text (GTK_LABEL (self->status_label), msg);
+		g_free (msg);
+		g_free (max);
+		g_free (size);
+		return;
+	}
+
+	if (self->copy_cancellable != NULL)
+	{
+		g_cancellable_cancel (self->copy_cancellable);
+		g_object_unref (self->copy_cancellable);
+	}
+	self->copy_cancellable = g_cancellable_new ();
+	j = g_new0 (CopyJob, 1);
+	j->src = obs_source_ref (self->src);
+	j->lo = lo;
+	j->hi = hi;
+	gtk_label_set_text (GTK_LABEL (self->status_label), _("Copying…"));
+	task = g_task_new (self, self->copy_cancellable, copy_done_cb, NULL);
+	g_task_set_task_data (task, j, (GDestroyNotify) copy_job_free);
+	g_task_run_in_thread (task, copy_thread);
+	g_object_unref (task);
+}
+
+static void
+primary_get_cb (GtkClipboard     *clipboard,
+                GtkSelectionData *data,
+                guint             info,
+                gpointer          owner)
+{
+	GeditObsLargeView *self = owner;
+	guint64 lo;
+	guint64 hi;
+	gchar *text;
+
+	if (self->disposed || !sel_bounds (self, &lo, &hi) || hi - lo > PRIMARY_MAX)
+	{
+		return;
+	}
+	text = range_text (self->src, lo, hi, NULL);
+	if (text != NULL)
+	{
+		gtk_selection_data_set_text (data, text, -1);
+		g_free (text);
+	}
+}
+
+static void
+primary_clear_cb (GtkClipboard *clipboard,
+                  gpointer      owner)
+{
+}
+
+static void
+claim_primary (GeditObsLargeView *self)
+{
+	guint64 lo;
+	guint64 hi;
+	GtkTargetList *list;
+	GtkTargetEntry *targets;
+	gint n;
+
+	if (!gtk_widget_get_realized (GTK_WIDGET (self)) || !sel_bounds (self, &lo, &hi) || hi - lo > PRIMARY_MAX)
+	{
+		return;
+	}
+	list = gtk_target_list_new (NULL, 0);
+	gtk_target_list_add_text_targets (list, 0);
+	targets = gtk_target_table_new_from_list (list, &n);
+	gtk_clipboard_set_with_owner (gtk_widget_get_clipboard (GTK_WIDGET (self), GDK_SELECTION_PRIMARY),
+	                              targets, (guint) n, primary_get_cb, primary_clear_cb, G_OBJECT (self));
+	gtk_target_table_free (targets, n);
+	gtk_target_list_unref (list);
+}
+
+/* ---- status ---- */
+
+static gchar *
+group_digits (guint64 v)
+{
+	gchar *raw = g_strdup_printf ("%" G_GUINT64_FORMAT, v);
+	GString *out = g_string_new (NULL);
+	gsize n = strlen (raw);
+	gsize i;
+
+	for (i = 0; i < n; i++)
+	{
+		if (i > 0 && (n - i) % 3 == 0)
+		{
+			g_string_append_unichar (out, 0x202F); /* narrow no-break space */
+		}
+		g_string_append_c (out, raw[i]);
+	}
+	g_free (raw);
+	return g_string_free (out, FALSE);
+}
+
+static void
+update_status (GeditObsLargeView *self)
+{
+	guint64 first = (guint64) gtk_adjustment_get_value (self->vadj);
+	guint64 lo;
+	guint64 hi;
+	gchar *text;
+	gchar *a;
+	gchar *b;
+
+	if (self->pos_label == NULL)
+	{
+		return;
+	}
+	a = group_digits (MIN (first + 1, MAX (self->n_rows, (guint64) 1)));
+	b = group_digits (self->n_rows);
+	if (self->byte_mode)
+	{
+		/* Translators: position in a file shown in byte rows; %s are numbers. */
+		text = g_strdup_printf (_("Row %s of %s"), a, b);
+	}
+	else if (obs_line_index_is_complete (self->idx))
+	{
+		/* Translators: %s are line numbers. */
+		text = g_strdup_printf (_("Line %s of %s"), a, b);
+	}
+	else
+	{
+		/* Translators: %s are line numbers; the total is an estimate. */
+		text = g_strdup_printf (_("Line %s of ~%s"), a, b);
+	}
+	g_free (a);
+	g_free (b);
+	if (sel_bounds (self, &lo, &hi))
+	{
+		gchar *size = g_format_size (hi - lo);
+		/* Translators: %s is a size, e.g. "4.1 kB". */
+		gchar *t = g_strdup_printf (_("%s · %s selected"), text, size);
+
+		g_free (text);
+		g_free (size);
+		text = t;
+	}
+	if (g_strcmp0 (gtk_label_get_text (GTK_LABEL (self->pos_label)), text) != 0)
+	{
+		gtk_label_set_text (GTK_LABEL (self->pos_label), text);
+	}
+	g_free (text);
+}
+
+/* ---- horizontal scrolling ---- */
+
+static gboolean
+hbar_idle_cb (gpointer user_data)
+{
+	GeditObsLargeView *self = user_data;
+	gint w = gtk_widget_get_allocated_width (self->area);
+	gdouble page = MAX (1, w - self->gutter_w - self->char_w);
+	gdouble upper = MAX (page, (gdouble) self->max_text_w + 2 * self->char_w);
+
+	self->hbar_idle = 0;
+	gtk_adjustment_configure (self->hadj, MIN (gtk_adjustment_get_value (self->hadj), upper - page),
+	                          0, upper, self->char_w * 3, page * 0.9, page);
+	gtk_widget_set_visible (self->hscrollbar, upper > page + 1);
+	return G_SOURCE_REMOVE;
+}
+
+static void
+queue_hbar_update (GeditObsLargeView *self)
+{
+	if (self->hbar_idle == 0 && !self->disposed)
+	{
+		self->hbar_idle = g_idle_add (hbar_idle_cb, self);
+	}
+}
+
+static void
+hscroll_by (GeditObsLargeView *self,
+            gdouble            px)
+{
+	gdouble upper = gtk_adjustment_get_upper (self->hadj) - gtk_adjustment_get_page_size (self->hadj);
+
+	gtk_adjustment_set_value (self->hadj, CLAMP (gtk_adjustment_get_value (self->hadj) + px, 0, MAX (0, upper)));
+}
+
+/* ---- drawing ---- */
+
+static void
+x_range (GeditObsLargeView *self,
+         RowEntry          *e,
+         gsize              i0,
+         gsize              i1,
+         gint              *x0,
+         gint              *x1)
+{
+	PangoRectangle r0;
+	PangoRectangle r1;
+	gsize n = strlen (e->text);
+
+	pango_layout_index_to_pos (e->layout, (gint) MIN (i0, n), &r0);
+	pango_layout_index_to_pos (e->layout, (gint) MIN (i1, n), &r1);
+	*x0 = PANGO_PIXELS (r0.x);
+	*x1 = PANGO_PIXELS (r1.x);
+	if (i1 >= n && n > 0)
+	{
+		PangoRectangle ink;
+		PangoRectangle logical;
+
+		pango_layout_get_pixel_extents (e->layout, &ink, &logical);
+		*x1 = MAX (*x1, logical.width);
+	}
+}
+
 static void
 match_x_range (GeditObsLargeView *self,
                RowEntry          *e,
@@ -859,33 +1595,15 @@ match_x_range (GeditObsLargeView *self,
                gint              *x1)
 {
 	guint64 ms = MAX (self->match_off, e->start);
-	guint64 me = MIN (self->match_off + self->match_len, e->end);
-	gboolean t;
-	gchar *pre;
-	gchar *mid;
-	PangoRectangle r0;
-	PangoRectangle r1;
-	gint i0;
-	gint i1;
+	guint64 me = self->match_off + self->match_len;
+	gsize i0 = row_abs_to_index (self, e, ms);
+	gsize i1 = me >= e->end ? row_text_end (self, e) : row_abs_to_index (self, e, me);
 
-	pre = obs_row_to_utf8 (obs_source_get_encoding (self->src),
-	                       obs_source_peek (self->src, e->start, 1), (gsize) (ms - e->start), &t);
-	mid = obs_row_to_utf8 (obs_source_get_encoding (self->src),
-	                       obs_source_peek (self->src, ms, 1), (gsize) (me - ms), &t);
-	i0 = (gint) MIN (strlen (pre), strlen (e->text));
-	i1 = (gint) MIN (strlen (pre) + strlen (mid), strlen (e->text));
-
-	pango_layout_index_to_pos (e->layout, i0, &r0);
-	pango_layout_index_to_pos (e->layout, i1, &r1);
-	*x0 = PANGO_PIXELS (r0.x);
-	*x1 = PANGO_PIXELS (r1.x);
+	x_range (self, e, i0, i1, x0, x1);
 	if (*x1 <= *x0)
 	{
 		*x1 = *x0 + self->char_w;
 	}
-
-	g_free (pre);
-	g_free (mid);
 }
 
 static gboolean
@@ -898,17 +1616,25 @@ area_draw_cb (GtkWidget         *widget,
 	gint w = gtk_widget_get_allocated_width (widget);
 	gint h = gtk_widget_get_allocated_height (widget);
 	gdouble value = gtk_adjustment_get_value (self->vadj);
+	gdouble hvalue = gtk_adjustment_get_value (self->hadj);
 	guint64 first = (guint64) value;
 	gint vis = visible_rows (self) + 2;
 	/* the value is fractional while scrolling by pixels (touchpads, smooth
 	 * wheels, the scrollbar): the first row is drawn partly (1.3.0) */
 	gint yoff = (gint) ((value - (gdouble) first) * self->line_h);
 	GdkRGBA fg;
+	GdkRGBA sel_bg;
 	gint gutter;
 	gint digits;
+	gint text_x;
+	gint widest = self->max_text_w;
 	gboolean all_ready = TRUE;
 	gboolean need_hl = FALSE;
+	gboolean have_sel;
+	guint64 sel_lo = 0;
+	guint64 sel_hi = 0;
 	RowEntry *prev = NULL;
+	RowEntry **rows = g_newa (RowEntry *, vis);
 	gint i;
 
 	gtk_render_background (sc, cr, 0, 0, w, h);
@@ -927,6 +1653,30 @@ area_draw_cb (GtkWidget         *widget,
 		}
 	}
 
+	if (self->have_sel_color && hl_active (self))
+	{
+		sel_bg = self->sel_bg;
+	}
+	else
+	{
+		GdkRGBA *c = NULL;
+
+		gtk_style_context_save (sc);
+		gtk_style_context_set_state (sc, GTK_STATE_FLAG_SELECTED);
+		gtk_style_context_get (sc, GTK_STATE_FLAG_SELECTED, "background-color", &c, NULL);
+		gtk_style_context_restore (sc);
+		sel_bg = c != NULL && c->alpha > 0 ? *c : (GdkRGBA) { 0.21, 0.52, 0.89, 1 };
+		if (c != NULL)
+		{
+			gdk_rgba_free (c);
+		}
+	}
+	if (!gtk_widget_has_focus (widget))
+	{
+		sel_bg.alpha *= 0.6;
+	}
+	have_sel = sel_bounds (self, &sel_lo, &sel_hi);
+
 	{
 		guint64 last = MAX (first + (guint64) vis, (guint64) 1);
 		guint64 v = self->byte_mode ? obs_source_get_size (self->src) : last;
@@ -939,19 +1689,24 @@ area_draw_cb (GtkWidget         *widget,
 		}
 	}
 	gutter = (digits + 2) * self->char_w;
+	if (gutter != self->gutter_w)
+	{
+		self->gutter_w = gutter;
+		queue_hbar_update (self);
+	}
+	text_x = gutter + self->char_w - (gint) hvalue;
 
-	cairo_set_source_rgba (cr, fg.red, fg.green, fg.blue, 0.06);
-	cairo_rectangle (cr, 0, 0, gutter, h);
-	cairo_fill (cr);
-
+	/* rows: text area, clipped right of the gutter */
+	cairo_save (cr);
+	cairo_rectangle (cr, gutter, 0, w - gutter, h);
+	cairo_clip (cr);
 	for (i = 0; i < vis; i++)
 	{
 		guint64 row = first + (guint64) i;
 		RowEntry *e;
 		gint y = i * self->line_h - yoff;
-		gchar num[32];
-		PangoLayout *nl;
 
+		rows[i] = NULL;
 		if (row >= self->n_rows)
 		{
 			break;
@@ -959,6 +1714,7 @@ area_draw_cb (GtkWidget         *widget,
 
 		e = get_row (self, row, prev);
 		prev = e;
+		rows[i] = e;
 
 		if (e == NULL)
 		{
@@ -966,15 +1722,7 @@ area_draw_cb (GtkWidget         *widget,
 			continue;
 		}
 
-		if (e->layout == NULL)
-		{
-			e->layout = gtk_widget_create_pango_layout (widget, e->text);
-			if (self->font != NULL)
-			{
-				pango_layout_set_font_description (e->layout, self->font);
-			}
-			e->attrs_set = FALSE;
-		}
+		ensure_layout (self, e);
 		if (hl_active (self))
 		{
 			if (e->hl_serial != self->hl_serial)
@@ -987,6 +1735,34 @@ area_draw_cb (GtkWidget         *widget,
 				e->attrs_set = TRUE;
 			}
 		}
+		{
+			gint lw;
+
+			pango_layout_get_pixel_size (e->layout, &lw, NULL);
+			widest = MAX (widest, lw);
+		}
+
+		/* selection: behind the text; a selected line break shows as one
+		 * more character width */
+		if (have_sel && sel_lo < row_after (self, e) && sel_hi > e->start)
+		{
+			gint x0;
+			gint x1;
+			gsize i0 = row_abs_to_index (self, e, MAX (sel_lo, e->start));
+			gsize i1 = sel_hi >= e->end ? strlen (e->text) : row_abs_to_index (self, e, sel_hi);
+
+			x_range (self, e, i0, i1, &x0, &x1);
+			if (sel_hi > e->end && row_after (self, e) > e->end)
+			{
+				x1 += self->char_w;
+			}
+			if (x1 > x0)
+			{
+				gdk_cairo_set_source_rgba (cr, &sel_bg);
+				cairo_rectangle (cr, text_x + x0, y, x1 - x0, self->line_h);
+				cairo_fill (cr);
+			}
+		}
 
 		if (self->have_match &&
 		    self->match_off < e->end && self->match_off + self->match_len > e->start)
@@ -995,41 +1771,83 @@ area_draw_cb (GtkWidget         *widget,
 			gint x1;
 
 			match_x_range (self, e, &x0, &x1);
-			cairo_set_source_rgba (cr, 0.90, 0.79, 0.48, 0.85);
-			cairo_rectangle (cr, gutter + self->char_w + x0, y, x1 - x0, self->line_h);
+			if (self->have_match_color && hl_active (self))
+			{
+				gdk_cairo_set_source_rgba (cr, &self->match_bg);
+			}
+			else
+			{
+				cairo_set_source_rgba (cr, 0.90, 0.79, 0.48, 0.85);
+			}
+			cairo_rectangle (cr, text_x + x0, y, x1 - x0, self->line_h);
 			cairo_fill (cr);
 		}
 
-		if (self->byte_mode)
-		{
-			g_snprintf (num, sizeof num, "%" G_GUINT64_FORMAT, e->start);
-		}
-		else
-		{
-			g_snprintf (num, sizeof num, "%" G_GUINT64_FORMAT, row + 1);
-		}
-
-		/* one layout for the numbers (1.5.0: was one per row and frame) */
-		if (self->num_layout == NULL)
-		{
-			self->num_layout = gtk_widget_create_pango_layout (widget, NULL);
-		}
-		nl = self->num_layout;
-		pango_layout_set_font_description (nl, self->font);
-		pango_layout_set_text (nl, num, -1);
-		cairo_set_source_rgba (cr, fg.red, fg.green, fg.blue, 0.65);
-		cairo_move_to (cr, self->char_w, y + 1);
-		pango_cairo_show_layout (cr, nl);
-
 		gdk_cairo_set_source_rgba (cr, &fg);
-		cairo_move_to (cr, gutter + self->char_w, y + 1);
+		cairo_move_to (cr, text_x, y + 1);
 		pango_cairo_show_layout (cr, e->layout);
 	}
+	cairo_restore (cr);
 
+	/* gutter: opaque, over text scrolled to the left */
+	cairo_save (cr);
+	cairo_rectangle (cr, 0, 0, gutter, h);
+	cairo_clip (cr);
+	gtk_render_background (sc, cr, 0, 0, w, h);
+	if (hl_active (self) && self->hl_have_bg)
+	{
+		gdk_cairo_set_source_rgba (cr, &self->hl_bg);
+		cairo_paint (cr);
+	}
+	cairo_set_source_rgba (cr, fg.red, fg.green, fg.blue, 0.06);
+	cairo_paint (cr);
+	cairo_restore (cr);
+
+	if (self->num_layout == NULL)
+	{
+		/* one layout for the numbers (1.5.0: was one per row and frame) */
+		self->num_layout = gtk_widget_create_pango_layout (widget, NULL);
+	}
+	pango_layout_set_font_description (self->num_layout, self->font);
+	for (i = 0; i < vis; i++)
+	{
+		RowEntry *e = rows[i];
+		gchar num[32];
+		gint nw;
+		gboolean in_sel;
+
+		if (first + (guint64) i >= self->n_rows)
+		{
+			break;
+		}
+		if (e == NULL)
+		{
+			continue;
+		}
+		g_snprintf (num, sizeof num, "%" G_GUINT64_FORMAT, self->byte_mode ? e->start : first + (guint64) i + 1);
+		pango_layout_set_text (self->num_layout, num, -1);
+		pango_layout_get_pixel_size (self->num_layout, &nw, NULL);
+		in_sel = have_sel && sel_lo < row_after (self, e) && sel_hi > e->start;
+		/* right-aligned; rows with selected text stand out */
+		cairo_set_source_rgba (cr, fg.red, fg.green, fg.blue, in_sel ? 0.95 : 0.55);
+		cairo_move_to (cr, gutter - self->char_w - nw, i * self->line_h - yoff + 1);
+		pango_cairo_show_layout (cr, self->num_layout);
+	}
+	/* a hairline between numbers and text */
+	cairo_set_source_rgba (cr, fg.red, fg.green, fg.blue, 0.12);
+	cairo_rectangle (cr, gutter - 1, 0, 1, h);
+	cairo_fill (cr);
+
+	if (widest > self->max_text_w)
+	{
+		self->max_text_w = widest;
+		queue_hbar_update (self);
+	}
 	if (need_hl && self->hl_idle == 0)
 	{
 		self->hl_idle = g_idle_add_full (G_PRIORITY_DEFAULT_IDLE, hl_idle_cb, self, NULL);
 	}
+	update_status (self);
 	self->last_draw_us = g_get_monotonic_time () - t0;
 	if (all_ready && self->first_paint_us < 0)
 	{
@@ -1045,6 +1863,7 @@ area_size_allocate_cb (GtkWidget         *widget,
                        GeditObsLargeView *self)
 {
 	update_page_size (self);
+	queue_hbar_update (self);
 }
 
 static void
@@ -1071,19 +1890,315 @@ area_scroll_cb (GtkWidget         *widget,
                 GdkEventScroll    *event,
                 GeditObsLargeView *self)
 {
+	gdouble dx = 0;
 	gdouble dy = 0;
 
 	switch (event->direction)
 	{
 		case GDK_SCROLL_UP: dy = -3; break;
 		case GDK_SCROLL_DOWN: dy = 3; break;
-		case GDK_SCROLL_SMOOTH: dy = event->delta_y * 3; break;
+		case GDK_SCROLL_LEFT: dx = -3; break;
+		case GDK_SCROLL_RIGHT: dx = 3; break;
+		case GDK_SCROLL_SMOOTH: dx = event->delta_x * 3; dy = event->delta_y * 3; break;
 		default: break;
 	}
-
-	gedit_obs_large_view_scroll_rows (self, dy);
+	/* Shift + wheel scrolls sideways */
+	if ((event->state & GDK_SHIFT_MASK) != 0 && dx == 0)
+	{
+		dx = dy;
+		dy = 0;
+	}
+	if (dx != 0)
+	{
+		hscroll_by (self, dx * 3 * self->char_w);
+	}
+	if (dy != 0)
+	{
+		gedit_obs_large_view_scroll_rows (self, dy);
+	}
 	return GDK_EVENT_STOP;
 }
+
+/* ---- mouse ---- */
+
+static void
+drag_update (GeditObsLargeView *self,
+             gdouble            x,
+             gdouble            y)
+{
+	guint64 off;
+	RowEntry *e;
+	guint64 lo;
+	guint64 hi;
+
+	if (!point_to_offset (self, x, y, &off, &e))
+	{
+		return;
+	}
+	if (self->drag_click == 1)
+	{
+		self->sel_cursor = off;
+	}
+	else
+	{
+		if (self->drag_click == 2)
+		{
+			word_bounds (self, e, row_abs_to_index (self, e, off), &lo, &hi);
+		}
+		else
+		{
+			lo = e->start;
+			hi = row_after (self, e);
+		}
+		if (lo < self->drag_lo)
+		{
+			self->sel_anchor = self->drag_hi;
+			self->sel_cursor = lo;
+		}
+		else
+		{
+			self->sel_anchor = self->drag_lo;
+			self->sel_cursor = MAX (hi, self->drag_hi);
+		}
+	}
+	self->have_sel = TRUE;
+	selection_changed (self);
+}
+
+static gboolean
+autoscroll_cb (gpointer user_data)
+{
+	GeditObsLargeView *self = user_data;
+	gint h = gtk_widget_get_allocated_height (self->area);
+	gdouble d = self->drag_y < 0 ? self->drag_y : self->drag_y > h ? self->drag_y - h : 0;
+
+	if (!self->dragging || d == 0)
+	{
+		self->autoscroll_id = 0;
+		return G_SOURCE_REMOVE;
+	}
+	gedit_obs_large_view_scroll_rows (self, CLAMP (d / MAX (self->line_h, 1), -40, 40));
+	drag_update (self, self->drag_x, self->drag_y);
+	return G_SOURCE_CONTINUE;
+}
+
+static void popup_menu (GeditObsLargeView *self, const GdkEvent *event);
+
+static gboolean
+area_button_press_cb (GtkWidget         *widget,
+                      GdkEventButton    *event,
+                      GeditObsLargeView *self)
+{
+	guint64 off;
+	RowEntry *e;
+
+	gtk_widget_grab_focus (widget);
+
+	if (gdk_event_triggers_context_menu ((GdkEvent *) event))
+	{
+		popup_menu (self, (GdkEvent *) event);
+		return GDK_EVENT_STOP;
+	}
+	if (event->button != GDK_BUTTON_PRIMARY || !point_to_offset (self, event->x, event->y, &off, &e))
+	{
+		return GDK_EVENT_PROPAGATE;
+	}
+
+	self->drag_x = event->x;
+	self->drag_y = event->y;
+	switch (event->type)
+	{
+		case GDK_2BUTTON_PRESS:
+			self->drag_click = 2;
+			word_bounds (self, e, row_abs_to_index (self, e, off), &self->drag_lo, &self->drag_hi);
+			self->sel_anchor = self->drag_lo;
+			self->sel_cursor = self->drag_hi;
+			break;
+		case GDK_3BUTTON_PRESS:
+			self->drag_click = 3;
+			self->drag_lo = self->sel_anchor = e->start;
+			self->drag_hi = self->sel_cursor = row_after (self, e);
+			break;
+		default:
+			self->drag_click = 1;
+			if ((event->state & GDK_SHIFT_MASK) != 0 && self->have_sel)
+			{
+				self->sel_cursor = off;
+			}
+			else
+			{
+				self->sel_anchor = self->sel_cursor = off;
+			}
+			break;
+	}
+	self->have_sel = TRUE;
+	self->dragging = TRUE;
+	selection_changed (self);
+	return GDK_EVENT_STOP;
+}
+
+static gboolean
+area_motion_cb (GtkWidget         *widget,
+                GdkEventMotion    *event,
+                GeditObsLargeView *self)
+{
+	gint h = gtk_widget_get_allocated_height (widget);
+
+	if (!self->dragging)
+	{
+		return GDK_EVENT_PROPAGATE;
+	}
+	self->drag_x = event->x;
+	self->drag_y = event->y;
+	drag_update (self, event->x, event->y);
+	if ((event->y < 0 || event->y > h) && self->autoscroll_id == 0)
+	{
+		self->autoscroll_id = g_timeout_add (40, autoscroll_cb, self);
+	}
+	return GDK_EVENT_STOP;
+}
+
+static gboolean
+area_button_release_cb (GtkWidget         *widget,
+                        GdkEventButton    *event,
+                        GeditObsLargeView *self)
+{
+	if (event->button == GDK_BUTTON_PRIMARY && self->dragging)
+	{
+		self->dragging = FALSE;
+		if (self->autoscroll_id != 0)
+		{
+			g_source_remove (self->autoscroll_id);
+			self->autoscroll_id = 0;
+		}
+		claim_primary (self);
+		return GDK_EVENT_STOP;
+	}
+	return GDK_EVENT_PROPAGATE;
+}
+
+static void
+area_realize_cb (GtkWidget         *widget,
+                 GeditObsLargeView *self)
+{
+	GdkCursor *cursor = gdk_cursor_new_from_name (gtk_widget_get_display (widget), "text");
+
+	if (cursor != NULL)
+	{
+		gdk_window_set_cursor (gtk_widget_get_window (widget), cursor);
+		g_object_unref (cursor);
+	}
+}
+
+static void
+area_focus_cb (GtkWidget         *widget,
+               GdkEvent          *event,
+               GeditObsLargeView *self)
+{
+	gtk_widget_queue_draw (widget);
+}
+
+/* ---- context menu ---- */
+
+static void
+find_selection (GeditObsLargeView *self)
+{
+	guint64 lo;
+	guint64 hi;
+	gchar *text;
+
+	if (!sel_bounds (self, &lo, &hi) || hi - lo > 1024)
+	{
+		return;
+	}
+	text = range_text (self->src, lo, hi, NULL);
+	if (text != NULL && strchr (text, '\n') == NULL)
+	{
+		gtk_entry_set_text (GTK_ENTRY (self->find_entry), text);
+		self->have_match = TRUE;
+		self->match_off = lo;
+		self->match_len = hi - lo;
+		gedit_obs_large_view_find_next (self, FALSE);
+	}
+	g_free (text);
+}
+
+static void menu_copy_cb (GtkMenuItem *i, GeditObsLargeView *self) { gedit_obs_large_view_copy (self); }
+static void menu_select_all_cb (GtkMenuItem *i, GeditObsLargeView *self) { gedit_obs_large_view_select_all (self); }
+static void menu_find_sel_cb (GtkMenuItem *i, GeditObsLargeView *self) { find_selection (self); }
+static void menu_find_cb (GtkMenuItem *i, GeditObsLargeView *self) { gedit_obs_large_view_focus_find (self); }
+static void menu_goto_cb (GtkMenuItem *i, GeditObsLargeView *self) { gedit_obs_large_view_focus_goto_line (self); }
+static void menu_editable_cb (GtkMenuItem *i, GeditObsLargeView *self) { g_signal_emit (self, signals[SIGNAL_OPEN_EDITABLE_COPY], 0); }
+
+static GtkWidget *
+menu_item (GtkWidget   *menu,
+           const gchar *label,
+           const gchar *accel,
+           GCallback    cb,
+           gpointer     data,
+           gboolean     sensitive)
+{
+	GtkWidget *item = gtk_menu_item_new_with_mnemonic (label);
+
+	if (accel != NULL)
+	{
+		guint key;
+		GdkModifierType mods;
+
+		gtk_accelerator_parse (accel, &key, &mods);
+		if (key != 0)
+		{
+			gtk_accel_label_set_accel (GTK_ACCEL_LABEL (gtk_bin_get_child (GTK_BIN (item))), key, mods);
+		}
+	}
+	gtk_widget_set_sensitive (item, sensitive);
+	g_signal_connect (item, "activate", cb, data);
+	gtk_menu_shell_append (GTK_MENU_SHELL (menu), item);
+	return item;
+}
+
+static void
+popup_menu (GeditObsLargeView *self,
+            const GdkEvent    *event)
+{
+	guint64 lo;
+	guint64 hi;
+	gboolean sel = sel_bounds (self, &lo, &hi);
+
+	if (self->menu != NULL)
+	{
+		gtk_widget_destroy (self->menu);
+	}
+	self->menu = gtk_menu_new ();
+	gtk_menu_attach_to_widget (GTK_MENU (self->menu), self->area, NULL);
+	menu_item (self->menu, _("_Copy"), "<Control>c", G_CALLBACK (menu_copy_cb), self, sel);
+	menu_item (self->menu, _("Select _All"), "<Control>a", G_CALLBACK (menu_select_all_cb), self, TRUE);
+	gtk_menu_shell_append (GTK_MENU_SHELL (self->menu), gtk_separator_menu_item_new ());
+	menu_item (self->menu, _("Find _Selection"), NULL, G_CALLBACK (menu_find_sel_cb), self, sel && hi - lo <= 1024);
+	menu_item (self->menu, _("_Find…"), "<Control>f", G_CALLBACK (menu_find_cb), self, TRUE);
+	menu_item (self->menu, _("Go to _Line…"), "<Control>i", G_CALLBACK (menu_goto_cb), self, TRUE);
+	gtk_menu_shell_append (GTK_MENU_SHELL (self->menu), gtk_separator_menu_item_new ());
+	menu_item (self->menu, _("Open _Editable Copy"), NULL, G_CALLBACK (menu_editable_cb), self, TRUE);
+	gtk_widget_show_all (self->menu);
+	if (event != NULL)
+	{
+		gtk_menu_popup_at_pointer (GTK_MENU (self->menu), event);
+	}
+	else
+	{
+		gtk_menu_popup_at_widget (GTK_MENU (self->menu), self->area, GDK_GRAVITY_CENTER, GDK_GRAVITY_NORTH_WEST, NULL);
+	}
+}
+
+static gboolean
+area_popup_menu_cb (GtkWidget         *widget,
+                    GeditObsLargeView *self)
+{
+	popup_menu (self, NULL);
+	return TRUE;
+}
+
+/* ---- keys ---- */
 
 static gboolean
 area_key_press_cb (GtkWidget         *widget,
@@ -1093,6 +2208,29 @@ area_key_press_cb (GtkWidget         *widget,
 	gboolean ctrl = (event->state & GDK_CONTROL_MASK) != 0;
 	gboolean shift = (event->state & GDK_SHIFT_MASK) != 0;
 	gdouble page = gtk_adjustment_get_page_size (self->vadj);
+	gint64 page_rows = (gint64) MAX (1, page - 1);
+
+	/* Shift: the keys that scroll extend the selection by rows */
+	if (shift && widget == self->area)
+	{
+		switch (event->keyval)
+		{
+			case GDK_KEY_Up: case GDK_KEY_KP_Up: extend_by_rows (self, -1); return GDK_EVENT_STOP;
+			case GDK_KEY_Down: case GDK_KEY_KP_Down: extend_by_rows (self, 1); return GDK_EVENT_STOP;
+			case GDK_KEY_Page_Up: case GDK_KEY_KP_Page_Up: extend_by_rows (self, -page_rows); return GDK_EVENT_STOP;
+			case GDK_KEY_Page_Down: case GDK_KEY_KP_Page_Down: extend_by_rows (self, page_rows); return GDK_EVENT_STOP;
+			case GDK_KEY_Home: case GDK_KEY_KP_Home:
+				if (ctrl) { extend_by_rows (self, G_MININT64 / 2); return GDK_EVENT_STOP; }
+				break;
+			case GDK_KEY_End: case GDK_KEY_KP_End:
+				if (ctrl) { extend_by_rows (self, G_MAXINT64 / 2); return GDK_EVENT_STOP; }
+				break;
+			case GDK_KEY_F10:
+				popup_menu (self, NULL); return GDK_EVENT_STOP;
+			default:
+				break;
+		}
+	}
 
 	switch (event->keyval)
 	{
@@ -1100,15 +2238,35 @@ area_key_press_cb (GtkWidget         *widget,
 			gedit_obs_large_view_scroll_rows (self, -1); return GDK_EVENT_STOP;
 		case GDK_KEY_Down: case GDK_KEY_KP_Down:
 			gedit_obs_large_view_scroll_rows (self, 1); return GDK_EVENT_STOP;
+		case GDK_KEY_Left: case GDK_KEY_KP_Left:
+			hscroll_by (self, -4 * self->char_w); return GDK_EVENT_STOP;
+		case GDK_KEY_Right: case GDK_KEY_KP_Right:
+			hscroll_by (self, 4 * self->char_w); return GDK_EVENT_STOP;
 		case GDK_KEY_Page_Up: case GDK_KEY_KP_Page_Up:
 			gedit_obs_large_view_scroll_rows (self, -MAX (1, page - 1)); return GDK_EVENT_STOP;
 		case GDK_KEY_Page_Down: case GDK_KEY_KP_Page_Down:
 			gedit_obs_large_view_scroll_rows (self, MAX (1, page - 1)); return GDK_EVENT_STOP;
 		case GDK_KEY_Home: case GDK_KEY_KP_Home:
-			if (ctrl) { gtk_adjustment_set_value (self->vadj, 0); return GDK_EVENT_STOP; }
-			break;
+			if (ctrl) { gtk_adjustment_set_value (self->vadj, 0); }
+			gtk_adjustment_set_value (self->hadj, 0);
+			return GDK_EVENT_STOP;
 		case GDK_KEY_End: case GDK_KEY_KP_End:
 			if (ctrl) { gedit_obs_large_view_scroll_rows (self, (gdouble) self->n_rows); return GDK_EVENT_STOP; }
+			hscroll_by (self, gtk_adjustment_get_upper (self->hadj));
+			return GDK_EVENT_STOP;
+		case GDK_KEY_a: case GDK_KEY_A:
+			if (ctrl && widget == self->area) { gedit_obs_large_view_select_all (self); return GDK_EVENT_STOP; }
+			break;
+		case GDK_KEY_c: case GDK_KEY_C: case GDK_KEY_Insert: case GDK_KEY_KP_Insert:
+			if (ctrl && widget == self->area) { gedit_obs_large_view_copy (self); return GDK_EVENT_STOP; }
+			break;
+		case GDK_KEY_Escape:
+			if (widget == self->area && self->have_sel)
+			{
+				self->have_sel = FALSE;
+				selection_changed (self);
+				return GDK_EVENT_STOP;
+			}
 			break;
 		case GDK_KEY_f: case GDK_KEY_F:
 			if (ctrl) { gedit_obs_large_view_focus_find (self); return GDK_EVENT_STOP; }
@@ -1123,15 +2281,6 @@ area_key_press_cb (GtkWidget         *widget,
 			break;
 	}
 
-	return GDK_EVENT_PROPAGATE;
-}
-
-static gboolean
-area_button_press_cb (GtkWidget         *widget,
-                      GdkEventButton    *event,
-                      GeditObsLargeView *self)
-{
-	gtk_widget_grab_focus (widget);
 	return GDK_EVENT_PROPAGATE;
 }
 
@@ -1197,6 +2346,32 @@ scroll_to_offset (GeditObsLargeView *self,
 	}
 
 	gtk_adjustment_set_value (self->vadj, MAX (0, floor ((gdouble) row - page / 3)));
+
+	/* 1.6.0: and sideways when the match is out of sight */
+	{
+		RowEntry *e = get_row (self, row, NULL);
+
+		if (e != NULL && self->char_w > 0)
+		{
+			gint x0;
+			gint x1;
+			gdouble hv = gtk_adjustment_get_value (self->hadj);
+			gdouble hp = gtk_adjustment_get_page_size (self->hadj);
+
+			ensure_layout (self, e);
+			x_range (self, e, row_abs_to_index (self, e, MAX (off, e->start)),
+			         row_abs_to_index (self, e, MAX (off, e->start)) + 1, &x0, &x1);
+			if (x0 < hv || x1 > hv + hp)
+			{
+				gint lw;
+
+				pango_layout_get_pixel_size (e->layout, &lw, NULL);
+				self->max_text_w = MAX (self->max_text_w, lw);
+				hbar_idle_cb (self);
+				gtk_adjustment_set_value (self->hadj, MAX (0, x0 - hp / 3));
+			}
+		}
+	}
 }
 
 static void
@@ -1220,14 +2395,30 @@ search_done_cb (GObject      *source_object,
 
 	if (j->found)
 	{
-		gchar *off = g_strdup_printf ("%" G_GUINT64_FORMAT, j->off);
-		/* Translators: %s is a byte offset in the file. */
-		gchar *msg = g_strdup_printf (j->wrapped ? _("Found at byte %s (wrapped)") : _("Found at byte %s"), off);
+		guint64 line;
+		gchar *off;
+		gchar *msg;
 
+		if (!self->byte_mode && obs_line_index_offset_to_line (self->idx, j->off, &line))
+		{
+			off = group_digits (line + 1);
+			/* Translators: %s is a line number. */
+			msg = g_strdup_printf (j->wrapped ? _("Found on line %s (wrapped around)") : _("Found on line %s"), off);
+		}
+		else
+		{
+			off = group_digits (j->off);
+			/* Translators: %s is a byte offset in the file. */
+			msg = g_strdup_printf (j->wrapped ? _("Found at byte %s (wrapped around)") : _("Found at byte %s"), off);
+		}
 		g_free (off);
 		self->have_match = TRUE;
 		self->match_off = j->off;
 		self->match_len = j->len;
+		/* the match is selected too: Ctrl+C copies it */
+		self->have_sel = TRUE;
+		self->sel_anchor = j->off;
+		self->sel_cursor = j->off + j->len;
 		gtk_label_set_text (GTK_LABEL (self->status_label), msg);
 		g_free (msg);
 		scroll_to_offset (self, j->off);
@@ -1235,7 +2426,7 @@ search_done_cb (GObject      *source_object,
 	else
 	{
 		self->have_match = FALSE;
-		gtk_label_set_text (GTK_LABEL (self->status_label), _("Not found"));
+		gtk_label_set_text (GTK_LABEL (self->status_label), _("No match"));
 	}
 
 	gtk_widget_queue_draw (self->area);
@@ -1457,6 +2648,26 @@ gedit_obs_large_view_dispose (GObject *object)
 	g_clear_object (&self->hl_lang);
 	g_clear_object (&self->hl_scheme);
 	g_clear_object (&self->num_layout);
+	if (self->autoscroll_id != 0)
+	{
+		g_source_remove (self->autoscroll_id);
+		self->autoscroll_id = 0;
+	}
+	if (self->hbar_idle != 0)
+	{
+		g_source_remove (self->hbar_idle);
+		self->hbar_idle = 0;
+	}
+	if (self->copy_cancellable != NULL)
+	{
+		g_cancellable_cancel (self->copy_cancellable);
+		g_clear_object (&self->copy_cancellable);
+	}
+	if (self->menu != NULL)
+	{
+		gtk_widget_destroy (self->menu);
+		self->menu = NULL;
+	}
 
 	if (self->search_cancellable != NULL)
 	{
@@ -1483,12 +2694,12 @@ gedit_obs_large_view_finalize (GObject *object)
 
 	cache_clear (self);
 	g_hash_table_unref (self->cache);
-	g_queue_free (self->lru);
 	g_clear_object (&self->cancellable);
 	g_clear_pointer (&self->idx, obs_line_index_free);
 	g_clear_pointer (&self->src, obs_source_unref);
 	g_clear_pointer (&self->font, pango_font_description_free);
 	g_clear_object (&self->vadj);
+	g_clear_object (&self->hadj);
 
 	G_OBJECT_CLASS (gedit_obs_large_view_parent_class)->finalize (object);
 }
@@ -1521,8 +2732,8 @@ gedit_obs_large_view_init (GeditObsLargeView *self)
 	self->created_us = g_get_monotonic_time ();
 	self->first_paint_us = -1;
 	self->last_draw_us = -1;
-	self->cache = g_hash_table_new_full (g_int64_hash, g_int64_equal, g_free, row_entry_free);
-	self->lru = g_queue_new ();
+	self->cache = g_hash_table_new_full (g_int64_hash, g_int64_equal, NULL, row_entry_free);
+	g_queue_init (&self->lru);
 	self->cancellable = g_cancellable_new ();
 
 	gtk_orientable_set_orientation (GTK_ORIENTABLE (self), GTK_ORIENTATION_VERTICAL);
@@ -1539,15 +2750,18 @@ gedit_obs_large_view_init (GeditObsLargeView *self)
 	g_signal_connect (self->info_bar, "response", G_CALLBACK (info_bar_response_cb), self);
 	gtk_box_pack_start (GTK_BOX (self), self->info_bar, FALSE, FALSE, 0);
 
-	/* viewport + scrollbar */
-	hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
+	/* viewport + scrollbars */
+	hbox = gtk_grid_new ();
 	self->vadj = g_object_ref_sink (gtk_adjustment_new (0, 0, 1, 1, 10, 10));
+	self->hadj = g_object_ref_sink (gtk_adjustment_new (0, 0, 1, 10, 100, 100));
 	self->area = gtk_drawing_area_new ();
 	gtk_widget_set_can_focus (self->area, TRUE);
 	gtk_widget_set_hexpand (self->area, TRUE);
 	gtk_widget_set_vexpand (self->area, TRUE);
 	gtk_widget_add_events (self->area, GDK_SCROLL_MASK | GDK_SMOOTH_SCROLL_MASK |
-	                                   GDK_KEY_PRESS_MASK | GDK_BUTTON_PRESS_MASK);
+	                                   GDK_KEY_PRESS_MASK | GDK_BUTTON_PRESS_MASK |
+	                                   GDK_BUTTON_RELEASE_MASK | GDK_BUTTON1_MOTION_MASK |
+	                                   GDK_FOCUS_CHANGE_MASK);
 	sc = gtk_widget_get_style_context (self->area);
 	gtk_style_context_add_class (sc, GTK_STYLE_CLASS_VIEW);
 	gtk_style_context_add_class (sc, "obsidianite-large-view");
@@ -1557,19 +2771,31 @@ gedit_obs_large_view_init (GeditObsLargeView *self)
 	g_signal_connect (self->area, "scroll-event", G_CALLBACK (area_scroll_cb), self);
 	g_signal_connect (self->area, "key-press-event", G_CALLBACK (area_key_press_cb), self);
 	g_signal_connect (self->area, "button-press-event", G_CALLBACK (area_button_press_cb), self);
+	g_signal_connect (self->area, "button-release-event", G_CALLBACK (area_button_release_cb), self);
+	g_signal_connect (self->area, "motion-notify-event", G_CALLBACK (area_motion_cb), self);
+	g_signal_connect (self->area, "realize", G_CALLBACK (area_realize_cb), self);
+	g_signal_connect (self->area, "focus-in-event", G_CALLBACK (area_focus_cb), self);
+	g_signal_connect (self->area, "focus-out-event", G_CALLBACK (area_focus_cb), self);
+	g_signal_connect (self->area, "popup-menu", G_CALLBACK (area_popup_menu_cb), self);
 	g_signal_connect (self->vadj, "value-changed", G_CALLBACK (vadj_value_changed_cb), self);
+	g_signal_connect (self->hadj, "value-changed", G_CALLBACK (vadj_value_changed_cb), self);
 
 	scrollbar = gtk_scrollbar_new (GTK_ORIENTATION_VERTICAL, self->vadj);
 	set_accessible_name (scrollbar, _("Scroll position"));
-	gtk_box_pack_start (GTK_BOX (hbox), self->area, TRUE, TRUE, 0);
-	gtk_box_pack_start (GTK_BOX (hbox), scrollbar, FALSE, FALSE, 0);
+	self->hscrollbar = gtk_scrollbar_new (GTK_ORIENTATION_HORIZONTAL, self->hadj);
+	gtk_widget_set_no_show_all (self->hscrollbar, TRUE);
+	set_accessible_name (self->hscrollbar, _("Horizontal scroll position"));
+	gtk_grid_attach (GTK_GRID (hbox), self->area, 0, 0, 1, 1);
+	gtk_grid_attach (GTK_GRID (hbox), scrollbar, 1, 0, 1, 1);
+	gtk_grid_attach (GTK_GRID (hbox), self->hscrollbar, 0, 1, 1, 1);
 	gtk_box_pack_start (GTK_BOX (self), hbox, TRUE, TRUE, 0);
 
 	/* find / go-to-line bar */
 	bar = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
-	g_object_set (bar, "margin", 4, NULL);
+	g_object_set (bar, "margin", 6, NULL);
 	self->find_entry = gtk_search_entry_new ();
-	gtk_entry_set_placeholder_text (GTK_ENTRY (self->find_entry), _("Find"));
+	gtk_entry_set_placeholder_text (GTK_ENTRY (self->find_entry), _("Find (Ctrl+F)"));
+	gtk_entry_set_width_chars (GTK_ENTRY (self->find_entry), 24);
 	set_accessible_name (self->find_entry, _("Find text"));
 	prev = gtk_button_new_from_icon_name ("go-up-symbolic", GTK_ICON_SIZE_BUTTON);
 	next = gtk_button_new_from_icon_name ("go-down-symbolic", GTK_ICON_SIZE_BUTTON);
@@ -1580,12 +2806,16 @@ gedit_obs_large_view_init (GeditObsLargeView *self)
 	self->case_check = gtk_check_button_new_with_mnemonic (_("_Match case"));
 	self->status_label = gtk_label_new (NULL);
 	gtk_label_set_ellipsize (GTK_LABEL (self->status_label), PANGO_ELLIPSIZE_END);
+	gtk_label_set_xalign (GTK_LABEL (self->status_label), 0);
 	line_label = gtk_label_new_with_mnemonic (_("_Line:"));
 	self->line_entry = gtk_entry_new ();
-	gtk_entry_set_width_chars (GTK_ENTRY (self->line_entry), 12);
+	gtk_entry_set_width_chars (GTK_ENTRY (self->line_entry), 10);
+	gtk_entry_set_placeholder_text (GTK_ENTRY (self->line_entry), _("Ctrl+I"));
 	gtk_entry_set_input_purpose (GTK_ENTRY (self->line_entry), GTK_INPUT_PURPOSE_DIGITS);
 	gtk_label_set_mnemonic_widget (GTK_LABEL (line_label), self->line_entry);
 	set_accessible_name (self->line_entry, _("Go to line"));
+	gtk_widget_set_tooltip_text (self->line_entry, _("Go to line (Ctrl+I)"));
+	gtk_widget_set_tooltip_text (self->find_entry, _("Find text: Enter for the next match, Shift+Enter or Ctrl+Shift+G for the previous one"));
 
 	g_signal_connect (self->find_entry, "activate", G_CALLBACK (find_activate_cb), self);
 	g_signal_connect (self->find_entry, "search-changed", G_CALLBACK (find_changed_cb), self);
@@ -1602,7 +2832,14 @@ gedit_obs_large_view_init (GeditObsLargeView *self)
 	gtk_box_pack_start (GTK_BOX (bar), self->status_label, TRUE, TRUE, 0);
 	gtk_box_pack_end (GTK_BOX (bar), self->line_entry, FALSE, FALSE, 0);
 	gtk_box_pack_end (GTK_BOX (bar), line_label, FALSE, FALSE, 0);
+	/* 1.6.0: where the view is, and the size of the selection */
+	self->pos_label = gtk_label_new (NULL);
+	gtk_style_context_add_class (gtk_widget_get_style_context (self->pos_label), "dim-label");
+	gtk_label_set_xalign (GTK_LABEL (self->pos_label), 1);
+	gtk_box_pack_end (GTK_BOX (bar), self->pos_label, FALSE, FALSE, 6);
+	gtk_style_context_add_class (gtk_widget_get_style_context (bar), "obsidianite-large-view-bar");
 	gtk_box_pack_end (GTK_BOX (self), bar, FALSE, FALSE, 0);
+	gtk_box_pack_end (GTK_BOX (self), gtk_separator_new (GTK_ORIENTATION_HORIZONTAL), FALSE, FALSE, 0);
 
 	gtk_widget_show_all (GTK_WIDGET (self));
 }

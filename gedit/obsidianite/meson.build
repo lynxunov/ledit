@@ -47,7 +47,7 @@ obs_resources = gnome.compile_resources(
   'obsidianite-resources',
   'obsidianite.gresource.xml',
   source_dir: theme_build_dir,
-  dependencies: [obs_theme_css, obs_theme_css_hc],
+  dependencies: obs_theme_css_all,
   c_name: 'gedit_obsidianite',
 )
 

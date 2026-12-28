@@ -18,6 +18,8 @@
 #define GEDIT_OBS_KEY_MARKDOWN_INLINE_TITLE     "markdown-inline-title"
 #define GEDIT_OBS_KEY_MARKDOWN_IMAGES           "markdown-images"
 #define GEDIT_OBS_KEY_HIGH_CONTRAST             "high-contrast"
+#define GEDIT_OBS_KEY_NEW_DOC_LANGUAGE          "new-document-language"
+#define GEDIT_OBS_KEY_VARIANT                   "obsidianite-variant"
 #define GEDIT_OBS_KEY_NATIVE_SCHEME_LIGHT       "native-style-scheme-light"
 #define GEDIT_OBS_KEY_NATIVE_SCHEME_DARK        "native-style-scheme-dark"
 

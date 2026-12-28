@@ -801,12 +801,12 @@ update_actions_sensitivity (GeditWindow *window)
 	/* ledit: read-only large documents and the Markdown preview. */
 	{
 		static const gchar * const disabled_for_large[] = {
-			"save", "save-as", "revert", "print", "undo", "redo", "cut", "copy",
-			"paste", "delete", "select-all", "replace", "clear-highlight",
+			"save", "save-as", "revert", "print", "undo", "redo", "cut",
+			"paste", "delete", "replace", "clear-highlight",
 			"highlight-mode", "overwrite-mode", NULL
 		};
 		static const gchar * const enabled_for_large[] = {
-			"find", "find-next", "find-prev", "goto-line", NULL
+			"find", "find-next", "find-prev", "goto-line", "copy", "select-all", NULL
 		};
 		gboolean large = tab != NULL && _gedit_tab_is_large (tab);
 		gint i;

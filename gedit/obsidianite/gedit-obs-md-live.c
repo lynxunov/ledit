@@ -29,6 +29,9 @@
 #include <fontconfig/fontconfig.h>
 #include <pango/pangofc-fontmap.h>
 #include "obs-md-live.h"
+#ifdef __GLIBC__
+#include <malloc.h>
+#endif
 #include "obs-math.h"
 #include "obs-uri-policy.h"
 #include "gedit-obs-settings.h"
@@ -635,10 +638,13 @@ load_palette (GeditObsMdLive *self)
 	}
 	if (c->obsidianite)
 	{
-		parse_color (gedit_obs_theme_is_high_contrast (theme) ? GEDIT_OBS_COLOR_FG_HC : GEDIT_OBS_COLOR_FG, &c->fg);
-		parse_color (GEDIT_OBS_COLOR_BASE, &c->bg);
-		parse_color (GEDIT_OBS_COLOR_BG_SECONDARY, &c->bg2);
-		parse_color (GEDIT_OBS_COLOR_ACCENT, &c->accent);
+		/* 1.6.0: the colors of the theme's variant */
+		const GeditObsThemeColors *tc = gedit_obs_theme_get_colors (theme);
+
+		parse_color (tc->fg, &c->fg);
+		parse_color (tc->base, &c->bg);
+		parse_color (tc->bg_secondary, &c->bg2);
+		parse_color (tc->accent, &c->accent);
 	}
 	/* a scheme may set only one of the two */
 	fg = c->fg;
@@ -4418,8 +4424,38 @@ compute_thread (GTask        *task,
 	if (!g_cancellable_is_cancelled (cancellable) && text_is_safe (j->text))
 	{
 		j->model = obs_md_live_compute (j->text, j->len);
+#ifdef __GLIBC__
+		/* 1.6.0 (D-PERF-8): the parse tree of a long document (100+ MB for
+		 * 8 MB) was freed into this thread's arena and kept there */
+		malloc_trim (0);
+#endif
 	}
 	g_task_return_boolean (task, TRUE);
+}
+
+/**
+ * gedit_obs_md_live_tune_memory:
+ *
+ * 1.6.0 (D-PERF-8): at most two malloc arenas (glibc), so that the memory
+ * the preview's worker frees is reused instead of being held per thread
+ * (peak RSS while typing in an 8 MB note: 888 → ~740 MB). Called once,
+ * early in main().
+ */
+void
+gedit_obs_md_live_tune_memory (void)
+{
+#ifdef __GLIBC__
+	static gsize once = 0;
+
+	if (g_once_init_enter (&once))
+	{
+		if (g_getenv ("MALLOC_ARENA_MAX") == NULL)
+		{
+			mallopt (M_ARENA_MAX, 2);
+		}
+		g_once_init_leave (&once, 1);
+	}
+#endif
 }
 
 static void start_compute (GeditObsMdLive *self);

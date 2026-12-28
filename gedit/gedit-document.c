@@ -24,6 +24,7 @@
 #include "gedit-document.h"
 #include "obsidianite/gedit-obs-theme.h"
 #include "gedit-document-private.h"
+#include "obsidianite/gedit-obs-settings.h"
 #include <string.h>
 #include <glib/gi18n.h>
 #include "gedit-settings.h"
@@ -503,6 +504,60 @@ save_encoding_metadata (GeditDocument *doc)
 				     NULL);
 
 	gfls_encoding_free (utf8_encoding);
+}
+
+/* 1.6.0: new untitled documents start with the language of the
+ * new-document-language setting (not the user's choice for this document:
+ * a file loaded or saved later takes the type of its name and content) */
+static GtkSourceLanguage *
+new_document_language (void)
+{
+	GSettings *obs = g_settings_new (GEDIT_OBS_SCHEMA);
+	gchar *id = g_settings_get_string (obs, GEDIT_OBS_KEY_NEW_DOC_LANGUAGE);
+	GtkSourceLanguage *lang = NULL;
+
+	if (id != NULL && id[0] != '\0')
+	{
+		lang = gtk_source_language_manager_get_language (gtk_source_language_manager_get_default (), id);
+	}
+	g_free (id);
+	g_object_unref (obs);
+	return lang;
+}
+
+void
+_gedit_document_apply_new_document_language (GeditDocument *doc)
+{
+	GeditDocumentPrivate *priv;
+	GtkSourceLanguage *lang;
+
+	g_return_if_fail (GEDIT_IS_DOCUMENT (doc));
+	priv = gedit_document_get_instance_private (doc);
+	if (priv->language_set_by_user || gtk_source_file_get_location (priv->file) != NULL)
+	{
+		return;
+	}
+	lang = new_document_language ();
+	if (lang != NULL)
+	{
+		set_language (doc, lang, FALSE);
+	}
+}
+
+/* before a file is loaded into an untitled document: back to plain text, so
+ * that no Markdown preview runs while the text arrives */
+void
+_gedit_document_clear_new_document_language (GeditDocument *doc)
+{
+	GeditDocumentPrivate *priv;
+
+	g_return_if_fail (GEDIT_IS_DOCUMENT (doc));
+	priv = gedit_document_get_instance_private (doc);
+	if (!priv->language_set_by_user && gtk_source_file_get_location (priv->file) == NULL &&
+	    gtk_source_buffer_get_language (GTK_SOURCE_BUFFER (doc)) != NULL)
+	{
+		set_language (doc, NULL, FALSE);
+	}
 }
 
 static GtkSourceLanguage *

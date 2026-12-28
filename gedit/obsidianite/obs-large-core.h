@@ -74,6 +74,28 @@ gchar          *obs_row_to_utf8             (ObsEncoding    enc,
                                              gsize          len,
                                              gboolean      *truncated);
 
+/* 1.6.0: maps between byte indexes of obs_row_to_utf8 (enc, data, len)'s
+ * result and offsets into @data (selection in the large view). An index
+ * inside a character maps to that character's start; an index at or past the
+ * end, to the end of the converted input (before a stripped CR). The offset
+ * mapping is its inverse for character starts.
+ */
+gsize           obs_row_index_to_offset     (ObsEncoding    enc,
+                                             const guint8  *data,
+                                             gsize          len,
+                                             gsize          index);
+gsize           obs_row_offset_to_index     (ObsEncoding    enc,
+                                             const guint8  *data,
+                                             gsize          len,
+                                             gsize          offset);
+/* Converts raw bytes (any length, nothing stripped or truncated) to valid
+ * UTF-8 as copied to the clipboard: invalid input becomes U+FFFD, NUL is
+ * shown as U+2400 (clipboard text cannot hold NUL).
+ */
+gchar          *obs_bytes_to_utf8           (ObsEncoding    enc,
+                                             const guint8  *data,
+                                             gsize          len);
+
 /* ---- Sparse line index ---------------------------------------------------- */
 
 typedef struct
@@ -83,6 +105,11 @@ typedef struct
 } ObsCheckpoint;
 
 typedef struct _ObsLineIndex ObsLineIndex;
+
+/* Worker threads used by indexing and search: the number of processors
+ * (at most 16), or $OBS_LARGE_THREADS when set (tests, benchmarks).
+ */
+guint           obs_large_threads           (void);
 
 typedef void (*ObsProgressFunc) (guint64 done, guint64 total, gpointer user_data);
 

@@ -30,6 +30,11 @@
     <color type="primary" scheme_preference="dark">#2b2838</color>
   </branding>
   <releases>
+    <release version="1.6.0" date="2026-12-28">
+      <description>
+        <p>Very large files open in a fast viewer that now lets you select text with the mouse or keyboard and copy it, scrolls sideways and shows the language; it indexes and searches several times faster (about 10 GB/s on two cores). Two new theme variants, Obsidianite Midnight (very dark) and Obsidianite OLED Black (true black), and higher-contrast text and code colors. A setting chooses the type of new documents (for example Markdown). Tables in quotes are drawn as tables, and long notes use less memory while you type.</p>
+      </description>
+    </release>
     <release version="1.5.0" date="2026-12-26">
       <description>
         <p>Faster: Markdown documents open about twice as fast, and long ones stay responsive while you type (the preview is computed in the background). Very large files show syntax highlighting. More Obsidian syntax: alternative task states, inline footnotes, block identifiers, e-mail links; emphasis edge cases fixed.</p>

@@ -163,6 +163,8 @@ main (int argc, char **argv)
 	gdouble type_p50 = 0, type_p95 = 0, type_max = 0, type_latency = 0;
 	gboolean have_type = FALSE;
 
+	gedit_obs_md_live_tune_memory ();   /* as ledit's main() */
+
 	if (argc < 2)
 	{
 		g_printerr ("usage: editor-bench FILE [EDITS]\n");

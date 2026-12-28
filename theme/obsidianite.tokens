@@ -3,7 +3,12 @@
 # Format: [section] headers, then "name = #rrggbb" or "name = #rrggbbaa" lines.
 # Values follow the Obsidianite theme for Obsidian (dark variant,
 # https://github.com/bennyxguo/Obsidian-Obsidianite, MIT): its CSS variables
-# are given next to each token where one applies.
+# are given next to each token where one applies. 1.6.0 raised the contrast
+# of the text and code colors (code tokens at least 7:1, WCAG AAA).
+#
+# [midnight] and [oled] are variants (overrides of [obsidianite]): a very
+# dark one and a true-black one for OLED screens. [high-contrast] applies on
+# top of any variant.
 # SPDX-License-Identifier: CC0-1.0
 
 [obsidianite]
@@ -11,37 +16,37 @@ bg            = #100e17   # --background-primary
 bg_alt        = #0d0b12   # --background-primary-alt
 bg_secondary  = #191621   # --background-secondary
 base          = #100e17   # editor background
-fg            = #bebebe   # --text-normal
-fg_dim        = #999999   # --text-muted (Obsidian default)
+fg            = #d4d4da   # --text-normal #bebebe, brighter since 1.6.0
+fg_dim        = #a9a9b0   # --text-muted (Obsidian default #999999)
 ui_fg         = #e4e4e6   # text of the window around the editor (header bar,
-ui_fg_dim     = #b9b8c0   # tabs, buttons, menus, status bar): brighter than the notes
+ui_fg_dim     = #c4c3cb   # tabs, buttons, menus, status bar): brighter than the notes
 border        = #1e1b28
 border_strong = #63607a
-accent        = #0fb6d6   # --text-accent
+accent        = #17c3e3   # --text-accent #0fb6d6
 accent_fg     = #100e17
 accent_dim    = #10404e   # --interactive-accent over the background
-sub_accent    = #f4569d   # --text-sub-accent
+sub_accent    = #ff7eb6   # --text-sub-accent #f4569d
 sel_bg        = #173a4a
 sel_fg        = #ffffff
 current_line  = #15131e
-line_num_fg   = #7aa2f7   # --text-faint (line numbers)
+line_num_fg   = #8eb1ff   # --text-faint #7aa2f7 (line numbers)
 line_num_bg   = #100e17
-cursor        = #bebebe
+cursor        = #d4d4da
 # code: the colors Obsidian draws code blocks with under Obsidianite
 # (measured on the owner's screenshots: CodeMirror 6 with the theme's
 # --text-faint and --text-sub-accent, Obsidian's --color-pink/-yellow/-purple)
-comment       = #7aa2f7   # --text-faint
-string        = #f4569d   # --text-sub-accent
-keyword       = #fa99cd   # --color-pink
-type          = #e0de71   # --color-yellow
-constant      = #a882ff   # --color-purple
-number        = #a882ff
-function      = #e0de71
-preproc       = #fa99cd
-identifier    = #bebebe
-variable      = #7aa2f7   # definitions and parameters (CM6 variableName.definition)
-operator      = #fa99cd
-error_fg      = #ff6e6e
+comment       = #8eb1ff   # --text-faint
+string        = #ff7eb6   # --text-sub-accent
+keyword       = #ffa6d6   # --color-pink #fa99cd
+type          = #e8e57f   # --color-yellow #e0de71
+constant      = #b99eff   # --color-purple #a882ff
+number        = #b99eff
+function      = #e8e57f
+preproc       = #ffa6d6
+identifier    = #d4d4da
+variable      = #8eb1ff   # definitions and parameters (CM6 variableName.definition)
+operator      = #ffa6d6
+error_fg      = #ff8080
 error_bg      = #3a1a2a
 note_fg       = #100e17
 note_bg       = #f1fa8c
@@ -53,59 +58,122 @@ bar_warn_edge = #e5c07b
 bar_info_bg   = #10404e
 bar_error_bg  = #3a1a2a
 search_fg     = #100e17
-search_bg     = #f4569d
+search_bg     = #ff7eb6
 bracket_fg    = #ffffff
 bracket_bg    = #1f4d5e
 right_margin  = #191621
 space_fg      = #34313f
 # Markdown live preview
-md_text       = #bebebe
-md_h1         = #0fb6d6   # --text-title-h1
-md_heading    = #cbdbe5   # --text-title-h2 … h5
+md_text       = #d4d4da
+md_h1         = #17c3e3   # --text-title-h1
+md_heading    = #d8e4ec   # --text-title-h2 … h5
 md_heading_mark = #0fb6d673
-md_heading_rule = #f4569d
+md_heading_rule = #ff7eb6
 md_strong_a   = #87c2fd   # strong: linear-gradient(62deg, #87c2fd, #dcb9fc)
 md_strong_b   = #dcb9fc
-md_em         = #bb9af7
-md_link       = #bebebe   # links keep the text color …
+md_em         = #c6a9ff
+md_link       = #d4d4da   # links keep the text color …
 md_link_band  = #f4569d8c # … over a band: --bg-sub-accent-55
 md_wikilink_band = #0ed2f78c # --bg-accent-55
-md_markup     = #7aa2f740 # formatting shown on the active line
-md_code_fg    = #0fbfe2   # rgba(14, 210, 247, 0.9)
+md_markup     = #8eb1ff59 # formatting shown on the active line
+md_code_fg    = #2ad0ee   # rgba(14, 210, 247, 0.9), brighter
 md_code_bg    = #101823   # rgba(14, 210, 247, 0.05)
-md_code_block_fg = #bebebe
+md_code_block_fg = #d4d4da
 md_code_block_bg = #191621 # --code-background
 md_mark_fg    = #ffffff
 md_mark_bg    = #f4569d40 # --text-highlight-bg
-md_tag_fg     = #0fb6d6
+md_tag_fg     = #17c3e3
 md_tag_bg     = #0ed2f726 # --tag-background
-md_quote      = #bdbdbd
+md_quote      = #cdcdd2
 md_quote_border = #0ed2f780
 md_quote_bg   = #201c2973
 md_quote_rule = #0db9d780
 md_table_border = #0ed2f726 # --table-border-color
 md_hr         = #0ed2f74d
-md_hr_symbol  = #f4569d
-md_bullet     = #7aa2f7
-md_number     = #0fb6d6
+md_hr_symbol  = #ff7eb6
+md_bullet     = #8eb1ff
+md_number     = #17c3e3
 md_guide      = #0fb6d659
-md_checkbox   = #7aa2f7
+md_checkbox   = #8eb1ff
 md_checkbox_fill = #0ed2f780 # --interactive-accent
 md_checkbox_tick = #ffffff
-md_task_done  = #77767d
-md_comment    = #7aa2f7
-md_caption    = #7aa2f7
-md_rawhtml    = #9e9e9e
-md_blocked    = #ff7b7b
-md_prop_key   = #b3b3b3
-md_title      = #bebebe
-md_math       = #bebebe
-md_math_cmd   = #7aa2f7
-md_bracket_1  = #0fb6d6
-md_bracket_2  = #f4569d
-md_bracket_3  = #bb9af7
+md_task_done  = #8a8990
+md_comment    = #8eb1ff
+md_caption    = #8eb1ff
+md_rawhtml    = #b0b0b6
+md_blocked    = #ff8a8a
+md_prop_key   = #c4c4ca
+md_title      = #d4d4da
+md_math       = #d4d4da
+md_math_cmd   = #8eb1ff
+md_bracket_1  = #17c3e3
+md_bracket_2  = #ff7eb6
+md_bracket_3  = #c6a9ff
 md_popup_bg   = #191621
 md_popup_border = #0ed2f733
+
+# "Obsidianite Midnight" (1.6.0): very dark, near-black surfaces
+[midnight]
+bg            = #0b0b10
+bg_alt        = #08080c
+bg_secondary  = #131319
+base          = #0b0b10
+border        = #1b1b24
+border_strong = #666479
+accent_fg     = #0b0b10
+accent_dim    = #0d3a47
+sel_bg        = #17394a
+current_line  = #12121a
+line_num_bg   = #0b0b10
+right_margin  = #131319
+space_fg      = #2b2b37
+error_bg      = #2f1421
+note_fg       = #0b0b10
+bar_warn_bg   = #282010
+bar_info_bg   = #0d3a47
+bar_error_bg  = #2f1421
+search_fg     = #0b0b10
+bracket_bg    = #1a4757
+md_code_bg    = #0e1720
+md_code_block_bg = #131319
+md_quote_bg   = #17172073
+md_popup_bg   = #131319
+
+# "Obsidianite OLED Black" (1.6.0): true black (#000000) wherever there is
+# text, so that OLED pixels stay off; controls are set apart by borders
+[oled]
+bg            = #000000
+bg_alt        = #000000
+bg_secondary  = #0a0a0c
+base          = #000000
+fg            = #dcdce2
+ui_fg         = #ececee
+border        = #202027
+border_strong = #5e5e70
+accent_fg     = #000000
+accent_dim    = #08323e
+sel_bg        = #123749
+current_line  = #0b0b0f
+line_num_bg   = #000000
+right_margin  = #0a0a0c
+space_fg      = #26262d
+error_bg      = #2a0d19
+note_fg       = #000000
+bar_warn_bg   = #1f1909
+bar_info_bg   = #08323e
+bar_error_bg  = #2a0d19
+search_fg     = #000000
+bracket_bg    = #12404f
+md_text       = #dcdce2
+md_link       = #dcdce2
+md_code_block_fg = #dcdce2
+md_title      = #dcdce2
+md_math       = #dcdce2
+md_code_bg    = #04121a
+md_code_block_bg = #0a0a0c
+md_quote_bg   = #ffffff08
+md_popup_bg   = #0a0a0c
+md_popup_border = #0ed2f74d
 
 # "High contrast" (Preferences → Font & Colors): brighter text, markup,
 # dim elements and borders; overrides of [obsidianite]

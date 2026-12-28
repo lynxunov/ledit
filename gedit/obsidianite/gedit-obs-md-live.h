@@ -63,6 +63,8 @@ gboolean        gedit_obs_md_live_get_copy_button       (GeditObsMdLive *live,
                                                          guint           n,
                                                          GdkRectangle   *rect);
 
+void gedit_obs_md_live_tune_memory (void);
+
 G_END_DECLS
 
 #endif /* GEDIT_OBS_MD_LIVE_H */

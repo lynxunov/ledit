@@ -8,8 +8,7 @@
 #include "gedit-obs-settings.h"
 #include "gedit-settings.h"
 
-#define CSS_RESOURCE "/org/example/GeditObsidianite/obsidianite/obsidianite.css"
-#define CSS_HC_RESOURCE "/org/example/GeditObsidianite/obsidianite/obsidianite-hc.css"
+#define CSS_RESOURCE_DIR "/org/example/GeditObsidianite/obsidianite/"
 
 struct _GeditObsTheme
 {
@@ -22,6 +21,9 @@ struct _GeditObsTheme
 	GSList *buffers;           /* weak pointers to TeplBuffer */
 	gchar *cur_light;          /* style scheme keys, as last seen */
 	gchar *cur_dark;
+
+	gint variant;              /* index into gedit_obs_variant_* (1.6.0) */
+	gint css_variant;          /* variant of the loaded stylesheet */
 
 	guint css_installed : 1;
 	guint css_loaded : 1;
@@ -68,6 +70,63 @@ hand_theme_variant_to_tepl (void)
 }
 
 G_DEFINE_TYPE (GeditObsTheme, gedit_obs_theme, G_TYPE_OBJECT)
+
+/* 1.6.0: the variants of the theme (Obsidianite, Midnight, OLED Black) are
+ * style schemes of their own; choosing any of them applies the theme with
+ * that variant (D-THM-10) */
+static gint
+variant_of_scheme (const gchar *id)
+{
+	gint i;
+
+	for (i = 0; id != NULL && i < GEDIT_OBS_N_VARIANTS; i++)
+	{
+		if (g_str_equal (id, gedit_obs_variant_scheme_ids[i]))
+		{
+			return i;
+		}
+	}
+	return -1;
+}
+
+static gboolean
+is_obs_scheme (const gchar *id)
+{
+	return variant_of_scheme (id) >= 0;
+}
+
+static gint
+variant_setting (GSettings *settings)
+{
+	gchar *name = g_settings_get_string (settings, GEDIT_OBS_KEY_VARIANT);
+	gint i;
+	gint v = 0;
+
+	for (i = 0; i < GEDIT_OBS_N_VARIANTS; i++)
+	{
+		if (g_strcmp0 (name, gedit_obs_variant_names[i]) == 0)
+		{
+			v = i;
+		}
+	}
+	g_free (name);
+	return v;
+}
+
+static const gchar *
+current_scheme_id (GeditObsTheme *self)
+{
+	return gedit_obs_variant_scheme_ids[CLAMP (self->variant, 0, GEDIT_OBS_N_VARIANTS - 1)];
+}
+
+/* the variant of a scheme id known to be one of ours */
+static gint
+obs_variant (const gchar *id)
+{
+	gint v = variant_of_scheme (id);
+
+	return CLAMP (v, 0, GEDIT_OBS_N_VARIANTS - 1);
+}
 
 /* The Obsidianite stylesheet is written against GTK's built-in Adwaita
  * theme. Desktop themes (e.g. Zorin, Yaru, Arc) style widgets with their own
@@ -257,7 +316,7 @@ apply_buffer (GeditObsTheme *self,
 	if (self->obsidianite)
 	{
 		GtkSourceStyleSchemeManager *manager = gtk_source_style_scheme_manager_get_default ();
-		GtkSourceStyleScheme *scheme = gtk_source_style_scheme_manager_get_scheme (manager, GEDIT_OBS_STYLE_SCHEME_ID);
+		GtkSourceStyleScheme *scheme = gtk_source_style_scheme_manager_get_scheme (manager, current_scheme_id (self));
 
 		if (scheme != NULL)
 		{
@@ -312,14 +371,20 @@ apply (GeditObsTheme *self)
 	GSList *l;
 
 	self->obsidianite = g_settings_get_enum (self->settings, GEDIT_OBS_KEY_UI_THEME) == GEDIT_OBS_UI_THEME_OBSIDIANITE;
+	self->variant = variant_setting (self->settings);
 	{
 		gboolean hc = g_settings_get_boolean (self->settings, GEDIT_OBS_KEY_HIGH_CONTRAST);
 
-		/* the colors of the window: normal or high contrast */
-		if (hc != self->high_contrast || !self->css_loaded)
+		/* the colors of the window: the variant, normal or high contrast */
+		if (hc != self->high_contrast || self->variant != self->css_variant || !self->css_loaded)
 		{
-			gtk_css_provider_load_from_resource (self->css, hc ? CSS_HC_RESOURCE : CSS_RESOURCE);
+			gchar *res = g_strconcat (CSS_RESOURCE_DIR, current_scheme_id (self),
+			                          hc ? "-hc.css" : ".css", NULL);
+
+			gtk_css_provider_load_from_resource (self->css, res);
+			g_free (res);
 			self->high_contrast = hc;
+			self->css_variant = self->variant;
 			self->css_loaded = TRUE;
 		}
 	}
@@ -376,7 +441,7 @@ remember_native (GeditObsTheme *self,
                  gboolean       dark,
                  const gchar   *id)
 {
-	if (id != NULL && id[0] != '\0' && g_strcmp0 (id, GEDIT_OBS_STYLE_SCHEME_ID) != 0)
+	if (id != NULL && id[0] != '\0' && !is_obs_scheme (id))
 	{
 		g_settings_set_string (self->settings,
 		                       dark ? GEDIT_OBS_KEY_NATIVE_SCHEME_DARK : GEDIT_OBS_KEY_NATIVE_SCHEME_LIGHT,
@@ -392,7 +457,7 @@ native_scheme (GeditObsTheme *self,
 	                                   dark ? GEDIT_OBS_KEY_NATIVE_SCHEME_DARK : GEDIT_OBS_KEY_NATIVE_SCHEME_LIGHT);
 	GtkSourceStyleSchemeManager *manager = gtk_source_style_scheme_manager_get_default ();
 
-	if (id == NULL || id[0] == '\0' || g_strcmp0 (id, GEDIT_OBS_STYLE_SCHEME_ID) == 0 ||
+	if (id == NULL || id[0] == '\0' || is_obs_scheme (id) ||
 	    gtk_source_style_scheme_manager_get_scheme (manager, id) == NULL)
 	{
 		g_free (id);
@@ -428,10 +493,10 @@ schemes_to_obsidianite (GeditObsTheme *self)
 	{
 		gchar *id = g_settings_get_string (self->editor_settings, dark ? KEY_SCHEME_DARK : KEY_SCHEME_LIGHT);
 
-		if (g_strcmp0 (id, GEDIT_OBS_STYLE_SCHEME_ID) != 0)
+		if (g_strcmp0 (id, current_scheme_id (self)) != 0)
 		{
 			remember_native (self, dark, id);
-			set_scheme_key (self, dark, GEDIT_OBS_STYLE_SCHEME_ID);
+			set_scheme_key (self, dark, current_scheme_id (self));
 		}
 		g_free (id);
 	}
@@ -453,7 +518,7 @@ schemes_to_native (GeditObsTheme *self)
 	{
 		gchar *id = g_settings_get_string (self->editor_settings, dark ? KEY_SCHEME_DARK : KEY_SCHEME_LIGHT);
 
-		if (g_strcmp0 (id, GEDIT_OBS_STYLE_SCHEME_ID) == 0)
+		if (is_obs_scheme (id))
 		{
 			gchar *native = native_scheme (self, dark);
 
@@ -473,7 +538,7 @@ scheme_key_changed_cb (GSettings     *settings,
 	gboolean dark = g_strcmp0 (key, KEY_SCHEME_DARK) == 0;
 	gchar **cur = dark ? &self->cur_dark : &self->cur_light;
 	gchar *val = g_settings_get_string (settings, key);
-	gboolean was_obsidianite = g_strcmp0 (*cur, GEDIT_OBS_STYLE_SCHEME_ID) == 0;
+	gboolean was_obsidianite = is_obs_scheme (*cur);
 
 	g_free (*cur);
 	*cur = g_strdup (val);
@@ -483,9 +548,19 @@ scheme_key_changed_cb (GSettings     *settings,
 		return;
 	}
 
-	if (g_strcmp0 (val, GEDIT_OBS_STYLE_SCHEME_ID) == 0)
+	if (is_obs_scheme (val))
 	{
-		/* Obsidianite chosen in a color scheme list */
+		/* Obsidianite (one of its variants) chosen in a color scheme list */
+		const gchar *vname = gedit_obs_variant_names[obs_variant (val)];
+		gchar *cur_v = g_settings_get_string (self->settings, GEDIT_OBS_KEY_VARIANT);
+
+		if (g_strcmp0 (cur_v, vname) != 0)
+		{
+			/* the variant handler moves both keys and applies it */
+			self->variant = obs_variant (val);
+			g_settings_set_string (self->settings, GEDIT_OBS_KEY_VARIANT, vname);
+		}
+		g_free (cur_v);
 		if (!self->obsidianite)
 		{
 			g_settings_set_enum (self->settings, GEDIT_OBS_KEY_UI_THEME, GEDIT_OBS_UI_THEME_OBSIDIANITE);
@@ -525,6 +600,19 @@ high_contrast_changed_cb (GSettings     *settings,
                           const gchar   *key,
                           GeditObsTheme *self)
 {
+	apply (self);
+}
+
+static void
+variant_changed_cb (GSettings     *settings,
+                    const gchar   *key,
+                    GeditObsTheme *self)
+{
+	self->variant = variant_setting (self->settings);
+	if (self->obsidianite)
+	{
+		schemes_to_obsidianite (self);
+	}
 	apply (self);
 }
 
@@ -641,7 +729,9 @@ _gedit_obs_theme_init (void)
 	singleton->ui_settings = g_settings_new ("org.example.GeditObsidianite.preferences.ui");
 	singleton->editor_settings = g_settings_new (EDITOR_SCHEMA);
 	singleton->css = gtk_css_provider_new ();
-	/* loaded by apply() (normal or high contrast) */
+	singleton->variant = variant_setting (singleton->settings);
+	singleton->css_variant = -1;
+	/* loaded by apply() (variant, normal or high contrast) */
 
 	add_styles_search_path ();
 
@@ -666,6 +756,8 @@ _gedit_obs_theme_init (void)
 	                  G_CALLBACK (ui_theme_changed_cb), singleton);
 	g_signal_connect (singleton->settings, "changed::" GEDIT_OBS_KEY_HIGH_CONTRAST,
 	                  G_CALLBACK (high_contrast_changed_cb), singleton);
+	g_signal_connect (singleton->settings, "changed::" GEDIT_OBS_KEY_VARIANT,
+	                  G_CALLBACK (variant_changed_cb), singleton);
 	g_signal_connect_after (singleton->ui_settings, "changed::" GEDIT_SETTINGS_THEME_VARIANT,
 	                        G_CALLBACK (theme_variant_changed_cb), singleton);
 	g_signal_connect_object (hdy_style_manager_get_default (), "notify::dark",
@@ -828,13 +920,33 @@ gedit_obs_theme_get_md_palette (GeditObsTheme *theme)
 {
 	if (theme != NULL && theme->obsidianite)
 	{
-		return theme->high_contrast ? &gedit_obs_md_palette_obsidianite_hc : &gedit_obs_md_palette_obsidianite;
+		return gedit_obs_variant_palettes[CLAMP (theme->variant, 0, GEDIT_OBS_N_VARIANTS - 1) * 2 + (theme->high_contrast ? 1 : 0)];
 	}
 	if (hdy_style_manager_get_dark (hdy_style_manager_get_default ()))
 	{
 		return &gedit_obs_md_palette_system_dark;
 	}
 	return &gedit_obs_md_palette_system_light;
+}
+
+/**
+ * gedit_obs_theme_get_colors:
+ *
+ * Returns: the window colors of the theme's variant (normal or high
+ * contrast), as strings for gdk_rgba_parse() (1.6.0).
+ */
+const GeditObsThemeColors *
+gedit_obs_theme_get_colors (GeditObsTheme *theme)
+{
+	gint v = theme != NULL ? CLAMP (theme->variant, 0, GEDIT_OBS_N_VARIANTS - 1) : 0;
+
+	return &gedit_obs_variant_colors[v * 2 + (theme != NULL && theme->high_contrast ? 1 : 0)];
+}
+
+const gchar *
+gedit_obs_theme_get_scheme_id (GeditObsTheme *theme)
+{
+	return gedit_obs_variant_scheme_ids[theme != NULL ? CLAMP (theme->variant, 0, GEDIT_OBS_N_VARIANTS - 1) : 0];
 }
 
 /* ------------------------------------------------------- app.theme --- */
@@ -844,7 +956,9 @@ current_theme_name (GeditObsTheme *self)
 {
 	if (g_settings_get_enum (self->settings, GEDIT_OBS_KEY_UI_THEME) == GEDIT_OBS_UI_THEME_OBSIDIANITE)
 	{
-		return "obsidianite";
+		gint v = variant_setting (self->settings);
+
+		return gedit_obs_variant_scheme_ids[CLAMP (v, 0, GEDIT_OBS_N_VARIANTS - 1)];
 	}
 	switch (g_settings_get_enum (self->ui_settings, GEDIT_SETTINGS_THEME_VARIANT))
 	{
@@ -880,8 +994,10 @@ theme_action_change_state_cb (GSimpleAction *action,
 	{
 		return;
 	}
-	if (g_strcmp0 (name, "obsidianite") == 0)
+	if (is_obs_scheme (name))
 	{
+		g_settings_set_string (singleton->settings, GEDIT_OBS_KEY_VARIANT,
+		                       gedit_obs_variant_names[obs_variant (name)]);
 		g_settings_set_enum (singleton->settings, GEDIT_OBS_KEY_UI_THEME, GEDIT_OBS_UI_THEME_OBSIDIANITE);
 		return;
 	}
@@ -917,6 +1033,8 @@ _gedit_obs_theme_add_actions (GActionMap *app)
 	                                       g_variant_new_string (current_theme_name (singleton)));
 	g_signal_connect (action, "change-state", G_CALLBACK (theme_action_change_state_cb), NULL);
 	g_signal_connect_object (singleton->settings, "changed::" GEDIT_OBS_KEY_UI_THEME,
+	                         G_CALLBACK (theme_action_sync_cb), action, 0);
+	g_signal_connect_object (singleton->settings, "changed::" GEDIT_OBS_KEY_VARIANT,
 	                         G_CALLBACK (theme_action_sync_cb), action, 0);
 	g_signal_connect_object (singleton->ui_settings, "changed::" GEDIT_SETTINGS_THEME_VARIANT,
 	                         G_CALLBACK (theme_action_sync_cb), action, 0);

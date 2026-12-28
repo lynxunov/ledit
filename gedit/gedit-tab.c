@@ -1754,6 +1754,8 @@ gedit_tab_load_file (GeditTab           *tab,
 		return;
 	}
 
+	_gedit_document_clear_new_document_language (gedit_tab_get_document (tab));
+
 	/* ledit: documents over the threshold use the large tier. */
 	if (obs_try_load_large (tab, location, line_pos))
 	{
@@ -1853,6 +1855,8 @@ gedit_tab_load_stream (GeditTab           *tab,
 	g_return_if_fail (GEDIT_IS_TAB (tab));
 	g_return_if_fail (G_IS_INPUT_STREAM (stream));
 	g_return_if_fail (tab->state == GEDIT_TAB_STATE_NORMAL);
+
+	_gedit_document_clear_new_document_language (gedit_tab_get_document (tab));
 
 	if (tab->cancellable != NULL)
 	{
@@ -3067,6 +3071,10 @@ obs_try_load_large (GeditTab *tab,
 
 		if (lang != NULL)
 		{
+			/* 1.6.0: the status bar names the language (it showed
+			 * "Plain Text"); set on the buffer only, not as the user's
+			 * choice, so no metadata is written */
+			gtk_source_buffer_set_language (GTK_SOURCE_BUFFER (doc), lang);
 			g_object_set_data_full (G_OBJECT (view), "gedit-obs-large-lang", g_object_ref (lang),
 						g_object_unref);
 			obs_large_scheme_cb (G_OBJECT (doc), NULL, view);

@@ -7,6 +7,7 @@
 #include <glib/gi18n.h>
 #include "gedit-app-private.h"
 #include "gedit-settings.h"
+#include "gedit-tab-private.h"
 
 /* An internal class all about GeditWindow and its statusbar.
  * To offload some work that was done in GeditWindow, to avoid a god class.
@@ -29,6 +30,7 @@ struct _GeditWindowStatusPrivate
 
 	TeplSignalGroup *view_signal_group;
 	TeplSignalGroup *buffer_signal_group;
+	TeplSignalGroup *tab_signal_group;
 
 	guint bracket_match_message_context_id;
 };
@@ -179,6 +181,27 @@ buffer_language_notify_cb (GtkSourceBuffer   *buffer,
 	buffer_language_changed (self, buffer);
 }
 
+/* 1.6.0: the large-file view has no cursor, overwrite mode or tab width:
+ * those indicators are hidden for it (its own bar shows the position) */
+static void
+update_large_tab_indicators (GeditWindowStatus *self)
+{
+	GeditTab *tab = self->priv->window != NULL ? gedit_window_get_active_tab (self->priv->window) : NULL;
+	gboolean large = tab != NULL && _gedit_tab_is_large (tab);
+
+	gtk_widget_set_visible (GTK_WIDGET (self->priv->overwrite_indicator), !large);
+	gtk_widget_set_visible (GTK_WIDGET (self->priv->line_column_indicator), !large);
+	gtk_widget_set_visible (GTK_WIDGET (self->priv->tab_width_button), !large && tab != NULL);
+}
+
+static void
+tab_state_notify_cb (GeditTab          *tab,
+		     GParamSpec        *pspec,
+		     GeditWindowStatus *self)
+{
+	update_large_tab_indicators (self);
+}
+
 static void
 active_tab_changed (GeditWindowStatus *self)
 {
@@ -187,10 +210,23 @@ active_tab_changed (GeditWindowStatus *self)
 
 	tepl_signal_group_clear (&self->priv->view_signal_group);
 	tepl_signal_group_clear (&self->priv->buffer_signal_group);
+	tepl_signal_group_clear (&self->priv->tab_signal_group);
 
 	if (self->priv->window == NULL)
 	{
 		return;
+	}
+
+	{
+		GeditTab *tab = gedit_window_get_active_tab (self->priv->window);
+
+		if (tab != NULL)
+		{
+			self->priv->tab_signal_group = tepl_signal_group_new (G_OBJECT (tab));
+			tepl_signal_group_add (self->priv->tab_signal_group,
+					       g_signal_connect (tab, "notify::state",
+								 G_CALLBACK (tab_state_notify_cb), self));
+		}
 	}
 
 	active_view = gedit_window_get_active_view (self->priv->window);
@@ -202,6 +238,7 @@ active_tab_changed (GeditWindowStatus *self)
 					     TEPL_VIEW (active_view));
 	tab_width_changed (self, GTK_SOURCE_VIEW (active_view));
 	buffer_language_changed (self, GTK_SOURCE_BUFFER (active_doc));
+	update_large_tab_indicators (self);
 
 	if (active_view != NULL)
 	{
@@ -474,6 +511,7 @@ _gedit_window_status_dispose (GObject *object)
 
 	tepl_signal_group_clear (&self->priv->view_signal_group);
 	tepl_signal_group_clear (&self->priv->buffer_signal_group);
+	tepl_signal_group_clear (&self->priv->tab_signal_group);
 
 	g_clear_handle_id (&self->priv->language_timeout_id, g_source_remove);
 

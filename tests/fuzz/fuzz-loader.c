@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later
- * Fuzz: charset detection, sparse line index, row conversion, search. */
+ * Fuzz: charset detection, sparse line index, row conversion, search;
+ * 1.6.0: display index <-> offset mapping and clipboard conversion. */
 #include "obs-large-core.h"
 #include <string.h>
 
@@ -40,11 +41,41 @@ LLVMFuzzerTestOneInput (const guint8 *data, size_t size)
 		if (end > start)
 		{
 			gboolean t;
-			gchar *s = obs_row_to_utf8 (obs_source_get_encoding (src), data + start, end - start, &t);
+			ObsEncoding enc = obs_source_get_encoding (src);
+			gchar *s = obs_row_to_utf8 (enc, data + start, end - start, &t);
+			gsize sl;
+			gsize k;
+			gsize prev = 0;
+			gchar *c;
+
 			if (!g_utf8_validate (s, -1, NULL))
 			{
 				__builtin_trap ();
 			}
+			/* the mapping is monotonic, inside the row, and round-trips
+			 * on character starts */
+			sl = strlen (s);
+			for (k = 0; k <= sl + 1 && k < 4096; k++)
+			{
+				gsize o = obs_row_index_to_offset (enc, data + start, end - start, k);
+
+				if (o < prev || o > end - start)
+				{
+					__builtin_trap ();
+				}
+				if (k < sl && ((guchar) s[k] & 0xC0) != 0x80 &&
+				    obs_row_offset_to_index (enc, data + start, end - start, o) > k)
+				{
+					__builtin_trap ();
+				}
+				prev = o;
+			}
+			c = obs_bytes_to_utf8 (enc, data + start, end - start);
+			if (c == NULL || !g_utf8_validate (c, -1, NULL))
+			{
+				__builtin_trap ();
+			}
+			g_free (c);
 			g_free (s);
 		}
 	}

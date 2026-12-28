@@ -74,6 +74,15 @@ default_icon_is (const gchar *name)
 }
 
 /* The palettes are static per compilation unit: compare values. */
+/* palettes are static in the generated header: compare contents */
+static gboolean
+pal_eq (const GeditObsMdPalette *a, const GeditObsMdPalette *b)
+{
+	return g_strcmp0 (a->md_text, b->md_text) == 0 && g_strcmp0 (a->md_code_bg, b->md_code_bg) == 0 &&
+	       g_strcmp0 (a->md_popup_bg, b->md_popup_bg) == 0 && g_strcmp0 (a->md_quote_bg, b->md_quote_bg) == 0 &&
+	       g_strcmp0 (a->md_code_block_bg, b->md_code_block_bg) == 0;
+}
+
 static gboolean
 is_obs_palette (void)
 {
@@ -405,6 +414,64 @@ main (int argc, char **argv)
 	s = g_settings_get_string (obs, GEDIT_OBS_KEY_NATIVE_SCHEME_DARK);
 	CHECK (g_strcmp0 (s, "oblivion") == 0, "native dark scheme remembered: %s", s);
 	g_free (s);
+
+	/* 1.6.0 (D-THM-10): the variants are schemes of their own; choosing
+	 * one applies the theme in that variant (window, text, Markdown) */
+	{
+		static const struct { const gchar *id; const gchar *name; const gchar *base; } vs[] = {
+			{ "obsidianite-oled", "oled", "#000000" },
+			{ "obsidianite-midnight", "midnight", "#0b0b10" },
+			{ "obsidianite", "obsidianite", NULL },
+		};
+		guint k;
+
+		for (k = 0; k < G_N_ELEMENTS (vs); k++)
+		{
+			const GeditObsThemeColors *tc;
+			GtkWidget *cw;
+			guint pass;
+
+			g_settings_set_string (editor, "style-scheme-for-dark-theme-variant", vs[k].id);
+			spin ();
+			s = g_settings_get_string (obs, GEDIT_OBS_KEY_VARIANT);
+			CHECK (g_strcmp0 (s, vs[k].name) == 0, "variant %s set, got %s", vs[k].name, s);
+			g_free (s);
+			CHECK (g_settings_get_enum (obs, GEDIT_OBS_KEY_UI_THEME) == GEDIT_OBS_UI_THEME_OBSIDIANITE, "theme stays on (%s)", vs[k].name);
+			s = g_settings_get_string (editor, "style-scheme-for-light-theme-variant");
+			CHECK (g_strcmp0 (s, vs[k].id) == 0, "both keys %s, light is %s", vs[k].id, s);
+			g_free (s);
+			s = scheme_id (b1);
+			CHECK (g_strcmp0 (s, vs[k].id) == 0, "buffer scheme %s, got %s", vs[k].id, s);
+			g_free (s);
+			tc = gedit_obs_theme_get_colors (gedit_obs_theme_get_default ());
+			bg = window_bg (win);
+			CHECK (g_strcmp0 (bg, tc->base) == 0 && (vs[k].base == NULL || g_strcmp0 (bg, vs[k].base) == 0),
+			       "%s window bg %s, got %s", vs[k].name, tc->base, bg);
+			g_free (bg);
+			CHECK (pal_eq (gedit_obs_theme_get_md_palette (gedit_obs_theme_get_default ()), gedit_obs_variant_palettes[k == 0 ? 4 : k == 1 ? 2 : 0]),
+			       "%s markdown palette", vs[k].name);
+			s = g_settings_get_string (obs, GEDIT_OBS_KEY_NATIVE_SCHEME_DARK);
+			CHECK (g_strcmp0 (s, "oblivion") == 0, "native dark scheme kept (%s): %s", vs[k].name, s);
+			g_free (s);
+			/* every label readable in the variant, normal and high contrast */
+			cw = contrast_window ();
+			for (pass = 0; pass < 2; pass++)
+			{
+				g_settings_set_boolean (obs, GEDIT_OBS_KEY_HIGH_CONTRAST, pass == 1);
+				spin ();
+				contrast_checked = contrast_failed = 0;
+				check_labels (gtk_window_get_titlebar (GTK_WINDOW (cw)), (gpointer) vs[k].name);
+				check_labels (cw, (gpointer) vs[k].name);
+				CHECK (contrast_checked >= 20 && contrast_failed == 0, "%s%s: unreadable labels: %u of %u",
+				       vs[k].name, pass ? " (hc)" : "", contrast_failed, contrast_checked);
+			}
+			CHECK (pal_eq (gedit_obs_theme_get_md_palette (gedit_obs_theme_get_default ()), gedit_obs_variant_palettes[(k == 0 ? 2 : k == 1 ? 1 : 0) * 2 + 1]),
+			       "%s high-contrast palette", vs[k].name);
+			g_settings_set_boolean (obs, GEDIT_OBS_KEY_HIGH_CONTRAST, FALSE);
+			spin ();
+			gtk_widget_destroy (cw);
+		}
+	}
 
 	/* The light variant turns it off: reverts cleanly to the user's
 	 * schemes (here the light one). */

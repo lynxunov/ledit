@@ -3,8 +3,8 @@
  *
  * Read-only viewer for documents over the large-document threshold
  * (D1 fallback, see DECISIONS.md): viewport rendering over a sparse line
- * index built on a worker thread, streaming search, go to line, and an
- * "Open Editable Copy" action.
+ * index built on worker threads, parallel search, go to line, selection and
+ * copy, and an "Open Editable Copy" action.
  */
 
 #ifndef GEDIT_OBS_LARGE_VIEW_H
@@ -36,6 +36,15 @@ gboolean     gedit_obs_large_view_get_row_fg         (GeditObsLargeView *view,
                                                       guint64            row,
                                                       guint              index,
                                                       GdkRGBA           *rgba);
+/* 1.6.0: selection (byte offsets in the file) and the clipboard */
+void         gedit_obs_large_view_select_all         (GeditObsLargeView *view);
+gboolean     gedit_obs_large_view_select_range       (GeditObsLargeView *view,
+                                                      guint64            start,
+                                                      guint64            end);
+gboolean     gedit_obs_large_view_get_selection      (GeditObsLargeView *view,
+                                                      guint64           *start,
+                                                      guint64           *end);
+void         gedit_obs_large_view_copy               (GeditObsLargeView *view);
 void         gedit_obs_large_view_focus_find         (GeditObsLargeView *view);
 void         gedit_obs_large_view_find_next          (GeditObsLargeView *view,
                                                       gboolean           backward);

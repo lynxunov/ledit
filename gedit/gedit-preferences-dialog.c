@@ -75,6 +75,9 @@ reset_all_preferences (void)
 		g_settings_reset (obs, GEDIT_OBS_KEY_MARKDOWN_INLINE_TITLE);
 		g_settings_reset (obs, GEDIT_OBS_KEY_MARKDOWN_IMAGES);
 		g_settings_reset (obs, GEDIT_OBS_KEY_HIGH_CONTRAST);
+		g_settings_reset (obs, GEDIT_OBS_KEY_NEW_DOC_LANGUAGE);
+		g_settings_reset (obs, GEDIT_OBS_KEY_LARGE_THRESHOLD_BYTES);
+		g_settings_reset (obs, GEDIT_OBS_KEY_LARGE_THRESHOLD_LINES);
 		g_object_unref (obs);
 	}
 }
@@ -198,6 +201,148 @@ create_tab_stops_component (GSettings *editor_settings)
 	return tepl_utils_get_titled_component (_("Tab Stops"), GTK_WIDGET (component));
 }
 
+static void
+set_spin_name (GtkWidget   *w,
+               const gchar *name)
+{
+	AtkObject *acc = gtk_widget_get_accessible (w);
+
+	if (acc != NULL)
+	{
+		atk_object_set_name (acc, name);
+	}
+}
+
+/* 1.6.0: the type new documents start with */
+static gint
+compare_lang_names (gconstpointer a,
+                    gconstpointer b)
+{
+	return g_utf8_collate (gtk_source_language_get_name (*(GtkSourceLanguage **) a),
+	                       gtk_source_language_get_name (*(GtkSourceLanguage **) b));
+}
+
+static GtkWidget *
+create_obs_new_document_component (void)
+{
+	GSettings *obs = g_settings_new (GEDIT_OBS_SCHEMA);
+	GtkSourceLanguageManager *lm = gtk_source_language_manager_get_default ();
+	const gchar * const *ids = gtk_source_language_manager_get_language_ids (lm);
+	GtkGrid *grid = GTK_GRID (gtk_grid_new ());
+	GtkWidget *label = gtk_label_new_with_mnemonic (_("_Type of new documents:"));
+	GtkWidget *combo = gtk_combo_box_text_new ();
+	GPtrArray *langs = g_ptr_array_new ();
+	guint i;
+
+	gtk_grid_set_column_spacing (grid, 12);
+	gtk_combo_box_text_append (GTK_COMBO_BOX_TEXT (combo), "", _("Plain Text"));
+	if (gtk_source_language_manager_get_language (lm, "markdown") != NULL)
+	{
+		gtk_combo_box_text_append (GTK_COMBO_BOX_TEXT (combo), "markdown", _("Markdown"));
+	}
+	for (i = 0; ids != NULL && ids[i] != NULL; i++)
+	{
+		GtkSourceLanguage *l = gtk_source_language_manager_get_language (lm, ids[i]);
+
+		if (l != NULL && !gtk_source_language_get_hidden (l) && !g_str_equal (ids[i], "markdown"))
+		{
+			g_ptr_array_add (langs, l);
+		}
+	}
+	g_ptr_array_sort (langs, compare_lang_names);
+	for (i = 0; i < langs->len; i++)
+	{
+		GtkSourceLanguage *l = g_ptr_array_index (langs, i);
+		gchar *text = g_strdup_printf ("%s (%s)", gtk_source_language_get_name (l),
+		                               gtk_source_language_get_section (l));
+
+		gtk_combo_box_text_append (GTK_COMBO_BOX_TEXT (combo), gtk_source_language_get_id (l), text);
+		g_free (text);
+	}
+	g_ptr_array_free (langs, TRUE);
+	gtk_combo_box_set_wrap_width (GTK_COMBO_BOX (combo), 0);
+	gtk_widget_set_tooltip_text (combo, _("Opened files take the type of their name and content. "
+	                                      "Change the type of one document with the language button in the status bar."));
+	gtk_label_set_mnemonic_widget (GTK_LABEL (label), combo);
+	g_settings_bind (obs, GEDIT_OBS_KEY_NEW_DOC_LANGUAGE, combo, "active-id", G_SETTINGS_BIND_DEFAULT);
+	/* an unknown id (language removed): show plain text */
+	if (gtk_combo_box_get_active_id (GTK_COMBO_BOX (combo)) == NULL)
+	{
+		gtk_combo_box_set_active (GTK_COMBO_BOX (combo), 0);
+	}
+	gtk_container_add (GTK_CONTAINER (grid), label);
+	gtk_container_add (GTK_CONTAINER (grid), combo);
+	g_object_set_data_full (G_OBJECT (grid), "obs-settings", obs, g_object_unref);
+	gtk_widget_show_all (GTK_WIDGET (grid));
+	return tepl_utils_get_titled_component (_("New Documents"), GTK_WIDGET (grid));
+}
+
+/* 1.6.0: when files open in the fast read-only viewer */
+static gboolean
+mib_get (GValue *value, GVariant *variant, gpointer data)
+{
+	g_value_set_double (value, (gdouble) (g_variant_get_uint64 (variant) >> 20));
+	return TRUE;
+}
+
+static GVariant *
+mib_set (const GValue *value, const GVariantType *type, gpointer data)
+{
+	return g_variant_new_uint64 ((guint64) g_value_get_double (value) << 20);
+}
+
+static gboolean
+u64_get (GValue *value, GVariant *variant, gpointer data)
+{
+	g_value_set_double (value, (gdouble) g_variant_get_uint64 (variant));
+	return TRUE;
+}
+
+static GVariant *
+u64_set (const GValue *value, const GVariantType *type, gpointer data)
+{
+	return g_variant_new_uint64 ((guint64) g_value_get_double (value));
+}
+
+static GtkWidget *
+create_obs_large_files_component (void)
+{
+	GSettings *obs = g_settings_new (GEDIT_OBS_SCHEMA);
+	GtkGrid *grid = GTK_GRID (gtk_grid_new ());
+	GtkWidget *l1 = gtk_label_new_with_mnemonic (_("Open files of at least"));
+	GtkWidget *mb = gtk_spin_button_new_with_range (0, 1 << 20, 1);
+	GtkWidget *l2 = gtk_label_new_with_mnemonic (_("MiB _or"));
+	GtkWidget *lines = gtk_spin_button_new_with_range (0, 1e9, 10000);
+	GtkWidget *l3 = gtk_label_new (_("lines in the fast read-only viewer"));
+	GtkWidget *hint = gtk_label_new (_("It opens files of any size at once; select, copy, search and go to a line as usual. "
+	                                   "Editing needs “Open Editable Copy”. 0 turns a limit off."));
+
+	gtk_grid_set_column_spacing (grid, 6);
+	gtk_grid_set_row_spacing (grid, 6);
+	gtk_entry_set_width_chars (GTK_ENTRY (mb), 5);
+	gtk_entry_set_width_chars (GTK_ENTRY (lines), 8);
+	gtk_label_set_mnemonic_widget (GTK_LABEL (l2), lines);
+	gtk_label_set_xalign (GTK_LABEL (hint), 0);
+	gtk_label_set_line_wrap (GTK_LABEL (hint), TRUE);
+	gtk_label_set_max_width_chars (GTK_LABEL (hint), 60);
+	gtk_style_context_add_class (gtk_widget_get_style_context (hint), "dim-label");
+	g_settings_bind_with_mapping (obs, GEDIT_OBS_KEY_LARGE_THRESHOLD_BYTES, mb, "value", G_SETTINGS_BIND_DEFAULT,
+	                              mib_get, mib_set, NULL, NULL);
+	g_settings_bind_with_mapping (obs, GEDIT_OBS_KEY_LARGE_THRESHOLD_LINES, lines, "value", G_SETTINGS_BIND_DEFAULT,
+	                              u64_get, u64_set, NULL, NULL);
+	set_spin_name (mb, _("Large file size in MiB"));
+	set_spin_name (lines, _("Large file line count"));
+	gtk_grid_attach (grid, l1, 0, 0, 1, 1);
+	gtk_grid_attach (grid, mb, 1, 0, 1, 1);
+	gtk_grid_attach (grid, l2, 2, 0, 1, 1);
+	gtk_grid_attach (grid, lines, 3, 0, 1, 1);
+	gtk_grid_attach (grid, l3, 4, 0, 1, 1);
+	gtk_grid_attach (grid, hint, 0, 1, 5, 1);
+	g_object_set_data_full (G_OBJECT (grid), "obs-settings", obs, g_object_unref);
+	gtk_widget_show_all (GTK_WIDGET (grid));
+	return tepl_utils_get_titled_component (_("Large Files"), GTK_WIDGET (grid));
+}
+
 static GtkWidget *
 create_editor_page (void)
 {
@@ -217,6 +362,8 @@ create_editor_page (void)
 							      GEDIT_SETTINGS_CREATE_BACKUP_COPY,
 							      GEDIT_SETTINGS_AUTO_SAVE,
 							      GEDIT_SETTINGS_AUTO_SAVE_INTERVAL));
+	gtk_container_add (GTK_CONTAINER (editor_page_vgrid), create_obs_new_document_component ());
+	gtk_container_add (GTK_CONTAINER (editor_page_vgrid), create_obs_large_files_component ());
 
 	return GTK_WIDGET (editor_page_vgrid);
 }

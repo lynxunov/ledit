@@ -42,8 +42,8 @@ Download the package for your system from the
 
 | System | Package | Command |
 |---|---|---|
-| Ubuntu 22.04+, Zorin OS 17+, Linux Mint 21+, Pop!_OS 22.04+, Debian 12+ | `ledit_<version>-1_amd64.deb` | `sudo apt install ./ledit_1.5.0-1_amd64.deb` |
-| Fedora 40+, openSUSE Tumbleweed / Leap 15.6 | `ledit-<version>-1.x86_64.rpm` | `sudo dnf install ./ledit-1.5.0-1.x86_64.rpm` (Fedora)<br>`sudo zypper install ./ledit-1.5.0-1.x86_64.rpm` (openSUSE) |
+| Ubuntu 22.04+, Zorin OS 17+, Linux Mint 21+, Pop!_OS 22.04+, Debian 12+ | `ledit_<version>-1_amd64.deb` | `sudo apt install ./ledit_1.6.0-1_amd64.deb` |
+| Fedora 40+, openSUSE Tumbleweed / Leap 15.6 | `ledit-<version>-1.x86_64.rpm` | `sudo dnf install ./ledit-1.6.0-1.x86_64.rpm` (Fedora)<br>`sudo zypper install ./ledit-1.6.0-1.x86_64.rpm` (openSUSE) |
 
 `apt`, `dnf` and `zypper` install the required system libraries
 automatically. Check the download first if you like:
@@ -74,7 +74,7 @@ Then start **ledit** from the applications menu, or run `ledit` (or
 On distributions without a package, or to install into `~/.local`:
 
 ```sh
-tar -xf ledit-1.5.0-src.tar.xz && cd ledit-1.5.0
+tar -xf ledit-1.6.0-src.tar.xz && cd ledit-1.6.0
 ./install.sh              # install, or upgrade an installed version
 ./install.sh status       # what is installed where
 ./install.sh uninstall    # remove exactly the installed files
@@ -109,8 +109,8 @@ its folders; settings are kept, and `gedit-obsidianite` still starts ledit.
   `#tags`, `==highlights==` (also colored: `==🔴…==`), `%%comments%%`,
   inline footnotes `^[…]`, block identifiers `^id` (dimmed).
 - Task boxes you can click to toggle (also Obsidian's alternative states
-  such as `[-]`, `[/]`, `[>]`); tables drawn as a grid and **edited in
-  place**.
+  such as `[-]`, `[/]`, `[>]`); tables drawn as a grid (also inside quotes)
+  and **edited in place**.
 - The Markdown source appears only on the line with the cursor and on
   selected lines. Inline HTML with `style="…"` and `<style>` CSS can format
   text.
@@ -119,17 +119,32 @@ its folders; settings are kept, and `gedit-obsidianite` still starts ledit.
   you click a task box or edit a table cell.
 
 **Large files**
-- Files from 32 MiB or 500 000 lines open in a fast read-only view with
-  find, go to line and *Open Editable Copy* — instantly, whatever their size
-  (gigabytes), with **syntax highlighting** of program files, Markdown and
-  every other language gedit knows, in the editor's color scheme.
+- Files from 16 MiB or 250 000 lines (Preferences → *Editor* → *Large
+  Files*) open in a fast read-only viewer — instantly, whatever their size
+  (gigabytes): **select and copy** (mouse, double/triple click, Shift+arrows,
+  <kbd>Ctrl</kbd>+<kbd>A</kbd>, <kbd>Ctrl</kbd>+<kbd>C</kbd>, middle-click
+  paste, context menu), find, go to line, sideways scrolling, *Open Editable
+  Copy*, and **syntax highlighting** of program files, Markdown and every
+  other language gedit knows, in the editor's color scheme.
+- Lines are indexed and searched on all processor cores with vector
+  instructions: about 0.13 s per gigabyte for the index and 0.1 s for a
+  search through it on two cores.
 - Long Markdown documents stay responsive while you type: the preview is
   computed in the background.
 
+**New documents**
+- Choose the type new documents start with (Preferences → *Editor* →
+  *New Documents*), for example Markdown; opened files keep the type of
+  their name and content.
+
 **Look**
 - The dark **Obsidianite** theme (default), modelled on the Obsidian theme
-  of the same name; switch with View → *Theme* (*Obsidianite*, *Follow
-  System*, *Light*, *Dark*) or pick any color scheme in Preferences.
+  of the same name, with text and code colors at high contrast (code at
+  least 7:1), and two variants: **Midnight** (very dark) and **OLED Black**
+  (true black, #000000). Switch with View → *Theme* (*ledit*, *ledit
+  Midnight*, *ledit OLED Black*, *Follow System*, *Light*, *Dark*) or pick
+  any color scheme (*Obsidianite*, *Obsidianite Midnight*, *Obsidianite OLED
+  Black*, …) in Preferences.
 - Own font for rendered Markdown (Rubik by default), optional inline title,
   a *High contrast* option.
 - The launcher and window icon follow your desktop: the dark logo on dark
@@ -149,6 +164,8 @@ encodings and line endings, printing, and its keyboard shortcuts.
 | Move between table rows | <kbd>Enter</kbd>, arrow keys |
 | Leave a table | <kbd>Esc</kbd> |
 | Toggle a task | click the box |
+| Large-file viewer: select | drag, double click (word), triple click (line), <kbd>Shift</kbd>+click, <kbd>Shift</kbd>+arrows / Page keys, <kbd>Ctrl</kbd>+<kbd>A</kbd> |
+| Large-file viewer: copy, find, go to line | <kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>F</kbd> (<kbd>Ctrl</kbd>+<kbd>G</kbd> next), <kbd>Ctrl</kbd>+<kbd>I</kbd>; right click for a menu |
 
 All other shortcuts are gedit's (main menu → *Keyboard Shortcuts*).
 
@@ -254,7 +271,8 @@ is installed on the build machine. Both packages are reproducible
 | `fuzzing` | auto | libFuzzer harnesses (clang) |
 
 Settings schema `org.example.GeditObsidianite.preferences.obsidianite`:
-`ui-theme`, `recent-files-enabled`, `large-doc-threshold-bytes`,
+`ui-theme`, `obsidianite-variant`, `new-document-language`,
+`recent-files-enabled`, `large-doc-threshold-bytes`,
 `large-doc-threshold-lines`, `large-doc-max-size`,
 `markdown-preview-max-bytes`, `markdown-source-mode`,
 `markdown-font-custom`, `markdown-font`, `markdown-inline-title`,
@@ -278,7 +296,8 @@ they are.
   `tests/perf/run-perf.sh` check and measure the large-file view against
   the limits in `tests/thresholds.toml`; `tests/perf/gen-editor-corpus.py`
   and the `editor-bench` program measure opening, editing, typing and
-  scrolling in the editor (results in `audit/perf-1.5.0/`).
+  scrolling in the editor (results in `audit/perf-1.5.0/`, `audit/perf-1.6.0/`);
+  `obs-large-cli bench FILE NEEDLE` times indexing and search.
 - `tests/privacy/`, `tests/security/t-sec-5.sh` and `tests/ux/` drive the
   installed application under Xvfb.
 - `ci/clean-room.sh` rebuilds from an extracted release tarball and runs the
