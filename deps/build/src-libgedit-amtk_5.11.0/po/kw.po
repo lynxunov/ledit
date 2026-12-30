@@ -1,0 +1,43 @@
+# Cornish translation for libgedit-amtk.
+# Copyright (C) 2026 libgedit-amtk's COPYRIGHT HOLDER
+# This file is distributed under the same license as the libgedit-amtk package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# Flynn Peck <cirilla@tuta.io>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: libgedit-amtk main\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/gedit/libgedit-amtk/-/"
+"issues\n"
+"POT-Creation-Date: 2026-01-22 08:16+0000\n"
+"PO-Revision-Date: 2026-01-29 14:15+0000\n"
+"Last-Translator: Flynn Peck <cirilla@tuta.io>\n"
+"Language-Team: kw\n"
+"Language: kw\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-DL-VCS-Web: https://gitlab.gnome.org/World/gedit/libgedit-amtk\n"
+"X-DL-Lang: kw\n"
+"X-DL-Module: libgedit-amtk\n"
+"X-DL-Branch: main\n"
+"X-DL-Domain: po\n"
+"X-DL-State: Translating\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Gtranslator 49.0\n"
+
+#. Translators: %s is a filename.
+#: amtk/amtk-application-window.c:359
+#, c-format
+msgid "Open “%s”"
+msgstr "Ygeri “%s”"
+
+#: amtk/amtk-application-window.c:635
+msgid "Open _Recent"
+msgstr "Ygeri A-_Dhiwedhes"
+
+#. Translators: %s is the application name.
+#: amtk/amtk-application-window.c:638
+#, c-format
+msgid "Open a file recently used with %s"
+msgstr "Ygeri unn restren devnydhys a-dhiwedhes gans %s"

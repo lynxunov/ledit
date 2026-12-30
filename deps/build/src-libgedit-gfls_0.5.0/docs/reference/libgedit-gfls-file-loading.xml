@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.3//EN"
+   "http://www.oasis-open.org/docbook/xml/4.3/docbookx.dtd"
+[
+ <!ENTITY % local.common.attrib "xmlns:xi CDATA #FIXED 'http://www.w3.org/2003/XInclude'">
+ <!ENTITY % gtkdocentities SYSTEM "xml/gtkdocentities.ent">
+ %gtkdocentities;
+]>
+
+<refentry id="libgedit-gfls-file-loading">
+<refmeta>
+  <refentrytitle>libgedit-gfls File Loading Overview</refentrytitle>
+</refmeta>
+
+<refnamediv>
+  <refname>libgedit-gfls File Loading Overview</refname>
+</refnamediv>
+
+<refsect1>
+  <title>Previous implementation</title>
+  <para>
+    With the previous implementation in gedit and libgedit-gtksourceview,
+    loading big files was very slow. This was mainly because of many function
+    calls to insert the content into the <code>GtkTextBuffer</code> in many
+    small chunks. So that's something to avoid, ideally the whole content needs
+    to be inserted at once into the <code>GtkTextBuffer</code>.
+  </para>
+  <para>
+    Loading and inserting the content in small chunks was done to avoid having
+    two copies in memory at a time. This goal was not worthwhile, because once
+    the text is in the <code>GtkTextBuffer</code>, it consumes much more memory
+    than the corresponding file size, especially with syntax highlighting
+    enabled.
+  </para>
+  <para>
+    There was a comment in the code with “welcome to a really big headache”. The
+    code was messy and difficult to understand. With libgedit-gfls, things are
+    hopefully better in that regard, by separating out many utilities.
+  </para>
+</refsect1>
+</refentry>

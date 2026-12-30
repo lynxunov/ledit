@@ -1,0 +1,198 @@
+# Georgian translation for libgedit-gfls.
+# Copyright (C) 2024 libgedit-gfls's authors
+# This file is distributed under the same license as the libgedit-gfls package.
+# Ekaterine Papava <papava.e@gtu.ge>, 2024-2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: libgedit-gfls main\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/gedit/libgedit-gfls/-/"
+"issues\n"
+"POT-Creation-Date: 2026-10-06 23:05+0000\n"
+"PO-Revision-Date: 2026-10-09 04:46+0200\n"
+"Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
+"Language-Team: Georgian <ka@li.org>\n"
+"Language: ka\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.9\n"
+
+#. UTF-8 first, so that it's the first encoding returned by
+#. * gfls_encoding_get_all().
+#.
+#: gfls/gfls-encoding.c:96 gfls/gfls-encoding.c:113 gfls/gfls-encoding.c:114
+#: gfls/gfls-encoding.c:115 gfls/gfls-encoding.c:116 gfls/gfls-encoding.c:117
+#: gfls/gfls-encoding.c:118 gfls/gfls-encoding.c:119
+msgid "Unicode"
+msgstr "უნიკოდი"
+
+#. FIXME GEOSTD8 ?
+#: gfls/gfls-encoding.c:98 gfls/gfls-encoding.c:110 gfls/gfls-encoding.c:138
+#: gfls/gfls-encoding.c:161
+msgid "Western"
+msgstr "დასავლური"
+
+#: gfls/gfls-encoding.c:99 gfls/gfls-encoding.c:139 gfls/gfls-encoding.c:159
+msgid "Central European"
+msgstr "ცენტრალურ ევროპული"
+
+#: gfls/gfls-encoding.c:100
+msgid "South European"
+msgstr "სამხრეთ ევროპული"
+
+#: gfls/gfls-encoding.c:101 gfls/gfls-encoding.c:108 gfls/gfls-encoding.c:166
+msgid "Baltic"
+msgstr "ბალტიური"
+
+#: gfls/gfls-encoding.c:102 gfls/gfls-encoding.c:140 gfls/gfls-encoding.c:147
+#: gfls/gfls-encoding.c:149 gfls/gfls-encoding.c:150 gfls/gfls-encoding.c:160
+msgid "Cyrillic"
+msgstr "კირილიცა"
+
+#: gfls/gfls-encoding.c:103 gfls/gfls-encoding.c:143 gfls/gfls-encoding.c:165
+msgid "Arabic"
+msgstr "არაბული"
+
+#: gfls/gfls-encoding.c:104 gfls/gfls-encoding.c:162
+msgid "Greek"
+msgstr "ბერძნული"
+
+#: gfls/gfls-encoding.c:105
+msgid "Hebrew Visual"
+msgstr "ივრითი ვიზუალი"
+
+#: gfls/gfls-encoding.c:106 gfls/gfls-encoding.c:141 gfls/gfls-encoding.c:163
+msgid "Turkish"
+msgstr "თურქული"
+
+#: gfls/gfls-encoding.c:107
+msgid "Nordic"
+msgstr "სკანდინავიური"
+
+#: gfls/gfls-encoding.c:109
+msgid "Celtic"
+msgstr "კელტური"
+
+#: gfls/gfls-encoding.c:111
+msgid "Romanian"
+msgstr "რუმინული"
+
+#: gfls/gfls-encoding.c:121
+msgid "Armenian"
+msgstr "სომხური"
+
+#: gfls/gfls-encoding.c:122 gfls/gfls-encoding.c:123 gfls/gfls-encoding.c:131
+msgid "Chinese Traditional"
+msgstr "ჩინური ტრადიციული"
+
+#: gfls/gfls-encoding.c:124
+msgid "Cyrillic/Russian"
+msgstr "კირილიცა/რუსული"
+
+#: gfls/gfls-encoding.c:126 gfls/gfls-encoding.c:127 gfls/gfls-encoding.c:128
+#: gfls/gfls-encoding.c:145 gfls/gfls-encoding.c:153
+msgid "Japanese"
+msgstr "იაპონური"
+
+#: gfls/gfls-encoding.c:130 gfls/gfls-encoding.c:146 gfls/gfls-encoding.c:148
+#: gfls/gfls-encoding.c:156
+msgid "Korean"
+msgstr "კორეული"
+
+#: gfls/gfls-encoding.c:133 gfls/gfls-encoding.c:134 gfls/gfls-encoding.c:135
+msgid "Chinese Simplified"
+msgstr "ჩინური გამარტივებული"
+
+#: gfls/gfls-encoding.c:136
+msgid "Georgian"
+msgstr "ქართული"
+
+#: gfls/gfls-encoding.c:142 gfls/gfls-encoding.c:164
+msgid "Hebrew"
+msgstr "ივრითი"
+
+#: gfls/gfls-encoding.c:151
+msgid "Cyrillic/Ukrainian"
+msgstr "კირილიცა/უკრაინული"
+
+#: gfls/gfls-encoding.c:154 gfls/gfls-encoding.c:157 gfls/gfls-encoding.c:167
+msgid "Vietnamese"
+msgstr "ვიეტნამური"
+
+#: gfls/gfls-encoding.c:155
+msgid "Thai"
+msgstr "ტაილანდური"
+
+#: gfls/gfls-encoding.c:434
+msgid "Unknown"
+msgstr "უცნობი"
+
+#. Translators: This is the sorted list of encodings used by
+#. * libgedit-gfls for automatic detection of the file encoding. You may
+#. * want to customize it adding encodings that are common in your
+#. * country, for instance the GB18030 encoding for the Chinese
+#. * translation. You may also want to remove the ISO-8859-15 encoding
+#. * (covering English and most Western European languages) if you think
+#. * people in your country will rarely use it. 'CURRENT' is a magic value
+#. * used by libgedit-gfls and it represents the encoding for the current
+#. * locale, so please don't translate the 'CURRENT' term. Keep the same
+#. * format: square brackets, single quotes, commas.
+#.
+#: gfls/gfls-encoding.c:793
+msgid "['UTF-8', 'CURRENT', 'ISO-8859-15', 'UTF-16']"
+msgstr "['UTF-8', 'CURRENT', 'ISO-8859-15', 'UTF-16']"
+
+#: gfls/gfls-encoding-converter.c:308
+msgid "An invalid byte has been encountered during character set conversion."
+msgstr "სიმბოლოების ნაკრების გადაყვანისას აღმოჩენილია არასწორი სიმბოლო."
+
+#: gfls/gfls-error.c:27
+msgid "The size of the file is too big."
+msgstr "ფაილის ზომა ძალიან დიდია."
+
+#: gfls/gfls-error.c:35
+msgid "Limit on the number of bytes to read reached."
+msgstr "შეზღუდეთ ბაიტების რაოდენობა, რომ წაიკითხოთ."
+
+#: gfls/gfls-error.c:43
+msgid "The content is not encoded in UTF-8."
+msgstr "შემცველობა არ არის კოდირებული UTF-8- ში."
+
+#: gfls/gfls-error.c:51
+msgid "The content contains a very long line."
+msgstr "შემცველობა შეიცავს ძალიან გრძელი ხაზს."
+
+#: gfls/gfls-iconv.c:141
+#, c-format
+msgid "Conversion from character set “%s” to “%s” is not supported."
+msgstr "სიმბოლოების ნაკრებიდან “%s” “%s”-ზე გადაყვანა მხარდაჭერილი არაა."
+
+#: gfls/gfls-iconv.c:150
+#, c-format
+msgid "Failed to open a character set converter from “%s” to “%s”: %s"
+msgstr ""
+"სიმბოლოების ნაკრების \"%s\"-დან \"%s\"-ზე გადამყვანის გახსნა ჩავარდა: %s"
+
+#: gfls/gfls-iconv.c:220
+#, c-format
+msgid "Error during character set conversion: %s"
+msgstr "შეცდომა სიმბოლოების ნაკრების გადაყვანისას: %s"
+
+#: gfls/gfls-iconv.c:312
+#, c-format
+msgid "Failed to close the character set converter: %s"
+msgstr "სიმბოლოების ნაკრების გადამყვანის დახურვა ჩავარდა: %s"
+
+#: gfls/gfls-unsaved-document-titles.c:61
+#, c-format
+msgid "Unsaved Document %d"
+msgstr "შეუნახავი დოკუმენტი %d"
+
+#, c-format
+#~ msgid "A number of nonreversible conversions have been performed."
+#~ msgstr "შესრულებული შეუქცევადი გადაყვანების რაოდენობა."
+
+#, c-format
+#~ msgid "%s (%s)"
+#~ msgstr "%s (%s)"

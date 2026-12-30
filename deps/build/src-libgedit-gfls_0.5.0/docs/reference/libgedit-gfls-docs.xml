@@ -1,0 +1,100 @@
+<?xml version="1.0"?>
+<!DOCTYPE book PUBLIC "-//OASIS//DTD DocBook XML V4.3//EN"
+   "http://www.oasis-open.org/docbook/xml/4.3/docbookx.dtd"
+[
+ <!ENTITY % local.common.attrib "xmlns:xi CDATA #FIXED 'http://www.w3.org/2003/XInclude'">
+ <!ENTITY % gtkdocentities SYSTEM "xml/gtkdocentities.ent">
+ %gtkdocentities;
+]>
+<book id="index">
+  <bookinfo>
+    <title>libgedit-gfls &package_api_version; Reference Manual</title>
+    <releaseinfo>For &package_string;</releaseinfo>
+  </bookinfo>
+
+  <warning>
+    <para>
+      At the current stage of development of libgedit-gfls,
+      <emphasis>the API is experimental</emphasis>.
+      There are no API stability guarantees. And there can be unfinished
+      features.
+    </para>
+  </warning>
+
+  <xi:include href="libgedit-gfls-intro.xml"/>
+  <xi:include href="libgedit-gfls-file-loading.xml"/>
+
+  <part id="api-reference">
+    <title>libgedit-gfls API Reference</title>
+
+    <chapter id="general">
+      <title>General</title>
+      <xi:include href="xml/gfls-init.xml"/>
+    </chapter>
+
+    <chapter id="data-structures">
+      <title>Data Structures</title>
+      <xi:include href="xml/gfls-byte-array.xml"/>
+      <xi:include href="xml/gfls-validated-string.xml"/>
+      <xi:include href="xml/gfls-validated-string-builder.xml"/>
+      <xi:include href="xml/gfls-validated-string-chunk.xml"/>
+    </chapter>
+
+    <chapter id="character-encoding-conversion">
+      <title>Character Encoding Conversion</title>
+      <xi:include href="xml/gfls-encoding.xml"/>
+      <xi:include href="xml/gfls-encoding-conversion.xml"/>
+      <xi:include href="xml/gfls-encoding-converter.xml"/>
+      <xi:include href="xml/gfls-iconv.xml"/>
+      <xi:include href="xml/gfls-utf8-auto-converter.xml"/>
+    </chapter>
+
+    <chapter id="misc">
+      <title>Misc</title>
+      <xi:include href="xml/gfls-attribute-keys.xml"/>
+      <xi:include href="xml/gfls-input-stream.xml"/>
+      <xi:include href="xml/gfls-loader-basic.xml"/>
+      <xi:include href="xml/gfls-loader-config.xml"/>
+      <xi:include href="xml/gfls-loader-config-simple.xml"/>
+      <xi:include href="xml/gfls-unsaved-document-titles.xml"/>
+      <xi:include href="xml/gfls-utf8.xml"/>
+      <xi:include href="xml/gfls-utils.xml"/>
+    </chapter>
+  </part>
+
+  <part id="annexes">
+    <title>Annexes</title>
+
+    <chapter id="object-tree">
+      <title>Object Hierarchy</title>
+      <xi:include href="xml/tree_index.sgml"/>
+    </chapter>
+
+    <xi:include href="xml/annotation-glossary.xml"><xi:fallback /></xi:include>
+
+    <index id="api-index-full">
+      <title>Index of all symbols</title>
+      <xi:include href="xml/api-index-full.xml"><xi:fallback /></xi:include>
+    </index>
+    <index id="api-index-0-1" role="0.1">
+      <title>Index of new symbols in 0.1</title>
+      <xi:include href="xml/api-index-0.1.xml"><xi:fallback /></xi:include>
+    </index>
+    <index id="api-index-0-2" role="0.2">
+      <title>Index of new symbols in 0.2</title>
+      <xi:include href="xml/api-index-0.2.xml"><xi:fallback /></xi:include>
+    </index>
+    <index id="api-index-0-3" role="0.3">
+      <title>Index of new symbols in 0.3</title>
+      <xi:include href="xml/api-index-0.3.xml"><xi:fallback /></xi:include>
+    </index>
+    <index id="api-index-0-4" role="0.4">
+      <title>Index of new symbols in 0.4</title>
+      <xi:include href="xml/api-index-0.4.xml"><xi:fallback /></xi:include>
+    </index>
+    <index id="api-index-0-5" role="0.5">
+      <title>Index of new symbols in 0.5</title>
+      <xi:include href="xml/api-index-0.5.xml"><xi:fallback /></xi:include>
+    </index>
+  </part>
+</book>

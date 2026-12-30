@@ -1,0 +1,146 @@
+# Serbian translation of libgedit-gfls.
+# This file is distributed under the same license as the libgedit-gfls package.
+# Мирослав Николић <miroslavnikolic@rocketmail.com>
+# Марко Костић <marko.m.kostic@gmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/gedit/libgedit-gfls/-/"
+"issues\n"
+"POT-Creation-Date: 2026-03-26 11:38+0000\n"
+"PO-Revision-Date: 2025-01-26 08:23+0100\n"
+"Last-Translator: Мирослав Николић <miroslavnikolic@rocketmail.com>\n"
+"Language-Team: \n"
+"Language: sr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.5\n"
+
+#: gfls/gfls-encoding-convert.c:344
+#, c-format
+msgid "A number of nonreversible conversions have been performed."
+msgstr "Извршен је одређени број неповратних претварања."
+
+#: gfls/gfls-encoding-convert.c:358
+#, c-format
+msgid "An invalid character has been encountered."
+msgstr "Наишао сам на неисправан знак."
+
+#: gfls/gfls-error.c:27
+msgid "The size of the file is too big."
+msgstr "Датотека је превелика."
+
+#: gfls/gfls-error.c:35
+msgid "Limit on the number of bytes to read reached."
+msgstr "Достигнуто је ограничење броја бајтова за читање."
+
+#: gfls/gfls-error.c:43
+msgid "The content is not encoded in UTF-8."
+msgstr "Садржај није кодиран у УТФ-8."
+
+#: gfls/gfls-error.c:51
+msgid "The content contains a very long line."
+msgstr "Садржај садржи врло дуг ред."
+
+#: gfls/gfls-iconv.c:138
+#, c-format
+msgid "Conversion from character set “%s” to “%s” is not supported."
+msgstr "Претварање из скупа знакова „%s“ у „%s“ није подржано."
+
+#: gfls/gfls-iconv.c:147
+#, c-format
+msgid "Failed to open a character set converter from “%s” to “%s”: %s"
+msgstr "Нисам успео да отворим претварач скупа знакова из „%s“ у „%s“: %s"
+
+#: gfls/gfls-iconv.c:217
+#, c-format
+msgid "Error during character set conversion: %s"
+msgstr "Грешка приликом претварања скупа знакова: %s"
+
+#: gfls/gfls-iconv.c:309
+#, c-format
+msgid "Failed to close the character set converter: %s"
+msgstr "Нисам успео да затворим претварач скупа знакова: %s"
+
+#: gfls/gfls-unsaved-document-titles.c:61
+#, c-format
+msgid "Unsaved Document %d"
+msgstr "Несачувани документ %d"
+
+#, c-format
+#~ msgid "%s (%s)"
+#~ msgstr "%s (%s)"
+
+#~ msgid "Unicode"
+#~ msgstr "Јуникод"
+
+#~ msgid "Western"
+#~ msgstr "Западни"
+
+#~ msgid "Central European"
+#~ msgstr "Средње-европски"
+
+#~ msgid "South European"
+#~ msgstr "Јужно-европски"
+
+#~ msgid "Baltic"
+#~ msgstr "Балтички"
+
+#~ msgid "Cyrillic"
+#~ msgstr "Ћирилица"
+
+#~ msgid "Arabic"
+#~ msgstr "Арапски"
+
+#~ msgid "Greek"
+#~ msgstr "Грчки"
+
+#~ msgid "Hebrew Visual"
+#~ msgstr "Јеврејски визуелни"
+
+#~ msgid "Turkish"
+#~ msgstr "Турски"
+
+#~ msgid "Nordic"
+#~ msgstr "Нордијски"
+
+#~ msgid "Celtic"
+#~ msgstr "Келтски"
+
+#~ msgid "Romanian"
+#~ msgstr "Румунски"
+
+#~ msgid "Armenian"
+#~ msgstr "Јерменски"
+
+#~ msgid "Chinese Traditional"
+#~ msgstr "Кинески традиционални"
+
+#~ msgid "Cyrillic/Russian"
+#~ msgstr "Ћирилица/руски"
+
+#~ msgid "Japanese"
+#~ msgstr "Јапански"
+
+#~ msgid "Korean"
+#~ msgstr "Корејски"
+
+#~ msgid "Chinese Simplified"
+#~ msgstr "Кинески поједностављен"
+
+#~ msgid "Georgian"
+#~ msgstr "Грузијски"
+
+#~ msgid "Hebrew"
+#~ msgstr "Јеврејски"
+
+#~ msgid "Cyrillic/Ukrainian"
+#~ msgstr "Ћирилица/украјински"
+
+#~ msgid "Vietnamese"
+#~ msgstr "Вијетнамски"
+
+#~ msgid "Thai"
+#~ msgstr "Тајландски"

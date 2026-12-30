@@ -4,6 +4,27 @@ All notable changes to ledit (formerly gedit-obsidianite). ledit is a fork of
 [gedit](https://gedit-text-editor.org/) 51.1; the upstream history before the
 fork is kept at the end of this file.
 
+## 1.7.2 — 2026-12-30
+
+`install.sh` works with third-party package archives and needs no downloads
+for its libraries. The application itself is unchanged.
+
+### Fixed
+- **`install.sh` installs only the missing packages.** It passed its whole
+  package list to the package manager; apt then tried to upgrade packages
+  that were already there and stopped when a PPA had a newer version of
+  only some of them (`zlib1g-dev : Depends: zlib1g (= …sav0) but … is to be
+  installed`). Each missing requirement now names its own package. When the
+  package manager still refuses, the message says which commands show why.
+- **The sources of the pinned libraries come with the release**
+  (`deps/tarballs`, 9.3 MB, sha256-checked): the Ubuntu archive removed
+  libgedit-gfls 0.5.0, so the rebuild of the libraries would have failed
+  with a 404.
+- What the private GLib needs on systems with GLib before 2.78 (libffi,
+  PCRE2, zlib, libmount) is checked before the build starts.
+- An unreachable package archive during `apt-get update` no longer stops
+  the installation.
+
 ## 1.7.1 — 2026-12-30
 
 Files with very long lines no longer freeze the editor, and `install.sh

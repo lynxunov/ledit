@@ -1,0 +1,12 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/lysandre/Documents/GitHub/ledit/deps/build/cmark-gfm/cmake_install.cmake",
+		"/home/lysandre/Documents/GitHub/ledit/deps/build/cmark-gfm/src/cmake_install.cmake",
+		"/home/lysandre/Documents/GitHub/ledit/deps/build/cmark-gfm/extensions/cmake_install.cmake",
+		"/home/lysandre/Documents/GitHub/ledit/deps/build/cmark-gfm/api_test/cmake_install.cmake",
+		"/home/lysandre/Documents/GitHub/ledit/deps/build/cmark-gfm/man/cmake_install.cmake",
+		"/home/lysandre/Documents/GitHub/ledit/deps/build/cmark-gfm/testdir/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

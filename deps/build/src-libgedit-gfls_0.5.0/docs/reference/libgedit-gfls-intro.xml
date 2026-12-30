@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.3//EN"
+   "http://www.oasis-open.org/docbook/xml/4.3/docbookx.dtd"
+[
+ <!ENTITY % local.common.attrib "xmlns:xi CDATA #FIXED 'http://www.w3.org/2003/XInclude'">
+ <!ENTITY % gtkdocentities SYSTEM "xml/gtkdocentities.ent">
+ %gtkdocentities;
+]>
+
+<refentry id="libgedit-gfls-intro">
+<refmeta>
+  <refentrytitle>libgedit-gfls Introduction</refentrytitle>
+</refmeta>
+
+<refnamediv>
+  <refname>libgedit-gfls Introduction</refname>
+</refnamediv>
+
+<para>
+  libgedit-gfls is part of Gedit Technology.
+</para>
+<para>
+  It is a library that extends GLib/GIO for text editors needs. Note that it
+  only contains backend features, the frontend parts are implemented by other
+  libgedit-* modules. As such, libgedit-gfls can be used for both GTK&nbsp;3 and
+  GTK&nbsp;4 (for examples).
+</para>
+<para>
+  “Gfls” initially was the acronym for “GLib-based File Loading and Saving”,
+  since loading and saving documents in gedit involves a good chunk of code. But
+  nowadays, libgedit-gfls should just be seen as a “libgedit-glib-extras” that
+  extends GLib/GObject/GIO with more features useful for gedit and related apps.
+</para>
+
+<refsect1>
+  <title>pkg-config name</title>
+  <para>
+    For libgedit-gfls&nbsp;&package_api_version;, the pkg-config name is:
+    <code>libgedit-gfls-&package_api_version;</code>
+  </para>
+  <para>
+    To compile a program that uses libgedit-gfls&nbsp;&package_api_version;, you
+    can for example use the following command:
+  </para>
+  <para>
+    <code>$ gcc hello.c `pkg-config --cflags --libs libgedit-gfls-&package_api_version;` -o hello</code>
+  </para>
+</refsect1>
+</refentry>

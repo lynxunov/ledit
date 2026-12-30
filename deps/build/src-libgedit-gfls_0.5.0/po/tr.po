@@ -1,0 +1,75 @@
+# Turkish translation for libgedit-gfls.
+# Copyright (C) 2024 libgedit-gfls's COPYRIGHT HOLDER
+# This file is distributed under the same license as the libgedit-gfls package.
+#
+# Sabri Ünal <yakushabb@gmail.com>, 2024, 2026.
+# Emin Tufan Çetin <etcetin@gmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: libgedit-gfls main\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/gedit/libgedit-gfls/-/"
+"issues\n"
+"POT-Creation-Date: 2026-04-25 17:46+0000\n"
+"PO-Revision-Date: 2026-05-04 08:00+0300\n"
+"Last-Translator: Emin Tufan Çetin <etcetin@gmail.com>\n"
+"Language-Team: Turkish <takim@gnome.org.tr>\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.9\n"
+
+#: gfls/gfls-encoding-convert.c:344
+#, c-format
+msgid "A number of nonreversible conversions have been performed."
+msgstr "Bir dizi geri dönüşü olmayan dönüşüm gerçekleştirildi."
+
+#: gfls/gfls-encoding-convert.c:358
+#, c-format
+msgid "An invalid character has been encountered."
+msgstr "Geçersiz bir karakterle karşılaşıldı."
+
+#: gfls/gfls-error.c:27
+msgid "The size of the file is too big."
+msgstr "Dosyanın boyutu çok büyük."
+
+#: gfls/gfls-error.c:35
+msgid "Limit on the number of bytes to read reached."
+msgstr "Okunacak bayt sayısı sınırına ulaşıldı."
+
+#: gfls/gfls-error.c:43
+msgid "The content is not encoded in UTF-8."
+msgstr "İçerik UTF-8 olarak kodlanmamış."
+
+#: gfls/gfls-error.c:51
+msgid "The content contains a very long line."
+msgstr "İçerik çok uzun bir satır içeriyor."
+
+#: gfls/gfls-iconv.c:141
+#, c-format
+msgid "Conversion from character set “%s” to “%s” is not supported."
+msgstr ""
+"“%s” karakter kümesinden “%s” karaker kümesine dönüştürme desteklenmiyor."
+
+#: gfls/gfls-iconv.c:150
+#, c-format
+msgid "Failed to open a character set converter from “%s” to “%s”: %s"
+msgstr ""
+"“%s” karakter kümesinden “%s” karakter kümesine dönüştürücü açılamadı: %s"
+
+#: gfls/gfls-iconv.c:220
+#, c-format
+msgid "Error during character set conversion: %s"
+msgstr "Karakter kümesi dönüştürülürken hata: %s"
+
+#: gfls/gfls-iconv.c:312
+#, c-format
+msgid "Failed to close the character set converter: %s"
+msgstr "Karakter kümesi dönüştürücüsü kapatılamadı: %s"
+
+#: gfls/gfls-unsaved-document-titles.c:61
+#, c-format
+msgid "Unsaved Document %d"
+msgstr "Kaydedilmemiş Belge %d"

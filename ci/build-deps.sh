@@ -111,10 +111,15 @@ want=(meson libgedit-amtk libgedit-gfls libgedit-gtksourceview libgedit-tepl cma
 for name in "${want[@]}"; do
 	read -r ver sha url patch < <(lock "$name") || die "$name missing from deps.lock"
 	f="$DLDIR/$(basename "$url")"
+	# the sources come with the release (deps/tarballs, 1.7.2): archives drop
+	# old versions; the download is for trees without that folder
+	b="$ROOT/deps/tarballs/$(basename "$url")"
+	[ -f "$b" ] && f=$b
 	if [ ! -f "$f" ]; then
 		[ "$MODE" = --offline ] && die "missing (offline): $f"
 		echo "$(date -u +%FT%TZ) fetch $name $ver $url" >> "$LOG"
-		curl -fsSL -o "$f.part" "$url" && mv "$f.part" "$f"
+		curl -fsSL --retry 3 -o "$f.part" "$url" || die "download failed: $url"
+		mv "$f.part" "$f"
 	fi
 	echo "$sha  $f" | sha256sum -c --quiet - || die "sha256 mismatch: $f"
 	note "verified $name $ver"
@@ -141,7 +146,12 @@ unpack() { # tarball [patch] → fresh source dir
 	if [ -n "$p" ]; then (cd "$d" && patch -p1 < "$ROOT/$p" > /dev/null); fi
 	echo "$d"
 }
-tarball() { read -r _v _s url _p < <(lock "$1"); echo "$DLDIR/$(basename "$url")"; }
+tarball() {
+	read -r _v _s url _p < <(lock "$1")
+	local b
+	b=$(basename "$url")
+	if [ -f "$ROOT/deps/tarballs/$b" ]; then echo "$ROOT/deps/tarballs/$b"; else echo "$DLDIR/$b"; fi
+}
 
 # meson (pinned), run by OBS_PYTHON through a wrapper in PREFIX/bin
 read -r MESON_VER _s _u _p < <(lock meson)

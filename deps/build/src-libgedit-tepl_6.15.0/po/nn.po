@@ -1,0 +1,574 @@
+# Norwegian Nynorsk translation for libgedit-tepl.
+# This file is distributed under the same license as the libgedit-tepl package.
+# Roy-Magne Mo <rmo@sunnmore.net>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: libgedit-tepl main\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/gedit/libgedit-tepl/-/"
+"issues\n"
+"POT-Creation-Date: 2026-04-27 14:30+0000\n"
+"PO-Revision-Date: 2026-10-09 20:30+0200\n"
+"Last-Translator: Roy-Magne Mo <rmo@sunnmore.net>\n"
+"Language-Team: Norwegian Nynorsk <i18n-nn@lister.ping.uio.no>\n"
+"Language: nn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. action, icon, label, accel, tooltip
+#. File menu
+#. Why "file" and not "document"? "Document" is not the best
+#. word because the action is not always to create a new
+#. document. For example a LaTeX document can be composed of
+#. several _files_. Or for source code we do not really create a
+#. new "document".
+#: tepl/tepl-application.c:79
+msgid "_New"
+msgstr "_Ny"
+
+#: tepl/tepl-application.c:80
+msgid "New file"
+msgstr "Ny fil"
+
+#: tepl/tepl-application.c:82
+msgid "New _Window"
+msgstr "_Nytt vindauge"
+
+#: tepl/tepl-application.c:83
+msgid "Create a new window"
+msgstr "Opprett eit nytt vindauge"
+
+#: tepl/tepl-application.c:85 tepl/tepl-window-actions-file.c:83
+msgid "_Open"
+msgstr "_Opne"
+
+#: tepl/tepl-application.c:86
+msgid "Open a file"
+msgstr "Opne ei fil"
+
+#: tepl/tepl-application.c:88 tepl/tepl-close-confirm-dialog-single.c:137
+#: tepl/tepl-tab-saving.c:281
+msgid "_Save"
+msgstr "_Lagre"
+
+#: tepl/tepl-application.c:89
+msgid "Save the current file"
+msgstr "Lagre den gjeldande fila"
+
+#: tepl/tepl-application.c:91
+msgid "Save _As"
+msgstr "Lagre _som"
+
+#: tepl/tepl-application.c:92
+msgid "Save the current file to a different location"
+msgstr "Lagre den gjeldande fila ein annan stad"
+
+#. Edit menu
+#: tepl/tepl-application.c:96
+msgid "_Undo"
+msgstr "_Angre"
+
+#: tepl/tepl-application.c:97
+msgid "Undo the last action"
+msgstr "Angre siste handling"
+
+#: tepl/tepl-application.c:99
+msgid "_Redo"
+msgstr "_Gjer om"
+
+#: tepl/tepl-application.c:100
+msgid "Redo the last undone action"
+msgstr "Gjer om den siste handlinga du angra"
+
+#: tepl/tepl-application.c:102
+msgid "Cu_t"
+msgstr "Klipp _ut"
+
+#: tepl/tepl-application.c:103
+msgid "Cut the selection"
+msgstr "Klipp ut det markerte"
+
+#: tepl/tepl-application.c:105
+msgid "_Copy"
+msgstr "_Kopier"
+
+#: tepl/tepl-application.c:106
+msgid "Copy the selection"
+msgstr "Kopier det markerte"
+
+#: tepl/tepl-application.c:108
+msgid "_Paste"
+msgstr "_Lim inn"
+
+#: tepl/tepl-application.c:109
+msgid "Paste the clipboard"
+msgstr "Lim inn innhaldet i utklippstavla"
+
+#: tepl/tepl-application.c:111
+msgid "_Delete"
+msgstr "_Slett"
+
+#: tepl/tepl-application.c:112
+msgid "Delete the selected text"
+msgstr "Slett den markerte teksten"
+
+#: tepl/tepl-application.c:114
+msgid "Select _All"
+msgstr "Merk _alt"
+
+#: tepl/tepl-application.c:115
+msgid "Select all the text"
+msgstr "Merk all teksten"
+
+#: tepl/tepl-application.c:117
+msgid "_Indent"
+msgstr "_Rykk inn"
+
+#: tepl/tepl-application.c:118
+msgid "Indent the selected lines"
+msgstr "Rykk inn dei markerte linjene"
+
+#: tepl/tepl-application.c:120
+msgid "_Unindent"
+msgstr "_Fjern innrykk"
+
+#: tepl/tepl-application.c:121
+msgid "Unindent the selected lines"
+msgstr "Fjern innrykket på dei markerte linjene"
+
+#. Search menu
+#: tepl/tepl-application.c:125
+msgid "_Go to Line…"
+msgstr "Gå til _linje …"
+
+#: tepl/tepl-application.c:126
+msgid "Go to a specific line"
+msgstr "Gå til ei bestemt linje"
+
+#: tepl/tepl-application-window.c:156
+msgid "Read-Only"
+msgstr "Skriveverna"
+
+#: tepl/tepl-close-confirm-dialog-single.c:119
+#, c-format
+msgid "Save changes to file “%s” before closing?"
+msgstr "Vil du lagre endringane i fila «%s» før du lukkar?"
+
+#: tepl/tepl-close-confirm-dialog-single.c:125
+msgid "Close _without Saving"
+msgstr "_Lukk utan å lagre"
+
+#: tepl/tepl-close-confirm-dialog-single.c:131
+#: tepl/tepl-language-chooser-dialog.c:130 tepl/tepl-prefs-dialog.c:217
+#: tepl/tepl-progress-info-bar.c:52 tepl/tepl-tab-saving.c:280
+#: tepl/tepl-window-actions-file.c:82
+msgid "_Cancel"
+msgstr "_Avbryt"
+
+#: tepl/tepl-close-confirm-dialog-single.c:143
+msgid "_Save As…"
+msgstr "_Lagre som …"
+
+#: tepl/tepl-goto-line-bar.c:234
+msgid "Go to line:"
+msgstr "Gå til linje:"
+
+#: tepl/tepl-goto-line-bar.c:242
+msgid "Close"
+msgstr "Lukk"
+
+#. Translators: the first %s is a filename and the second %s is an
+#. * application name.
+#.
+#: tepl/tepl-io-error-info-bars.c:76
+#, c-format
+msgid "This file (%s) is already open in another %s window."
+msgstr "Denne fila (%s) er alt open i eit anna %s-vindauge."
+
+#: tepl/tepl-io-error-info-bars.c:89
+#, c-format
+msgid ""
+"%s opened this instance of the file in a non-editable way. Do you want to "
+"edit it anyway?"
+msgstr ""
+"%s opna denne instansen av fila slik at ho ikkje kan redigerast. Vil du "
+"redigere henne likevel?"
+
+#: tepl/tepl-io-error-info-bars.c:95
+msgid "_Edit Anyway"
+msgstr "_Rediger likevel"
+
+#: tepl/tepl-io-error-info-bars.c:99
+msgid "_Keep Read-Only"
+msgstr "_Behald skrivevernet"
+
+#: tepl/tepl-io-error-info-bars.c:141
+#, c-format
+msgid "Could not create a backup file while saving “%s”."
+msgstr "Klarte ikkje lage tryggleikskopi under lagringa av «%s»."
+
+#: tepl/tepl-io-error-info-bars.c:146
+msgid ""
+"Could not back up the old copy of the file before saving the new one. You "
+"can ignore this warning and save the file anyway, but if an error occurs "
+"while saving, you could lose the old copy of the file. Save anyway?"
+msgstr ""
+"Klarte ikkje ta tryggleikskopi av den gamle utgåva av fila før den nye vart "
+"lagra. Du kan sjå bort frå denne åtvaringa og lagre fila likevel, men "
+"oppstår det ein feil under lagringa, kan du miste den gamle utgåva. Vil du "
+"lagre likevel?"
+
+#: tepl/tepl-io-error-info-bars.c:155
+#, c-format
+msgid "Error message: %s"
+msgstr "Feilmelding: %s"
+
+#: tepl/tepl-io-error-info-bars.c:161 tepl/tepl-io-error-info-bars.c:264
+#: tepl/tepl-io-error-info-bars.c:314
+msgid "_Save Anyway"
+msgstr "_Lagre likevel"
+
+#: tepl/tepl-io-error-info-bars.c:165 tepl/tepl-io-error-info-bars.c:268
+#: tepl/tepl-io-error-info-bars.c:318
+msgid "_Don’t Save"
+msgstr "_Ikkje lagre"
+
+#: tepl/tepl-io-error-info-bars.c:203
+#, c-format
+msgid "The file “%s” changed on disk."
+msgstr "Fila «%s» er endra på disken."
+
+#: tepl/tepl-io-error-info-bars.c:210
+msgid ""
+"This document has unsaved modifications. Do you want to drop your changes "
+"and reload the file?"
+msgstr ""
+"Dette dokumentet har endringar som ikkje er lagra. Vil du forkaste "
+"endringane og laste fila på nytt?"
+
+#: tepl/tepl-io-error-info-bars.c:215
+msgid "Do you want to reload the file?"
+msgstr "Vil du laste fila på nytt?"
+
+#: tepl/tepl-io-error-info-bars.c:220
+msgid "Drop Changes and _Reload"
+msgstr "Forkast endringane og _last på nytt"
+
+#: tepl/tepl-io-error-info-bars.c:220
+msgid "_Reload"
+msgstr "_Last på nytt"
+
+#: tepl/tepl-io-error-info-bars.c:226
+msgid "_Ignore"
+msgstr "_Ignorer"
+
+#: tepl/tepl-io-error-info-bars.c:256
+#, c-format
+msgid "The file “%s” has been externally modified."
+msgstr "Fila «%s» er endra av eit anna program."
+
+#: tepl/tepl-io-error-info-bars.c:257
+msgid "If you save it, all the external changes could be lost. Save it anyway?"
+msgstr ""
+"Lagrar du henne, kan alle endringane frå andre program gå tapt. Vil du lagre"
+" likevel?"
+
+#: tepl/tepl-io-error-info-bars.c:303
+#, c-format
+msgid "Some invalid characters have been detected while saving “%s”."
+msgstr "Det vart funne ugyldige teikn under lagringa av «%s»."
+
+#: tepl/tepl-io-error-info-bars.c:309
+msgid ""
+"If you continue saving this file you can corrupt the document. Save anyway?"
+msgstr ""
+"Held du fram med å lagre fila, kan dokumentet verte øydelagt. Vil du lagre "
+"likevel?"
+
+#. chooser_dialog config
+#: tepl/tepl-language-chooser-dialog.c:125
+msgid "Highlight Mode"
+msgstr "Framhevingsmodus"
+
+#: tepl/tepl-language-chooser-dialog.c:131
+msgid "_Select"
+msgstr "_Vel"
+
+#: tepl/tepl-language-chooser-widget.c:76
+msgid "Plain Text"
+msgstr "Rein tekst"
+
+#: tepl/tepl-language-chooser-widget.c:446
+msgid "Search highlight mode…"
+msgstr "Søk etter framhevingsmodus …"
+
+#. Translators: "Ln" is an abbreviation for "Line", Col is an
+#. * abbreviation for "Column". Please, use abbreviations if possible.
+#.
+#: tepl/tepl-line-column-indicator.c:49
+#, c-format
+msgid "Ln %d, Col %d"
+msgstr "Ln %d, Kol %d"
+
+#. Translators: do not translate <metadata>.
+#: tepl/tepl-metadata-parser.c:83
+#, c-format
+msgid "The XML file must start with a <metadata> element, not “%s”."
+msgstr "XML-fila må byrje med eit <metadata>-element, ikkje «%s»."
+
+#. Translators: do not translate <document>.
+#: tepl/tepl-metadata-parser.c:115
+#, c-format
+msgid "Expected a <document> element, got “%s” instead."
+msgstr "Venta eit <document>-element, men fekk «%s»."
+
+#. Translators: do not translate “atime”.
+#: tepl/tepl-metadata-parser.c:141
+#, c-format
+msgid "Failed to parse the “atime” attribute value “%s”."
+msgstr "Klarte ikkje tolke verdien «%s» i attributtet «atime»."
+
+#. Translators: do not translate <document>, “uri” and “atime”.
+#: tepl/tepl-metadata-parser.c:156
+msgid "The <document> element must contain the “uri” and “atime” attributes."
+msgstr "<document>-elementet må innehalde «uri»- og «atime»-attributta."
+
+#. Translators: do not translate <entry>.
+#: tepl/tepl-metadata-parser.c:185
+#, c-format
+msgid "Expected an <entry> element, got “%s” instead."
+msgstr "Venta eit <entry>-element, men fekk «%s»."
+
+#. Translators: do not translate <entry>, “key” and “value”.
+#: tepl/tepl-metadata-parser.c:211
+msgid "The <entry> element is missing the “key” or “value” attribute."
+msgstr "<entry>-elementet manglar attributtet «key» eller «value»."
+
+#. Translators: "INS" is the abbreviation for "Insert", for the text
+#. * cursor mode. The translation should be short too.
+#.
+#: tepl/tepl-overwrite-indicator.c:65
+msgid "INS"
+msgstr "INS"
+
+#. Translators: "OVR" is the abbreviation for "Overwrite", for the text
+#. * cursor mode. The translation should be short too.
+#.
+#: tepl/tepl-overwrite-indicator.c:74
+msgid "OVR"
+msgstr "OVR"
+
+#: tepl/tepl-panel1.c:95
+msgid "Hide panel"
+msgstr "Gøym panel"
+
+#: tepl/tepl-prefs.c:69
+#, c-format
+msgid "_Use the system fixed width font (%s)"
+msgstr "_Bruk systemskrifta med fast breidd (%s)"
+
+#: tepl/tepl-prefs.c:137
+msgid "Editor _font:"
+msgstr "Skrift for _redigering:"
+
+#: tepl/tepl-prefs.c:169
+msgid "Font"
+msgstr "Skrift"
+
+#: tepl/tepl-prefs.c:188
+msgid "_Display line numbers"
+msgstr "_Vis linjenummer"
+
+#: tepl/tepl-prefs.c:218
+msgid "_Tab width:"
+msgstr "_Tabulatorbreidd:"
+
+#: tepl/tepl-prefs.c:264
+msgid "Insert _spaces instead of tabs"
+msgstr "Set inn _mellomrom i staden for tabulatorar"
+
+#: tepl/tepl-prefs.c:268
+msgid "_Forget you are not using tabulations"
+msgstr "_Gløym at du ikkje brukar tabulatorar"
+
+#: tepl/tepl-prefs.c:317
+msgid "Highlight current _line"
+msgstr "Framhev gjeldande _linje"
+
+#: tepl/tepl-prefs.c:321
+msgid "Highlight matching _brackets"
+msgstr "Framhev samsvarande _parentesar"
+
+#: tepl/tepl-prefs.c:323
+msgid "Highlighting"
+msgstr "Framheving"
+
+#: tepl/tepl-prefs.c:347
+msgid "_Autosave files"
+msgstr "_Lagre filer automatisk"
+
+#: tepl/tepl-prefs.c:349
+msgid "Time in _minutes between each autosave:"
+msgstr "_Minutt mellom kvar automatiske lagring:"
+
+#: tepl/tepl-prefs.c:415
+msgid "_Create a backup copy of files before saving"
+msgstr "_Lag ein tryggleikskopi av filer før lagring"
+
+#: tepl/tepl-prefs.c:421
+msgid "Files"
+msgstr "Filer"
+
+#: tepl/tepl-prefs.c:451
+msgid "Follow system style"
+msgstr "Følg systemstil"
+
+#: tepl/tepl-prefs.c:454
+msgid "Light style"
+msgstr "Lys stil"
+
+#: tepl/tepl-prefs.c:455
+msgid "Dark style"
+msgstr "Mørk stil"
+
+#: tepl/tepl-prefs.c:461
+msgid "Theme Variant"
+msgstr "Temavariant"
+
+#: tepl/tepl-prefs.c:494
+msgid "Display right _margin at column:"
+msgstr "Vis høgre_marg ved kolonne:"
+
+#: tepl/tepl-prefs.c:544
+msgid "Display _statusbar"
+msgstr "_Vis statuslinje"
+
+#: tepl/tepl-prefs-dialog.c:96
+msgid "Preferences"
+msgstr "Innstillingar"
+
+#: tepl/tepl-prefs-dialog.c:214
+msgid "Do you really want to reset all preferences?"
+msgstr "Vil du verkeleg tilbakestille alle innstillingar?"
+
+#: tepl/tepl-prefs-dialog.c:221
+msgid "_Reset All"
+msgstr "_Tilbakestill alle"
+
+#: tepl/tepl-prefs-dialog.c:253
+msgid "_Reset All…"
+msgstr "_Tilbakestill alle …"
+
+#: tepl/tepl-prefs-dialog.c:254
+msgid "Reset all preferences"
+msgstr "Tilbakestill alle innstillingar"
+
+#: tepl/tepl-space-drawer-prefs.c:190 tepl/tepl-space-drawer-prefs.c:192
+#: tepl/tepl-space-drawer-prefs.c:194
+msgid "Draw tabs"
+msgstr "Vis tabulatorar"
+
+#: tepl/tepl-space-drawer-prefs.c:191 tepl/tepl-space-drawer-prefs.c:193
+#: tepl/tepl-space-drawer-prefs.c:195
+msgid "Draw spaces"
+msgstr "Vis mellomrom"
+
+#: tepl/tepl-space-drawer-prefs.c:196
+msgid "Draw new lines"
+msgstr "Vis linjeskift"
+
+#: tepl/tepl-space-drawer-prefs.c:232
+msgid "Leading Spaces"
+msgstr "Innleiande mellomrom"
+
+#: tepl/tepl-space-drawer-prefs.c:236
+msgid "Spaces Inside Text"
+msgstr "Mellomrom i teksten"
+
+#: tepl/tepl-space-drawer-prefs.c:240
+msgid "Trailing Spaces"
+msgstr "Avsluttande mellomrom"
+
+#: tepl/tepl-space-drawer-prefs.c:260
+msgid "Tab"
+msgstr "Tabulator"
+
+#: tepl/tepl-space-drawer-prefs.c:261
+msgid "Space"
+msgstr "Mellomrom"
+
+#: tepl/tepl-space-drawer-prefs.c:262
+msgid "No-Break Space"
+msgstr "Hardt mellomrom"
+
+#: tepl/tepl-space-drawer-prefs.c:263
+msgid "Narrow No-Break Space"
+msgstr "Smalt hardt mellomrom"
+
+#: tepl/tepl-space-drawer-prefs.c:282
+msgid "Result"
+msgstr "Resultat"
+
+#: tepl/tepl-space-drawer-prefs.c:315
+msgid "Information"
+msgstr "Informasjon"
+
+#: tepl/tepl-space-drawer-prefs.c:317
+msgid ""
+"When white space drawing is enabled, then non-breaking spaces are always "
+"drawn at all locations, to distinguish them from normal spaces."
+msgstr ""
+"Når vising av blanke teikn er slått på, vert harde mellomrom alltid viste "
+"overalt, slik at dei kan skiljast frå vanlege mellomrom."
+
+#: tepl/tepl-style-scheme-chooser-full.c:90
+msgid "Color Scheme for the Dark Theme Variant"
+msgstr "Fargeskjema for mørk temavariant"
+
+#: tepl/tepl-style-scheme-chooser-full.c:94
+msgid "Color Scheme for the Light Theme Variant"
+msgstr "Fargeskjema for lys temavariant"
+
+#: tepl/tepl-style-scheme-row.c:67
+msgid "Unsupported for the dark theme variant"
+msgstr "Ikkje støtta for mørk temavariant"
+
+#: tepl/tepl-style-scheme-row.c:70
+msgid "Unsupported for the light theme variant"
+msgstr "Ikkje støtta for lys temavariant"
+
+#. Translators: location of a file.
+#: tepl/tepl-tab-label.c:249
+msgid "Location:"
+msgstr "Plassering:"
+
+#: tepl/tepl-tab-label.c:318
+msgid "Close file"
+msgstr "Lukk fil"
+
+#: tepl/tepl-tab-loading.c:36
+msgid "Error when loading the file."
+msgstr "Feil ved lasting av fila."
+
+#: tepl/tepl-tab-saving.c:49
+msgid "Error when saving the file."
+msgstr "Feil ved lagring av fila."
+
+#: tepl/tepl-tab-saving.c:277
+msgid "Save File"
+msgstr "Lagre fil"
+
+#. Create a GtkFileChooserDialog, not a GtkFileChooserNative, because
+#. * with GtkFileChooserNative the GFile that we obtain (in flatpak)
+#. * doesn't have the real path to the file, so it would ruin some
+#. * features for text editors:
+#. * - showing the directory in parentheses in the window title, or in the
+#. *   tab tooltip;
+#. * - opening a recent file.
+#. * Basically everywhere where the directory is shown.
+#.
+#: tepl/tepl-window-actions-file.c:79
+msgid "Open File"
+msgstr "Opne fil"

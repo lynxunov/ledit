@@ -30,6 +30,11 @@
     <color type="primary" scheme_preference="dark">#2b2838</color>
   </branding>
   <releases>
+    <release version="1.7.2" date="2026-12-30">
+      <description translate="no">
+        <p>Fixes the installation from source: install.sh installs only missing packages, so it no longer conflicts with third-party archives, and the sources of the pinned libraries come with the release.</p>
+      </description>
+    </release>
     <release version="1.7.1" date="2026-12-30">
       <description translate="no">
         <p>Files with very long lines, such as minified JSON, JavaScript and CSS, open in the fast viewer instead of freezing the editor, and Open Formatted Copy makes an editable copy with line breaks. Fixes the upgrade with install.sh, which missed the libsecret and libgcrypt build requirements and did not rebuild a changed library patch.</p>

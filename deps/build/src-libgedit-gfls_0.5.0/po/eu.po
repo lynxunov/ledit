@@ -1,0 +1,67 @@
+# Basque translation for libgedit-gfls.
+# Copyright (C) 2025 libgedit-gfls's COPYRIGHT HOLDER
+# This file is distributed under the same license as the libgedit-gfls package.
+# Asier Saratsua Garmendia  <asiersarasua@ni.eus>, 2026.
+#
+msgid ""
+msgstr "Project-Id-Version: libgedit-gfls main\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/gedit/libgedit-gfls/-/issues\n"
+"POT-Creation-Date: 2026-04-25 17:46+0000\n"
+"PO-Revision-Date: 2026-05-17 20:14+0000\n"
+"Last-Translator: Asier Saratsua Garmendia <asiersarasua@ni.eus>\n"
+"Language-Team: Basque <eu@li.org>\n"
+"Language: eu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: gfls/gfls-encoding-convert.c:344
+#, c-format
+msgid "A number of nonreversible conversions have been performed."
+msgstr "Desegin ezin daitezkeen zenbait bihurketa egin dira."
+
+#: gfls/gfls-encoding-convert.c:358
+#, c-format
+msgid "An invalid character has been encountered."
+msgstr "Karaktere baliogabe bat aurkitu da."
+
+#: gfls/gfls-error.c:27
+msgid "The size of the file is too big."
+msgstr "Fitxategiaren tamaina handiegia da."
+
+#: gfls/gfls-error.c:35
+msgid "Limit on the number of bytes to read reached."
+msgstr "Irakurri daitekeen byte kopuruaren mugara iritsi da."
+
+#: gfls/gfls-error.c:43
+msgid "The content is not encoded in UTF-8."
+msgstr "Edukia ez dago UTF-8 kodeketan kodetuta."
+
+#: gfls/gfls-error.c:51
+msgid "The content contains a very long line."
+msgstr "Edukiak lerro oso luzea du."
+
+#: gfls/gfls-iconv.c:141
+#, c-format
+msgid "Conversion from character set “%s” to “%s” is not supported."
+msgstr "Ez da onartzen “%s” karaktere-jokotik “%s” karaktere-jokora bihurtzea."
+
+#: gfls/gfls-iconv.c:150
+#, c-format
+msgid "Failed to open a character set converter from “%s” to “%s”: %s"
+msgstr "Hutz egin du “%s” eta “%s” karaktere-jokoen arteko bihurtzaile bat irekitzeak: %s"
+
+#: gfls/gfls-iconv.c:220
+#, c-format
+msgid "Error during character set conversion: %s"
+msgstr "Errorera karaktere-jokoak bihurtzean: %s"
+
+#: gfls/gfls-iconv.c:312
+#, c-format
+msgid "Failed to close the character set converter: %s"
+msgstr "Huts egin du karaktere-jokoen bihurtzailea ixteak: %s"
+
+#: gfls/gfls-unsaved-document-titles.c:61
+#, c-format
+msgid "Unsaved Document %d"
+msgstr "Gorde gabeko %d dokumentua"

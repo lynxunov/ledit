@@ -1,0 +1,36 @@
+# Bulgarian translation for libgedit-amtk.
+# Copyright (C) 2025 libgedit-amtk's COPYRIGHT HOLDER
+# This file is distributed under the same license as the libgedit-amtk package.
+# twlvnn kraftwerk <kraft_werk@tutanota.com>, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: libgedit-amtk main\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/gedit/libgedit-amtk/-/"
+"issues\n"
+"POT-Creation-Date: 2025-08-10 21:54+0000\n"
+"PO-Revision-Date: 2025-08-23 16:07+0200\n"
+"Last-Translator: twlvnn kraftwerk <kraft_werk@tutanota.com>\n"
+"Language-Team: Bulgarian <dict-notifications@fsa-bg.org>\n"
+"Language: bg\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1)\n"
+"X-Generator: Gtranslator 48.0\n"
+
+#. Translators: %s is a filename.
+#: amtk/amtk-application-window.c:359
+#, c-format
+msgid "Open “%s”"
+msgstr "Отваряне на „%s“"
+
+#: amtk/amtk-application-window.c:635
+msgid "Open _Recent"
+msgstr "Отваряне на скорошни"
+
+#. Translators: %s is the application name.
+#: amtk/amtk-application-window.c:638
+#, c-format
+msgid "Open a file recently used with %s"
+msgstr "Отваряне на файл, използван наскоро с %s"

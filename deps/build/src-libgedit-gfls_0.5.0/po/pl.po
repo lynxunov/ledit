@@ -1,0 +1,42 @@
+# Polish translation for libgedit-gfls.
+# Copyright © 2025 the libgedit-gfls authors.
+# This file is distributed under the same license as the libgedit-gfls package.
+# Piotr Drąg <piotrdrag@gmail.com>, 2025.
+# Aviary.pl <community-poland@mozilla.org>, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: libgedit-gfls\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/gedit/libgedit-gfls/-/"
+"issues\n"
+"POT-Creation-Date: 2025-02-24 17:44+0000\n"
+"PO-Revision-Date: 2025-03-02 15:18+0100\n"
+"Last-Translator: Piotr Drąg <piotrdrag@gmail.com>\n"
+"Language-Team: Polish <community-poland@mozilla.org>\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2);\n"
+
+#: gfls/gfls-error.c:27
+msgid "The size of the file is too big."
+msgstr "Rozmiar pliku jest za duży."
+
+#: gfls/gfls-error.c:35
+msgid "Limit on the number of bytes to read reached."
+msgstr "Osiągnięto ograniczenie liczby bajtów do odczytu."
+
+#: gfls/gfls-error.c:43
+msgid "The content is not encoded in UTF-8."
+msgstr "Treść nie jest zakodowana jako UTF-8."
+
+#: gfls/gfls-error.c:51
+msgid "The content contains a very long line."
+msgstr "Treść zawiera bardzo długi wiersz."
+
+#: gfls/gfls-unsaved-document-titles.c:61
+#, c-format
+msgid "Unsaved Document %d"
+msgstr "Niezapisany dokument %d"

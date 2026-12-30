@@ -227,76 +227,107 @@ detect_distro () {
 	say "system: ${id:-unknown} (${like:-–}), package manager: ${PM:-none found}"
 }
 
-packages () {
-	case "$PM" in
-		apt) echo build-essential ninja-build cmake pkg-config gettext itstool curl patch xz-utils \
-			python3 python3-packaging libgtk-3-dev libpeas-dev libgspell-1-dev libhandy-1-dev \
-			libxml2-dev libxml2-utils libicu-dev gsettings-desktop-schemas-dev libfontconfig-dev \
-			libffi-dev libpcre2-dev zlib1g-dev libmount-dev desktop-file-utils appstream \
-			libsecret-1-dev libgcrypt20-dev ;;
-		dnf) echo gcc make ninja-build cmake pkgconf-pkg-config gettext itstool curl patch xz \
-			python3 python3-packaging gtk3-devel libpeas1-devel gspell-devel libhandy-devel \
-			libxml2-devel libicu-devel gsettings-desktop-schemas-devel fontconfig-devel \
-			libffi-devel pcre2-devel zlib-devel libmount-devel desktop-file-utils appstream \
-			libsecret-devel libgcrypt-devel ;;
-		pacman) echo base-devel ninja cmake pkgconf gettext itstool curl patch xz python \
-			python-packaging gtk3 libpeas gspell libhandy libxml2 icu gsettings-desktop-schemas \
-			fontconfig libffi pcre2 zlib util-linux-libs desktop-file-utils appstream \
-			libsecret libgcrypt ;;
-		zypper) echo gcc make ninja cmake pkg-config gettext-tools itstool curl patch xz python3 \
-			python3-packaging gtk3-devel libpeas-devel gspell-devel libhandy-devel libxml2-devel \
-			libicu-devel gsettings-desktop-schemas-devel fontconfig-devel libffi-devel pcre2-devel \
-			zlib-devel libmount-devel desktop-file-utils AppStream libsecret-devel libgcrypt-devel ;;
-	esac
+# The package of one requirement. Only what is missing is installed (1.7.2):
+# naming packages that are already there makes apt upgrade them, which fails
+# when a third-party archive has a newer version of only some of them.
+package_for () {
+	local col
+	case "$PM" in apt) col=2 ;; dnf) col=3 ;; pacman) col=4 ;; zypper) col=5 ;; *) return 0 ;; esac
+	awk -v r="$1" -v c="$col" '$1 == r {print $c}' << 'EOT'
+cc                        build-essential               gcc                             base-devel                 gcc
+ninja                     ninja-build                   ninja-build                     ninja                      ninja
+cmake                     cmake                         cmake                           cmake                      cmake
+pkg-config                pkg-config                    pkgconf-pkg-config              pkgconf                    pkg-config
+msgfmt                    gettext                       gettext                         gettext                    gettext-tools
+curl                      curl                          curl                            curl                       curl
+patch                     patch                         patch                           patch                      patch
+xz                        xz-utils                      xz                              xz                         xz
+python3                   python3                       python3                         python                     python3
+python3-packaging         python3-packaging             python3-packaging               python-packaging           python3-packaging
+glib-compile-schemas      libglib2.0-dev                glib2-devel                     glib2                      glib2-devel
+gtk+-3.0                  libgtk-3-dev                  gtk3-devel                      gtk3                       gtk3-devel
+pangocairo                libgtk-3-dev                  gtk3-devel                      gtk3                       gtk3-devel
+libpeas-gtk-1.0           libpeas-dev                   libpeas1-devel                  libpeas                    libpeas-devel
+gspell-1                  libgspell-1-dev               gspell-devel                    gspell                     gspell-devel
+libhandy-1                libhandy-1-dev                libhandy-devel                  libhandy                   libhandy-devel
+libxml-2.0                libxml2-dev                   libxml2-devel                   libxml2                    libxml2-devel
+icu-uc                    libicu-dev                    libicu-devel                    icu                        libicu-devel
+gsettings-desktop-schemas gsettings-desktop-schemas-dev gsettings-desktop-schemas-devel gsettings-desktop-schemas  gsettings-desktop-schemas-devel
+fontconfig                libfontconfig-dev             fontconfig-devel                fontconfig                 fontconfig-devel
+libsecret-1               libsecret-1-dev               libsecret-devel                 libsecret                  libsecret-devel
+libgcrypt                 libgcrypt20-dev               libgcrypt-devel                 libgcrypt                  libgcrypt-devel
+libffi                    libffi-dev                    libffi-devel                    libffi                     libffi-devel
+libpcre2-8                libpcre2-dev                  pcre2-devel                     pcre2                      pcre2-devel
+zlib                      zlib1g-dev                    zlib-devel                      zlib                       zlib-devel
+mount                     libmount-dev                  libmount-devel                  util-linux-libs            libmount-devel
+EOT
 }
 
-# what the build needs, checked directly (whatever the distribution)
+# what the build needs, checked directly (whatever the distribution): one
+# requirement per line, its name first
 missing_requirements () {
-	local m=() pc=${PKG_CONFIG:-pkg-config}
+	local c p m=() pc=${PKG_CONFIG:-pkg-config} mods
 	for c in cc ninja cmake pkg-config msgfmt curl patch xz python3 glib-compile-schemas; do
 		command -v $c > /dev/null || m+=("$c")
 	done
+	mods=('gtk+-3.0 >= 3.24' libpeas-gtk-1.0 'gspell-1 >= 1.0' 'libhandy-1 >= 1.6' libxml-2.0
+		icu-uc 'gsettings-desktop-schemas >= 42' fontconfig pangocairo
+		'libsecret-1 >= 0.20' 'libgcrypt >= 1.8')
 	if command -v "$pc" > /dev/null; then
-		for p in 'gtk+-3.0 >= 3.24' libpeas-gtk-1.0 'gspell-1 >= 1.0' 'libhandy-1 >= 1.6' libxml-2.0 \
-		         icu-uc gsettings-desktop-schemas fontconfig pangocairo 'libsecret-1 >= 0.20'; do
-			"$pc" --exists "$p" 2> /dev/null || m+=("$p")
-		done
-		# 1.7.0: libgcrypt (older releases have only libgcrypt-config)
-		"$pc" --exists 'libgcrypt >= 1.8' 2> /dev/null || command -v libgcrypt-config > /dev/null ||
-			m+=('libgcrypt >= 1.8')
+		# an older GLib: ci/build-deps.sh builds its own, which needs these
+		"$pc" --exists 'glib-2.0 >= 2.78' 2> /dev/null ||
+			mods+=(libffi 'libpcre2-8 >= 10.32' zlib mount)
 	fi
+	for p in "${mods[@]}"; do
+		"$pc" --exists "$p" 2> /dev/null || m+=("$p")
+	done
 	python3 -c 'import packaging' 2> /dev/null || m+=(python3-packaging)
-	printf '%s\n' "${m[@]}"
+	[ ${#m[@]} -eq 0 ] || printf '%s\n' "${m[@]}"
 }
 
 install_packages () {
-	local missing
-	missing=$(missing_requirements | tr '\n' ' ')
-	if [ -z "${missing// /}" ]; then
+	local missing r line pkgs=()
+	missing=$(missing_requirements)
+	if [ -z "$missing" ]; then
 		ok "build requirements present"
 		return 0
 	fi
-	warn "missing: $missing"
+	warn "missing: ${missing//$'\n'/, }"
 	[ -n "$PM" ] || die "install the requirements listed in README.md (Building), then run again"
-	local cmd
+	while read -r r _; do
+		line=$(package_for "$r")
+		case " ${pkgs[*]} " in *" $line "*) ;; *) pkgs+=("$line") ;; esac
+	done <<< "$missing"
+	local cmd=()
 	case "$PM" in
-		apt) cmd="apt-get install -y --no-install-recommends" ;;
-		dnf) cmd="dnf install -y" ;;
-		pacman) cmd="pacman -S --needed --noconfirm" ;;
-		zypper) cmd="zypper --non-interactive install" ;;
+		apt) cmd=(apt-get install -y --no-install-recommends) ;;
+		dnf) cmd=(dnf install -y) ;;
+		pacman) cmd=(pacman -S --needed --noconfirm) ;;
+		zypper) cmd=(zypper --non-interactive install) ;;
 	esac
 	if [ "$PACKAGES" = 0 ]; then
-		die "missing build requirements; install them with: sudo $cmd $(packages)"
+		die "missing build requirements; install them with: sudo ${cmd[*]} ${pkgs[*]}"
 	fi
-	ask "Install the build requirements with your package manager (sudo $PM)?" ||
-		die "missing build requirements; install them with: sudo $cmd $(packages)"
-	local s=sudo
-	[ "$(id -u)" -eq 0 ] && s=
-	[ "$PM" = apt ] && run $s apt-get update
-	# shellcheck disable=SC2046
-	run $s $cmd $(packages)
-	missing=$(missing_requirements | tr '\n' ' ')
-	[ -z "${missing// /}" ] || [ "$DRY" = 1 ] || die "still missing after the installation: $missing"
+	say "packages to install: ${pkgs[*]}"
+	ask "Install them with your package manager (sudo $PM)?" ||
+		die "missing build requirements; install them with: sudo ${cmd[*]} ${pkgs[*]}"
+	local s=(sudo)
+	[ "$(id -u)" -eq 0 ] && s=()
+	if [ "$PM" = apt ]; then
+		# one unreachable archive need not stop the installation
+		run "${s[@]}" apt-get update || warn "apt-get update reported errors; continuing with the known package lists"
+	fi
+	if ! run "${s[@]}" "${cmd[@]}" "${pkgs[@]}"; then
+		if [ "$PM" = apt ]; then
+			warn "apt could not install: ${pkgs[*]} (its reason is above)."
+			warn "Often a held package or a third-party archive (PPA) is the cause; see:"
+			warn "    apt-mark showhold; apt-cache policy ${pkgs[*]}"
+			warn "The ready-made .deb of ledit needs no build packages."
+		fi
+		die "the build requirements could not be installed; nothing of $APP was changed"
+	fi
+	missing=$(missing_requirements)
+	[ -z "$missing" ] || [ "$DRY" = 1 ] || die "still missing after the installation: ${missing//$'\n'/, }"
 }
 
 # ----------------------------------------------------------- dependencies ---

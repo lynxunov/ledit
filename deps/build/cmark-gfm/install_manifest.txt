@@ -1,0 +1,15 @@
+/home/lysandre/.local/obsidianite-deps/bin/cmark-gfm
+/home/lysandre/.local/obsidianite-deps/lib/libcmark-gfm.a
+/home/lysandre/.local/obsidianite-deps/lib/pkgconfig/libcmark-gfm.pc
+/home/lysandre/.local/obsidianite-deps/include/cmark-gfm.h
+/home/lysandre/.local/obsidianite-deps/include/cmark-gfm-extension_api.h
+/home/lysandre/.local/obsidianite-deps/include/cmark-gfm_export.h
+/home/lysandre/.local/obsidianite-deps/include/cmark-gfm_version.h
+/home/lysandre/.local/obsidianite-deps/lib/cmake/cmark-gfm.cmake
+/home/lysandre/.local/obsidianite-deps/lib/cmake/cmark-gfm-release.cmake
+/home/lysandre/.local/obsidianite-deps/lib/libcmark-gfm-extensions.a
+/home/lysandre/.local/obsidianite-deps/include/cmark-gfm-core-extensions.h
+/home/lysandre/.local/obsidianite-deps/lib/cmake-gfm-extensions/cmark-gfm-extensions.cmake
+/home/lysandre/.local/obsidianite-deps/lib/cmake-gfm-extensions/cmark-gfm-extensions-release.cmake
+/home/lysandre/.local/obsidianite-deps/share/man/man1/cmark-gfm.1
+/home/lysandre/.local/obsidianite-deps/share/man/man3/cmark-gfm.3

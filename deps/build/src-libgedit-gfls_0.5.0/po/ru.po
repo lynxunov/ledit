@@ -1,0 +1,148 @@
+# Russian translation for libgedit-gfls.
+# Copyright (C) 2024 libgedit-gfls's COPYRIGHT HOLDER
+# This file is distributed under the same license as the libgedit-gfls package.
+# Sergej A. <asvmail.as@gmail.com>,  2024.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: libgedit-gfls main\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/gedit/libgedit-gfls/-/"
+"issues\n"
+"POT-Creation-Date: 2026-03-26 11:38+0000\n"
+"PO-Revision-Date: 2026-04-04 23:47+1000\n"
+"Last-Translator: Ser82-png <asvmail.as@gmail.com>\n"
+"Language-Team: Russian <ru@li.org>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Generator: Poedit 3.0.1\n"
+
+#: gfls/gfls-encoding-convert.c:344
+#, c-format
+msgid "A number of nonreversible conversions have been performed."
+msgstr "Количество выполненных необратимых преобразований."
+
+#: gfls/gfls-encoding-convert.c:358
+#, c-format
+msgid "An invalid character has been encountered."
+msgstr "Выявлен недопустимый символ."
+
+#: gfls/gfls-error.c:27
+msgid "The size of the file is too big."
+msgstr "Размер файла слишком большой."
+
+#: gfls/gfls-error.c:35
+msgid "Limit on the number of bytes to read reached."
+msgstr "Превышено ограничение на количество байт для чтения."
+
+#: gfls/gfls-error.c:43
+msgid "The content is not encoded in UTF-8."
+msgstr "Содержимое этого файла не в кодировке UTF-8."
+
+#: gfls/gfls-error.c:51
+msgid "The content contains a very long line."
+msgstr "Содержимое имеет слишком длинную строку."
+
+#: gfls/gfls-iconv.c:138
+#, c-format
+msgid "Conversion from character set “%s” to “%s” is not supported."
+msgstr "Преобразование из кодировки символов «%s» в «%s» не поддерживается."
+
+#: gfls/gfls-iconv.c:147
+#, c-format
+msgid "Failed to open a character set converter from “%s” to “%s”: %s"
+msgstr "Не удалось открыть конвертер кодировки символов из «%s» в «%s»: %s"
+
+#: gfls/gfls-iconv.c:217
+#, c-format
+msgid "Error during character set conversion: %s"
+msgstr "Ошибка при преобразовании кодировки символов: %s"
+
+#: gfls/gfls-iconv.c:309
+#, c-format
+msgid "Failed to close the character set converter: %s"
+msgstr "Не удалось закрыть конвертер кодировки символов: %s"
+
+#: gfls/gfls-unsaved-document-titles.c:61
+#, c-format
+msgid "Unsaved Document %d"
+msgstr "Несохранённый документ %d"
+
+#, c-format
+#~ msgid "%s (%s)"
+#~ msgstr "%s (%s)"
+
+#~ msgid "Unicode"
+#~ msgstr "Юникод"
+
+#~ msgid "Western"
+#~ msgstr "Западная"
+
+#~ msgid "Central European"
+#~ msgstr "Центральноевропейская"
+
+#~ msgid "South European"
+#~ msgstr "Южноевропейская"
+
+#~ msgid "Baltic"
+#~ msgstr "Балтийская"
+
+#~ msgid "Cyrillic"
+#~ msgstr "Кириллица"
+
+#~ msgid "Arabic"
+#~ msgstr "Арабская"
+
+#~ msgid "Greek"
+#~ msgstr "Греческая"
+
+#~ msgid "Hebrew Visual"
+#~ msgstr "Еврейская отображаемая"
+
+#~ msgid "Turkish"
+#~ msgstr "Турецкая"
+
+#~ msgid "Nordic"
+#~ msgstr "Северная"
+
+#~ msgid "Celtic"
+#~ msgstr "Кельтская"
+
+#~ msgid "Romanian"
+#~ msgstr "Румынская"
+
+#~ msgid "Armenian"
+#~ msgstr "Армянская"
+
+#~ msgid "Chinese Traditional"
+#~ msgstr "Китайская традиционная"
+
+#~ msgid "Cyrillic/Russian"
+#~ msgstr "Кириллица/Русская"
+
+#~ msgid "Japanese"
+#~ msgstr "Японская"
+
+#~ msgid "Korean"
+#~ msgstr "Корейская"
+
+#~ msgid "Chinese Simplified"
+#~ msgstr "Китайская упрощённая"
+
+#~ msgid "Georgian"
+#~ msgstr "Грузинская"
+
+#~ msgid "Hebrew"
+#~ msgstr "Еврейская"
+
+#~ msgid "Cyrillic/Ukrainian"
+#~ msgstr "Кириллица/Украинская"
+
+#~ msgid "Vietnamese"
+#~ msgstr "Вьетнамская"
+
+#~ msgid "Thai"
+#~ msgstr "Тайская"

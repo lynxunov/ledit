@@ -1,0 +1,10 @@
+prefix=/home/lysandre/.local/obsidianite-deps
+exec_prefix=/home/lysandre/.local/obsidianite-deps
+libdir=/home/lysandre/.local/obsidianite-deps/lib
+includedir=/home/lysandre/.local/obsidianite-deps/include
+
+Name: libcmark-gfm
+Description: CommonMark parsing, rendering, and manipulation with GitHub Flavored Markdown extensions
+Version: 0.29.0.gfm.13
+Libs: -L${libdir} -lcmark-gfm -lcmark-gfm-extensions
+Cflags: -I${includedir}

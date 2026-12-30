@@ -1,0 +1,570 @@
+# Kazakh translation for libgedit-tepl.
+# Copyright (C) 2026 libgedit-tepl's COPYRIGHT HOLDER
+# This file is distributed under the same license as the libgedit-tepl package.
+# Baurzhan Muftakhidinov <baurthefirst@gmail.com>,  2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: libgedit-tepl main\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/gedit/libgedit-tepl/-/"
+"issues\n"
+"POT-Creation-Date: 2025-10-31 08:49+0000\n"
+"PO-Revision-Date: 2026-03-15 15:46+0500\n"
+"Last-Translator: Baurzhan Muftakhidinov <baurthefirst@gmail.com>\n"
+"Language-Team: Kazakh <Kazakh>\n"
+"Language: kk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.9\n"
+
+#. action, icon, label, accel, tooltip
+#. File menu
+#. Why "file" and not "document"? "Document" is not the best
+#. word because the action is not always to create a new
+#. document. For example a LaTeX document can be composed of
+#. several _files_. Or for source code we do not really create a
+#. new "document".
+#: tepl/tepl-application.c:79
+msgid "_New"
+msgstr "_Жаңа"
+
+#: tepl/tepl-application.c:80
+msgid "New file"
+msgstr "Жаңа файл"
+
+#: tepl/tepl-application.c:82
+msgid "New _Window"
+msgstr "Жаңа _терезе"
+
+#: tepl/tepl-application.c:83
+msgid "Create a new window"
+msgstr "Жаңа терезені жасау"
+
+#: tepl/tepl-application.c:85 tepl/tepl-window-actions-file.c:83
+msgid "_Open"
+msgstr "_Ашу"
+
+#: tepl/tepl-application.c:86
+msgid "Open a file"
+msgstr "Файлды ашу"
+
+#: tepl/tepl-application.c:88 tepl/tepl-close-confirm-dialog-single.c:137
+#: tepl/tepl-tab-saving.c:281
+msgid "_Save"
+msgstr "_Сақтау"
+
+#: tepl/tepl-application.c:89
+msgid "Save the current file"
+msgstr "Ағымдағы файлды сақтау"
+
+#: tepl/tepl-application.c:91
+msgid "Save _As"
+msgstr "Қалай_ша сақтау"
+
+#: tepl/tepl-application.c:92
+msgid "Save the current file to a different location"
+msgstr "Ағымдағы файлды басқа орынға сақтау"
+
+#. Edit menu
+#: tepl/tepl-application.c:96
+msgid "_Undo"
+msgstr "_Болдармау"
+
+#: tepl/tepl-application.c:97
+msgid "Undo the last action"
+msgstr "Соңғы әрекетті болдырмау"
+
+#: tepl/tepl-application.c:99
+msgid "_Redo"
+msgstr "_Қайталау"
+
+#: tepl/tepl-application.c:100
+msgid "Redo the last undone action"
+msgstr "Соңғы болдырылмаған әрекетті қайталау"
+
+#: tepl/tepl-application.c:102
+msgid "Cu_t"
+msgstr "Қи_ып алу"
+
+#: tepl/tepl-application.c:103
+msgid "Cut the selection"
+msgstr "Ерекшеленгенді қиып алу"
+
+#: tepl/tepl-application.c:105
+msgid "_Copy"
+msgstr "_Көшіру"
+
+#: tepl/tepl-application.c:106
+msgid "Copy the selection"
+msgstr "Ерекшеленгенді көшіру"
+
+#: tepl/tepl-application.c:108
+msgid "_Paste"
+msgstr "_Кірістіру"
+
+#: tepl/tepl-application.c:109
+msgid "Paste the clipboard"
+msgstr "Алмасу буферін кірістіру"
+
+#: tepl/tepl-application.c:111
+msgid "_Delete"
+msgstr "_Өшіру"
+
+#: tepl/tepl-application.c:112
+msgid "Delete the selected text"
+msgstr "Ерекшеленген мәтінді өшіру"
+
+#: tepl/tepl-application.c:114
+msgid "Select _All"
+msgstr "Барлығын _таңдау"
+
+#: tepl/tepl-application.c:115
+msgid "Select all the text"
+msgstr "Барлық мәтінді таңдау"
+
+#: tepl/tepl-application.c:117
+msgid "_Indent"
+msgstr "_Шегініс"
+
+#: tepl/tepl-application.c:118
+msgid "Indent the selected lines"
+msgstr "Ерекшеленген жолдар үшін шегіністі жасау"
+
+#: tepl/tepl-application.c:120
+msgid "_Unindent"
+msgstr "Шегіністі _қайтару"
+
+#: tepl/tepl-application.c:121
+msgid "Unindent the selected lines"
+msgstr "Ерекшеленген жолдар үшін шегіністі қайтару"
+
+#. Search menu
+#: tepl/tepl-application.c:125
+msgid "_Go to Line…"
+msgstr "Жолға _өту…"
+
+#: tepl/tepl-application.c:126
+msgid "Go to a specific line"
+msgstr "Арнайы жолға өту"
+
+#: tepl/tepl-application-window.c:156
+msgid "Read-Only"
+msgstr "Тек оқу үшін"
+
+#: tepl/tepl-close-confirm-dialog-single.c:119
+#, c-format
+msgid "Save changes to file “%s” before closing?"
+msgstr "Жабу алдында «%s» файлындағы өзгерістерді сақтау керек пе?"
+
+#: tepl/tepl-close-confirm-dialog-single.c:125
+msgid "Close _without Saving"
+msgstr "Сақта_мастан жабу"
+
+#: tepl/tepl-close-confirm-dialog-single.c:131
+#: tepl/tepl-language-chooser-dialog.c:130 tepl/tepl-prefs-dialog.c:217
+#: tepl/tepl-progress-info-bar.c:52 tepl/tepl-tab-saving.c:280
+#: tepl/tepl-window-actions-file.c:82
+msgid "_Cancel"
+msgstr "_Бас тарту"
+
+#: tepl/tepl-close-confirm-dialog-single.c:143
+msgid "_Save As…"
+msgstr "Қалай_ша сақтау…"
+
+#: tepl/tepl-goto-line-bar.c:234
+msgid "Go to line:"
+msgstr "Жолға өту:"
+
+#: tepl/tepl-goto-line-bar.c:242
+msgid "Close"
+msgstr "Жабу"
+
+#. Translators: the first %s is a filename and the second %s is an
+#. * application name.
+#: tepl/tepl-io-error-info-bars.c:76
+#, c-format
+msgid "This file (%s) is already open in another %s window."
+msgstr "Бұл файл (%s) басқа %s терезесінде ашық тұр."
+
+#: tepl/tepl-io-error-info-bars.c:89
+#, c-format
+msgid ""
+"%s opened this instance of the file in a non-editable way. Do you want to "
+"edit it anyway?"
+msgstr ""
+"%s файлдың бұл данасын тек оқу үшін ашты. Сонда да оны түзетуді қалайсыз ба?"
+
+#: tepl/tepl-io-error-info-bars.c:95
+msgid "_Edit Anyway"
+msgstr "Сонда да _түзету"
+
+#: tepl/tepl-io-error-info-bars.c:99
+msgid "_Keep Read-Only"
+msgstr "Тек _оқу үшін қалдыру"
+
+#: tepl/tepl-io-error-info-bars.c:141
+#, c-format
+msgid "Could not create a backup file while saving “%s”."
+msgstr "«%s» сақтау кезінде сақтық көшірме файлын жасау мүмкін болмады."
+
+#: tepl/tepl-io-error-info-bars.c:146
+msgid ""
+"Could not back up the old copy of the file before saving the new one. You "
+"can ignore this warning and save the file anyway, but if an error occurs "
+"while saving, you could lose the old copy of the file. Save anyway?"
+msgstr ""
+"Жаңасын сақтау алдында файлдың ескі көшірмесінің сақтық көшірмесін жасау "
+"мүмкін болмады. Сіз бұл ескертуді елемей, файлды бәрібір сақтай аласыз, "
+"бірақ сақтау кезінде қате орын алса, файлдың ескі көшірмесін жоғалтуыңыз "
+"мүмкін. Сонда да сақтау керек пе?"
+
+#: tepl/tepl-io-error-info-bars.c:155
+#, c-format
+msgid "Error message: %s"
+msgstr "Қате хабарламасы: %s"
+
+#: tepl/tepl-io-error-info-bars.c:161 tepl/tepl-io-error-info-bars.c:264
+#: tepl/tepl-io-error-info-bars.c:314
+msgid "_Save Anyway"
+msgstr "Сонда да _сақтау"
+
+#: tepl/tepl-io-error-info-bars.c:165 tepl/tepl-io-error-info-bars.c:268
+#: tepl/tepl-io-error-info-bars.c:318
+msgid "_Don’t Save"
+msgstr "Сақта_мау"
+
+#: tepl/tepl-io-error-info-bars.c:203
+#, c-format
+msgid "The file “%s” changed on disk."
+msgstr "«%s» файлы дискіде өзгертілген."
+
+#: tepl/tepl-io-error-info-bars.c:210
+msgid ""
+"This document has unsaved modifications. Do you want to drop your changes "
+"and reload the file?"
+msgstr ""
+"Бұл құжатта сақталмаған өзгерістер бар. Өзгерістерді тастап, файлды қайта "
+"жүктеуді қалайсыз ба?"
+
+#: tepl/tepl-io-error-info-bars.c:215
+msgid "Do you want to reload the file?"
+msgstr "Файлды қайта жүктеуді қалайсыз ба?"
+
+#: tepl/tepl-io-error-info-bars.c:220
+msgid "Drop Changes and _Reload"
+msgstr "Өзгерістерді тастап, _қайта жүктеу"
+
+#: tepl/tepl-io-error-info-bars.c:220
+msgid "_Reload"
+msgstr "_Қайта жүктеу"
+
+#: tepl/tepl-io-error-info-bars.c:226
+msgid "_Ignore"
+msgstr "_Елемеу"
+
+#: tepl/tepl-io-error-info-bars.c:256
+#, c-format
+msgid "The file “%s” has been externally modified."
+msgstr "«%s» файлы сыртқы жақтан өзгертілген."
+
+#: tepl/tepl-io-error-info-bars.c:257
+msgid ""
+"If you save it, all the external changes could be lost. Save it anyway?"
+msgstr ""
+"Егер сіз оны сақтасаңыз, барлық сыртқы өзгерістер жоғалуы мүмкін. Сонда да "
+"сақтау керек пе?"
+
+#: tepl/tepl-io-error-info-bars.c:303
+#, c-format
+msgid "Some invalid characters have been detected while saving “%s”."
+msgstr "«%s» сақтау кезінде кейбір жарамсыз таңбалар табылды."
+
+#: tepl/tepl-io-error-info-bars.c:309
+msgid ""
+"If you continue saving this file you can corrupt the document. Save anyway?"
+msgstr ""
+"Егер бұл файлды сақтауды жалғастырсаңыз, құжатты зақымдауыңыз мүмкін. Сонда "
+"да сақтау керек пе?"
+
+#. chooser_dialog config
+#: tepl/tepl-language-chooser-dialog.c:125
+msgid "Highlight Mode"
+msgstr "Түспен ерекшелеу режимі"
+
+#: tepl/tepl-language-chooser-dialog.c:131
+msgid "_Select"
+msgstr "_Таңдау"
+
+#: tepl/tepl-language-chooser-widget.c:76
+msgid "Plain Text"
+msgstr "Қарапайым мәтін"
+
+#: tepl/tepl-language-chooser-widget.c:446
+msgid "Search highlight mode…"
+msgstr "Түспен ерекшелеу режимін іздеу…"
+
+#. Translators: "Ln" is an abbreviation for "Line", Col is an
+#. * abbreviation for "Column". Please, use abbreviations if possible.
+#: tepl/tepl-line-column-indicator.c:49
+#, c-format
+msgid "Ln %d, Col %d"
+msgstr "Жол %d, Бағ %d"
+
+#. Translators: do not translate <metadata>.
+#: tepl/tepl-metadata-parser.c:83
+#, c-format
+msgid "The XML file must start with a <metadata> element, not “%s”."
+msgstr "XML файлы «%s» емес, <metadata> элементінен басталуы тиіс."
+
+#. Translators: do not translate <document>.
+#: tepl/tepl-metadata-parser.c:115
+#, c-format
+msgid "Expected a <document> element, got “%s” instead."
+msgstr "<document> элементі күтілді, бірақ «%s» алынды."
+
+#. Translators: do not translate “atime”.
+#: tepl/tepl-metadata-parser.c:141
+#, c-format
+msgid "Failed to parse the “atime” attribute value “%s”."
+msgstr "«atime» атрибутының «%s» мәнін өңдеу сәтсіз аяқталды."
+
+#. Translators: do not translate <document>, “uri” and “atime”.
+#: tepl/tepl-metadata-parser.c:156
+msgid "The <document> element must contain the “uri” and “atime” attributes."
+msgstr "<document> элементінде «uri» және «atime» атрибуттары болуы тиіс."
+
+#. Translators: do not translate <entry>.
+#: tepl/tepl-metadata-parser.c:185
+#, c-format
+msgid "Expected an <entry> element, got “%s” instead."
+msgstr "<entry> элементі күтілді, бірақ «%s» алынды."
+
+#. Translators: do not translate <entry>, “key” and “value”.
+#: tepl/tepl-metadata-parser.c:211
+msgid "The <entry> element is missing the “key” or “value” attribute."
+msgstr "<entry> элементінде «key» немесе «value» атрибуты жоқ."
+
+#. Translators: "INS" is the abbreviation for "Insert", for the text
+#. * cursor mode. The translation should be short too.
+#: tepl/tepl-overwrite-indicator.c:65
+msgid "INS"
+msgstr "КІР"
+
+#. Translators: "OVR" is the abbreviation for "Overwrite", for the text
+#. * cursor mode. The translation should be short too.
+#: tepl/tepl-overwrite-indicator.c:74
+msgid "OVR"
+msgstr "АЛМ"
+
+#: tepl/tepl-panel1.c:95
+msgid "Hide panel"
+msgstr "Панельді жасыру"
+
+#: tepl/tepl-prefs.c:69
+#, c-format
+msgid "_Use the system fixed width font (%s)"
+msgstr "Жүйелік ені біркелкі қаріпті _қолдану (%s)"
+
+#: tepl/tepl-prefs.c:137
+msgid "Editor _font:"
+msgstr "Редактор _қарібі:"
+
+#: tepl/tepl-prefs.c:169
+msgid "Font"
+msgstr "Қаріп"
+
+#: tepl/tepl-prefs.c:188
+msgid "_Display line numbers"
+msgstr "Жол нөмірлерін _көрсету"
+
+#: tepl/tepl-prefs.c:218
+msgid "_Tab width:"
+msgstr "_Табуляция ені:"
+
+#: tepl/tepl-prefs.c:264
+msgid "Insert _spaces instead of tabs"
+msgstr "Табуляция орнына _бос аралықтарды кірістіру"
+
+#: tepl/tepl-prefs.c:268
+msgid "_Forget you are not using tabulations"
+msgstr "Табуляцияны қолданбайтыныңызды _ұмыту"
+
+#: tepl/tepl-prefs.c:317
+msgid "Highlight current _line"
+msgstr "Ағымдағы жолды түспен _ерекшелеу"
+
+#: tepl/tepl-prefs.c:321
+msgid "Highlight matching _brackets"
+msgstr "Сәйкес жақшаларды түспен _ерекшелеу"
+
+#: tepl/tepl-prefs.c:323
+msgid "Highlighting"
+msgstr "Түспен ерекшелеу"
+
+#: tepl/tepl-prefs.c:347
+msgid "_Autosave files"
+msgstr "Файлдарды _автосақтау"
+
+#: tepl/tepl-prefs.c:349
+msgid "Time in _minutes between each autosave:"
+msgstr "Автосақтаулар арасындағы уақыт, _минутпен:"
+
+#: tepl/tepl-prefs.c:415
+msgid "_Create a backup copy of files before saving"
+msgstr "Сақтау алдында файлдардың сақтық _көшірмесін жасау"
+
+#: tepl/tepl-prefs.c:421
+msgid "Files"
+msgstr "Файлдар"
+
+#: tepl/tepl-prefs.c:451
+msgid "Follow system style"
+msgstr "Жүйелік стильді қолдану"
+
+#: tepl/tepl-prefs.c:454
+msgid "Light style"
+msgstr "Ашық стиль"
+
+#: tepl/tepl-prefs.c:455
+msgid "Dark style"
+msgstr "Күңгірт стиль"
+
+#: tepl/tepl-prefs.c:461
+msgid "Theme Variant"
+msgstr "Тема нұсқасы"
+
+#: tepl/tepl-prefs.c:494
+msgid "Display right _margin at column:"
+msgstr "Оң жақ _шетті келесі бағанда көрсету:"
+
+#: tepl/tepl-prefs.c:544
+msgid "Display _statusbar"
+msgstr "Қалып-күй жолағын _көрсету"
+
+#: tepl/tepl-prefs-dialog.c:96
+msgid "Preferences"
+msgstr "Баптаулар"
+
+#: tepl/tepl-prefs-dialog.c:214
+msgid "Do you really want to reset all preferences?"
+msgstr "Барлық баптауларды шынымен тастау керек пе?"
+
+#: tepl/tepl-prefs-dialog.c:221
+msgid "_Reset All"
+msgstr "Барлығын _тастау"
+
+#: tepl/tepl-prefs-dialog.c:253
+msgid "_Reset All…"
+msgstr "Барлығын _тастау…"
+
+#: tepl/tepl-prefs-dialog.c:254
+msgid "Reset all preferences"
+msgstr "Барлық баптауларды тастау"
+
+#: tepl/tepl-space-drawer-prefs.c:190 tepl/tepl-space-drawer-prefs.c:192
+#: tepl/tepl-space-drawer-prefs.c:194
+msgid "Draw tabs"
+msgstr "Табуляцияларды салу"
+
+#: tepl/tepl-space-drawer-prefs.c:191 tepl/tepl-space-drawer-prefs.c:193
+#: tepl/tepl-space-drawer-prefs.c:195
+msgid "Draw spaces"
+msgstr "Бос аралықтарды салу"
+
+#: tepl/tepl-space-drawer-prefs.c:196
+msgid "Draw new lines"
+msgstr "Жаңа жолдарды салу"
+
+#: tepl/tepl-space-drawer-prefs.c:232
+msgid "Leading Spaces"
+msgstr "Алдындағы бос аралықтар"
+
+#: tepl/tepl-space-drawer-prefs.c:236
+msgid "Spaces Inside Text"
+msgstr "Мәтін ішіндегі бос аралықтар"
+
+#: tepl/tepl-space-drawer-prefs.c:240
+msgid "Trailing Spaces"
+msgstr "Соңындағы бос аралықтар"
+
+#: tepl/tepl-space-drawer-prefs.c:260
+msgid "Tab"
+msgstr "Табуляция"
+
+#: tepl/tepl-space-drawer-prefs.c:261
+msgid "Space"
+msgstr "Бос аралық"
+
+#: tepl/tepl-space-drawer-prefs.c:262
+msgid "No-Break Space"
+msgstr "Үзілмейтін бос аралық"
+
+#: tepl/tepl-space-drawer-prefs.c:263
+msgid "Narrow No-Break Space"
+msgstr "Тар үзілмейтін бос аралық"
+
+#: tepl/tepl-space-drawer-prefs.c:282
+msgid "Result"
+msgstr "Нәтиже"
+
+#: tepl/tepl-space-drawer-prefs.c:315
+msgid "Information"
+msgstr "Ақпарат"
+
+#: tepl/tepl-space-drawer-prefs.c:317
+msgid ""
+"When white space drawing is enabled, then non-breaking spaces are always "
+"drawn at all locations, to distinguish them from normal spaces."
+msgstr ""
+"Бос аралықтарды салу іске қосылған кезде, үзілмейтін бос аралықтарды "
+"қалыпты бос аралықтардан ажырату үшін олар әрқашан барлық жерде салынады."
+
+#: tepl/tepl-style-scheme-chooser-full.c:90
+msgid "Color Scheme for the Dark Theme Variant"
+msgstr "Күңгірт тема нұсқасы үшін түстер схемасы"
+
+#: tepl/tepl-style-scheme-chooser-full.c:94
+msgid "Color Scheme for the Light Theme Variant"
+msgstr "Ашық тема нұсқасы үшін түстер схемасы"
+
+#: tepl/tepl-style-scheme-row.c:67
+msgid "Unsupported for the dark theme variant"
+msgstr "Күңгірт тема нұсқасы үшін қолдау көрсетілмейді"
+
+#: tepl/tepl-style-scheme-row.c:70
+msgid "Unsupported for the light theme variant"
+msgstr "Ашық тема нұсқасы үшін қолдау көрсетілмейді"
+
+#. Translators: location of a file.
+#: tepl/tepl-tab-label.c:249
+msgid "Location:"
+msgstr "Орналасуы:"
+
+#: tepl/tepl-tab-label.c:318
+msgid "Close file"
+msgstr "Файлды жабу"
+
+#: tepl/tepl-tab-loading.c:36
+msgid "Error when loading the file."
+msgstr "Файлды жүктеу кезіндегі қате."
+
+#: tepl/tepl-tab-saving.c:49
+msgid "Error when saving the file."
+msgstr "Файлды сақтау кезіндегі қате."
+
+#: tepl/tepl-tab-saving.c:277
+msgid "Save File"
+msgstr "Файлды сақтау"
+
+#. Create a GtkFileChooserDialog, not a GtkFileChooserNative, because
+#. * with GtkFileChooserNative the GFile that we obtain (in flatpak)
+#. * doesn't have the real path to the file, so it would ruin some
+#. * features for text editors:
+#. * - showing the directory in parentheses in the window title, or in the
+#. *   tab tooltip;
+#. * - opening a recent file.
+#. * Basically everywhere where the directory is shown.
+#: tepl/tepl-window-actions-file.c:79
+msgid "Open File"
+msgstr "Файлды ашу"

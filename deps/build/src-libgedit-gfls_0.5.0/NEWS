@@ -1,0 +1,67 @@
+libgedit-gfls news
+
+News in 0.5.0, 2026-10-15
+-------------------------
+- Translation updates.
+
+News in 0.5.alpha2, 2026-10-07
+------------------------------
+- New class: GflsEncodingConverter.
+- New class: GflsUtf8AutoConverter (work-in-progress).
+- GflsValidatedString: make it a GObject class.
+- Change gfls_encoding_convert() API.
+- Remove GflsBytesRegion (no longer used).
+- Reference manual:
+    * Write an introduction and a file loading overview.
+    * Regroup related classes together in chapters.
+- Translation updates.
+
+News in 0.5.alpha, 2026-08-12
+-----------------------------
+- New features: GflsByteArray, GflsValidatedString, GflsValidatedStringBuilder,
+  GflsValidatedStringChunk, UTF-8 validation, and some utils functions.
+- Encoding conversion: more docs and more tests.
+- GflsEncoding: class copied and adapted from libgedit-gtksourceview.
+- Don't annotate get_type() functions with G_GNUC_CONST.
+- Translation updates.
+
+News in 0.4.1, 2026-04-10
+-------------------------
+- Fix a unit test on big-endian architectures.
+- Translation updates.
+
+News in 0.4.0, 2026-03-27
+-------------------------
+- New features: GflsBytesRegion, GflsBytesRegionBuilder and GflsEncodingConvert.
+- New features imported from libgedit-gtksourceview: GflsIconv.
+- GflsInputStream: import improved version from libgedit-gtksourceview.
+- Translation updates.
+
+News in 0.3.1, 2025-11-17
+-------------------------
+- Translation updates.
+
+News in 0.3.0, 2025-03-08
+-------------------------
+- Improve some parts of the library (see the reference manual for changes).
+- Experiment with new Encoding interfaces and classes, but the code has been
+  removed (a simpler approach is planned).
+- Improve the documentation.
+- Write more unit tests.
+- Translation updates.
+
+News in 0.2.1, 2024-12-07
+-------------------------
+- Translation updates.
+
+News in 0.2.0, 2024-08-31
+-------------------------
+- New classes and interfaces: GflsAttributeKeys, GflsLoaderConfig,
+  GflsLoaderConfigSimple.
+- Build: add tests option.
+- Do some planning, write some notes.
+
+News in 0.1.0, 2024-04-27 (stable version)
+------------------------------------------
+- First version.
+- See the API reference for what's included.

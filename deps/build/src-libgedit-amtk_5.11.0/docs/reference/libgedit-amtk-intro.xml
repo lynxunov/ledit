@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.3//EN"
+   "http://www.oasis-open.org/docbook/xml/4.3/docbookx.dtd"
+[
+ <!ENTITY % local.common.attrib "xmlns:xi CDATA #FIXED 'http://www.w3.org/2003/XInclude'">
+ <!ENTITY % gtkdocentities SYSTEM "xml/gtkdocentities.ent">
+ %gtkdocentities;
+]>
+
+<refentry id="libgedit-amtk-intro">
+<refmeta>
+  <refentrytitle>libgedit-amtk Introduction</refentrytitle>
+</refmeta>
+
+<refnamediv>
+  <refname>libgedit-amtk Introduction</refname>
+  <refpurpose>
+    Introduction to The Good Morning Toolkit
+  </refpurpose>
+</refnamediv>
+
+<para>
+  libgedit-amtk is part of Gedit Technology.
+</para>
+<para>
+  It is a library that extends GTK at the exception of GtkTextView which is
+  extended by libgedit-gtksourceview.
+</para>
+<para>
+  “Amtk” initially was the acronym for “Actions, Menus and Toolbars Kit”. It
+  provides a basic
+  <link linkend="GtkUIManager">GtkUIManager</link>
+  replacement based on
+  <link linkend="GAction">GAction</link>
+  that is suitable
+  for both a traditional UI or a modern UI with a
+  <link linkend="GtkHeaderBar">GtkHeaderBar</link>.
+</para>
+
+<refsect1>
+  <title>GTK dependency</title>
+  <para>
+    libgedit-amtk&nbsp;&package_api_version; depends on GTK&nbsp;3.
+  </para>
+</refsect1>
+
+<refsect1>
+  <title>pkg-config name</title>
+  <para>
+    For libgedit-amtk&nbsp;&package_api_version;, the pkg-config name is:
+    <code>libgedit-amtk-&package_api_version;</code>
+  </para>
+  <para>
+    To compile a program that uses libgedit-amtk&nbsp;&package_api_version;, you
+    can for example use the following command:
+  </para>
+  <para>
+    <code>$ gcc hello.c `pkg-config --cflags --libs libgedit-amtk-&package_api_version;` -o hello</code>
+  </para>
+</refsect1>
+</refentry>

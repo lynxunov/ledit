@@ -1,0 +1,40 @@
+# Greek translation for libgedit-gfls.
+# Copyright (C) 2024 libgedit-gfls's COPYRIGHT HOLDER
+# This file is distributed under the same license as the libgedit-gfls package.
+# Giannis Antypas <gianni.antypas@gmail.com>,  2024.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: libgedit-gfls main\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/gedit/libgedit-gfls/-/"
+"issues\n"
+"POT-Creation-Date: 2024-11-01 18:13+0000\n"
+"PO-Revision-Date: 2024-11-01 18:13+0000\n"
+"Last-Translator: Giannis Antypas <gianni.antypas@gmail.com>\n"
+"Language-Team: Greek <Greek>\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: gfls/gfls-loader-basic.c:108
+msgid "The file is not encoded in UTF-8."
+msgstr "Το αρχείο δεν είναι κωδικοποιημένο σε UTF-8."
+
+#: gfls/gfls-loader-basic.c:118
+msgid "The file contains a very long line."
+msgstr "Το αρχείο περιέχει μια πολύ μακριά γραμμή."
+
+#: gfls/gfls-loader-basic.c:164
+msgid "Limit on the number of bytes to read reached."
+msgstr "Συμπληρώθηκε το όριο στον αριθμό των byte προς ανάγνωση."
+
+#: gfls/gfls-loader-basic.c:259
+msgid "The size of the file is too big."
+msgstr "Το μέγεθος του αρχείου είναι πολύ μεγάλο."
+
+#: gfls/gfls-unsaved-document-titles.c:61
+#, c-format
+msgid "Unsaved Document %d"
+msgstr "Μη αποθηκευμένο έγγραφο %d"

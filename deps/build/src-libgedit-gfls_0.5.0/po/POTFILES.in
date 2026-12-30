@@ -1,0 +1,20 @@
+# List of source files containing translatable strings.
+gfls/gfls-attribute-keys.c
+gfls/gfls-byte-array.c
+gfls/gfls-encoding.c
+gfls/gfls-encoding-conversion.c
+gfls/gfls-encoding-converter.c
+gfls/gfls-error.c
+gfls/gfls-iconv.c
+gfls/gfls-init.c
+gfls/gfls-input-stream.c
+gfls/gfls-loader-basic.c
+gfls/gfls-loader-config.c
+gfls/gfls-loader-config-simple.c
+gfls/gfls-unsaved-document-titles.c
+gfls/gfls-utf8-auto-converter.c
+gfls/gfls-utf8.c
+gfls/gfls-utils.c
+gfls/gfls-validated-string-builder.c
+gfls/gfls-validated-string.c
+gfls/gfls-validated-string-chunk.c

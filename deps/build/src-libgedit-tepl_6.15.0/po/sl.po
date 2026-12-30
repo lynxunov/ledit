@@ -1,0 +1,723 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+#
+# Matej Urbančič <mateju@svn.gnome.org>, 2020–2023.
+# Martin Srebotnjak <miles@filmsi.net>, 2024,2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/gedit/libgedit-tepl/-/"
+"issues\n"
+"POT-Creation-Date: 2025-01-13 02:10+0000\n"
+"PO-Revision-Date: 2025-01-17 11:20+0100\n"
+"Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
+"Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
+"Language: sl_SI\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || "
+"n%100==4 ? 3 : 0);\n"
+"X-Poedit-SourceCharset: utf-8\n"
+"X-Generator: Poedit 3.4.2\n"
+
+#. action, icon, label, accel, tooltip
+#. File menu
+#. Why "file" and not "document"? "Document" is not the best
+#. word because the action is not always to create a new
+#. document. For example a LaTeX document can be composed of
+#. several _files_. Or for source code we do not really create a
+#. new "document".
+#: tepl/tepl-application.c:79
+msgid "_New"
+msgstr "_Nova"
+
+#: tepl/tepl-application.c:80
+msgid "New file"
+msgstr "Nova datoteka"
+
+#: tepl/tepl-application.c:82
+msgid "New _Window"
+msgstr "Novo _okno"
+
+#: tepl/tepl-application.c:83
+msgid "Create a new window"
+msgstr "Ustvari novo okno"
+
+#: tepl/tepl-application.c:85 tepl/tepl-window-actions-file.c:83
+msgid "_Open"
+msgstr "_Odpri"
+
+#: tepl/tepl-application.c:86
+msgid "Open a file"
+msgstr "Odpri datoteko"
+
+#: tepl/tepl-application.c:88 tepl/tepl-close-confirm-dialog-single.c:137
+#: tepl/tepl-tab-saving.c:281
+msgid "_Save"
+msgstr "_Shrani"
+
+#: tepl/tepl-application.c:89
+msgid "Save the current file"
+msgstr "Shrani trenutno datoteko"
+
+#: tepl/tepl-application.c:91
+msgid "Save _As"
+msgstr "Shrani _kot"
+
+#: tepl/tepl-application.c:92
+msgid "Save the current file to a different location"
+msgstr "Shrani trenutno datoteko na drugo mesto"
+
+#. Edit menu
+#: tepl/tepl-application.c:96
+msgid "_Undo"
+msgstr "_Razveljavi"
+
+#: tepl/tepl-application.c:97
+msgid "Undo the last action"
+msgstr "Razveljavi zadnje dejanje"
+
+#: tepl/tepl-application.c:99
+msgid "_Redo"
+msgstr "_Ponovno uveljavi"
+
+#: tepl/tepl-application.c:100
+msgid "Redo the last undone action"
+msgstr "Ponovno uveljavi zadnje razveljavljeno dejanje"
+
+#: tepl/tepl-application.c:102
+msgid "Cu_t"
+msgstr "I_zreži"
+
+#: tepl/tepl-application.c:103
+msgid "Cut the selection"
+msgstr "Izreže izbor"
+
+#: tepl/tepl-application.c:105
+msgid "_Copy"
+msgstr "_Kopiraj"
+
+#: tepl/tepl-application.c:106
+msgid "Copy the selection"
+msgstr "Kopira izbor"
+
+#: tepl/tepl-application.c:108
+msgid "_Paste"
+msgstr "Pr_ilepi"
+
+#: tepl/tepl-application.c:109
+msgid "Paste the clipboard"
+msgstr "Prilepi iz odložišča"
+
+#: tepl/tepl-application.c:111
+msgid "_Delete"
+msgstr "_Izbriši"
+
+#: tepl/tepl-application.c:112
+msgid "Delete the selected text"
+msgstr "Izbrišite izbrano besedilo"
+
+#: tepl/tepl-application.c:114
+msgid "Select _All"
+msgstr "Izberi _vse"
+
+#: tepl/tepl-application.c:115
+msgid "Select all the text"
+msgstr "Izberite vse besedilo"
+
+#: tepl/tepl-application.c:117
+msgid "_Indent"
+msgstr "_Zamakni"
+
+#: tepl/tepl-application.c:118
+msgid "Indent the selected lines"
+msgstr "Zamakni izbrane vrstice"
+
+#: tepl/tepl-application.c:120
+msgid "_Unindent"
+msgstr "_Razveljavi zamik"
+
+#: tepl/tepl-application.c:121
+msgid "Unindent the selected lines"
+msgstr "Ne zamakni izbranih vrstic"
+
+#. Search menu
+#: tepl/tepl-application.c:125
+msgid "_Go to Line…"
+msgstr "_Pojdi v vrstico …"
+
+#: tepl/tepl-application.c:126
+msgid "Go to a specific line"
+msgstr "Pojdite v določeno vrstico"
+
+#: tepl/tepl-application-window.c:156
+msgid "Read-Only"
+msgstr "Le za branje"
+
+#: tepl/tepl-close-confirm-dialog-single.c:119
+#, c-format
+msgid "Save changes to file “%s” before closing?"
+msgstr "Ali želite shraniti spremembe v datoteko »%s« pred zapiranjem?"
+
+#: tepl/tepl-close-confirm-dialog-single.c:125
+msgid "Close _without Saving"
+msgstr "Zapri _brez shranjevanja"
+
+#: tepl/tepl-close-confirm-dialog-single.c:131
+#: tepl/tepl-language-chooser-dialog.c:130 tepl/tepl-prefs-dialog.c:217
+#: tepl/tepl-progress-info-bar.c:52 tepl/tepl-tab-saving.c:280
+#: tepl/tepl-window-actions-file.c:82
+msgid "_Cancel"
+msgstr "_Prekliči"
+
+#: tepl/tepl-close-confirm-dialog-single.c:143
+msgid "_Save As…"
+msgstr "Shrani kot …"
+
+#. UTF-8 first, so that it's the first encoding returned by
+#. * tepl_encoding_iconv_get_all().
+#.
+#: tepl/tepl-encoding-iconv.c:97 tepl/tepl-encoding-iconv.c:114
+#: tepl/tepl-encoding-iconv.c:115 tepl/tepl-encoding-iconv.c:116
+#: tepl/tepl-encoding-iconv.c:117 tepl/tepl-encoding-iconv.c:118
+#: tepl/tepl-encoding-iconv.c:119 tepl/tepl-encoding-iconv.c:120
+msgid "Unicode"
+msgstr "Unicode"
+
+#. FIXME GEOSTD8 ?
+#: tepl/tepl-encoding-iconv.c:99 tepl/tepl-encoding-iconv.c:111
+#: tepl/tepl-encoding-iconv.c:139 tepl/tepl-encoding-iconv.c:162
+msgid "Western"
+msgstr "zahodnoevropsko"
+
+#: tepl/tepl-encoding-iconv.c:100 tepl/tepl-encoding-iconv.c:140
+#: tepl/tepl-encoding-iconv.c:160
+msgid "Central European"
+msgstr "srednjeevropsko"
+
+#: tepl/tepl-encoding-iconv.c:101
+msgid "South European"
+msgstr "južnoevropsko"
+
+#: tepl/tepl-encoding-iconv.c:102 tepl/tepl-encoding-iconv.c:109
+#: tepl/tepl-encoding-iconv.c:167
+msgid "Baltic"
+msgstr "baltsko"
+
+#: tepl/tepl-encoding-iconv.c:103 tepl/tepl-encoding-iconv.c:141
+#: tepl/tepl-encoding-iconv.c:148 tepl/tepl-encoding-iconv.c:150
+#: tepl/tepl-encoding-iconv.c:151 tepl/tepl-encoding-iconv.c:161
+msgid "Cyrillic"
+msgstr "cirilica"
+
+#: tepl/tepl-encoding-iconv.c:104 tepl/tepl-encoding-iconv.c:144
+#: tepl/tepl-encoding-iconv.c:166
+msgid "Arabic"
+msgstr "arabsko"
+
+#: tepl/tepl-encoding-iconv.c:105 tepl/tepl-encoding-iconv.c:163
+msgid "Greek"
+msgstr "grško"
+
+#: tepl/tepl-encoding-iconv.c:106
+msgid "Hebrew Visual"
+msgstr "hebrejsko predočeno"
+
+#: tepl/tepl-encoding-iconv.c:107 tepl/tepl-encoding-iconv.c:142
+#: tepl/tepl-encoding-iconv.c:164
+msgid "Turkish"
+msgstr "turško"
+
+#: tepl/tepl-encoding-iconv.c:108
+msgid "Nordic"
+msgstr "nordijsko"
+
+#: tepl/tepl-encoding-iconv.c:110
+msgid "Celtic"
+msgstr "keltsko"
+
+#: tepl/tepl-encoding-iconv.c:112
+msgid "Romanian"
+msgstr "romunsko"
+
+#: tepl/tepl-encoding-iconv.c:122
+msgid "Armenian"
+msgstr "armensko"
+
+#: tepl/tepl-encoding-iconv.c:123 tepl/tepl-encoding-iconv.c:124
+#: tepl/tepl-encoding-iconv.c:132
+msgid "Chinese Traditional"
+msgstr "kitajsko tradicionalno"
+
+#: tepl/tepl-encoding-iconv.c:125
+msgid "Cyrillic/Russian"
+msgstr "cirilica/rusko"
+
+#: tepl/tepl-encoding-iconv.c:127 tepl/tepl-encoding-iconv.c:128
+#: tepl/tepl-encoding-iconv.c:129 tepl/tepl-encoding-iconv.c:146
+#: tepl/tepl-encoding-iconv.c:154
+msgid "Japanese"
+msgstr "japonsko"
+
+#: tepl/tepl-encoding-iconv.c:131 tepl/tepl-encoding-iconv.c:147
+#: tepl/tepl-encoding-iconv.c:149 tepl/tepl-encoding-iconv.c:157
+msgid "Korean"
+msgstr "korejsko"
+
+#: tepl/tepl-encoding-iconv.c:134 tepl/tepl-encoding-iconv.c:135
+#: tepl/tepl-encoding-iconv.c:136
+msgid "Chinese Simplified"
+msgstr "kitajsko poenostavljeno"
+
+#: tepl/tepl-encoding-iconv.c:137
+msgid "Georgian"
+msgstr "gruzijsko"
+
+#: tepl/tepl-encoding-iconv.c:143 tepl/tepl-encoding-iconv.c:165
+msgid "Hebrew"
+msgstr "hebrejsko"
+
+#: tepl/tepl-encoding-iconv.c:152
+msgid "Cyrillic/Ukrainian"
+msgstr "cirilica/ukrajinsko"
+
+#: tepl/tepl-encoding-iconv.c:155 tepl/tepl-encoding-iconv.c:158
+#: tepl/tepl-encoding-iconv.c:168
+msgid "Vietnamese"
+msgstr "vietnamsko"
+
+#: tepl/tepl-encoding-iconv.c:156
+msgid "Thai"
+msgstr "tajsko"
+
+#. Translators: the first %s is a category, the second %s is the
+#. * name.
+#.
+#: tepl/tepl-encoding-iconv.c:390
+#, c-format
+msgid "%s (%s)"
+msgstr "%s (%s)"
+
+#. Translators: This is the sorted list of encodings used by Tepl for
+#. * automatic detection of the file encoding. You may want to customize
+#. * it adding encodings that are common in your country, for instance the
+#. * GB18030 encoding for the Chinese translation. You may also want to
+#. * remove the ISO-8859-15 encoding (covering English and most Western
+#. * European languages) if you think people in your country will rarely
+#. * use it. 'CURRENT' is a magic value used by Tepl and it represents
+#. * the encoding for the current locale, so please don't translate the
+#. * 'CURRENT' term. Keep the same format: square brackets, single quotes,
+#. * commas.
+#.
+#: tepl/tepl-encoding-iconv.c:693
+msgid "['UTF-8', 'CURRENT', 'ISO-8859-15', 'UTF-16']"
+msgstr "['UTF-8', ‘CURRENT’, 'ISO-8859-15', 'UTF-16']"
+
+#: tepl/tepl-file-loader.c:341
+msgid "The content must be encoded with the UTF-8 character encoding."
+msgstr "Vsebina mora biti kodirana s kodiranjem znakov UTF-8."
+
+#: tepl/tepl-goto-line-bar.c:234
+msgid "Go to line:"
+msgstr "Skoči na vrstico:"
+
+#: tepl/tepl-goto-line-bar.c:242
+msgid "Close"
+msgstr "Zapri"
+
+#. Translators: the first %s is a filename and the second %s is an
+#. * application name.
+#.
+#: tepl/tepl-io-error-info-bars.c:76
+#, c-format
+msgid "This file (%s) is already open in another %s window."
+msgstr "Datoteka »%s« je že odprta v drugem oknu %s."
+
+#: tepl/tepl-io-error-info-bars.c:89
+#, c-format
+msgid ""
+"%s opened this instance of the file in a non-editable way. Do you want to "
+"edit it anyway?"
+msgstr ""
+"%s je odprl/a ta primerek datoteke na način, da ga ni mogoče urejati. Ali ga "
+"želite vseeno urediti?"
+
+#: tepl/tepl-io-error-info-bars.c:95
+msgid "_Edit Anyway"
+msgstr "_Vseeno urejaj"
+
+#: tepl/tepl-io-error-info-bars.c:99
+msgid "_Keep Read-Only"
+msgstr "_Ohrani le za branje"
+
+#: tepl/tepl-io-error-info-bars.c:141
+#, c-format
+msgid "Could not create a backup file while saving “%s”."
+msgstr "Med shranjevanjem »%s« ni bilo mogoče ustvariti varnostne kopije."
+
+#: tepl/tepl-io-error-info-bars.c:146
+msgid ""
+"Could not back up the old copy of the file before saving the new one. You "
+"can ignore this warning and save the file anyway, but if an error occurs "
+"while saving, you could lose the old copy of the file. Save anyway?"
+msgstr ""
+"Ni mogoče narediti varnostne kopije stare datoteke pred shranjevanjem nove. "
+"Opozorila ni priporočljivo prezreti, saj lahko med shranjevanjem pride do "
+"napake, pri kateri bo izgubljena tudi stara kopija datoteke. Ali želite "
+"datoteko vseeno shraniti?"
+
+#: tepl/tepl-io-error-info-bars.c:155
+#, c-format
+msgid "Error message: %s"
+msgstr "Sporočilo o napaki: %s"
+
+#: tepl/tepl-io-error-info-bars.c:161 tepl/tepl-io-error-info-bars.c:264
+#: tepl/tepl-io-error-info-bars.c:314
+msgid "_Save Anyway"
+msgstr "_Vseeno shrani"
+
+#: tepl/tepl-io-error-info-bars.c:165 tepl/tepl-io-error-info-bars.c:268
+#: tepl/tepl-io-error-info-bars.c:318
+msgid "_Don’t Save"
+msgstr "_Ne shrani"
+
+#: tepl/tepl-io-error-info-bars.c:203
+#, c-format
+msgid "The file “%s” changed on disk."
+msgstr "Datoteka »%s« je bila spremenjena na disku."
+
+#: tepl/tepl-io-error-info-bars.c:210
+msgid ""
+"This document has unsaved modifications. Do you want to drop your changes "
+"and reload the file?"
+msgstr ""
+"Ta dokument vsebuje ne shranjene spremembe. Ali želite spustiti spremembe in "
+"znova naložiti datoteko?"
+
+#: tepl/tepl-io-error-info-bars.c:215
+msgid "Do you want to reload the file?"
+msgstr "Ali želite ponovno naložiti datoteko?"
+
+#: tepl/tepl-io-error-info-bars.c:220
+msgid "Drop Changes and _Reload"
+msgstr "Zavrzi spremembe in _ponovno naloži"
+
+#: tepl/tepl-io-error-info-bars.c:220
+msgid "_Reload"
+msgstr "_Ponovno naloži"
+
+#: tepl/tepl-io-error-info-bars.c:226
+msgid "_Ignore"
+msgstr "_Prezri"
+
+#: tepl/tepl-io-error-info-bars.c:256
+#, c-format
+msgid "The file “%s” has been externally modified."
+msgstr "Datoteka »%s« je bila zunaj spremenjena."
+
+#: tepl/tepl-io-error-info-bars.c:257
+msgid "If you save it, all the external changes could be lost. Save it anyway?"
+msgstr ""
+"Če ga shranite, se lahko izgubijo vse zunanje spremembe. Ga želite vseeno "
+"shraniti?"
+
+#: tepl/tepl-io-error-info-bars.c:303
+#, c-format
+msgid "Some invalid characters have been detected while saving “%s”."
+msgstr "Pri shranjevanju »%s« so bili zaznani nekateri neveljavni znaki."
+
+#: tepl/tepl-io-error-info-bars.c:309
+msgid ""
+"If you continue saving this file you can corrupt the document. Save anyway?"
+msgstr ""
+"Če nadaljujete s shranjevanjem te datoteke, lahko poškodujete dokument. Ali "
+"ga želite vseeno shraniti?"
+
+#. chooser_dialog config
+#: tepl/tepl-language-chooser-dialog.c:125
+msgid "Highlight Mode"
+msgstr "Način poudarjanja"
+
+#: tepl/tepl-language-chooser-dialog.c:131
+msgid "_Select"
+msgstr "_Izberi"
+
+#: tepl/tepl-language-chooser-widget.c:76
+msgid "Plain Text"
+msgstr "Navadno besedilo"
+
+#: tepl/tepl-language-chooser-widget.c:446
+msgid "Search highlight mode…"
+msgstr "Način iskanja s poudarjanjem …"
+
+#. Translators: "Ln" is an abbreviation for "Line", Col is an
+#. * abbreviation for "Column". Please, use abbreviations if possible.
+#.
+#: tepl/tepl-line-column-indicator.c:49
+#, c-format
+msgid "Ln %d, Col %d"
+msgstr "  Vr. %d, St. %d"
+
+#. Translators: do not translate <metadata>.
+#: tepl/tepl-metadata-parser.c:83
+#, c-format
+msgid "The XML file must start with a <metadata> element, not “%s”."
+msgstr "Datoteka XML se mora začeti z elementom <metadata> in ne z »%s«."
+
+#. Translators: do not translate <document>.
+#: tepl/tepl-metadata-parser.c:115
+#, c-format
+msgid "Expected a <document> element, got “%s” instead."
+msgstr "Pričakovan je elemennt <document>, namesto tega prejeto »%s«."
+
+#. Translators: do not translate “atime”.
+#: tepl/tepl-metadata-parser.c:141
+#, c-format
+msgid "Failed to parse the “atime” attribute value “%s”."
+msgstr "Ni bilo mogoče razčleniti vrednosti atributa »atime« »%s«."
+
+#. Translators: do not translate <document>, “uri” and “atime”.
+#: tepl/tepl-metadata-parser.c:156
+msgid "The <document> element must contain the “uri” and “atime” attributes."
+msgstr "Element <document> mora vsebovati atributa »uri« in »atime«."
+
+#. Translators: do not translate <entry>.
+#: tepl/tepl-metadata-parser.c:185
+#, c-format
+msgid "Expected an <entry> element, got “%s” instead."
+msgstr "Pričakovan je elemennt <entry>, namesto tega prejeto »%s«."
+
+#. Translators: do not translate <entry>, “key” and “value”.
+#: tepl/tepl-metadata-parser.c:211
+msgid "The <entry> element is missing the “key” or “value” attribute."
+msgstr "Elementu<entry> manjka atribut »key« ali »value«."
+
+#. Translators: "INS" is the abbreviation for "Insert", for the text
+#. * cursor mode. The translation should be short too.
+#.
+#: tepl/tepl-overwrite-indicator.c:65
+msgid "INS"
+msgstr "VST"
+
+#. Translators: "OVR" is the abbreviation for "Overwrite", for the text
+#. * cursor mode. The translation should be short too.
+#.
+#: tepl/tepl-overwrite-indicator.c:74
+msgid "OVR"
+msgstr "PRE"
+
+#: tepl/tepl-panel1.c:95
+msgid "Hide panel"
+msgstr "Skrij pult"
+
+#: tepl/tepl-prefs.c:69
+#, c-format
+msgid "_Use the system fixed width font (%s)"
+msgstr "_Uporabi sistemsko pisavo s stalno širino (%s)"
+
+#: tepl/tepl-prefs.c:137
+msgid "Editor _font:"
+msgstr "Pisava _urejevalnika:"
+
+#: tepl/tepl-prefs.c:169
+msgid "Font"
+msgstr "Pisava"
+
+#: tepl/tepl-prefs.c:188
+msgid "_Display line numbers"
+msgstr "_Pokaži številke vrstic"
+
+#: tepl/tepl-prefs.c:218
+msgid "_Tab width:"
+msgstr "Širina _tabulatorja:"
+
+#: tepl/tepl-prefs.c:264
+msgid "Insert _spaces instead of tabs"
+msgstr "Vstavi _presledke namesto tabulatorjev"
+
+#: tepl/tepl-prefs.c:268
+msgid "_Forget you are not using tabulations"
+msgstr "Poza_bi, da tabulatorji niso v rabi"
+
+#: tepl/tepl-prefs.c:317
+msgid "Highlight current _line"
+msgstr "Poudari _trenutno vrstico"
+
+#: tepl/tepl-prefs.c:321
+msgid "Highlight matching _brackets"
+msgstr "Poudari ujemajoče _oklepaje"
+
+#: tepl/tepl-prefs.c:323
+msgid "Highlighting"
+msgstr "Poudarjanje"
+
+#: tepl/tepl-prefs.c:347
+msgid "_Autosave files"
+msgstr "S_amodejno shrani datoteke"
+
+#: tepl/tepl-prefs.c:349
+msgid "Time in _minutes between each autosave:"
+msgstr "Čas v _minutah med posameznimi samodejnimi shranjevanji:"
+
+#: tepl/tepl-prefs.c:415
+msgid "_Create a backup copy of files before saving"
+msgstr "Ustvari varnostne _kopije datotek pred shranjevanjem"
+
+#: tepl/tepl-prefs.c:421
+msgid "Files"
+msgstr "Datoteke"
+
+#: tepl/tepl-prefs.c:451
+msgid "Follow system style"
+msgstr "Upoštevaj sistemski slog"
+
+#: tepl/tepl-prefs.c:454
+msgid "Light style"
+msgstr "Svetla tema"
+
+#: tepl/tepl-prefs.c:455
+msgid "Dark style"
+msgstr "Temna tema"
+
+#: tepl/tepl-prefs.c:461
+msgid "Theme Variant"
+msgstr "Različica teme"
+
+#: tepl/tepl-prefs.c:494
+msgid "Display right _margin at column:"
+msgstr "Prikaži desni _rob pri stolpcu:"
+
+#: tepl/tepl-prefs.c:544
+msgid "Display _statusbar"
+msgstr "Pokaži _vrstico stanja"
+
+#: tepl/tepl-prefs-dialog.c:96
+msgid "Preferences"
+msgstr "Možnosti"
+
+#: tepl/tepl-prefs-dialog.c:214
+msgid "Do you really want to reset all preferences?"
+msgstr "Ali res želite ponastaviti vse nastavitve?"
+
+#: tepl/tepl-prefs-dialog.c:221
+msgid "_Reset All"
+msgstr "Po_nastavi vse"
+
+#: tepl/tepl-prefs-dialog.c:253
+msgid "_Reset All…"
+msgstr "Po_nastavi vse …"
+
+#: tepl/tepl-prefs-dialog.c:254
+msgid "Reset all preferences"
+msgstr "Ponastavi vse nastavitve"
+
+#: tepl/tepl-space-drawer-prefs.c:190 tepl/tepl-space-drawer-prefs.c:192
+#: tepl/tepl-space-drawer-prefs.c:194
+msgid "Draw tabs"
+msgstr "Nariši zavihke"
+
+#: tepl/tepl-space-drawer-prefs.c:191 tepl/tepl-space-drawer-prefs.c:193
+#: tepl/tepl-space-drawer-prefs.c:195
+msgid "Draw spaces"
+msgstr "Izriši presledne znake"
+
+#: tepl/tepl-space-drawer-prefs.c:196
+msgid "Draw new lines"
+msgstr "Nariši nove vrstice"
+
+#: tepl/tepl-space-drawer-prefs.c:232
+msgid "Leading Spaces"
+msgstr "Vodilni presledki"
+
+#: tepl/tepl-space-drawer-prefs.c:236
+msgid "Spaces Inside Text"
+msgstr "Presledki v besedilu"
+
+#: tepl/tepl-space-drawer-prefs.c:240
+msgid "Trailing Spaces"
+msgstr "Presledki na koncu vrstic"
+
+#: tepl/tepl-space-drawer-prefs.c:260
+msgid "Tab"
+msgstr "Tabulator"
+
+#: tepl/tepl-space-drawer-prefs.c:261
+msgid "Space"
+msgstr "Presledek"
+
+#: tepl/tepl-space-drawer-prefs.c:262
+msgid "No-Break Space"
+msgstr "Ne-prelomni presledek"
+
+#: tepl/tepl-space-drawer-prefs.c:263
+msgid "Narrow No-Break Space"
+msgstr "Ozek ne-prelomni presledek"
+
+#: tepl/tepl-space-drawer-prefs.c:282
+msgid "Result"
+msgstr "Rezultat"
+
+#: tepl/tepl-space-drawer-prefs.c:315
+msgid "Information"
+msgstr "Podrobnosti"
+
+#: tepl/tepl-space-drawer-prefs.c:317
+msgid ""
+"When white space drawing is enabled, then non-breaking spaces are always "
+"drawn at all locations, to distinguish them from normal spaces."
+msgstr ""
+"Ko je izris presledkov omogočen, se neprelomni presledki vedno izrišejo na "
+"vseh mestih, da se razlikujejo od običajnih presledkov."
+
+#: tepl/tepl-style-scheme-chooser-full.c:90
+msgid "Color Scheme for the Dark Theme Variant"
+msgstr "Barvna shema za temno temo"
+
+#: tepl/tepl-style-scheme-chooser-full.c:94
+msgid "Color Scheme for the Light Theme Variant"
+msgstr "Barvna shema za svetlo temo"
+
+#: tepl/tepl-style-scheme-row.c:67
+msgid "Unsupported for the dark theme variant"
+msgstr "Ni podprto v različici temne teme"
+
+#: tepl/tepl-style-scheme-row.c:70
+msgid "Unsupported for the light theme variant"
+msgstr "Ni podprto v različici svetle teme"
+
+#. Translators: location of a file.
+#: tepl/tepl-tab-label.c:249
+msgid "Location:"
+msgstr "Mesto:"
+
+#: tepl/tepl-tab-label.c:318
+msgid "Close file"
+msgstr "Zapri datoteko"
+
+#: tepl/tepl-tab-loading.c:36
+msgid "Error when loading the file."
+msgstr "Napaka pri nalaganju datoteke."
+
+#: tepl/tepl-tab-saving.c:49
+msgid "Error when saving the file."
+msgstr "Napaka pri shranjevanju datoteke."
+
+#: tepl/tepl-tab-saving.c:277
+msgid "Save File"
+msgstr "Shrani datoteko"
+
+#. Create a GtkFileChooserDialog, not a GtkFileChooserNative, because
+#. * with GtkFileChooserNative the GFile that we obtain (in flatpak)
+#. * doesn't have the real path to the file, so it would ruin some
+#. * features for text editors:
+#. * - showing the directory in parentheses in the window title, or in the
+#. *   tab tooltip;
+#. * - opening a recent file.
+#. * Basically everywhere where the directory is shown.
+#.
+#: tepl/tepl-window-actions-file.c:79
+msgid "Open File"
+msgstr "Odpri datoteko"
