@@ -4,6 +4,25 @@ All notable changes to ledit (formerly gedit-obsidianite). ledit is a fork of
 [gedit](https://gedit-text-editor.org/) 51.1; the upstream history before the
 fork is kept at the end of this file.
 
+## 1.7.3 — 2026-12-30
+
+Fixes a crash at start-up.
+
+### Fixed
+- **Segmentation fault at every start** when the editor or interface font
+  comes from the system: with *System font* chosen in 1.7.0-1.7.2, or with
+  "use the system's fixed-width font" (`use-default-font`) kept from an
+  earlier version. The font settings asked for themselves while they were
+  being set up, without end.
+
+### Added
+- `install.sh` checks a real start with your settings after installing (up
+  to a window that is not shown; the last session is not touched). A crash
+  restores the version installed before.
+- Test `gui-start`: 83 starts of the application with every on/off setting
+  and choice changed, and 245 combinations of the font settings, old ones
+  included (116 of these 328 starts crashed before the fix).
+
 ## 1.7.2 — 2026-12-30
 
 `install.sh` works with third-party package archives and needs no downloads

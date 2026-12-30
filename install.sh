@@ -644,6 +644,21 @@ verify () {
 		warn "$PREFIX/bin/$APP --version failed: $out"
 		return 1
 	fi
+	# a real start with your settings, up to a window that is not shown
+	# (1.7.3: "--version" alone missed a crash that depended on a setting)
+	if [ -n "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ] &&
+	   { [ "$(id -u)" -ne 0 ] || [ -z "${SUDO_USER:-}" ]; }; then
+		local rc=0
+		out=$(LEDIT_START_CHECK=1 timeout 60 "$PREFIX/bin/$APP" 2>&1) || rc=$?
+		if [ $rc -eq 0 ]; then
+			ok "starts with your settings"
+		elif [ $rc -ge 128 ]; then
+			warn "$APP crashes when it starts (exit status $rc): ${out:-no message}"
+			return 1
+		else
+			warn "the start could not be checked (exit status $rc): ${out:-no message}"
+		fi
+	fi
 	# the bundled fonts and the schema
 	[ -f "$PREFIX/share/$APP/fonts/Rubik-VariableFont_wght.ttf" ] || { warn "fonts missing"; return 1; }
 	[ -f "$PREFIX/share/glib-2.0/schemas/gschemas.compiled" ] || { warn "compiled schemas missing"; return 1; }

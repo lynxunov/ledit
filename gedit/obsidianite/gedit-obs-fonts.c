@@ -340,11 +340,11 @@ resolve (GeditObsFonts *self,
 	}
 }
 
-gboolean
-gedit_obs_fonts_follows (GeditObsFontOption option,
-                         GeditObsFontOption target)
+static gboolean
+follows (GeditObsFonts *self,
+         GeditObsFontOption option,
+         GeditObsFontOption target)
 {
-	GeditObsFonts *self = gedit_obs_fonts_get_default ();
 	gboolean seen[GEDIT_OBS_N_FONTS] = { FALSE };
 	GeditObsFontOption cur = option;
 
@@ -364,6 +364,13 @@ gedit_obs_fonts_follows (GeditObsFontOption option,
 		}
 		cur = (GeditObsFontOption) follow;
 	}
+}
+
+gboolean
+gedit_obs_fonts_follows (GeditObsFontOption option,
+                         GeditObsFontOption target)
+{
+	return follows (gedit_obs_fonts_get_default (), option, target);
 }
 
 gboolean
@@ -585,8 +592,8 @@ update (GeditObsFonts *self,
 	 * when different: each write makes Tepl restyle every view. */
 	{
 		gboolean use_default = system[GEDIT_OBS_FONT_EDITOR] &&
-		                       !gedit_obs_fonts_follows (GEDIT_OBS_FONT_EDITOR, GEDIT_OBS_FONT_MARKDOWN) &&
-		                       !gedit_obs_fonts_follows (GEDIT_OBS_FONT_EDITOR, GEDIT_OBS_FONT_INTERFACE);
+		                       !follows (self, GEDIT_OBS_FONT_EDITOR, GEDIT_OBS_FONT_MARKDOWN) &&
+		                       !follows (self, GEDIT_OBS_FONT_EDITOR, GEDIT_OBS_FONT_INTERFACE);
 		gchar *cur = g_settings_get_string (self->tepl_editor, KEY_EDITOR_FONT);
 
 		if (g_strcmp0 (cur, self->resolved[GEDIT_OBS_FONT_EDITOR]) != 0)
@@ -602,8 +609,8 @@ update (GeditObsFonts *self,
 
 	{
 		gboolean ui_system = system[GEDIT_OBS_FONT_INTERFACE] &&
-		                     !gedit_obs_fonts_follows (GEDIT_OBS_FONT_INTERFACE, GEDIT_OBS_FONT_EDITOR) &&
-		                     !gedit_obs_fonts_follows (GEDIT_OBS_FONT_INTERFACE, GEDIT_OBS_FONT_MARKDOWN);
+		                     !follows (self, GEDIT_OBS_FONT_INTERFACE, GEDIT_OBS_FONT_EDITOR) &&
+		                     !follows (self, GEDIT_OBS_FONT_INTERFACE, GEDIT_OBS_FONT_MARKDOWN);
 
 		if (ui_system ? self->ui_overridden
 		              : (!self->ui_overridden || g_strcmp0 (self->ui_applied, self->resolved[GEDIT_OBS_FONT_INTERFACE]) != 0))
@@ -682,7 +689,6 @@ gedit_obs_fonts_init (GeditObsFonts *self)
 	{
 		g_signal_connect (self->desktop, "changed", G_CALLBACK (settings_changed_cb), self);
 	}
-	update (self, FALSE);
 }
 
 GeditObsFonts *
@@ -694,6 +700,10 @@ gedit_obs_fonts_get_default (void)
 	{
 		gedit_obs_fonts_load_text_fonts ();
 		instance = g_object_new (GEDIT_TYPE_OBS_FONTS, NULL);
+		/* only now: it sets fonts, whose listeners may ask for this
+		 * object again. Done while it was being made, such a call made
+		 * another one, without end (1.7.0-1.7.2, D-FONT-3). */
+		update (instance, FALSE);
 	}
 	return instance;
 }

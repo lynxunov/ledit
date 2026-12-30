@@ -42,8 +42,8 @@ Download the package for your system from the
 
 | System | Package | Command |
 |---|---|---|
-| Ubuntu 22.04+, Zorin OS 17+, Linux Mint 21+, Pop!_OS 22.04+, Debian 12+ | `ledit_<version>-1_amd64.deb` | `sudo apt install ./ledit_1.7.2-1_amd64.deb` |
-| Fedora 40+, openSUSE Tumbleweed / Leap 15.6 | `ledit-<version>-1.x86_64.rpm` | `sudo dnf install ./ledit-1.7.2-1.x86_64.rpm` (Fedora)<br>`sudo zypper install ./ledit-1.7.2-1.x86_64.rpm` (openSUSE) |
+| Ubuntu 22.04+, Zorin OS 17+, Linux Mint 21+, Pop!_OS 22.04+, Debian 12+ | `ledit_<version>-1_amd64.deb` | `sudo apt install ./ledit_1.7.3-1_amd64.deb` |
+| Fedora 40+, openSUSE Tumbleweed / Leap 15.6 | `ledit-<version>-1.x86_64.rpm` | `sudo dnf install ./ledit-1.7.3-1.x86_64.rpm` (Fedora)<br>`sudo zypper install ./ledit-1.7.3-1.x86_64.rpm` (openSUSE) |
 
 `apt`, `dnf` and `zypper` install the required system libraries
 automatically. Check the download first if you like:
@@ -74,7 +74,7 @@ Then start **ledit** from the applications menu, or run `ledit` (or
 On distributions without a package, or to install into `~/.local`:
 
 ```sh
-tar -xf ledit-1.7.2-src.tar.xz && cd ledit-1.7.2
+tar -xf ledit-1.7.3-src.tar.xz && cd ledit-1.7.3
 ./install.sh              # install, or upgrade an installed version
 ./install.sh status       # what is installed where
 ./install.sh uninstall    # remove exactly the installed files

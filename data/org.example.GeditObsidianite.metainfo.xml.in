@@ -30,6 +30,11 @@
     <color type="primary" scheme_preference="dark">#2b2838</color>
   </branding>
   <releases>
+    <release version="1.7.3" date="2026-12-30">
+      <description translate="no">
+        <p>Fixes a crash at start-up when a font comes from the system, also with a setting kept from an earlier version. The installer now checks a real start.</p>
+      </description>
+    </release>
     <release version="1.7.2" date="2026-12-30">
       <description translate="no">
         <p>Fixes the installation from source: install.sh installs only missing packages, so it no longer conflicts with third-party archives, and the sources of the pinned libraries come with the release.</p>

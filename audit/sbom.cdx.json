@@ -295,12 +295,12 @@
    "version": "1.0.8-5.1ubuntu0.1"
   },
   {
-   "bom-ref": "deb:libc6@2.39-0ubuntu8.13",
+   "bom-ref": "deb:libc6@2.39-0ubuntu8.14",
    "name": "libc6",
-   "purl": "pkg:deb/ubuntu/libc6@2.39-0ubuntu8.13?arch=amd64&distro=ubuntu-24.04",
+   "purl": "pkg:deb/ubuntu/libc6@2.39-0ubuntu8.14?arch=amd64&distro=ubuntu-24.04",
    "scope": "required",
    "type": "library",
-   "version": "2.39-0ubuntu8.13"
+   "version": "2.39-0ubuntu8.14"
   },
   {
    "bom-ref": "deb:libcairo-gobject2@1.18.0-3build1",
@@ -1469,7 +1469,7 @@
     "deb:libbrotli1@1.1.0-2ubuntu0.1",
     "deb:libbsd0@0.12.1-1build1.1",
     "deb:libbz2-1.0@1.0.8-5.1ubuntu0.1",
-    "deb:libc6@2.39-0ubuntu8.13",
+    "deb:libc6@2.39-0ubuntu8.14",
     "deb:libcairo-gobject2@1.18.0-3build1",
     "deb:libcairo2@1.18.0-3build1",
     "deb:libcap2@1:2.66-5ubuntu2.4",
@@ -1571,12 +1571,12 @@
     "src:libgedit-tepl@6.15.0",
     "src:meson@1.12.1"
    ],
-   "ref": "ledit@1.7.2"
+   "ref": "ledit@1.7.3"
   }
  ],
  "metadata": {
   "component": {
-   "bom-ref": "ledit@1.7.2",
+   "bom-ref": "ledit@1.7.3",
    "description": "Unofficial fork of gedit 51.1",
    "licenses": [
     {
@@ -1587,7 +1587,7 @@
    ],
    "name": "ledit",
    "type": "application",
-   "version": "1.7.2"
+   "version": "1.7.3"
   },
   "timestamp": "2026-12-30T00:00:00Z",
   "tools": {
@@ -1600,7 +1600,7 @@
    ]
   }
  },
- "serialNumber": "urn:uuid:8d660312-1f1e-5031-9c6b-3c8c645de717",
+ "serialNumber": "urn:uuid:54320526-f0b3-5e29-97f9-86660cbe32ec",
  "specVersion": "1.5",
  "version": 1
 }

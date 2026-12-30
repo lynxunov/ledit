@@ -87,6 +87,13 @@ long_lines_env.set('XDG_STATE_HOME', meson.current_build_dir() / 'long-lines-hom
 long_lines_env.set('XDG_CACHE_HOME', meson.current_build_dir() / 'long-lines-home' / 'cache')
 test('gui-long-lines', test_long_lines, env: long_lines_env, suite: ['gui'], timeout: 300, is_parallel: false)
 
+# T-START-1 (1.7.3): start-up with every setting changed, one at a time, and
+# every combination of the font sources with the settings of older versions
+test_start = executable('test-gui-start', 'test-gui-start.c', test_schemas,
+  dependencies: [libgedit_dep, obs_core_dep],
+  build_rpath: meson.project_build_root() / 'gedit')
+test('gui-start', test_start, env: long_lines_env, suite: ['gui'], timeout: 900, is_parallel: false)
+
 # Gate D1 spike (not a test): chunked vs whole-document highlighting.
 executable('spike-d1-highlight', 'spike-d1-highlight.c', dependencies: libgedit_dep)
 

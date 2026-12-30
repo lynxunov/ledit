@@ -29,6 +29,8 @@
 #endif
 
 #include <locale.h>
+#include <stdio.h>
+#include <unistd.h>
 #include <libintl.h>
 #include <tepl/tepl.h>
 
@@ -38,6 +40,8 @@
 #include "gedit-debug.h"
 #include "gedit-factory.h"
 #include "gedit-settings.h"
+#include "gedit-tab.h"
+#include "gedit-window.h"
 
 /* ledit: the pinned libgedit-* libraries may be installed in a
  * private prefix (ci/build-deps.sh). Their data (Markdown and other language
@@ -181,6 +185,49 @@ setup_pango (void)
 #endif
 }
 
+/* 1.7.3 (D-BUILD-16): LEDIT_START_CHECK=1 starts everything up to a window
+ * with a Markdown document, with the user's settings, without showing it,
+ * then ends. install.sh runs it after the installation. The last session is
+ * neither read nor written (it is only written after a restore), and a
+ * running ledit is not involved. */
+static gboolean
+start_check_done_cb (gpointer data)
+{
+	*(gboolean *) data = TRUE;
+	return G_SOURCE_REMOVE;
+}
+
+static int
+start_check (GeditApp *app)
+{
+	GError *error = NULL;
+	GeditWindow *window;
+	GeditTab *tab;
+	gboolean done = FALSE;
+
+	g_application_set_flags (G_APPLICATION (app), G_APPLICATION_NON_UNIQUE);
+	if (!g_application_register (G_APPLICATION (app), NULL, &error))
+	{
+		g_printerr ("start check: %s\n", error->message);
+		g_error_free (error);
+		return 1;
+	}
+	window = gedit_app_create_window (app, NULL);
+	tab = gedit_window_create_tab (window, TRUE);
+	gtk_text_buffer_set_text (GTK_TEXT_BUFFER (gedit_tab_get_document (tab)),
+	                          "# Start check\n\n- [ ] `code` and **bold**\n", -1);
+	gtk_widget_realize (GTK_WIDGET (window));
+	g_timeout_add (1000, start_check_done_cb, &done);
+	while (!done)
+	{
+		g_main_context_iteration (NULL, TRUE);
+	}
+	g_print ("start check: ok\n");
+	fflush (stdout);
+	/* nothing is saved on the way out */
+	_exit (0);
+}
+
 int
 main (int argc, char *argv[])
 {
@@ -216,6 +263,11 @@ main (int argc, char *argv[])
 	                    "application-id", "org.example.GeditObsidianite",
 	                    "flags", G_APPLICATION_HANDLES_COMMAND_LINE | G_APPLICATION_HANDLES_OPEN,
 	                    NULL);
+
+	if (g_strcmp0 (g_getenv ("LEDIT_START_CHECK"), "1") == 0)
+	{
+		return start_check (app);
+	}
 
 	status = g_application_run (G_APPLICATION (app), argc, argv);
 
