@@ -1757,15 +1757,6 @@ msgstr "MiB _ou"
 msgid "lines in the fast read-only viewer"
 msgstr "linhas no visualizador rápido somente leitura"
 
-#: gedit/gedit-preferences-dialog.c:582
-msgid ""
-"It opens files of any size at once; select, copy, search and go to a line as "
-"usual. Editing needs “Open Editable Copy”. 0 turns a limit off."
-msgstr ""
-"Ele abre arquivos de qualquer tamanho na hora; selecionar, copiar, pesquisar "
-"e ir para uma linha como de costume. Para editar, use “Abrir cópia editável”."
-" 0 desativa um limite."
-
 #: gedit/gedit-preferences-dialog.c:598
 msgid "Large file size in MiB"
 msgstr "Tamanho de arquivo grande em MiB"
@@ -2028,12 +2019,6 @@ msgstr "_Desfazer"
 #: gedit/obsidianite/gedit-obs-large-view.c:197
 msgid "very long lines: shown in fixed-width byte rows"
 msgstr "linhas muito longas: mostradas em linhas de bytes de largura fixa"
-
-#. Translators: %s is a number of lines.
-#: gedit/obsidianite/gedit-obs-large-view.c:204
-#, c-format
-msgid "%s lines"
-msgstr "%s linhas"
 
 #: gedit/obsidianite/gedit-obs-large-view.c:211
 #, c-format
@@ -3761,6 +3746,83 @@ msgstr "Completação de palavra"
 #: plugins/wordcompletion/wordcompletion.plugin.desktop.in:6
 msgid "Auto-completion using words already present in open documents."
 msgstr "Autocompleta usando palavras já presentes em documentos abertos."
+
+#. 1.7.1 (D-LAZY-9): also files with very long lines (minified code)
+#: gedit/gedit-preferences-dialog.c:585
+msgid "or files with lines of at least"
+msgstr "ou arquivos com linhas de pelo menos"
+
+#: gedit/gedit-preferences-dialog.c:587
+msgid "characters (minified code)"
+msgstr "caracteres (código minificado)"
+
+#: gedit/gedit-preferences-dialog.c:588
+msgid ""
+"It opens files of any size at once; select, copy, search and go to a line as "
+"usual. Editing needs “Open Editable Copy”, or “Open Formatted Copy” for "
+"minified JSON, JavaScript and CSS. 0 turns a limit off."
+msgstr ""
+"Abre na hora arquivos de qualquer tamanho; selecionar, copiar, pesquisar e ir"
+" para uma linha como de costume. Para editar, use “Abrir cópia editável”, ou "
+"“Abrir cópia formatada” para JSON, JavaScript e CSS minificados. 0 desativa "
+"um limite."
+
+#: gedit/gedit-preferences-dialog.c:612
+msgid "Line length of files with very long lines"
+msgstr "Comprimento de linha de arquivos com linhas muito longas"
+
+#: gedit/gedit-tab.c:3099
+msgid "The file is not valid text in its encoding."
+msgstr "O arquivo não é um texto válido na sua codificação."
+
+#: gedit/gedit-tab.c:3104
+msgid "The file is too large for the editor."
+msgstr "O arquivo é grande demais para o editor."
+
+#: gedit/gedit-tab.c:3147
+msgid "The formatted copy could not be made."
+msgstr "Não foi possível criar a cópia formatada."
+
+#. Translators: the first %s is a size, the second a number of
+#. * bytes, the third a number of lines, the fourth an encoding.
+#: gedit/obsidianite/gedit-obs-large-view.c:223
+#, c-format
+msgid ""
+"Very long lines (%s, the longest %s bytes; %s, %s) in the fast read-only "
+"viewer: the editor is slow with lines this long"
+msgstr ""
+"Linhas muito longas (%s, a mais longa com %s bytes; %s, %s) no visualizador "
+"rápido somente leitura: o editor fica lento com linhas tão longas"
+
+#. 1.7.1: shown for minified JSON, JavaScript and CSS (D-LAZY-9)
+#: gedit/obsidianite/gedit-obs-large-view.c:2201
+#: gedit/obsidianite/gedit-obs-large-view.c:2779
+msgid "Open _Formatted Copy"
+msgstr "Abrir cópia _formatada"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2781
+msgid "An editable copy with line breaks; the file itself does not change"
+msgstr "Uma cópia editável com quebras de linha; o próprio arquivo não muda"
+
+#. Translators: %s is a number of lines (with digit groups).
+#: gedit/obsidianite/gedit-obs-large-view.c:208
+#, c-format
+msgid "%s line"
+msgid_plural "%s lines"
+msgstr[0] "%s linha"
+msgstr[1] "%s linhas"
+
+#, c-format
+#~ msgid "%s lines"
+#~ msgstr "%s linhas"
+
+#~ msgid ""
+#~ "It opens files of any size at once; select, copy, search and go to a line as "
+#~ "usual. Editing needs “Open Editable Copy”. 0 turns a limit off."
+#~ msgstr ""
+#~ "Ele abre arquivos de qualquer tamanho na hora; selecionar, copiar, pesquisar "
+#~ "e ir para uma linha como de costume. Para editar, use “Abrir cópia editável”."
+#~ " 0 desativa um limite."
 
 #~ msgid "gedit"
 #~ msgstr "gedit"

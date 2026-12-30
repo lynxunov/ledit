@@ -1757,15 +1757,6 @@ msgstr "Mio _ou"
 msgid "lines in the fast read-only viewer"
 msgstr "lignes dans la visionneuse rapide en lecture seule"
 
-#: gedit/gedit-preferences-dialog.c:582
-msgid ""
-"It opens files of any size at once; select, copy, search and go to a line as "
-"usual. Editing needs “Open Editable Copy”. 0 turns a limit off."
-msgstr ""
-"Elle ouvre immédiatement les fichiers de toute taille ; sélectionner, copier,"
-" rechercher et aller à une ligne comme d’habitude. Pour modifier, utilisez « "
-"Ouvrir une copie modifiable ». 0 désactive une limite."
-
 #: gedit/gedit-preferences-dialog.c:598
 msgid "Large file size in MiB"
 msgstr "Taille des grands fichiers en Mio"
@@ -2028,12 +2019,6 @@ msgstr "Ann_uler"
 #: gedit/obsidianite/gedit-obs-large-view.c:197
 msgid "very long lines: shown in fixed-width byte rows"
 msgstr "lignes très longues : affichées en rangées d’octets de largeur fixe"
-
-#. Translators: %s is a number of lines.
-#: gedit/obsidianite/gedit-obs-large-view.c:204
-#, c-format
-msgid "%s lines"
-msgstr "%s lignes"
 
 #: gedit/obsidianite/gedit-obs-large-view.c:211
 #, c-format
@@ -3784,6 +3769,86 @@ msgstr ""
 #: plugins/wordcompletion/wordcompletion.plugin.desktop.in:6
 msgid "Auto-completion using words already present in open documents."
 msgstr ""
+
+#. 1.7.1 (D-LAZY-9): also files with very long lines (minified code)
+#: gedit/gedit-preferences-dialog.c:585
+msgid "or files with lines of at least"
+msgstr "ou les fichiers dont une ligne atteint"
+
+#: gedit/gedit-preferences-dialog.c:587
+msgid "characters (minified code)"
+msgstr "caractères (code minifié)"
+
+#: gedit/gedit-preferences-dialog.c:588
+msgid ""
+"It opens files of any size at once; select, copy, search and go to a line as "
+"usual. Editing needs “Open Editable Copy”, or “Open Formatted Copy” for "
+"minified JSON, JavaScript and CSS. 0 turns a limit off."
+msgstr ""
+"Elle ouvre immédiatement les fichiers de toute taille ; sélectionner, copier,"
+" rechercher et aller à une ligne comme d’habitude. Pour modifier, utilisez « "
+"Ouvrir une copie modifiable », ou « Ouvrir une copie formatée » pour le JSON,"
+" le JavaScript et le CSS minifiés. 0 désactive une limite."
+
+#: gedit/gedit-preferences-dialog.c:612
+msgid "Line length of files with very long lines"
+msgstr "Longueur de ligne des fichiers aux lignes très longues"
+
+#: gedit/gedit-tab.c:3099
+msgid "The file is not valid text in its encoding."
+msgstr "Le fichier n’est pas un texte valide dans son encodage."
+
+#: gedit/gedit-tab.c:3104
+msgid "The file is too large for the editor."
+msgstr "Le fichier est trop volumineux pour l’éditeur."
+
+#: gedit/gedit-tab.c:3147
+msgid "The formatted copy could not be made."
+msgstr "Impossible de créer la copie formatée."
+
+#. Translators: the first %s is a size, the second a number of
+#. * bytes, the third a number of lines, the fourth an encoding.
+#: gedit/obsidianite/gedit-obs-large-view.c:223
+#, c-format
+msgid ""
+"Very long lines (%s, the longest %s bytes; %s, %s) in the fast read-only "
+"viewer: the editor is slow with lines this long"
+msgstr ""
+"Lignes très longues (%s, la plus longue %s octets ; %s, %s) dans la "
+"visionneuse rapide en lecture seule : l’éditeur est lent avec des lignes "
+"aussi longues"
+
+#. 1.7.1: shown for minified JSON, JavaScript and CSS (D-LAZY-9)
+#: gedit/obsidianite/gedit-obs-large-view.c:2201
+#: gedit/obsidianite/gedit-obs-large-view.c:2779
+msgid "Open _Formatted Copy"
+msgstr "Ouvrir une copie _formatée"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2781
+msgid "An editable copy with line breaks; the file itself does not change"
+msgstr ""
+"Une copie modifiable avec des sauts de ligne ; le fichier lui-même ne change "
+"pas"
+
+#. Translators: %s is a number of lines (with digit groups).
+#: gedit/obsidianite/gedit-obs-large-view.c:208
+#, c-format
+msgid "%s line"
+msgid_plural "%s lines"
+msgstr[0] "%s ligne"
+msgstr[1] "%s lignes"
+
+#, c-format
+#~ msgid "%s lines"
+#~ msgstr "%s lignes"
+
+#~ msgid ""
+#~ "It opens files of any size at once; select, copy, search and go to a line as "
+#~ "usual. Editing needs “Open Editable Copy”. 0 turns a limit off."
+#~ msgstr ""
+#~ "Elle ouvre immédiatement les fichiers de toute taille ; sélectionner, copier,"
+#~ " rechercher et aller à une ligne comme d’habitude. Pour modifier, utilisez « "
+#~ "Ouvrir une copie modifiable ». 0 désactive une limite."
 
 #~ msgid "gedit"
 #~ msgstr "gedit"

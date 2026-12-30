@@ -21,6 +21,14 @@ G_DECLARE_FINAL_TYPE (GeditObsLargeView, gedit_obs_large_view, GEDIT, OBS_LARGE_
 GtkWidget   *gedit_obs_large_view_new                (const gchar       *path,
                                                       GError           **error);
 const gchar *gedit_obs_large_view_get_path           (GeditObsLargeView *view);
+/* 1.7.1: opened for its line length (the info says so); @can_format shows
+ * "Open Formatted Copy" (signal "open-formatted-copy") */
+void         gedit_obs_large_view_set_long_lines     (GeditObsLargeView *view,
+                                                      gboolean           long_lines,
+                                                      gboolean           can_format);
+const gchar *gedit_obs_large_view_get_charset        (GeditObsLargeView *view);
+gboolean     gedit_obs_large_view_get_can_format     (GeditObsLargeView *view);
+const gchar *gedit_obs_large_view_get_info_text      (GeditObsLargeView *view);
 void         gedit_obs_large_view_set_font           (GeditObsLargeView *view,
                                                       const PangoFontDescription *font);
 /* Syntax highlighting of the rows on screen with @lang and @scheme (both

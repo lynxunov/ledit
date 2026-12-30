@@ -10,6 +10,7 @@ obs_core_sources = files(
   'obs-md-live.c',
   'obs-save-name.c',
   'obs-detect.c',
+  'obs-reflow.c',
 )
 
 libm_dep = c_compiler.find_library('m', required: false)

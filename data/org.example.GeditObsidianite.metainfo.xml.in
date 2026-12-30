@@ -30,6 +30,11 @@
     <color type="primary" scheme_preference="dark">#2b2838</color>
   </branding>
   <releases>
+    <release version="1.7.1" date="2026-12-30">
+      <description translate="no">
+        <p>Files with very long lines, such as minified JSON, JavaScript and CSS, open in the fast viewer instead of freezing the editor, and Open Formatted Copy makes an editable copy with line breaks. Fixes the upgrade with install.sh, which missed the libsecret and libgcrypt build requirements and did not rebuild a changed library patch.</p>
+      </description>
+    </release>
     <release version="1.7.0" date="2026-12-30">
       <description translate="no">
         <p>New documents get their type while you write (Python, Markdown, JSON and more), with Undo. The session is restored at the next start: windows, tabs and unsaved changes, stored encrypted with a key in the system keyring. Reopen Closed Tab remembers the last 20 files, and Forget Everything Now deletes what ledit remembers. Bundled fonts (JetBrains Mono, Lexend, Fira Code, Roboto, Roboto Slab) and an interface font, each font able to follow another; code in Markdown uses the editor font. Save As suggests a name from the first line. The themes are chosen by pictures. Tables are drawn in callouts and list items.</p>

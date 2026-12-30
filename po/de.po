@@ -1813,15 +1813,6 @@ msgstr "MiB _oder"
 msgid "lines in the fast read-only viewer"
 msgstr "Zeilen im schnellen Nur-Lese-Betrachter öffnen"
 
-#: gedit/gedit-preferences-dialog.c:582
-msgid ""
-"It opens files of any size at once; select, copy, search and go to a line as "
-"usual. Editing needs “Open Editable Copy”. 0 turns a limit off."
-msgstr ""
-"Er öffnet Dateien jeder Größe sofort; Auswählen, Kopieren, Suchen und Gehe zu"
-" Zeile wie gewohnt. Zum Bearbeiten dient »Bearbeitbare Kopie öffnen«. 0 "
-"schaltet eine Grenze aus."
-
 #: gedit/gedit-preferences-dialog.c:598
 msgid "Large file size in MiB"
 msgstr "Größe großer Dateien in MiB"
@@ -2084,12 +2075,6 @@ msgstr "_Rückgängig"
 #: gedit/obsidianite/gedit-obs-large-view.c:197
 msgid "very long lines: shown in fixed-width byte rows"
 msgstr "sehr lange Zeilen: in Byte-Zeilen fester Breite gezeigt"
-
-#. Translators: %s is a number of lines.
-#: gedit/obsidianite/gedit-obs-large-view.c:204
-#, c-format
-msgid "%s lines"
-msgstr "%s Zeilen"
 
 #: gedit/obsidianite/gedit-obs-large-view.c:211
 #, c-format
@@ -3846,6 +3831,103 @@ msgid "Auto-completion using words already present in open documents."
 msgstr ""
 "Automatische Vervollständigung mit Wörtern, die bereits in offenen Dokumenten"
 " vorkommen."
+
+#. 1.7.1 (D-LAZY-9): also files with very long lines (minified code)
+#: gedit/gedit-preferences-dialog.c:585
+msgid "or files with lines of at least"
+msgstr "oder Dateien mit Zeilen ab"
+
+#: gedit/gedit-preferences-dialog.c:587
+msgid "characters (minified code)"
+msgstr "Zeichen (minifizierter Code)"
+
+#: gedit/gedit-preferences-dialog.c:588
+msgid ""
+"It opens files of any size at once; select, copy, search and go to a line as "
+"usual. Editing needs “Open Editable Copy”, or “Open Formatted Copy” for "
+"minified JSON, JavaScript and CSS. 0 turns a limit off."
+msgstr ""
+"Er öffnet Dateien jeder Größe sofort; Auswählen, Kopieren, Suchen und Gehe zu"
+" Zeile wie gewohnt. Zum Bearbeiten dient »Bearbeitbare Kopie öffnen«, bei "
+"minifiziertem JSON, JavaScript und CSS auch »Formatierte Kopie öffnen«. 0 "
+"schaltet eine Grenze aus."
+
+#: gedit/gedit-preferences-dialog.c:612
+msgid "Line length of files with very long lines"
+msgstr "Zeilenlänge von Dateien mit sehr langen Zeilen"
+
+#: gedit/gedit-tab.c:3099
+msgid "The file is not valid text in its encoding."
+msgstr "Die Datei ist in ihrer Kodierung kein gültiger Text."
+
+#: gedit/gedit-tab.c:3104
+msgid "The file is too large for the editor."
+msgstr "Die Datei ist zu groß für den Editor."
+
+#: gedit/gedit-tab.c:3147
+msgid "The formatted copy could not be made."
+msgstr "Die formatierte Kopie konnte nicht erstellt werden."
+
+#. Translators: the first %s is a size, the second a number of
+#. * bytes, the third a number of lines, the fourth an encoding.
+#: gedit/obsidianite/gedit-obs-large-view.c:223
+#, c-format
+msgid ""
+"Very long lines (%s, the longest %s bytes; %s, %s) in the fast read-only "
+"viewer: the editor is slow with lines this long"
+msgstr ""
+"Sehr lange Zeilen (%s, die längste %s Byte; %s, %s) im schnellen Nur-Lese-"
+"Betrachter: Der Editor ist bei so langen Zeilen langsam"
+
+#. 1.7.1: shown for minified JSON, JavaScript and CSS (D-LAZY-9)
+#: gedit/obsidianite/gedit-obs-large-view.c:2201
+#: gedit/obsidianite/gedit-obs-large-view.c:2779
+msgid "Open _Formatted Copy"
+msgstr "_Formatierte Kopie öffnen"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2781
+msgid "An editable copy with line breaks; the file itself does not change"
+msgstr ""
+"Eine bearbeitbare Kopie mit Zeilenumbrüchen; die Datei selbst bleibt "
+"unverändert"
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:383
+msgid "Large document threshold (line length in bytes)"
+msgstr "Schwelle für große Dokumente (Zeilenlänge in Byte)"
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:384
+msgid ""
+"Local files with a line at least this long (minified JSON, JavaScript, CSS…) "
+"open in the read-only large-document view: the editor lays out a whole line "
+"again on each change, so typing in such a line gets slow. JSON, JavaScript "
+"and CSS can then be opened as a formatted, editable copy. 0 disables the "
+"criterion."
+msgstr ""
+"Lokale Dateien mit einer mindestens so langen Zeile (minifiziertes JSON, "
+"JavaScript, CSS …) öffnen in der Nur-Lese-Ansicht für große Dokumente: Der "
+"Editor setzt bei jeder Änderung eine ganze Zeile neu, daher wird das Tippen "
+"in einer solchen Zeile langsam. JSON, JavaScript und CSS lassen sich dann als"
+" formatierte, bearbeitbare Kopie öffnen. 0 schaltet das Kriterium aus."
+
+#. Translators: %s is a number of lines (with digit groups).
+#: gedit/obsidianite/gedit-obs-large-view.c:208
+#, c-format
+msgid "%s line"
+msgid_plural "%s lines"
+msgstr[0] "%s Zeile"
+msgstr[1] "%s Zeilen"
+
+#, c-format
+#~ msgid "%s lines"
+#~ msgstr "%s Zeilen"
+
+#~ msgid ""
+#~ "It opens files of any size at once; select, copy, search and go to a line as "
+#~ "usual. Editing needs “Open Editable Copy”. 0 turns a limit off."
+#~ msgstr ""
+#~ "Er öffnet Dateien jeder Größe sofort; Auswählen, Kopieren, Suchen und Gehe zu"
+#~ " Zeile wie gewohnt. Zum Bearbeiten dient »Bearbeitbare Kopie öffnen«. 0 "
+#~ "schaltet eine Grenze aus."
 
 #~ msgid "gedit"
 #~ msgstr "gedit"

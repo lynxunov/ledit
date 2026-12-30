@@ -25,6 +25,8 @@ detect_env = environment()
 detect_env.set('OBS_DETECT_CORPUS', meson.current_source_dir() / 'detect-corpus')
 test_detect = executable('test-detect', 'test-detect.c', dependencies: obs_core_dep)
 test('obs-detect', test_detect, env: detect_env, suite: ['obsidianite'], timeout: 120)
+test_reflow = executable('test-reflow', 'test-reflow.c', dependencies: obs_core_dep)
+test('obs-reflow', test_reflow, env: detect_env, suite: ['obsidianite'], timeout: 120)
 
 math_env = environment()
 math_env.set('GEDIT_OBSIDIANITE_FONTS_DIR', meson.project_source_root() / 'data' / 'fonts')
@@ -73,6 +75,17 @@ test_session = executable('test-gui-session', 'test-gui-session.c', test_schemas
   build_rpath: meson.project_build_root() / 'gedit')
 test('gui-session', find_program('test-gui-session.sh'), args: [test_session],
   env: gui_env, suite: ['gui'], timeout: 300, is_parallel: false)
+
+# T-LAZY-9 (1.7.1): long lines and the formatted copy, in a real GeditApp
+test_long_lines = executable('test-gui-long-lines', 'test-gui-long-lines.c', test_schemas,
+  dependencies: [libgedit_dep, obs_core_dep],
+  build_rpath: meson.project_build_root() / 'gedit')
+long_lines_env = gui_env
+long_lines_env.set('XDG_DATA_HOME', meson.current_build_dir() / 'long-lines-home' / 'data')
+long_lines_env.set('XDG_CONFIG_HOME', meson.current_build_dir() / 'long-lines-home' / 'config')
+long_lines_env.set('XDG_STATE_HOME', meson.current_build_dir() / 'long-lines-home' / 'state')
+long_lines_env.set('XDG_CACHE_HOME', meson.current_build_dir() / 'long-lines-home' / 'cache')
+test('gui-long-lines', test_long_lines, env: long_lines_env, suite: ['gui'], timeout: 300, is_parallel: false)
 
 # Gate D1 spike (not a test): chunked vs whole-document highlighting.
 executable('spike-d1-highlight', 'spike-d1-highlight.c', dependencies: libgedit_dep)

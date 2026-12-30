@@ -87,6 +87,7 @@ reset_all_preferences (void)
 		g_settings_reset (obs, GEDIT_OBS_KEY_RESTORE_SESSION);
 		g_settings_reset (obs, GEDIT_OBS_KEY_LARGE_THRESHOLD_BYTES);
 		g_settings_reset (obs, GEDIT_OBS_KEY_LARGE_THRESHOLD_LINES);
+		g_settings_reset (obs, GEDIT_OBS_KEY_LARGE_THRESHOLD_LINE_LENGTH);
 		g_object_unref (obs);
 	}
 }
@@ -580,13 +581,21 @@ create_obs_large_files_component (void)
 	GtkWidget *l2 = gtk_label_new_with_mnemonic (_("MiB _or"));
 	GtkWidget *lines = gtk_spin_button_new_with_range (0, 1e9, 10000);
 	GtkWidget *l3 = gtk_label_new (_("lines in the fast read-only viewer"));
+	/* 1.7.1 (D-LAZY-9): also files with very long lines (minified code) */
+	GtkWidget *l4 = gtk_label_new (_("or files with lines of at least"));
+	GtkWidget *len = gtk_spin_button_new_with_range (0, 1e9, 1000);
+	GtkWidget *l5 = gtk_label_new (_("characters (minified code)"));
 	GtkWidget *hint = gtk_label_new (_("It opens files of any size at once; select, copy, search and go to a line as usual. "
-	                                   "Editing needs “Open Editable Copy”. 0 turns a limit off."));
+	                                   "Editing needs “Open Editable Copy”, or “Open Formatted Copy” for minified "
+	                                   "JSON, JavaScript and CSS. 0 turns a limit off."));
 
 	gtk_grid_set_column_spacing (grid, 6);
 	gtk_grid_set_row_spacing (grid, 6);
 	gtk_entry_set_width_chars (GTK_ENTRY (mb), 5);
 	gtk_entry_set_width_chars (GTK_ENTRY (lines), 8);
+	gtk_entry_set_width_chars (GTK_ENTRY (len), 8);
+	gtk_widget_set_halign (l4, GTK_ALIGN_START);
+	gtk_widget_set_halign (l5, GTK_ALIGN_START);
 	gtk_label_set_mnemonic_widget (GTK_LABEL (l2), lines);
 	gtk_label_set_xalign (GTK_LABEL (hint), 0);
 	gtk_label_set_line_wrap (GTK_LABEL (hint), TRUE);
@@ -598,12 +607,18 @@ create_obs_large_files_component (void)
 	                              u64_get, u64_set, NULL, NULL);
 	set_spin_name (mb, _("Large file size in MiB"));
 	set_spin_name (lines, _("Large file line count"));
+	g_settings_bind_with_mapping (obs, GEDIT_OBS_KEY_LARGE_THRESHOLD_LINE_LENGTH, len, "value", G_SETTINGS_BIND_DEFAULT,
+	                              u64_get, u64_set, NULL, NULL);
+	set_spin_name (len, _("Line length of files with very long lines"));
 	gtk_grid_attach (grid, l1, 0, 0, 1, 1);
 	gtk_grid_attach (grid, mb, 1, 0, 1, 1);
 	gtk_grid_attach (grid, l2, 2, 0, 1, 1);
 	gtk_grid_attach (grid, lines, 3, 0, 1, 1);
 	gtk_grid_attach (grid, l3, 4, 0, 1, 1);
-	gtk_grid_attach (grid, hint, 0, 1, 5, 1);
+	gtk_grid_attach (grid, l4, 0, 1, 3, 1);
+	gtk_grid_attach (grid, len, 3, 1, 1, 1);
+	gtk_grid_attach (grid, l5, 4, 1, 1, 1);
+	gtk_grid_attach (grid, hint, 0, 2, 5, 1);
 	g_object_set_data_full (G_OBJECT (grid), "obs-settings", obs, g_object_unref);
 	gtk_widget_show_all (GTK_WIDGET (grid));
 	return tepl_utils_get_titled_component (_("Large Files"), GTK_WIDGET (grid));

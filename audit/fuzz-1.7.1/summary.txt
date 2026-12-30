@@ -1,0 +1,8 @@
+ledit 1.7.1 — libFuzzer run (clang, ASan + UBSan, LeakSanitizer on), 2026-12-30
+harness           seconds  runs        result
+fuzz-reflow       150      3 344 017   clean
+
+fuzz-reflow (new): obs_reflow () on any bytes as JSON, CSS or JavaScript (the
+first byte picks); invalid UTF-8 must give NULL; otherwise removing the
+marked insertions must give the input back exactly. The other harnesses
+cover code unchanged since 1.7.0 (audit/fuzz-1.7.0).

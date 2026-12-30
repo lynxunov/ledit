@@ -1,0 +1,2 @@
+(function(){var a=1,b=/[;{}]/g;if(a){return`${a?{b:1}:2};{`}for(var i=0;i<3;i++){f(i)}/* c;{} */x=a/2;// d
+y()})();

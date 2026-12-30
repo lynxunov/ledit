@@ -1710,15 +1710,6 @@ msgstr "MiB _of"
 msgid "lines in the fast read-only viewer"
 msgstr "regels openen in de snelle alleen-lezen-viewer"
 
-#: gedit/gedit-preferences-dialog.c:582
-msgid ""
-"It opens files of any size at once; select, copy, search and go to a line as "
-"usual. Editing needs “Open Editable Copy”. 0 turns a limit off."
-msgstr ""
-"Hij opent bestanden van elke grootte direct; selecteren, kopiëren, zoeken en "
-"naar een regel gaan zoals gewoonlijk. Bewerken gaat via ‘Bewerkbare kopie "
-"openen’. 0 schakelt een grens uit."
-
 #: gedit/gedit-preferences-dialog.c:598
 msgid "Large file size in MiB"
 msgstr "Grootte van grote bestanden in MiB"
@@ -1981,12 +1972,6 @@ msgstr "_Ongedaan maken"
 #: gedit/obsidianite/gedit-obs-large-view.c:197
 msgid "very long lines: shown in fixed-width byte rows"
 msgstr "zeer lange regels: getoond in byterijen met vaste breedte"
-
-#. Translators: %s is a number of lines.
-#: gedit/obsidianite/gedit-obs-large-view.c:204
-#, c-format
-msgid "%s lines"
-msgstr "%s regels"
 
 #: gedit/obsidianite/gedit-obs-large-view.c:211
 #, c-format
@@ -3728,6 +3713,83 @@ msgstr ""
 #: plugins/wordcompletion/wordcompletion.plugin.desktop.in:6
 msgid "Auto-completion using words already present in open documents."
 msgstr ""
+
+#. 1.7.1 (D-LAZY-9): also files with very long lines (minified code)
+#: gedit/gedit-preferences-dialog.c:585
+msgid "or files with lines of at least"
+msgstr "of bestanden met regels van ten minste"
+
+#: gedit/gedit-preferences-dialog.c:587
+msgid "characters (minified code)"
+msgstr "tekens (geminificeerde code)"
+
+#: gedit/gedit-preferences-dialog.c:588
+msgid ""
+"It opens files of any size at once; select, copy, search and go to a line as "
+"usual. Editing needs “Open Editable Copy”, or “Open Formatted Copy” for "
+"minified JSON, JavaScript and CSS. 0 turns a limit off."
+msgstr ""
+"Hij opent bestanden van elke grootte direct; selecteren, kopiëren, zoeken en "
+"naar een regel gaan zoals gewoonlijk. Bewerken gaat via ‘Bewerkbare kopie "
+"openen’, of ‘Opgemaakte kopie openen’ voor geminificeerde JSON, JavaScript en"
+" CSS. 0 schakelt een grens uit."
+
+#: gedit/gedit-preferences-dialog.c:612
+msgid "Line length of files with very long lines"
+msgstr "Regellengte van bestanden met zeer lange regels"
+
+#: gedit/gedit-tab.c:3099
+msgid "The file is not valid text in its encoding."
+msgstr "Het bestand is geen geldige tekst in zijn codering."
+
+#: gedit/gedit-tab.c:3104
+msgid "The file is too large for the editor."
+msgstr "Het bestand is te groot voor de editor."
+
+#: gedit/gedit-tab.c:3147
+msgid "The formatted copy could not be made."
+msgstr "De opgemaakte kopie kon niet worden gemaakt."
+
+#. Translators: the first %s is a size, the second a number of
+#. * bytes, the third a number of lines, the fourth an encoding.
+#: gedit/obsidianite/gedit-obs-large-view.c:223
+#, c-format
+msgid ""
+"Very long lines (%s, the longest %s bytes; %s, %s) in the fast read-only "
+"viewer: the editor is slow with lines this long"
+msgstr ""
+"Zeer lange regels (%s, de langste %s bytes; %s, %s) in de snelle alleen-"
+"lezen-viewer: de editor is traag met zulke lange regels"
+
+#. 1.7.1: shown for minified JSON, JavaScript and CSS (D-LAZY-9)
+#: gedit/obsidianite/gedit-obs-large-view.c:2201
+#: gedit/obsidianite/gedit-obs-large-view.c:2779
+msgid "Open _Formatted Copy"
+msgstr "_Opgemaakte kopie openen"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2781
+msgid "An editable copy with line breaks; the file itself does not change"
+msgstr "Een bewerkbare kopie met regeleinden; het bestand zelf verandert niet"
+
+#. Translators: %s is a number of lines (with digit groups).
+#: gedit/obsidianite/gedit-obs-large-view.c:208
+#, c-format
+msgid "%s line"
+msgid_plural "%s lines"
+msgstr[0] "%s regel"
+msgstr[1] "%s regels"
+
+#, c-format
+#~ msgid "%s lines"
+#~ msgstr "%s regels"
+
+#~ msgid ""
+#~ "It opens files of any size at once; select, copy, search and go to a line as "
+#~ "usual. Editing needs “Open Editable Copy”. 0 turns a limit off."
+#~ msgstr ""
+#~ "Hij opent bestanden van elke grootte direct; selecteren, kopiëren, zoeken en "
+#~ "naar een regel gaan zoals gewoonlijk. Bewerken gaat via ‘Bewerkbare kopie "
+#~ "openen’. 0 schakelt een grens uit."
 
 #~ msgid "gedit"
 #~ msgstr "gedit"

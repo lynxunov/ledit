@@ -1571,12 +1571,12 @@
     "src:libgedit-tepl@6.15.0",
     "src:meson@1.12.1"
    ],
-   "ref": "ledit@1.7.0"
+   "ref": "ledit@1.7.1"
   }
  ],
  "metadata": {
   "component": {
-   "bom-ref": "ledit@1.7.0",
+   "bom-ref": "ledit@1.7.1",
    "description": "Unofficial fork of gedit 51.1",
    "licenses": [
     {
@@ -1587,7 +1587,7 @@
    ],
    "name": "ledit",
    "type": "application",
-   "version": "1.7.0"
+   "version": "1.7.1"
   },
   "timestamp": "2026-12-30T00:00:00Z",
   "tools": {
@@ -1600,7 +1600,7 @@
    ]
   }
  },
- "serialNumber": "urn:uuid:76ee838a-245b-5b6b-a62e-4b0646dcd273",
+ "serialNumber": "urn:uuid:59dd1ec1-6fe3-5a55-bd78-7b235a8aa74f",
  "specVersion": "1.5",
  "version": 1
 }

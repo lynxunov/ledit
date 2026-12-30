@@ -1556,14 +1556,6 @@ msgstr "MiB または(_O)"
 msgid "lines in the fast read-only viewer"
 msgstr "行以上で高速な読み取り専用ビューアーを使う"
 
-#: gedit/gedit-preferences-dialog.c:582
-msgid ""
-"It opens files of any size at once; select, copy, search and go to a line as "
-"usual. Editing needs “Open Editable Copy”. 0 turns a limit off."
-msgstr ""
-"どんな大きさのファイルもすぐに開きます。選択、コピー、検索、行へ移動はいつもどおり使えます。編集には「編集可能なコピーを開く」を使います。0 "
-"で制限をオフにします。"
-
 #: gedit/gedit-preferences-dialog.c:598
 msgid "Large file size in MiB"
 msgstr "大きなファイルのサイズ (MiB)"
@@ -1826,12 +1818,6 @@ msgstr "元に戻す(_U)"
 #: gedit/obsidianite/gedit-obs-large-view.c:197
 msgid "very long lines: shown in fixed-width byte rows"
 msgstr "非常に長い行: 固定幅のバイト行で表示"
-
-#. Translators: %s is a number of lines.
-#: gedit/obsidianite/gedit-obs-large-view.c:204
-#, c-format
-msgid "%s lines"
-msgstr "%s 行"
 
 #: gedit/obsidianite/gedit-obs-large-view.c:211
 #, c-format
@@ -3531,6 +3517,77 @@ msgstr ""
 #: plugins/wordcompletion/wordcompletion.plugin.desktop.in:6
 msgid "Auto-completion using words already present in open documents."
 msgstr ""
+
+#. 1.7.1 (D-LAZY-9): also files with very long lines (minified code)
+#: gedit/gedit-preferences-dialog.c:585
+msgid "or files with lines of at least"
+msgstr "または 1 行が"
+
+#: gedit/gedit-preferences-dialog.c:587
+msgid "characters (minified code)"
+msgstr "文字以上のファイル (圧縮されたコード)"
+
+#: gedit/gedit-preferences-dialog.c:588
+msgid ""
+"It opens files of any size at once; select, copy, search and go to a line as "
+"usual. Editing needs “Open Editable Copy”, or “Open Formatted Copy” for "
+"minified JSON, JavaScript and CSS. 0 turns a limit off."
+msgstr ""
+"どんな大きさのファイルもすぐに開きます。選択、コピー、検索、行へ移動はいつもどおり使えます。編集には「編集可能なコピーを開く」を、圧縮された "
+"JSON、JavaScript、CSS には「整形したコピーを開く」も使えます。0 で制限をオフにします。"
+
+#: gedit/gedit-preferences-dialog.c:612
+msgid "Line length of files with very long lines"
+msgstr "非常に長い行を含むファイルの行の長さ"
+
+#: gedit/gedit-tab.c:3099
+msgid "The file is not valid text in its encoding."
+msgstr "このファイルはそのエンコーディングで有効なテキストではありません。"
+
+#: gedit/gedit-tab.c:3104
+msgid "The file is too large for the editor."
+msgstr "このファイルはエディターには大きすぎます。"
+
+#: gedit/gedit-tab.c:3147
+msgid "The formatted copy could not be made."
+msgstr "整形したコピーを作成できませんでした。"
+
+#. Translators: the first %s is a size, the second a number of
+#. * bytes, the third a number of lines, the fourth an encoding.
+#: gedit/obsidianite/gedit-obs-large-view.c:223
+#, c-format
+msgid ""
+"Very long lines (%s, the longest %s bytes; %s, %s) in the fast read-only "
+"viewer: the editor is slow with lines this long"
+msgstr "高速な読み取り専用ビューアーで開いた非常に長い行 (%s、最長 %s バイト、%s、%s): このように長い行ではエディターが遅くなります"
+
+#. 1.7.1: shown for minified JSON, JavaScript and CSS (D-LAZY-9)
+#: gedit/obsidianite/gedit-obs-large-view.c:2201
+#: gedit/obsidianite/gedit-obs-large-view.c:2779
+msgid "Open _Formatted Copy"
+msgstr "整形したコピーを開く(_F)"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2781
+msgid "An editable copy with line breaks; the file itself does not change"
+msgstr "改行を入れた編集可能なコピー。ファイル自体は変わりません"
+
+#. Translators: %s is a number of lines (with digit groups).
+#: gedit/obsidianite/gedit-obs-large-view.c:208
+#, c-format
+msgid "%s line"
+msgid_plural "%s lines"
+msgstr[0] "%s 行"
+
+#, c-format
+#~ msgid "%s lines"
+#~ msgstr "%s 行"
+
+#~ msgid ""
+#~ "It opens files of any size at once; select, copy, search and go to a line as "
+#~ "usual. Editing needs “Open Editable Copy”. 0 turns a limit off."
+#~ msgstr ""
+#~ "どんな大きさのファイルもすぐに開きます。選択、コピー、検索、行へ移動はいつもどおり使えます。編集には「編集可能なコピーを開く」を使います。0 "
+#~ "で制限をオフにします。"
 
 #~ msgid "gedit"
 #~ msgstr "gedit"

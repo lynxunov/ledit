@@ -1,0 +1,1 @@
+a,b{color:red;background:url(data:x,y;z)}@media (x){c{d:e}}a{content:"};{"}

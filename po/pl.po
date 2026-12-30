@@ -1738,15 +1738,6 @@ msgstr "MiB _lub"
 msgid "lines in the fast read-only viewer"
 msgstr "wierszy w szybkiej przeglądarce tylko do odczytu"
 
-#: gedit/gedit-preferences-dialog.c:582
-msgid ""
-"It opens files of any size at once; select, copy, search and go to a line as "
-"usual. Editing needs “Open Editable Copy”. 0 turns a limit off."
-msgstr ""
-"Otwiera natychmiast pliki dowolnej wielkości; zaznaczanie, kopiowanie, "
-"wyszukiwanie i przechodzenie do wiersza jak zwykle. Do edycji służy „Otwórz "
-"edytowalną kopię”. 0 wyłącza ograniczenie."
-
 #: gedit/gedit-preferences-dialog.c:598
 msgid "Large file size in MiB"
 msgstr "Rozmiar dużego pliku w MiB"
@@ -2010,12 +2001,6 @@ msgstr "_Cofnij"
 msgid "very long lines: shown in fixed-width byte rows"
 msgstr ""
 "bardzo długie wiersze: wyświetlane w rzędach bajtów o stałej szerokości"
-
-#. Translators: %s is a number of lines.
-#: gedit/obsidianite/gedit-obs-large-view.c:204
-#, c-format
-msgid "%s lines"
-msgstr "Wiersze: %s"
 
 #: gedit/obsidianite/gedit-obs-large-view.c:211
 #, c-format
@@ -3736,6 +3721,84 @@ msgstr ""
 #: plugins/wordcompletion/wordcompletion.plugin.desktop.in:6
 msgid "Auto-completion using words already present in open documents."
 msgstr ""
+
+#. 1.7.1 (D-LAZY-9): also files with very long lines (minified code)
+#: gedit/gedit-preferences-dialog.c:585
+msgid "or files with lines of at least"
+msgstr "lub pliki z wierszami o długości co najmniej"
+
+#: gedit/gedit-preferences-dialog.c:587
+msgid "characters (minified code)"
+msgstr "znaków (zminifikowany kod)"
+
+#: gedit/gedit-preferences-dialog.c:588
+msgid ""
+"It opens files of any size at once; select, copy, search and go to a line as "
+"usual. Editing needs “Open Editable Copy”, or “Open Formatted Copy” for "
+"minified JSON, JavaScript and CSS. 0 turns a limit off."
+msgstr ""
+"Otwiera natychmiast pliki dowolnej wielkości; zaznaczanie, kopiowanie, "
+"wyszukiwanie i przechodzenie do wiersza jak zwykle. Do edycji służy „Otwórz "
+"edytowalną kopię”, a dla zminifikowanego JSON, JavaScriptu i CSS „Otwórz "
+"sformatowaną kopię”. 0 wyłącza ograniczenie."
+
+#: gedit/gedit-preferences-dialog.c:612
+msgid "Line length of files with very long lines"
+msgstr "Długość wiersza plików z bardzo długimi wierszami"
+
+#: gedit/gedit-tab.c:3099
+msgid "The file is not valid text in its encoding."
+msgstr "Plik nie jest prawidłowym tekstem w swoim kodowaniu."
+
+#: gedit/gedit-tab.c:3104
+msgid "The file is too large for the editor."
+msgstr "Plik jest za duży dla edytora."
+
+#: gedit/gedit-tab.c:3147
+msgid "The formatted copy could not be made."
+msgstr "Nie można utworzyć sformatowanej kopii."
+
+#. Translators: the first %s is a size, the second a number of
+#. * bytes, the third a number of lines, the fourth an encoding.
+#: gedit/obsidianite/gedit-obs-large-view.c:223
+#, c-format
+msgid ""
+"Very long lines (%s, the longest %s bytes; %s, %s) in the fast read-only "
+"viewer: the editor is slow with lines this long"
+msgstr ""
+"Bardzo długie wiersze (%s, najdłuższy %s bajtów; %s, %s) w szybkiej "
+"przeglądarce tylko do odczytu: edytor działa wolno przy tak długich wierszach"
+
+#. 1.7.1: shown for minified JSON, JavaScript and CSS (D-LAZY-9)
+#: gedit/obsidianite/gedit-obs-large-view.c:2201
+#: gedit/obsidianite/gedit-obs-large-view.c:2779
+msgid "Open _Formatted Copy"
+msgstr "Otwórz _sformatowaną kopię"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2781
+msgid "An editable copy with line breaks; the file itself does not change"
+msgstr "Edytowalna kopia z podziałami wierszy; sam plik się nie zmienia"
+
+#. Translators: %s is a number of lines (with digit groups).
+#: gedit/obsidianite/gedit-obs-large-view.c:208
+#, c-format
+msgid "%s line"
+msgid_plural "%s lines"
+msgstr[0] "%s wiersz"
+msgstr[1] "%s wiersze"
+msgstr[2] "%s wierszy"
+
+#, c-format
+#~ msgid "%s lines"
+#~ msgstr "Wiersze: %s"
+
+#~ msgid ""
+#~ "It opens files of any size at once; select, copy, search and go to a line as "
+#~ "usual. Editing needs “Open Editable Copy”. 0 turns a limit off."
+#~ msgstr ""
+#~ "Otwiera natychmiast pliki dowolnej wielkości; zaznaczanie, kopiowanie, "
+#~ "wyszukiwanie i przechodzenie do wiersza jak zwykle. Do edycji służy „Otwórz "
+#~ "edytowalną kopię”. 0 wyłącza ograniczenie."
 
 #~ msgid "gedit"
 #~ msgstr "gedit"

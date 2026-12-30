@@ -4,6 +4,50 @@ All notable changes to ledit (formerly gedit-obsidianite). ledit is a fork of
 [gedit](https://gedit-text-editor.org/) 51.1; the upstream history before the
 fork is kept at the end of this file.
 
+## 1.7.1 — 2026-12-30
+
+Files with very long lines no longer freeze the editor, and `install.sh
+upgrade` works again.
+
+### Fixed
+- **Very long lines** (minified JSON, JavaScript, CSS, one-line data):
+  typing cost about 2.5 ms per 1 000 characters of the line (GTK lays out
+  the whole line again at each key), so a 700 KB one-line JSON lagged by
+  well over a second per key and a 1.5 MB minified script froze for
+  seconds. Files with a line of 20 000 characters or more now open in the
+  fast read-only viewer, which says why (setting
+  `large-doc-threshold-line-length`, Preferences → Editor → Large Files;
+  0 turns it off). The check reads the file once and only when it could
+  reach a limit.
+- **`install.sh upgrade`** failed with `Dependency "libsecret-1" not
+  found`: the requirement check and the package lists now include
+  libsecret and libgcrypt (needed since 1.7.0 for the encrypted session),
+  so missing ones are installed. The pinned libraries are rebuilt when
+  `deps.lock` **or a library patch** changes: the next upgrade rebuilds
+  them once (about 5 minutes), which also brings 1.7.0's fix for tables in
+  callouts and list items to installations made with install.sh.
+- The viewer's line count uses the plural forms of the language ("1 line",
+  not "1 lines").
+
+### Added
+- **Open Formatted Copy** in the viewer (button and context menu) for
+  JSON, JavaScript, TypeScript and CSS: an editable copy in a new tab with
+  line breaks and indentation, made on a worker thread and loaded in steps.
+  Only line breaks and spaces are added (JSON gets a space after `:`);
+  strings, template literals, comments and regular expressions stay as
+  they are; the file itself does not change. Typing in the copy of a
+  600 KB one-line JSON takes 4–17 ms per key.
+- Translations of the new texts (German complete; French, Spanish,
+  Italian, Brazilian Portuguese, Dutch, Polish, Russian, Chinese
+  (simplified), Japanese).
+
+### Tests
+- `obs-reflow` (exact output, insert-only check over the detection corpus
+  and generated input, JSON stays JSON), `gui-long-lines` (a real GeditApp:
+  the viewer for long lines and its reason, the button only for JSON,
+  JavaScript and CSS, the copy's type, content, line lengths and typing
+  speed, the setting at 0 and at a low value), the `fuzz-reflow` harness.
+
 ## 1.7.0 — 2026-12-30
 
 The features of the Android app come to the desktop: the type of a new

@@ -378,6 +378,11 @@
       <summary>Large document threshold (lines)</summary>
       <description>Local files with at least this many lines open in the read-only large-document view. 0 disables the line criterion.</description>
     </key>
+    <key name="large-doc-threshold-line-length" type="t">
+      <default>20000</default>
+      <summary>Large document threshold (line length in bytes)</summary>
+      <description>Local files with a line at least this long (minified JSON, JavaScript, CSS…) open in the read-only large-document view: the editor lays out a whole line again on each change, so typing in such a line gets slow. JSON, JavaScript and CSS can then be opened as a formatted, editable copy. 0 disables the criterion.</description>
+    </key>
     <key name="large-doc-max-size" type="t">
       <default>0</default>
       <summary>Maximum size of a large document</summary>

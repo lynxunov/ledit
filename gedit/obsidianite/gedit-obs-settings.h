@@ -10,6 +10,7 @@
 #define GEDIT_OBS_KEY_RECENT_FILES_ENABLED      "recent-files-enabled"
 #define GEDIT_OBS_KEY_LARGE_THRESHOLD_BYTES     "large-doc-threshold-bytes"
 #define GEDIT_OBS_KEY_LARGE_THRESHOLD_LINES     "large-doc-threshold-lines"
+#define GEDIT_OBS_KEY_LARGE_THRESHOLD_LINE_LENGTH "large-doc-threshold-line-length"
 #define GEDIT_OBS_KEY_LARGE_MAX_SIZE            "large-doc-max-size"
 #define GEDIT_OBS_KEY_MARKDOWN_MAX_BYTES        "markdown-preview-max-bytes"
 #define GEDIT_OBS_KEY_MARKDOWN_SOURCE_MODE      "markdown-source-mode"

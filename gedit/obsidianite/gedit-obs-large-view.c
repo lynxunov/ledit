@@ -42,6 +42,8 @@ struct _GeditObsLargeView
 
 	GtkWidget *info_bar;
 	GtkWidget *info_label;
+	GtkWidget *format_button;   /* 1.7.1: "Open Formatted Copy" */
+	gboolean long_lines;        /* 1.7.1: opened for its line length */
 	GtkWidget *area;
 	GtkAdjustment *vadj;
 	GtkWidget *find_entry;
@@ -116,6 +118,7 @@ struct _GeditObsLargeView
 enum
 {
 	SIGNAL_OPEN_EDITABLE_COPY,
+	SIGNAL_OPEN_FORMATTED_COPY,
 	N_SIGNALS
 };
 
@@ -198,10 +201,11 @@ update_info (GeditObsLargeView *self)
 	}
 	else if (obs_line_index_is_complete (self->idx))
 	{
-		gchar *n = group_digits (obs_line_index_get_n_lines (self->idx));
+		guint64 count = obs_line_index_get_n_lines (self->idx);
+		gchar *n = group_digits (count);
 
-		/* Translators: %s is a number of lines. */
-		lines = g_strdup_printf (_("%s lines"), n);
+		/* Translators: %s is a number of lines (with digit groups). */
+		lines = g_strdup_printf (ngettext ("%s line", "%s lines", (gulong) MIN (count, G_MAXULONG)), n);
 		g_free (n);
 	}
 	else
@@ -211,10 +215,24 @@ update_info (GeditObsLargeView *self)
 		lines = g_strdup_printf (_("indexing lines… %u%%"), (guint) (done * 100 / total));
 	}
 
-	/* Translators: the first %s is a size, the second a number of lines, the
-	 * third an encoding. */
-	msg = g_strdup_printf (_("Large file (%s, %s, %s) in the fast read-only viewer"),
-	                       size, lines, obs_encoding_to_charset (obs_source_get_encoding (self->src)));
+	if (self->long_lines)
+	{
+		gchar *longest = group_digits (obs_line_index_get_max_line_len (self->idx));
+
+		/* Translators: the first %s is a size, the second a number of
+		 * bytes, the third a number of lines, the fourth an encoding. */
+		msg = g_strdup_printf (_("Very long lines (%s, the longest %s bytes; %s, %s) in the fast read-only viewer: "
+		                         "the editor is slow with lines this long"),
+		                       size, longest, lines, obs_encoding_to_charset (obs_source_get_encoding (self->src)));
+		g_free (longest);
+	}
+	else
+	{
+		/* Translators: the first %s is a size, the second a number of
+		 * lines, the third an encoding. */
+		msg = g_strdup_printf (_("Large file (%s, %s, %s) in the fast read-only viewer"),
+		                       size, lines, obs_encoding_to_charset (obs_source_get_encoding (self->src)));
+	}
 	gtk_label_set_text (GTK_LABEL (self->info_label), msg);
 
 	g_free (msg);
@@ -2129,6 +2147,7 @@ static void menu_find_sel_cb (GtkMenuItem *i, GeditObsLargeView *self) { find_se
 static void menu_find_cb (GtkMenuItem *i, GeditObsLargeView *self) { gedit_obs_large_view_focus_find (self); }
 static void menu_goto_cb (GtkMenuItem *i, GeditObsLargeView *self) { gedit_obs_large_view_focus_goto_line (self); }
 static void menu_editable_cb (GtkMenuItem *i, GeditObsLargeView *self) { g_signal_emit (self, signals[SIGNAL_OPEN_EDITABLE_COPY], 0); }
+static void menu_formatted_cb (GtkMenuItem *i, GeditObsLargeView *self) { g_signal_emit (self, signals[SIGNAL_OPEN_FORMATTED_COPY], 0); }
 
 static GtkWidget *
 menu_item (GtkWidget   *menu,
@@ -2178,6 +2197,10 @@ popup_menu (GeditObsLargeView *self,
 	menu_item (self->menu, _("_Find…"), "<Control>f", G_CALLBACK (menu_find_cb), self, TRUE);
 	menu_item (self->menu, _("Go to _Line…"), "<Control>i", G_CALLBACK (menu_goto_cb), self, TRUE);
 	gtk_menu_shell_append (GTK_MENU_SHELL (self->menu), gtk_separator_menu_item_new ());
+	if (gtk_widget_get_visible (self->format_button))
+	{
+		menu_item (self->menu, _("Open _Formatted Copy"), NULL, G_CALLBACK (menu_formatted_cb), self, TRUE);
+	}
 	menu_item (self->menu, _("Open _Editable Copy"), NULL, G_CALLBACK (menu_editable_cb), self, TRUE);
 	gtk_widget_show_all (self->menu);
 	if (event != NULL)
@@ -2616,6 +2639,10 @@ info_bar_response_cb (GtkInfoBar        *bar,
 	{
 		g_signal_emit (self, signals[SIGNAL_OPEN_EDITABLE_COPY], 0);
 	}
+	else if (response == GTK_RESPONSE_APPLY)
+	{
+		g_signal_emit (self, signals[SIGNAL_OPEN_FORMATTED_COPY], 0);
+	}
 }
 
 /* ---- construction ------------------------------------------------------------------ */
@@ -2715,6 +2742,9 @@ gedit_obs_large_view_class_init (GeditObsLargeViewClass *klass)
 	signals[SIGNAL_OPEN_EDITABLE_COPY] =
 		g_signal_new ("open-editable-copy", G_TYPE_FROM_CLASS (klass), G_SIGNAL_RUN_LAST,
 		              0, NULL, NULL, NULL, G_TYPE_NONE, 0);
+	signals[SIGNAL_OPEN_FORMATTED_COPY] =
+		g_signal_new ("open-formatted-copy", G_TYPE_FROM_CLASS (klass), G_SIGNAL_RUN_LAST,
+		              0, NULL, NULL, NULL, G_TYPE_NONE, 0);
 }
 
 static void
@@ -2746,6 +2776,12 @@ gedit_obs_large_view_init (GeditObsLargeView *self)
 	gtk_label_set_xalign (GTK_LABEL (self->info_label), 0);
 	content = gtk_info_bar_get_content_area (GTK_INFO_BAR (self->info_bar));
 	gtk_container_add (GTK_CONTAINER (content), self->info_label);
+	/* 1.7.1: shown for minified JSON, JavaScript and CSS (D-LAZY-9) */
+	self->format_button = gtk_info_bar_add_button (GTK_INFO_BAR (self->info_bar), _("Open _Formatted Copy"), GTK_RESPONSE_APPLY);
+	gtk_widget_set_tooltip_text (self->format_button,
+	                             _("An editable copy with line breaks; the file itself does not change"));
+	gtk_widget_set_no_show_all (self->format_button, TRUE);
+	gtk_widget_hide (self->format_button);
 	gtk_info_bar_add_button (GTK_INFO_BAR (self->info_bar), _("Open _Editable Copy"), GTK_RESPONSE_ACCEPT);
 	g_signal_connect (self->info_bar, "response", G_CALLBACK (info_bar_response_cb), self);
 	gtk_box_pack_start (GTK_BOX (self), self->info_bar, FALSE, FALSE, 0);
@@ -2874,6 +2910,38 @@ gedit_obs_large_view_new (const gchar  *path,
 	self->worker = g_thread_new ("obs-line-index", index_worker, self);
 
 	return GTK_WIDGET (self);
+}
+
+void
+gedit_obs_large_view_set_long_lines (GeditObsLargeView *self,
+                                     gboolean           long_lines,
+                                     gboolean           can_format)
+{
+	g_return_if_fail (GEDIT_IS_OBS_LARGE_VIEW (self));
+	self->long_lines = long_lines;
+	gtk_widget_set_visible (self->format_button, can_format);
+	update_info (self);
+}
+
+gboolean
+gedit_obs_large_view_get_can_format (GeditObsLargeView *self)
+{
+	g_return_val_if_fail (GEDIT_IS_OBS_LARGE_VIEW (self), FALSE);
+	return gtk_widget_get_visible (self->format_button);
+}
+
+const gchar *
+gedit_obs_large_view_get_info_text (GeditObsLargeView *self)
+{
+	g_return_val_if_fail (GEDIT_IS_OBS_LARGE_VIEW (self), NULL);
+	return gtk_label_get_text (GTK_LABEL (self->info_label));
+}
+
+const gchar *
+gedit_obs_large_view_get_charset (GeditObsLargeView *self)
+{
+	g_return_val_if_fail (GEDIT_IS_OBS_LARGE_VIEW (self), NULL);
+	return obs_encoding_to_charset (obs_source_get_encoding (self->src));
 }
 
 const gchar *

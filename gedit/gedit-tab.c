@@ -41,6 +41,7 @@
 #include "gedit-tab-loader.h"
 #include "gedit-commands.h"
 #include "gedit-window.h"
+#include "obsidianite/obs-reflow.h"
 #include "obsidianite/gedit-obs-detect.h"
 #include "obsidianite/gedit-obs-large-view.h"
 #include "obsidianite/gedit-obs-md-live.h"
@@ -2877,16 +2878,22 @@ obs_tab_parent_set_cb (GtkWidget *widget,
 	obs_update_view_accessible_name (GEDIT_TAB (widget));
 }
 
-/* Number of lines of @path is at least @min_lines? Reads at most the file. */
+/* Number of lines of @path at least @min_lines (0: not asked), or a line at
+ * least @long_line bytes long (0: not asked; 1.7.1, D-LAZY-9)? Reads at
+ * most the file, stops at the first answer. *@long_found: a long line. */
 static gboolean
-obs_has_at_least_lines (const gchar *path,
-			guint64      min_lines)
+obs_scan_lines (const gchar *path,
+		guint64      min_lines,
+		guint64      long_line,
+		gboolean    *long_found)
 {
 	gchar *buf;
 	guint64 newlines = 0;
+	guint64 run = 0;   /* bytes since the last line break */
 	gboolean result = FALSE;
 	int fd;
 
+	*long_found = FALSE;
 	fd = g_open (path, O_RDONLY | O_CLOEXEC, 0);
 	if (fd < 0)
 	{
@@ -2894,7 +2901,7 @@ obs_has_at_least_lines (const gchar *path,
 	}
 
 	buf = g_malloc (1 << 20);
-	for (;;)
+	while (!result)
 	{
 		gssize n = read (fd, buf, 1 << 20);
 		const gchar *p;
@@ -2911,17 +2918,30 @@ obs_has_at_least_lines (const gchar *path,
 
 		p = buf;
 		end = buf + n;
-		while ((p = memchr (p, '\n', end - p)) != NULL)
+		while (p < end)
 		{
-			newlines++;
-			p++;
-		}
+			const gchar *nl = memchr (p, '\n', end - p);
 
-		/* GtkTextBuffer line count = newlines + 1 */
-		if (newlines + 1 >= min_lines)
-		{
-			result = TRUE;
-			break;
+			run += (guint64) ((nl != NULL ? nl : end) - p);
+			if (long_line > 0 && run >= long_line)
+			{
+				*long_found = TRUE;
+				result = TRUE;
+				break;
+			}
+			if (nl == NULL)
+			{
+				break;
+			}
+			run = 0;
+			newlines++;
+			p = nl + 1;
+			/* GtkTextBuffer line count = newlines + 1 */
+			if (min_lines > 0 && newlines + 1 >= min_lines)
+			{
+				result = TRUE;
+				break;
+			}
 		}
 	}
 
@@ -2934,12 +2954,14 @@ static gboolean
 obs_should_use_large_tier (GeditTab  *tab,
 			   GFile     *location,
 			   gchar    **path_out,
-			   guint64   *size_out)
+			   guint64   *size_out,
+			   gboolean  *long_lines_out)
 {
 #if OBS_ENABLE_LARGE_DOC_ENGINE
 	GSettings *settings;
 	guint64 thr_bytes;
 	guint64 thr_lines;
+	guint64 thr_line_len;
 	gboolean large = FALSE;
 	gchar *path;
 	GStatBuf st;
@@ -2959,15 +2981,25 @@ obs_should_use_large_tier (GeditTab  *tab,
 	settings = g_settings_new (GEDIT_OBS_SCHEMA);
 	thr_bytes = g_settings_get_uint64 (settings, GEDIT_OBS_KEY_LARGE_THRESHOLD_BYTES);
 	thr_lines = g_settings_get_uint64 (settings, GEDIT_OBS_KEY_LARGE_THRESHOLD_LINES);
+	thr_line_len = g_settings_get_uint64 (settings, GEDIT_OBS_KEY_LARGE_THRESHOLD_LINE_LENGTH);
 	g_object_unref (settings);
 
+	*long_lines_out = FALSE;
 	if (thr_bytes > 0 && (guint64) st.st_size >= thr_bytes)
 	{
 		large = TRUE;
 	}
-	else if (thr_lines > 0 && (guint64) st.st_size + 1 >= thr_lines)
+	else
 	{
-		large = obs_has_at_least_lines (path, thr_lines);
+		/* only a file of at least that many bytes can have that many
+		 * lines, or a line that long */
+		guint64 want_lines = thr_lines > 0 && (guint64) st.st_size + 1 >= thr_lines ? thr_lines : 0;
+		guint64 want_len = thr_line_len > 0 && (guint64) st.st_size >= thr_line_len ? thr_line_len : 0;
+
+		if (want_lines > 0 || want_len > 0)
+		{
+			large = obs_scan_lines (path, want_lines, want_len, long_lines_out);
+		}
 	}
 
 	if (large)
@@ -3002,6 +3034,170 @@ obs_open_editable_copy_cb (GtkWidget *large_view,
 }
 
 
+/* 1.7.1 (D-LAZY-9): an editable copy with line breaks (obs-reflow.c), made
+ * in a worker thread; the file itself does not change */
+typedef struct
+{
+	GeditTab *tab;              /* weak */
+	gchar *path;
+	gchar *charset;
+	ObsReflowKind kind;
+	GtkSourceLanguage *lang;
+	gchar *result;
+	gchar *error;
+} ObsFormatJob;
+
+static void
+obs_format_job_free (gpointer data)
+{
+	ObsFormatJob *job = data;
+
+	/* may run in the worker thread: the tab was let go in the main
+	 * thread (obs_format_done_cb) */
+	g_free (job->path);
+	g_free (job->charset);
+	g_clear_object (&job->lang);
+	g_free (job->result);
+	g_free (job->error);
+	g_free (job);
+}
+
+static void
+obs_format_thread (GTask        *task,
+		   gpointer      source,
+		   gpointer      data,
+		   GCancellable *cancellable)
+{
+	ObsFormatJob *job = data;
+	gchar *text = NULL;
+	gsize len = 0;
+	GError *error = NULL;
+
+	/* the editor holds the copy in memory: up to 256 MiB of text */
+	if (g_file_get_contents (job->path, &text, &len, &error) && len <= ((gsize) 256 << 20))
+	{
+		if (job->charset != NULL && g_ascii_strcasecmp (job->charset, "UTF-8") != 0)
+		{
+			gsize out_len = 0;
+			gchar *conv = g_convert (text, (gssize) len, "UTF-8", job->charset, NULL, &out_len, NULL);
+
+			g_free (text);
+			text = conv;
+			len = out_len;
+		}
+		/* a byte-order mark stays out of the copy */
+		if (text != NULL && len >= 3 && memcmp (text, "\xef\xbb\xbf", 3) == 0)
+		{
+			memmove (text, text + 3, len - 3);
+			len -= 3;
+		}
+		job->result = text != NULL ? obs_reflow (text, len, job->kind, NULL) : NULL;
+		if (job->result == NULL)
+		{
+			job->error = g_strdup (_("The file is not valid text in its encoding."));
+		}
+	}
+	else
+	{
+		job->error = g_strdup (error != NULL ? error->message : _("The file is too large for the editor."));
+	}
+	g_clear_error (&error);
+	g_free (text);
+	g_task_return_boolean (task, TRUE);
+}
+
+static void
+obs_format_loaded_cb (GeditDocument *doc,
+		      gpointer       data)
+{
+	GtkSourceLanguage *lang = g_object_get_data (G_OBJECT (doc), "gedit-obs-format-lang");
+	gulong id = GPOINTER_TO_SIZE (g_object_get_data (G_OBJECT (doc), "gedit-obs-format-handler"));
+
+	if (lang != NULL)
+	{
+		gedit_document_set_language (doc, lang);
+	}
+	g_object_set_data (G_OBJECT (doc), "gedit-obs-format-lang", NULL);
+	g_signal_handler_disconnect (doc, id);
+}
+
+static void
+obs_format_done_cb (GObject      *source,
+		    GAsyncResult *result,
+		    gpointer      data)
+{
+	ObsFormatJob *job = g_task_get_task_data (G_TASK (result));
+	GtkWidget *toplevel;
+	GeditTab *new_tab;
+	GeditDocument *doc;
+	GInputStream *stream;
+	GflsEncoding *utf8;
+	gsize len;
+	GeditTab *tab = job->tab;
+
+	/* in the main thread, where the tab lives */
+	if (tab == NULL)
+	{
+		return;
+	}
+	g_object_remove_weak_pointer (G_OBJECT (tab), (gpointer *) &job->tab);
+	job->tab = NULL;
+	toplevel = gtk_widget_get_toplevel (GTK_WIDGET (tab));
+	if (job->error != NULL || !GEDIT_IS_WINDOW (toplevel))
+	{
+		TeplInfoBar *bar = tepl_info_bar_new_simple (GTK_MESSAGE_ERROR,
+							     _("The formatted copy could not be made."),
+							     job->error);
+
+		tepl_info_bar_setup_close_button (bar);
+		tepl_info_bar_set_handle_close_response (bar, TRUE);
+		gedit_tab_set_info_bar (tab, GTK_WIDGET (bar));
+		gtk_widget_show (GTK_WIDGET (bar));
+		return;
+	}
+	new_tab = gedit_window_create_tab (GEDIT_WINDOW (toplevel), TRUE);
+	doc = gedit_tab_get_document (new_tab);
+	/* the type of the file, as the user's choice (no detection), once
+	 * the text is in */
+	if (job->lang != NULL)
+	{
+		gulong id = g_signal_connect_after (doc, "loaded", G_CALLBACK (obs_format_loaded_cb), NULL);
+
+		g_object_set_data_full (G_OBJECT (doc), "gedit-obs-format-lang", g_object_ref (job->lang),
+					g_object_unref);
+		g_object_set_data (G_OBJECT (doc), "gedit-obs-format-handler", GSIZE_TO_POINTER (id));
+	}
+	/* the loader of the editor (as for standard input): in steps, the
+	 * window stays responsive with long documents; untitled and
+	 * unchanged until edited */
+	len = strlen (job->result);
+	stream = g_memory_input_stream_new_from_data (g_steal_pointer (&job->result), (gssize) len, g_free);
+	utf8 = gfls_encoding_new_utf8 ();
+	gedit_tab_load_stream (new_tab, stream, utf8, 0, 0);
+	gfls_encoding_free (utf8);
+	g_object_unref (stream);
+}
+
+static void
+obs_open_formatted_copy_cb (GtkWidget *large_view,
+			    GeditTab  *tab)
+{
+	ObsFormatJob *job = g_new0 (ObsFormatJob, 1);
+	GtkSourceLanguage *lang = g_object_get_data (G_OBJECT (large_view), "gedit-obs-large-lang");
+	GTask *task;
+
+	job->tab = tab;
+	g_object_add_weak_pointer (G_OBJECT (tab), (gpointer *) &job->tab);
+	job->path = g_strdup (gedit_obs_large_view_get_path (GEDIT_OBS_LARGE_VIEW (large_view)));
+	job->charset = g_strdup (gedit_obs_large_view_get_charset (GEDIT_OBS_LARGE_VIEW (large_view)));
+	job->lang = lang != NULL ? g_object_ref (lang) : NULL;
+	job->kind = obs_reflow_kind_for_language (lang != NULL ? gtk_source_language_get_id (lang) : NULL);
+	task = g_task_new (NULL, NULL, obs_format_done_cb, NULL);
+	g_task_set_task_data (task, job, obs_format_job_free);
+	g_task_run_in_thread (task, obs_format_thread);
+	g_object_unref (task);
+}
+
 static void
 obs_large_scheme_cb (GObject    *doc,
 		     GParamSpec *pspec,
@@ -3024,8 +3220,9 @@ obs_try_load_large (GeditTab *tab,
 	gchar *path = NULL;
 	guint64 size = 0;
 	guint64 max_size;
+	gboolean long_lines = FALSE;
 
-	if (!obs_should_use_large_tier (tab, location, &path, &size))
+	if (!obs_should_use_large_tier (tab, location, &path, &size, &long_lines))
 	{
 		return FALSE;
 	}
@@ -3072,6 +3269,8 @@ obs_try_load_large (GeditTab *tab,
 
 	g_signal_connect_object (view, "open-editable-copy",
 				 G_CALLBACK (obs_open_editable_copy_cb), tab, 0);
+	g_signal_connect_object (view, "open-formatted-copy",
+				 G_CALLBACK (obs_open_formatted_copy_cb), tab, 0);
 
 	/* 1.5.0 (D-LAZY-6): syntax highlighting of the rows on screen, in the
 	 * editor's style scheme (follows it when it changes) */
@@ -3089,9 +3288,16 @@ obs_try_load_large (GeditTab *tab,
 			gtk_source_buffer_set_language (GTK_SOURCE_BUFFER (doc), lang);
 			g_object_set_data_full (G_OBJECT (view), "gedit-obs-large-lang", g_object_ref (lang),
 						g_object_unref);
+			/* 1.7.1: minified JSON, JavaScript, CSS: a formatted copy */
+			gedit_obs_large_view_set_long_lines (GEDIT_OBS_LARGE_VIEW (view), long_lines,
+							     obs_reflow_kind_for_language (gtk_source_language_get_id (lang)) != OBS_REFLOW_NONE);
 			obs_large_scheme_cb (G_OBJECT (doc), NULL, view);
 			g_signal_connect_object (doc, "notify::style-scheme",
 						 G_CALLBACK (obs_large_scheme_cb), view, 0);
+		}
+		else
+		{
+			gedit_obs_large_view_set_long_lines (GEDIT_OBS_LARGE_VIEW (view), long_lines, FALSE);
 		}
 		g_free (base);
 		g_free (ctype);

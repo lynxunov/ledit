@@ -1,6 +1,6 @@
 project(
   'ledit', 'c',
-  version: '1.7.0',
+  version: '1.7.1',
   meson_version: '>= 0.61',
   default_options: ['warning_level=2']
 )

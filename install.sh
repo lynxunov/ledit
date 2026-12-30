@@ -232,18 +232,21 @@ packages () {
 		apt) echo build-essential ninja-build cmake pkg-config gettext itstool curl patch xz-utils \
 			python3 python3-packaging libgtk-3-dev libpeas-dev libgspell-1-dev libhandy-1-dev \
 			libxml2-dev libxml2-utils libicu-dev gsettings-desktop-schemas-dev libfontconfig-dev \
-			libffi-dev libpcre2-dev zlib1g-dev libmount-dev desktop-file-utils appstream ;;
+			libffi-dev libpcre2-dev zlib1g-dev libmount-dev desktop-file-utils appstream \
+			libsecret-1-dev libgcrypt20-dev ;;
 		dnf) echo gcc make ninja-build cmake pkgconf-pkg-config gettext itstool curl patch xz \
 			python3 python3-packaging gtk3-devel libpeas1-devel gspell-devel libhandy-devel \
 			libxml2-devel libicu-devel gsettings-desktop-schemas-devel fontconfig-devel \
-			libffi-devel pcre2-devel zlib-devel libmount-devel desktop-file-utils appstream ;;
+			libffi-devel pcre2-devel zlib-devel libmount-devel desktop-file-utils appstream \
+			libsecret-devel libgcrypt-devel ;;
 		pacman) echo base-devel ninja cmake pkgconf gettext itstool curl patch xz python \
 			python-packaging gtk3 libpeas gspell libhandy libxml2 icu gsettings-desktop-schemas \
-			fontconfig libffi pcre2 zlib util-linux-libs desktop-file-utils appstream ;;
+			fontconfig libffi pcre2 zlib util-linux-libs desktop-file-utils appstream \
+			libsecret libgcrypt ;;
 		zypper) echo gcc make ninja cmake pkg-config gettext-tools itstool curl patch xz python3 \
 			python3-packaging gtk3-devel libpeas-devel gspell-devel libhandy-devel libxml2-devel \
 			libicu-devel gsettings-desktop-schemas-devel fontconfig-devel libffi-devel pcre2-devel \
-			zlib-devel libmount-devel desktop-file-utils AppStream ;;
+			zlib-devel libmount-devel desktop-file-utils AppStream libsecret-devel libgcrypt-devel ;;
 	esac
 }
 
@@ -255,9 +258,12 @@ missing_requirements () {
 	done
 	if command -v "$pc" > /dev/null; then
 		for p in 'gtk+-3.0 >= 3.24' libpeas-gtk-1.0 'gspell-1 >= 1.0' 'libhandy-1 >= 1.6' libxml-2.0 \
-		         icu-uc gsettings-desktop-schemas fontconfig pangocairo; do
+		         icu-uc gsettings-desktop-schemas fontconfig pangocairo 'libsecret-1 >= 0.20'; do
 			"$pc" --exists "$p" 2> /dev/null || m+=("$p")
 		done
+		# 1.7.0: libgcrypt (older releases have only libgcrypt-config)
+		"$pc" --exists 'libgcrypt >= 1.8' 2> /dev/null || command -v libgcrypt-config > /dev/null ||
+			m+=('libgcrypt >= 1.8')
 	fi
 	python3 -c 'import packaging' 2> /dev/null || m+=(python3-packaging)
 	printf '%s\n' "${m[@]}"
@@ -295,7 +301,11 @@ install_packages () {
 
 # ----------------------------------------------------------- dependencies ---
 
-deps_stamp () { sha256sum "$SRC/deps.lock" | cut -d' ' -f1; }
+# deps.lock and the patches of the libraries: a change rebuilds them
+# (1.7.1: before, a changed patch with the same versions was not applied)
+deps_stamp () {
+	cat "$SRC/deps.lock" "$SRC"/deps/patches/*.patch 2> /dev/null | sha256sum | cut -d' ' -f1
+}
 
 # the libraries in DEPS have the versions of deps.lock
 deps_match () {
@@ -322,16 +332,12 @@ deps_match () {
 ensure_deps () {
 	local stamp
 	stamp=$(deps_stamp)
-	if [ -f "$DEPS/obsidianite-env.sh" ] && [ -f "$DEPS/.deps-lock-sha256" ] &&
-	   [ "$(cat "$DEPS/.deps-lock-sha256")" = "$stamp" ] && deps_match; then
+	if [ -f "$DEPS/.deps-stamp" ] && [ "$(cat "$DEPS/.deps-stamp")" = "$stamp" ] && deps_match; then
 		ok "pinned libraries up to date in $DEPS"
 		return 0
 	fi
-	if deps_match; then
-		# built by an earlier version (no stamp yet)
-		[ "$DRY" = 1 ] || printf '%s\n' "$stamp" > "$DEPS/.deps-lock-sha256"
-		ok "pinned libraries in $DEPS match deps.lock"
-		return 0
+	if [ -f "$DEPS/obsidianite-env.sh" ]; then
+		say "the pinned libraries or their patches changed: building them again (once)"
 	fi
 	say "building the pinned libraries into $DEPS (about 5 minutes)"
 	local mode=
@@ -349,7 +355,10 @@ ensure_deps () {
 		as_owner chown "$(id -u):$(id -g)" "$DEPS"
 	fi
 	run "$SRC/ci/build-deps.sh" "$DEPS" $mode "$DOWNLOADS"
-	[ "$DRY" = 1 ] || printf '%s\n' "$stamp" > "$DEPS/.deps-lock-sha256"
+	if [ "$DRY" != 1 ]; then
+		printf '%s\n' "$stamp" > "$DEPS/.deps-stamp"
+		rm -f "$DEPS/.deps-lock-sha256"
+	fi
 	ok "pinned libraries built"
 }
 

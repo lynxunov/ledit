@@ -1553,12 +1553,6 @@ msgstr "MiB 或(_O)"
 msgid "lines in the fast read-only viewer"
 msgstr "行的文件时使用快速只读查看器"
 
-#: gedit/gedit-preferences-dialog.c:582
-msgid ""
-"It opens files of any size at once; select, copy, search and go to a line as "
-"usual. Editing needs “Open Editable Copy”. 0 turns a limit off."
-msgstr "它可立即打开任意大小的文件；选择、复制、搜索和跳转到行照常可用。编辑请使用“打开可编辑副本”。0 表示关闭该限制。"
-
 #: gedit/gedit-preferences-dialog.c:598
 msgid "Large file size in MiB"
 msgstr "大文件大小（MiB）"
@@ -1821,12 +1815,6 @@ msgstr "撤消(_U)"
 #: gedit/obsidianite/gedit-obs-large-view.c:197
 msgid "very long lines: shown in fixed-width byte rows"
 msgstr "超长行：以固定宽度的字节行显示"
-
-#. Translators: %s is a number of lines.
-#: gedit/obsidianite/gedit-obs-large-view.c:204
-#, c-format
-msgid "%s lines"
-msgstr "%s 行"
 
 #: gedit/obsidianite/gedit-obs-large-view.c:211
 #, c-format
@@ -3519,6 +3507,75 @@ msgstr "单词补全"
 #: plugins/wordcompletion/wordcompletion.plugin.desktop.in:6
 msgid "Auto-completion using words already present in open documents."
 msgstr "使用打开文档中存在的词语进行自动补全。"
+
+#. 1.7.1 (D-LAZY-9): also files with very long lines (minified code)
+#: gedit/gedit-preferences-dialog.c:585
+msgid "or files with lines of at least"
+msgstr "或行长至少为"
+
+#: gedit/gedit-preferences-dialog.c:587
+msgid "characters (minified code)"
+msgstr "个字符的文件（压缩代码）"
+
+#: gedit/gedit-preferences-dialog.c:588
+msgid ""
+"It opens files of any size at once; select, copy, search and go to a line as "
+"usual. Editing needs “Open Editable Copy”, or “Open Formatted Copy” for "
+"minified JSON, JavaScript and CSS. 0 turns a limit off."
+msgstr ""
+"它可立即打开任意大小的文件；选择、复制、搜索和跳转到行照常可用。编辑请使用“打开可编辑副本”，压缩的 JSON、JavaScript 和 CSS "
+"也可使用“打开格式化副本”。0 表示关闭该限制。"
+
+#: gedit/gedit-preferences-dialog.c:612
+msgid "Line length of files with very long lines"
+msgstr "含超长行的文件的行长"
+
+#: gedit/gedit-tab.c:3099
+msgid "The file is not valid text in its encoding."
+msgstr "按其编码，该文件不是有效的文本。"
+
+#: gedit/gedit-tab.c:3104
+msgid "The file is too large for the editor."
+msgstr "该文件对编辑器来说太大。"
+
+#: gedit/gedit-tab.c:3147
+msgid "The formatted copy could not be made."
+msgstr "无法创建格式化副本。"
+
+#. Translators: the first %s is a size, the second a number of
+#. * bytes, the third a number of lines, the fourth an encoding.
+#: gedit/obsidianite/gedit-obs-large-view.c:223
+#, c-format
+msgid ""
+"Very long lines (%s, the longest %s bytes; %s, %s) in the fast read-only "
+"viewer: the editor is slow with lines this long"
+msgstr "快速只读查看器中的超长行（%s，最长 %s 字节；%s，%s）：行这么长时编辑器会很慢"
+
+#. 1.7.1: shown for minified JSON, JavaScript and CSS (D-LAZY-9)
+#: gedit/obsidianite/gedit-obs-large-view.c:2201
+#: gedit/obsidianite/gedit-obs-large-view.c:2779
+msgid "Open _Formatted Copy"
+msgstr "打开格式化副本(_F)"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2781
+msgid "An editable copy with line breaks; the file itself does not change"
+msgstr "带换行的可编辑副本；文件本身不会改变"
+
+#. Translators: %s is a number of lines (with digit groups).
+#: gedit/obsidianite/gedit-obs-large-view.c:208
+#, c-format
+msgid "%s line"
+msgid_plural "%s lines"
+msgstr[0] "%s 行"
+
+#, c-format
+#~ msgid "%s lines"
+#~ msgstr "%s 行"
+
+#~ msgid ""
+#~ "It opens files of any size at once; select, copy, search and go to a line as "
+#~ "usual. Editing needs “Open Editable Copy”. 0 turns a limit off."
+#~ msgstr "它可立即打开任意大小的文件；选择、复制、搜索和跳转到行照常可用。编辑请使用“打开可编辑副本”。0 表示关闭该限制。"
 
 #~ msgid "gedit"
 #~ msgstr "gedit"

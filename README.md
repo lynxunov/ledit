@@ -42,8 +42,8 @@ Download the package for your system from the
 
 | System | Package | Command |
 |---|---|---|
-| Ubuntu 22.04+, Zorin OS 17+, Linux Mint 21+, Pop!_OS 22.04+, Debian 12+ | `ledit_<version>-1_amd64.deb` | `sudo apt install ./ledit_1.7.0-1_amd64.deb` |
-| Fedora 40+, openSUSE Tumbleweed / Leap 15.6 | `ledit-<version>-1.x86_64.rpm` | `sudo dnf install ./ledit-1.7.0-1.x86_64.rpm` (Fedora)<br>`sudo zypper install ./ledit-1.7.0-1.x86_64.rpm` (openSUSE) |
+| Ubuntu 22.04+, Zorin OS 17+, Linux Mint 21+, Pop!_OS 22.04+, Debian 12+ | `ledit_<version>-1_amd64.deb` | `sudo apt install ./ledit_1.7.1-1_amd64.deb` |
+| Fedora 40+, openSUSE Tumbleweed / Leap 15.6 | `ledit-<version>-1.x86_64.rpm` | `sudo dnf install ./ledit-1.7.1-1.x86_64.rpm` (Fedora)<br>`sudo zypper install ./ledit-1.7.1-1.x86_64.rpm` (openSUSE) |
 
 `apt`, `dnf` and `zypper` install the required system libraries
 automatically. Check the download first if you like:
@@ -74,7 +74,7 @@ Then start **ledit** from the applications menu, or run `ledit` (or
 On distributions without a package, or to install into `~/.local`:
 
 ```sh
-tar -xf ledit-1.7.0-src.tar.xz && cd ledit-1.7.0
+tar -xf ledit-1.7.1-src.tar.xz && cd ledit-1.7.1
 ./install.sh              # install, or upgrade an installed version
 ./install.sh status       # what is installed where
 ./install.sh uninstall    # remove exactly the installed files
@@ -126,6 +126,13 @@ its folders; settings are kept, and `gedit-obsidianite` still starts ledit.
   paste, context menu), find, go to line, sideways scrolling, *Open Editable
   Copy*, and **syntax highlighting** of program files, Markdown and every
   other language gedit knows, in the editor's color scheme.
+- Files with a line of 20 000 characters or more — minified JSON,
+  JavaScript, CSS — open in the same viewer, since the editor lays out a
+  whole line again at each keystroke (about 2.5 ms per 1 000 characters: a
+  600 KB one-line JSON took over a second per key). For JSON, JavaScript
+  and CSS, ***Open Formatted Copy*** opens an editable copy with line
+  breaks and indentation (only line breaks and spaces are added; the file
+  itself does not change), in which typing is instant again.
 - Lines are indexed and searched on all processor cores with vector
   instructions: about 0.13 s per gigabyte for the index and 0.1 s for a
   search through it on two cores.
@@ -294,7 +301,7 @@ is installed on the build machine. Both packages are reproducible
 Settings schema `org.example.GeditObsidianite.preferences.obsidianite`:
 `ui-theme`, `obsidianite-variant`, `new-document-language`,
 `recent-files-enabled`, `large-doc-threshold-bytes`,
-`large-doc-threshold-lines`, `large-doc-max-size`,
+`large-doc-threshold-lines`, `large-doc-threshold-line-length`, `large-doc-max-size`,
 `markdown-preview-max-bytes`, `markdown-source-mode`,
 `markdown-font-custom`, `markdown-font`, `markdown-inline-title`,
 `markdown-images`, `native-style-scheme-light`, `native-style-scheme-dark`.

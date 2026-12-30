@@ -249,6 +249,11 @@ custom_font (GeditObsFonts *self,
 {
 	gchar *s = NULL;
 
+	/* not an option: no default to give (clang-analyzer, 1.7.1) */
+	if ((guint) o >= GEDIT_OBS_N_FONTS)
+	{
+		return g_strdup ("");
+	}
 	switch (o)
 	{
 		case GEDIT_OBS_FONT_EDITOR:

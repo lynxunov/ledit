@@ -1718,15 +1718,6 @@ msgstr "МиБ _или"
 msgid "lines in the fast read-only viewer"
 msgstr "строк в быстром просмотрщике только для чтения"
 
-#: gedit/gedit-preferences-dialog.c:582
-msgid ""
-"It opens files of any size at once; select, copy, search and go to a line as "
-"usual. Editing needs “Open Editable Copy”. 0 turns a limit off."
-msgstr ""
-"Он сразу открывает файлы любого размера; выделение, копирование, поиск и "
-"переход к строке — как обычно. Для правки служит «Открыть редактируемую "
-"копию». 0 отключает ограничение."
-
 #: gedit/gedit-preferences-dialog.c:598
 msgid "Large file size in MiB"
 msgstr "Размер большого файла в МиБ"
@@ -1989,12 +1980,6 @@ msgstr "_Отменить"
 #: gedit/obsidianite/gedit-obs-large-view.c:197
 msgid "very long lines: shown in fixed-width byte rows"
 msgstr "очень длинные строки: показаны рядами байтов фиксированной ширины"
-
-#. Translators: %s is a number of lines.
-#: gedit/obsidianite/gedit-obs-large-view.c:204
-#, c-format
-msgid "%s lines"
-msgstr "Строк: %s"
 
 #: gedit/obsidianite/gedit-obs-large-view.c:211
 #, c-format
@@ -3723,6 +3708,85 @@ msgid "Auto-completion using words already present in open documents."
 msgstr ""
 "Автоматическое заполнение с использованием слов, уже присутствующих в "
 "открытых документах."
+
+#. 1.7.1 (D-LAZY-9): also files with very long lines (minified code)
+#: gedit/gedit-preferences-dialog.c:585
+msgid "or files with lines of at least"
+msgstr "или файлы со строками от"
+
+#: gedit/gedit-preferences-dialog.c:587
+msgid "characters (minified code)"
+msgstr "символов (минифицированный код)"
+
+#: gedit/gedit-preferences-dialog.c:588
+msgid ""
+"It opens files of any size at once; select, copy, search and go to a line as "
+"usual. Editing needs “Open Editable Copy”, or “Open Formatted Copy” for "
+"minified JSON, JavaScript and CSS. 0 turns a limit off."
+msgstr ""
+"Он сразу открывает файлы любого размера; выделение, копирование, поиск и "
+"переход к строке — как обычно. Для правки служит «Открыть редактируемую "
+"копию», а для минифицированных JSON, JavaScript и CSS — «Открыть "
+"отформатированную копию». 0 отключает ограничение."
+
+#: gedit/gedit-preferences-dialog.c:612
+msgid "Line length of files with very long lines"
+msgstr "Длина строки для файлов с очень длинными строками"
+
+#: gedit/gedit-tab.c:3099
+msgid "The file is not valid text in its encoding."
+msgstr "Файл не является допустимым текстом в своей кодировке."
+
+#: gedit/gedit-tab.c:3104
+msgid "The file is too large for the editor."
+msgstr "Файл слишком велик для редактора."
+
+#: gedit/gedit-tab.c:3147
+msgid "The formatted copy could not be made."
+msgstr "Не удалось создать отформатированную копию."
+
+#. Translators: the first %s is a size, the second a number of
+#. * bytes, the third a number of lines, the fourth an encoding.
+#: gedit/obsidianite/gedit-obs-large-view.c:223
+#, c-format
+msgid ""
+"Very long lines (%s, the longest %s bytes; %s, %s) in the fast read-only "
+"viewer: the editor is slow with lines this long"
+msgstr ""
+"Очень длинные строки (%s, самая длинная %s байт; %s, %s) в быстром "
+"просмотрщике только для чтения: с такими длинными строками редактор работает "
+"медленно"
+
+#. 1.7.1: shown for minified JSON, JavaScript and CSS (D-LAZY-9)
+#: gedit/obsidianite/gedit-obs-large-view.c:2201
+#: gedit/obsidianite/gedit-obs-large-view.c:2779
+msgid "Open _Formatted Copy"
+msgstr "Открыть _отформатированную копию"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2781
+msgid "An editable copy with line breaks; the file itself does not change"
+msgstr "Редактируемая копия с переносами строк; сам файл не меняется"
+
+#. Translators: %s is a number of lines (with digit groups).
+#: gedit/obsidianite/gedit-obs-large-view.c:208
+#, c-format
+msgid "%s line"
+msgid_plural "%s lines"
+msgstr[0] "%s строка"
+msgstr[1] "%s строки"
+msgstr[2] "%s строк"
+
+#, c-format
+#~ msgid "%s lines"
+#~ msgstr "Строк: %s"
+
+#~ msgid ""
+#~ "It opens files of any size at once; select, copy, search and go to a line as "
+#~ "usual. Editing needs “Open Editable Copy”. 0 turns a limit off."
+#~ msgstr ""
+#~ "Он сразу открывает файлы любого размера; выделение, копирование, поиск и "
+#~ "переход к строке — как обычно. Для правки служит «Открыть редактируемую "
+#~ "копию». 0 отключает ограничение."
 
 #~ msgid "gedit"
 #~ msgstr "gedit"

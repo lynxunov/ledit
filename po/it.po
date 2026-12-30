@@ -1705,15 +1705,6 @@ msgstr "MiB _o"
 msgid "lines in the fast read-only viewer"
 msgstr "righe nel visualizzatore veloce in sola lettura"
 
-#: gedit/gedit-preferences-dialog.c:582
-msgid ""
-"It opens files of any size at once; select, copy, search and go to a line as "
-"usual. Editing needs “Open Editable Copy”. 0 turns a limit off."
-msgstr ""
-"Apre subito file di qualsiasi dimensione; seleziona, copia, cerca e vai a una"
-" riga come al solito. Per modificare usa «Apri copia modificabile». 0 "
-"disattiva un limite."
-
 #: gedit/gedit-preferences-dialog.c:598
 msgid "Large file size in MiB"
 msgstr "Dimensione dei file grandi in MiB"
@@ -1976,12 +1967,6 @@ msgstr "_Annulla"
 #: gedit/obsidianite/gedit-obs-large-view.c:197
 msgid "very long lines: shown in fixed-width byte rows"
 msgstr "righe molto lunghe: mostrate in righe di byte a larghezza fissa"
-
-#. Translators: %s is a number of lines.
-#: gedit/obsidianite/gedit-obs-large-view.c:204
-#, c-format
-msgid "%s lines"
-msgstr "%s righe"
 
 #: gedit/obsidianite/gedit-obs-large-view.c:211
 #, c-format
@@ -3708,6 +3693,84 @@ msgstr ""
 #: plugins/wordcompletion/wordcompletion.plugin.desktop.in:6
 msgid "Auto-completion using words already present in open documents."
 msgstr ""
+
+#. 1.7.1 (D-LAZY-9): also files with very long lines (minified code)
+#: gedit/gedit-preferences-dialog.c:585
+msgid "or files with lines of at least"
+msgstr "o file con righe di almeno"
+
+#: gedit/gedit-preferences-dialog.c:587
+msgid "characters (minified code)"
+msgstr "caratteri (codice minificato)"
+
+#: gedit/gedit-preferences-dialog.c:588
+msgid ""
+"It opens files of any size at once; select, copy, search and go to a line as "
+"usual. Editing needs “Open Editable Copy”, or “Open Formatted Copy” for "
+"minified JSON, JavaScript and CSS. 0 turns a limit off."
+msgstr ""
+"Apre subito file di qualsiasi dimensione; seleziona, copia, cerca e vai a una"
+" riga come al solito. Per modificare usa «Apri copia modificabile», oppure "
+"«Apri copia formattata» per JSON, JavaScript e CSS minificati. 0 disattiva un"
+" limite."
+
+#: gedit/gedit-preferences-dialog.c:612
+msgid "Line length of files with very long lines"
+msgstr "Lunghezza di riga dei file con righe molto lunghe"
+
+#: gedit/gedit-tab.c:3099
+msgid "The file is not valid text in its encoding."
+msgstr "Il file non è testo valido nella sua codifica."
+
+#: gedit/gedit-tab.c:3104
+msgid "The file is too large for the editor."
+msgstr "Il file è troppo grande per l'editor."
+
+#: gedit/gedit-tab.c:3147
+msgid "The formatted copy could not be made."
+msgstr "Impossibile creare la copia formattata."
+
+#. Translators: the first %s is a size, the second a number of
+#. * bytes, the third a number of lines, the fourth an encoding.
+#: gedit/obsidianite/gedit-obs-large-view.c:223
+#, c-format
+msgid ""
+"Very long lines (%s, the longest %s bytes; %s, %s) in the fast read-only "
+"viewer: the editor is slow with lines this long"
+msgstr ""
+"Righe molto lunghe (%s, la più lunga di %s byte; %s, %s) nel visualizzatore "
+"veloce in sola lettura: l'editor è lento con righe così lunghe"
+
+#. 1.7.1: shown for minified JSON, JavaScript and CSS (D-LAZY-9)
+#: gedit/obsidianite/gedit-obs-large-view.c:2201
+#: gedit/obsidianite/gedit-obs-large-view.c:2779
+msgid "Open _Formatted Copy"
+msgstr "Apri copia _formattata"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2781
+msgid "An editable copy with line breaks; the file itself does not change"
+msgstr ""
+"Una copia modificabile con interruzioni di riga; il file stesso non cambia"
+
+#. Translators: %s is a number of lines (with digit groups).
+#: gedit/obsidianite/gedit-obs-large-view.c:208
+#, c-format
+msgid "%s line"
+msgid_plural "%s lines"
+msgstr[0] "%s riga"
+msgstr[1] "%s righe"
+
+#, c-format
+#~ msgid "%s lines"
+#~ msgstr "%s righe"
+
+#~ msgid ""
+#~ "It opens files of any size at once; select, copy, search and go to a line as "
+#~ "usual. Editing needs “Open Editable Copy”. 0 turns a limit off."
+#~ msgstr ""
+#~ "Apre subito file di qualsiasi dimensione; seleziona, copia, cerca e vai a una"
+#~ " riga come al solito. Per modificare usa «Apri copia modificabile». 0 "
+#~ "disattiva un limite."
 
 #~ msgid "gedit"
 #~ msgstr "gedit"
