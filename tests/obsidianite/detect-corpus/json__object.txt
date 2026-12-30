@@ -1,0 +1,6 @@
+{
+  "name": "ledit",
+  "version": "1.7.0",
+  "tags": ["editor", "gtk"],
+  "nested": {"a": 1, "b": [true, false, null, -1.5e3]}
+}

@@ -51,6 +51,11 @@ gboolean	_gedit_document_get_create				(GeditDocument *doc);
 /* 1.6.0: the type of new documents (Preferences → Editor) */
 void		_gedit_document_apply_new_document_language		(GeditDocument *doc);
 void		_gedit_document_clear_new_document_language		(GeditDocument *doc);
+gboolean	_gedit_document_get_language_set_by_user		(GeditDocument *doc);
+gboolean	_gedit_document_get_language_detected			(GeditDocument *doc);
+void		_gedit_document_set_detected_language			(GeditDocument     *doc,
+									 GtkSourceLanguage *lang);
+void		_gedit_document_reset_detected_language			(GeditDocument *doc);
 
 G_GNUC_INTERNAL
 gboolean	_gedit_document_is_untitled				(GeditDocument       *doc);

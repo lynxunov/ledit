@@ -1,0 +1,5 @@
+<div class="card">
+  <h2>Title</h2>
+  <p>Some text <a href="/x">link</a></p>
+  <ul><li>one</li><li>two</li></ul>
+</div>

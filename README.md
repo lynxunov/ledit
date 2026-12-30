@@ -42,8 +42,8 @@ Download the package for your system from the
 
 | System | Package | Command |
 |---|---|---|
-| Ubuntu 22.04+, Zorin OS 17+, Linux Mint 21+, Pop!_OS 22.04+, Debian 12+ | `ledit_<version>-1_amd64.deb` | `sudo apt install ./ledit_1.6.0-1_amd64.deb` |
-| Fedora 40+, openSUSE Tumbleweed / Leap 15.6 | `ledit-<version>-1.x86_64.rpm` | `sudo dnf install ./ledit-1.6.0-1.x86_64.rpm` (Fedora)<br>`sudo zypper install ./ledit-1.6.0-1.x86_64.rpm` (openSUSE) |
+| Ubuntu 22.04+, Zorin OS 17+, Linux Mint 21+, Pop!_OS 22.04+, Debian 12+ | `ledit_<version>-1_amd64.deb` | `sudo apt install ./ledit_1.7.0-1_amd64.deb` |
+| Fedora 40+, openSUSE Tumbleweed / Leap 15.6 | `ledit-<version>-1.x86_64.rpm` | `sudo dnf install ./ledit-1.7.0-1.x86_64.rpm` (Fedora)<br>`sudo zypper install ./ledit-1.7.0-1.x86_64.rpm` (openSUSE) |
 
 `apt`, `dnf` and `zypper` install the required system libraries
 automatically. Check the download first if you like:
@@ -74,7 +74,7 @@ Then start **ledit** from the applications menu, or run `ledit` (or
 On distributions without a package, or to install into `~/.local`:
 
 ```sh
-tar -xf ledit-1.6.0-src.tar.xz && cd ledit-1.6.0
+tar -xf ledit-1.7.0-src.tar.xz && cd ledit-1.7.0
 ./install.sh              # install, or upgrade an installed version
 ./install.sh status       # what is installed where
 ./install.sh uninstall    # remove exactly the installed files
@@ -109,8 +109,8 @@ its folders; settings are kept, and `gedit-obsidianite` still starts ledit.
   `#tags`, `==highlights==` (also colored: `==🔴…==`), `%%comments%%`,
   inline footnotes `^[…]`, block identifiers `^id` (dimmed).
 - Task boxes you can click to toggle (also Obsidian's alternative states
-  such as `[-]`, `[/]`, `[>]`); tables drawn as a grid (also inside quotes)
-  and **edited in place**.
+  such as `[-]`, `[/]`, `[>]`); tables drawn as a grid (also inside quotes,
+  callouts and list items) and **edited in place**.
 - The Markdown source appears only on the line with the cursor and on
   selected lines. Inline HTML with `style="…"` and `<style>` CSS can format
   text.
@@ -132,10 +132,19 @@ its folders; settings are kept, and `gedit-obsidianite` still starts ledit.
 - Long Markdown documents stay responsive while you type: the preview is
   computed in the background.
 
-**New documents**
-- Choose the type new documents start with (Preferences → *Editor* →
-  *New Documents*), for example Markdown; opened files keep the type of
-  their name and content.
+**New documents and sessions**
+- The **type is detected while you write** (after a paste or a short
+  pause): Python, Markdown, JSON, C, Rust, SQL, YAML, LaTeX and 17 more,
+  only when the text shows it clearly, with *Undo*. Or choose the type new
+  documents start with (Preferences → *Editor* → *New Documents*).
+- *Save As* suggests a name from the first line, with the extension of the
+  type.
+- **Session restore**: windows, tabs, cursor positions and unsaved changes
+  come back at the next start. Unsaved text is stored encrypted, its key
+  in your system keyring (GNOME Keyring, KWallet's Secret Service, …);
+  without a keyring it is not stored and closing asks as before.
+  *Reopen Closed Tab* (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>)
+  remembers the last 20 files.
 
 **Look**
 - The dark **Obsidianite** theme (default), modelled on the Obsidian theme
@@ -145,8 +154,15 @@ its folders; settings are kept, and `gedit-obsidianite` still starts ledit.
   Midnight*, *ledit OLED Black*, *Follow System*, *Light*, *Dark*) or pick
   any color scheme (*Obsidianite*, *Obsidianite Midnight*, *Obsidianite OLED
   Black*, …) in Preferences.
-- Own font for rendered Markdown (Rubik by default), optional inline title,
-  a *High contrast* option.
+- Fonts installed with ledit (never downloaded): JetBrains Mono for the
+  text, Lexend for rendered Markdown, Rubik for the interface, plus Fira
+  Code, Roboto and Roboto Slab. Each of the three fonts can be its own,
+  the system's, or follow another one. Code in Markdown uses the editor
+  font. Optional inline title, a *High contrast* option.
+- The themes are chosen by pictures in Preferences → *Font & Colors*.
+- The interface is translated (ledit's own texts) into German, French,
+  Spanish, Italian, Brazilian Portuguese, Dutch, Polish, Russian,
+  Simplified Chinese and Japanese.
 - The launcher and window icon follow your desktop: the dark logo on dark
   desktops, the light logo on light ones.
 
@@ -188,6 +204,10 @@ All other shortcuts are gedit's (main menu → *Keyboard Shortcuts*).
   `~/.local/share/ledit/gedit-metadata.xml` with cursor positions and
   encodings) are mode 0600 in 0700 folders; drag-and-drop temporary files go
   to `$XDG_RUNTIME_DIR`; no document content is written to logs.
+- The session (`~/.local/state/ledit/`, 0700) holds unsaved text only
+  encrypted (AES-256-GCM), with the key in the system keyring. Turn it off
+  in Preferences → View (that deletes it); *Forget Everything Now…* deletes
+  positions, recent and closed files, the stored texts and their key.
 
 ## Building from source
 
@@ -207,7 +227,8 @@ cmark-gfm, Meson 1.12.1, and GLib 2.80.0 when the system GLib is older than
    sudo apt install build-essential ninja-build cmake pkg-config gettext itstool curl patch xz-utils \
      python3 python3-packaging libgtk-3-dev libpeas-dev libgspell-1-dev libhandy-1-dev \
      libxml2-dev libxml2-utils libicu-dev gsettings-desktop-schemas-dev libfontconfig-dev \
-     libffi-dev libpcre2-dev zlib1g-dev libmount-dev desktop-file-utils appstream xvfb
+     libffi-dev libpcre2-dev zlib1g-dev libmount-dev libsecret-1-dev libgcrypt20-dev \
+     desktop-file-utils appstream xvfb
    ```
 
    `ci/build-deps.sh` checks these and prints the `apt install` line for

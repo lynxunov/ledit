@@ -1,0 +1,6 @@
+\section{Results}
+We see in \cite{knuth} that
+\begin{equation}
+  E = mc^2 \label{eq:1}
+\end{equation}
+\subsection{More}

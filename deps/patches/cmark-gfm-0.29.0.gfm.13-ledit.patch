@@ -1,0 +1,62 @@
+SPDX-License-Identifier: BSD-2-Clause
+ledit patches for cmark-gfm 0.29.0.gfm.13 (see DECISIONS.md D-DEP-4, D-MD-32):
+- autolink: keep the backward offset signed (UBSan pointer-overflow found by
+  tests/fuzz/fuzz-markdown).
+- table: the paragraph split off before a table header gets its source
+  lines, and the table starts at its header line.
+
+diff -ru a/extensions/autolink.c b/extensions/autolink.c
+--- a/extensions/autolink.c	2026-12-30 14:26:11.870912571 +0000
++++ b/extensions/autolink.c	2026-12-30 14:26:11.874415297 +0000
+@@ -312,7 +312,8 @@
+     return true;
+   }
+ 
+-  char prev_char = data[-((ptrdiff_t)rewind) - len - 1];
++  /* gedit-obsidianite: keep the whole offset signed (UBSan pointer-overflow). */
++  char prev_char = data[-(ptrdiff_t)(rewind + len + 1)];
+ 
+   // Make sure the character before the protocol is non-alphanumeric
+   return !cmark_isalnum(prev_char);
+diff -ru a/extensions/table.c b/extensions/table.c
+--- a/extensions/table.c	2026-12-30 14:26:11.870992096 +0000
++++ b/extensions/table.c	2026-12-30 14:26:11.874359711 +0000
+@@ -287,6 +287,8 @@
+   cmark_node *paragraph;
+   cmark_strbuf *paragraph_content;
+ 
++  int i, lines = 0, last_start = 0;
++
+   paragraph = cmark_node_new_with_mem(CMARK_NODE_PARAGRAPH, parser->mem);
+ 
+   paragraph_content = unescape_pipes(parser->mem, parent_string, paragraph_offset);
+@@ -295,9 +297,29 @@
+   cmark_strbuf_free(paragraph_content);
+   parser->mem->free(paragraph_content);
+ 
++  /* ledit: give the paragraph the source lines before the table's header
++   * (it had none, so editors lost its formatting) and let the table start
++   * at its header line (it started at the paragraph's first line). */
++  for (i = 0; i < paragraph_offset; i++) {
++    if (parent_string[i] == '\n') {
++      lines++;
++      if (i + 1 < paragraph_offset)
++        last_start = i + 1;
++    }
++  }
++  if (lines > 0) {
++    paragraph->start_line = parent_container->start_line;
++    paragraph->start_column = parent_container->start_column;
++    paragraph->end_line = parent_container->start_line + lines - 1;
++    paragraph->end_column = (lines == 1 ? parent_container->start_column : 1) +
++                            (paragraph_offset - 1 - last_start) - 1;
++  }
++
+   if (!cmark_node_insert_before(parent_container, paragraph)) {
+     parser->mem->free(paragraph);
++    return;
+   }
++  parent_container->start_line += lines;
+ }
+ 
+ static cmark_node *try_opening_table_header(cmark_syntax_extension *self,

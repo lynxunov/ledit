@@ -1,0 +1,7 @@
+; settings
+[general]
+user = alice
+theme = dark
+
+[network]
+proxy = none

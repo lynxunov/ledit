@@ -4,6 +4,74 @@ All notable changes to ledit (formerly gedit-obsidianite). ledit is a fork of
 [gedit](https://gedit-text-editor.org/) 51.1; the upstream history before the
 fork is kept at the end of this file.
 
+## 1.7.0 — 2026-12-30
+
+The features of the Android app come to the desktop: the type of a new
+document is detected while you write, the session (with unsaved changes)
+comes back at the next start, bundled fonts with an interface font, and the
+themes are chosen by pictures.
+
+### Added
+- **Type detection while writing** (Preferences → Editor → New Documents,
+  setting `detect-language`, on): documents without a file get their type
+  right after a paste or after 0.7 s without typing — JSON, XML, HTML, CSS,
+  Markdown, YAML, TOML, INI, SQL, diff, LaTeX, C, C++, C#, Java, Kotlin,
+  Go, Rust, JavaScript, TypeScript, Python, Ruby, Lua, PHP and scripts by
+  their `#!` line. Only when the text shows it clearly; a message offers
+  Undo, which counts as your choice. Never once you chose a type or a
+  modeline names one, never during an input method's composition. Deleting
+  all text returns to the type of new documents; saving under a name that
+  says nothing keeps the detected type. Files without an extension (such
+  as README) are judged when opened.
+- **Session restore** (Preferences → View, setting `restore-session`, on):
+  windows, tabs and their order, the active tab, unsaved changes and new
+  documents, cursor, encoding, line ending, type and bookmarks come back
+  at the next start. Unsaved text is stored encrypted (AES-256-GCM), the
+  key in the system keyring; without a keyring it is not stored and
+  closing asks as before. Closing the last window or Quit asks nothing
+  when everything is stored. A file changed on disk meanwhile shows the
+  disk version and asks: keep your changes, or put them into a new tab.
+  Files given on the command line open in addition.
+- **Reopen Closed Tab** remembers the last 20 files across restarts (one
+  list for all windows).
+- **Forget Everything Now…** (Preferences → View, after confirmation):
+  positions in documents, recently used and closed files, stored unsaved
+  changes and their key.
+- **Bundled fonts**, never downloaded: JetBrains Mono (the new editor
+  default), Lexend (the new Markdown default; Cyrillic and Greek from a
+  fallback), Fira Code, Roboto, Roboto Slab.
+- **Interface font** (menus, dialogs, tabs; default Rubik). The editor,
+  Markdown and interface fonts can each be their own font, the system's,
+  or follow another one ("= Editor font"); circular choices are not
+  offered, and a cycle in the settings falls back to the defaults. Each
+  menu row is shown in its font.
+- **Theme pictures** in Preferences → Font & Colors: all six themes
+  (Obsidianite, Midnight, OLED Black, Follow System, Light, Dark) drawn in
+  their real colours, updated at once.
+- **Suggested file name** in Save As: the first line (without characters
+  that names cannot hold, at most 50 characters) and the extension of the
+  type (`.md`, `.json`, `.txt`, `.py` for Python 3).
+- **Translations**: the fork's interface in German, French, Spanish,
+  Italian, Brazilian Portuguese, Dutch, Polish, Russian, Simplified
+  Chinese and Japanese; German also for settings and the software-centre
+  texts.
+
+### Changed
+- Code in Markdown (inline code, code blocks, raw HTML) uses the editor
+  font when it is monospaced, instead of "Monospace".
+- Tables are drawn and edited in callouts and list items.
+- TypeScript highlighting for documents too (it was for Markdown code
+  blocks only).
+
+### Fixed
+- `- | a | b |`: the list marker became the first cell and the last cell
+  was lost.
+- The paragraph right above a table lost its formatting.
+
+### Packaging
+- New dependencies: libsecret and libgcrypt (both on every desktop);
+  gnome-keyring (or another Secret Service) is recommended.
+
 ## 1.6.0 — 2026-12-28
 
 The large-file viewer learns selection and copy and gets several times

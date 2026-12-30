@@ -26,8 +26,6 @@
 #include <glib/gi18n.h>
 #include <glib/gstdio.h>
 #include <tepl/tepl.h>
-#include <fontconfig/fontconfig.h>
-#include <pango/pangofc-fontmap.h>
 #include "obs-md-live.h"
 #ifdef __GLIBC__
 #include <malloc.h>
@@ -36,6 +34,7 @@
 #include "obs-uri-policy.h"
 #include "gedit-obs-settings.h"
 #include "gedit-obs-theme.h"
+#include "gedit-obs-fonts.h"
 
 #define TAG_PREFIX        "gedit-obs-md-"
 #define N_QUOTE_TAGS      6
@@ -252,6 +251,7 @@ struct _GeditObsMdLive
 	GtkTextTag *tag_cover;
 	GtkTextTag *tag_pad;
 	GtkTextTag *tag_tight;
+	GtkTextTag *tag_row_pa;      /* 1.7.0: table rows keep the normal space above (quotes add more) */
 	GtkTextTag *tag_link_open;  /* the text of a link shown with its markup */
 	GtkTextTag *tag_link_url;   /* … and its destination */
 	const GeditObsMdPalette *pal_src;   /* the palette the tags were styled with */
@@ -702,31 +702,13 @@ context_dpi (PangoContext *ctx)
 	return dpi > 0 ? dpi : 96.0;
 }
 
-/* The fonts of the preview (Rubik, the KaTeX math fonts) are installed with
- * the application, not in the system. They are added to this process when
- * the first Markdown document is shown, not at startup: scanning them costs
- * about 15 ms (D-FONT-1). Pango is told that the configuration changed. */
+/* The text fonts are loaded at start-up (gedit-obs-fonts.c); the KaTeX math
+ * fonts when the first Markdown document is shown, not at startup: scanning
+ * them costs about 15 ms (D-FONT-1). */
 static void
 ensure_fonts (void)
 {
-	static gsize done = 0;
-
-	if (g_once_init_enter (&done))
-	{
-		const gchar *dir = g_getenv ("GEDIT_OBSIDIANITE_FONTS_DIR");
-		PangoFontMap *map = pango_cairo_font_map_get_default ();
-
-		if (dir == NULL || !g_path_is_absolute (dir))
-		{
-			dir = GEDIT_OBS_FONTS_DIR;
-		}
-		if (g_file_test (dir, G_FILE_TEST_IS_DIR) &&
-		    FcConfigAppFontAddDir (NULL, (const FcChar8 *) dir) && PANGO_IS_FC_FONT_MAP (map))
-		{
-			pango_fc_font_map_config_changed (PANGO_FC_FONT_MAP (map));
-		}
-		g_once_init_leave (&done, 1);
-	}
+	gedit_obs_fonts_load_math ();
 }
 
 static void
@@ -745,11 +727,20 @@ update_metrics (GeditObsMdLive *self)
 	}
 	ensure_fonts ();
 	g_clear_pointer (&self->body_font, pango_font_description_free);
-	if (g_settings_get_boolean (self->settings, GEDIT_OBS_KEY_MARKDOWN_FONT_CUSTOM))
 	{
-		gchar *s = g_settings_get_string (self->settings, GEDIT_OBS_KEY_MARKDOWN_FONT);
+		/* the Markdown font as the font options resolve it (its own, the
+		 * system's, or the editor's or interface's, D-FONT-2) */
+		gchar *s = gedit_obs_fonts_get_font (GEDIT_OBS_FONT_MARKDOWN);
+		const gchar *family;
 
-		self->body_font = pango_font_description_from_string (s != NULL && s[0] != '\0' ? s : "Rubik 13.5");
+		self->body_font = pango_font_description_from_string (s != NULL && s[0] != '\0' ? s : "Lexend 13.5");
+		family = pango_font_description_get_family (self->body_font);
+		/* Lexend has no Cyrillic or Greek: Rubik draws Cyrillic in a
+		 * similar shape, the system's fonts the rest */
+		if (family != NULL && g_ascii_strcasecmp (family, "Lexend") == 0)
+		{
+			pango_font_description_set_family (self->body_font, "Lexend,Rubik");
+		}
 		g_free (s);
 	}
 	if (self->body_font == NULL || pango_font_description_get_size (self->body_font) <= 0)
@@ -793,7 +784,9 @@ update_metrics (GeditObsMdLive *self)
 	self->bracket_w = log.width;
 	{
 		/* formula sources are shown in the monospace font at 0.875 */
-		PangoFontDescription *mono = pango_font_description_from_string ("Monospace");
+		PangoFontDescription *mono = pango_font_description_new ();
+
+		pango_font_description_set_family (mono, gedit_obs_fonts_get_code_family ());
 
 		pango_font_description_set_absolute_size (mono, self->body_px * 0.875 * PANGO_SCALE);
 		pango_layout_set_font_description (layout, mono);
@@ -1040,6 +1033,7 @@ create_tags (GeditObsMdLive *self)
 	self->tag_link_open = ensure_tag (self, "link-open");
 	self->tag_link_url = ensure_tag (self, "link-url");
 	self->tag_tight = ensure_tag (self, "tight");
+	self->tag_row_pa = ensure_tag (self, "row-pa");
 	self->tag_pad = ensure_tag (self, "pad");
 	self->tag_cover = ensure_tag (self, "cover");
 	self->tag_collapse = ensure_tag (self, "collapse");
@@ -1066,6 +1060,9 @@ raise_tags (GeditObsMdLive *self)
 	{
 		gtk_text_tag_set_priority (self->quote_tags[i], top);
 	}
+	/* 1.7.0: above the quote's line spacing, below the paddings made on
+	 * demand (a quote's first line keeps its own) */
+	gtk_text_tag_set_priority (self->tag_row_pa, top);
 	for (i = 0; i < OBS_MD_N_WHATS; i++)
 	{
 		guint k;
@@ -1237,10 +1234,12 @@ list_item_tag (GeditObsMdLive  *self,
 	return tag;
 }
 
+/* Code (inline, blocks, tables' raw text, HTML) uses the editor font when
+ * it is monospaced, else "Monospace" (1.7.0) */
 static const gchar *
 mono_family (void)
 {
-	return "Monospace";
+	return gedit_obs_fonts_get_code_family ();
 }
 
 static void
@@ -1388,6 +1387,7 @@ style_tags (GeditObsMdLive *self)
 	              "pixels-below-lines", 0,
 	              "pixels-inside-wrap", 0,
 	              NULL);
+	g_object_set (self->tag_row_pa, "pixels-above-lines", self->base_above, NULL);
 
 	/* <style> rules for Markdown elements */
 	if (self->model != NULL)
@@ -1915,8 +1915,7 @@ view_state_apply (GeditObsMdLive *self)
 		                                GTK_STYLE_PROVIDER_PRIORITY_APPLICATION + 2);
 	}
 	{
-		gchar *decl = g_settings_get_boolean (self->settings, GEDIT_OBS_KEY_MARKDOWN_FONT_CUSTOM) &&
-		              self->body_font != NULL
+		gchar *decl = self->body_font != NULL
 		              ? tepl_pango_font_description_to_css (self->body_font) : g_strdup ("");
 		/* the default attributes of a GtkTextView come from its own node
 		 * (its gutters' nodes keep the editor font of Tepl's rule) */
@@ -3041,6 +3040,7 @@ clear_range (GeditObsMdLive    *self,
 	gtk_text_buffer_remove_tag (self->buffer, self->tag_cover, s, e);
 	gtk_text_buffer_remove_tag (self->buffer, self->tag_pad, s, e);
 	gtk_text_buffer_remove_tag (self->buffer, self->tag_tight, s, e);
+	gtk_text_buffer_remove_tag (self->buffer, self->tag_row_pa, s, e);
 	gtk_text_buffer_remove_tag (self->buffer, self->tag_link_open, s, e);
 	gtk_text_buffer_remove_tag (self->buffer, self->tag_link_url, s, e);
 }
@@ -3179,6 +3179,10 @@ set_collapsed (GeditObsMdLive *self,
 					{
 						gtk_text_buffer_apply_tag (self->buffer, pb, &ls0, &l1);
 					}
+					if (s->what == OBS_MD_TABLE_ROW)
+					{
+						gtk_text_buffer_apply_tag (self->buffer, self->tag_row_pa, &ls0, &l1);
+					}
 					if (lst != NULL)
 					{
 						gtk_text_buffer_apply_tag (self->buffer, lst, &a, &a1);
@@ -3195,6 +3199,10 @@ set_collapsed (GeditObsMdLive *self,
 				gtk_text_buffer_remove_tag (self->buffer, self->tag_collapse, &a, &b);
 				gtk_text_buffer_remove_tag (self->buffer, self->tag_cover, &a, &b);
 				gtk_text_buffer_remove_tag (self->buffer, self->tag_tight, &a, &b);
+				if (s->what == OBS_MD_TABLE_ROW)
+				{
+					gtk_text_buffer_remove_tag (self->buffer, self->tag_row_pa, &ls0, &l1);
+				}
 				if (self->reserved[2 * k] != NULL)
 				{
 					gtk_text_buffer_remove_tag (self->buffer, self->reserved[2 * k], &ls0, &l1);
@@ -4909,7 +4917,7 @@ inherit_styles (GeditObsMdLive    *self,
 			gboolean ours = FALSE;
 
 			if (tag == self->tag_collapse || tag == self->tag_cover || tag == self->tag_pad ||
-			    tag == self->tag_tight || tag == self->tags[OBS_MD_MARKUP] ||
+			    tag == self->tag_tight || tag == self->tag_row_pa || tag == self->tags[OBS_MD_MARKUP] ||
 			    tag == self->tags[OBS_MD_HEADING_MARK])
 			{
 				continue;
@@ -5071,6 +5079,16 @@ settings_cb (GSettings      *settings,
 static void
 font_settings_cb (GSettings      *settings,
                   const gchar    *key,
+                  GeditObsMdLive *self)
+{
+	if (self->shown)
+	{
+		full_refresh (self);
+	}
+}
+
+static void
+fonts_changed_cb (GeditObsFonts  *fonts,
                   GeditObsMdLive *self)
 {
 	if (self->shown)
@@ -6231,7 +6249,8 @@ draw_table (GeditObsMdLive  *self,
 		return;
 	}
 	line_yrange (self, sp->start_line, &y, &h);
-	if (loc_at (self, sp->start_line, 0, &lr))
+	/* 1.7.0: from the row's first column (after "> " or a list marker) */
+	if (loc_at (self, sp->start_line, (gint) sp->start_col, &lr))
 	{
 		x0 = lr.x + 1;
 	}
@@ -7049,6 +7068,65 @@ pipe_at (const gchar *t,
 	return t[j] == '|' && (j == 0 || t[j - 1] != '\\');
 }
 
+/* 1.7.0: the container prefix of a table row in a quote, callout or list
+ * item ("> ", "> > ", "- ", "1. " and indentation) */
+static gsize
+row_prefix_len (const gchar *t)
+{
+	gsize n = strlen (t);
+	gsize i = 0;
+	gsize j;
+
+	for (;;)
+	{
+		while (i < n && (t[i] == ' ' || t[i] == '\t'))
+		{
+			i++;
+		}
+		if (i < n && t[i] == '>')
+		{
+			i++;
+			continue;
+		}
+		break;
+	}
+	/* a list marker, when a row follows it */
+	j = i;
+	if (j < n && (t[j] == '-' || t[j] == '+' || t[j] == '*'))
+	{
+		j++;
+	}
+	else
+	{
+		while (j < n && j - i < 9 && g_ascii_isdigit (t[j]))
+		{
+			j++;
+		}
+		if (j > i && j < n && (t[j] == '.' || t[j] == ')'))
+		{
+			j++;
+		}
+		else
+		{
+			j = i;
+		}
+	}
+	if (j > i && j < n && (t[j] == ' ' || t[j] == '\t'))
+	{
+		gsize k = j;
+
+		while (k < n && (t[k] == ' ' || t[k] == '\t'))
+		{
+			k++;
+		}
+		if (k < n && t[k] == '|')
+		{
+			i = k;
+		}
+	}
+	return i;
+}
+
 /* the cells of a row: the content (trimmed) of cell @k in bytes, and the
  * number of cells; FALSE: no cell @k */
 static gboolean
@@ -7059,24 +7137,21 @@ row_cell (const gchar *t,
           gint        *n_cells)
 {
 	gsize n = strlen (t);
-	gsize start = 0;
+	gsize pre = row_prefix_len (t);
+	gsize start = pre;
 	gsize end = n;
 	gsize seg = 0;
 	gsize j;
 	gint idx = 0;
 	gboolean found = FALSE;
 
-	while (start < n && (t[start] == ' ' || t[start] == '\t'))
-	{
-		start++;
-	}
 	if (start < n && t[start] == '|')
 	{
 		start++;
 	}
 	else
 	{
-		start = 0;
+		start = pre;
 	}
 	while (end > start && (t[end - 1] == ' ' || t[end - 1] == '\t'))
 	{
@@ -7130,13 +7205,9 @@ row_col_at (const gchar *t,
             gint         index)
 {
 	gsize n = strlen (t);
-	gsize j = 0;
+	gsize j = row_prefix_len (t);
 	gint k = 0;
 
-	while (j < n && (t[j] == ' ' || t[j] == '\t'))
-	{
-		j++;
-	}
 	if (j < n && t[j] == '|')
 	{
 		j++;
@@ -7390,10 +7461,28 @@ ce_add_row (GeditObsMdLive *self)
 {
 	gint n = ce_n_rows (self, self->ce_table);
 	gint cols = ce_n_cols (self, self->ce_table);
-	GString *row = g_string_new ("\n|");
+	GString *row = g_string_new ("\n");
 	GtkTextIter e;
 	gint k;
 
+	/* 1.7.0: the quote markers and indentation of the last row (a list
+	 * marker becomes spaces) */
+	{
+		gchar *last = buffer_line_text (self, ce_row_line (self->ce_table, n - 1));
+
+		if (last != NULL)
+		{
+			gsize pre = row_prefix_len (last);
+			gsize i;
+
+			for (i = 0; i < pre; i++)
+			{
+				g_string_append_c (row, last[i] == '>' || last[i] == '\t' ? last[i] : ' ');
+			}
+			g_free (last);
+		}
+	}
+	g_string_append_c (row, '|');
 	for (k = 0; k < cols; k++)
 	{
 		g_string_append (row, "   |");
@@ -8401,7 +8490,7 @@ view_style_updated_cb (GtkWidget      *widget,
                        GeditObsMdLive *self)
 {
 	/* the editor font changed (or the theme) */
-	if (self->shown && !g_settings_get_boolean (self->settings, GEDIT_OBS_KEY_MARKDOWN_FONT_CUSTOM))
+	if (self->shown)
 	{
 		gdouble px = self->body_px;
 
@@ -8516,6 +8605,7 @@ gedit_obs_md_live_dispose (GObject *object)
 	{
 		g_signal_handlers_disconnect_by_data (gedit_obs_theme_get_default (), self);
 	}
+	g_signal_handlers_disconnect_by_data (gedit_obs_fonts_get_default (), self);
 	drop_model (self);
 	g_clear_pointer (&self->gutter_saved, g_ptr_array_unref);
 	g_clear_pointer (&self->objs, g_hash_table_unref);
@@ -8617,8 +8707,7 @@ gedit_obs_md_live_new (GtkSourceView *view)
 	g_signal_connect (self->buffer, "notify::style-scheme", G_CALLBACK (scheme_cb), self);
 	g_signal_connect (self->settings, "changed::" GEDIT_OBS_KEY_MARKDOWN_SOURCE_MODE, G_CALLBACK (settings_cb), self);
 	g_signal_connect (self->settings, "changed::" GEDIT_OBS_KEY_MARKDOWN_MAX_BYTES, G_CALLBACK (settings_cb), self);
-	g_signal_connect (self->settings, "changed::" GEDIT_OBS_KEY_MARKDOWN_FONT, G_CALLBACK (font_settings_cb), self);
-	g_signal_connect (self->settings, "changed::" GEDIT_OBS_KEY_MARKDOWN_FONT_CUSTOM, G_CALLBACK (font_settings_cb), self);
+	g_signal_connect (gedit_obs_fonts_get_default (), "changed", G_CALLBACK (fonts_changed_cb), self);
 	g_signal_connect (self->settings, "changed::" GEDIT_OBS_KEY_MARKDOWN_INLINE_TITLE, G_CALLBACK (font_settings_cb), self);
 	g_signal_connect (self->settings, "changed::" GEDIT_OBS_KEY_MARKDOWN_IMAGES, G_CALLBACK (font_settings_cb), self);
 	if (gedit_obs_theme_get_default () != NULL)

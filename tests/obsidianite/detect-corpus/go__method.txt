@@ -1,0 +1,10 @@
+package store
+
+func (s *Store) Get(key string) (string, error) {
+	v, err := s.db.Read(key)
+	if err != nil {
+		return "", err
+	}
+	defer s.mu.Unlock()
+	return v, nil
+}

@@ -1,0 +1,9 @@
+namespace app {
+class Widget : public Base {
+public:
+    Widget() = default;
+    virtual void draw() override;
+private:
+    std::string name_;
+};
+}

@@ -8,6 +8,8 @@ obs_core_sources = files(
   'obs-uri-policy.c',
   'obs-md-html.c',
   'obs-md-live.c',
+  'obs-save-name.c',
+  'obs-detect.c',
 )
 
 libm_dep = c_compiler.find_library('m', required: false)
@@ -51,12 +53,22 @@ obs_resources = gnome.compile_resources(
   c_name: 'gedit_obsidianite',
 )
 
+# 1.7.0: encryption of the session's unsaved texts (libgcrypt)
+obs_session_lib = static_library('obs-session', 'obs-session-crypt.c',
+  dependencies: [gio_dep, gcrypt_dep], pic: true)
+obs_session_dep = declare_dependency(link_with: obs_session_lib,
+  include_directories: include_directories('.'), dependencies: [gio_dep, gcrypt_dep])
+
 obs_gtk_sources = files(
+  'gedit-obs-session.c',
+  'gedit-obs-detect.c',
+  'gedit-obs-fonts.c',
   'gedit-obs-large-view.c',
   'gedit-obs-launcher-icon.c',
   'gedit-obs-md-live.c',
   'gedit-obs-privacy.c',
   'gedit-obs-theme.c',
+  'gedit-obs-theme-picker.c',
 )
 
 obs_gtk_generated = [obs_md_palette_h, obs_resources]

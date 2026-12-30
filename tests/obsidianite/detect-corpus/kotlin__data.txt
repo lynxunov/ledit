@@ -1,0 +1,8 @@
+data class User(val name: String, val age: Int)
+
+fun greet(u: User): String {
+    return when (u.age) {
+        in 0..17 -> "Hi"
+        else -> "Hello"
+    }
+}

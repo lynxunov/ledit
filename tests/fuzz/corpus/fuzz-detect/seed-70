@@ -1,0 +1,11 @@
+from dataclasses import dataclass
+
+class Stack:
+    def __init__(self):
+        self.items = []
+
+    def push(self, x):
+        self.items.append(x)
+
+    def empty(self) -> bool:
+        return len(self.items) == 0

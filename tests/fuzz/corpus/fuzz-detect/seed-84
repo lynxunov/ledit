@@ -1,0 +1,7 @@
+type Id = string | number;
+
+const ids: Id[] = [1, "a"];
+export const config = { mode: "dark" } as const;
+function f(x: number): void {
+  console.log(x);
+}

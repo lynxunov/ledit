@@ -19,6 +19,9 @@
 
 #include "gedit-preferences-dialog.h"
 #include "obsidianite/gedit-obs-settings.h"
+#include "obsidianite/gedit-obs-fonts.h"
+#include "obsidianite/gedit-obs-session.h"
+#include "obsidianite/gedit-obs-theme-picker.h"
 #include <glib/gi18n.h>
 #include <libpeas-gtk/peas-gtk.h>
 #include "gedit-settings.h"
@@ -72,58 +75,311 @@ reset_all_preferences (void)
 		g_settings_reset (obs, GEDIT_OBS_KEY_RECENT_FILES_ENABLED);
 		g_settings_reset (obs, GEDIT_OBS_KEY_MARKDOWN_FONT_CUSTOM);
 		g_settings_reset (obs, GEDIT_OBS_KEY_MARKDOWN_FONT);
+		g_settings_reset (obs, GEDIT_OBS_KEY_EDITOR_FONT_SOURCE);
+		g_settings_reset (obs, GEDIT_OBS_KEY_MARKDOWN_FONT_SOURCE);
+		g_settings_reset (obs, GEDIT_OBS_KEY_INTERFACE_FONT_SOURCE);
+		g_settings_reset (obs, GEDIT_OBS_KEY_INTERFACE_FONT);
 		g_settings_reset (obs, GEDIT_OBS_KEY_MARKDOWN_INLINE_TITLE);
 		g_settings_reset (obs, GEDIT_OBS_KEY_MARKDOWN_IMAGES);
 		g_settings_reset (obs, GEDIT_OBS_KEY_HIGH_CONTRAST);
 		g_settings_reset (obs, GEDIT_OBS_KEY_NEW_DOC_LANGUAGE);
+		g_settings_reset (obs, GEDIT_OBS_KEY_DETECT_LANGUAGE);
+		g_settings_reset (obs, GEDIT_OBS_KEY_RESTORE_SESSION);
 		g_settings_reset (obs, GEDIT_OBS_KEY_LARGE_THRESHOLD_BYTES);
 		g_settings_reset (obs, GEDIT_OBS_KEY_LARGE_THRESHOLD_LINES);
 		g_object_unref (obs);
 	}
 }
 
+/* 1.7.0: "Forget everything now", after confirmation (D-SES-3) */
+static void
+forget_clicked_cb (GtkButton *button,
+                   gpointer   data)
+{
+	GtkWidget *toplevel = gtk_widget_get_toplevel (GTK_WIDGET (button));
+	GtkWidget *dialog = gtk_message_dialog_new (GTK_IS_WINDOW (toplevel) ? GTK_WINDOW (toplevel) : NULL,
+	                                            GTK_DIALOG_MODAL,
+	                                            GTK_MESSAGE_WARNING, GTK_BUTTONS_NONE,
+	                                            "%s", _("Forget everything ledit remembers?"));
+
+	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog), "%s",
+	                                          _("The positions in documents, the recently used and closed files, "
+	                                            "and the stored unsaved changes of the session are deleted now. "
+	                                            "Open documents stay open; their unsaved changes are stored again "
+	                                            "at their next change. This cannot be undone."));
+	gtk_window_set_destroy_with_parent (GTK_WINDOW (dialog), TRUE);
+	gtk_dialog_add_button (GTK_DIALOG (dialog), _("_Cancel"), GTK_RESPONSE_CANCEL);
+	gtk_dialog_add_button (GTK_DIALOG (dialog), _("_Forget Everything"), GTK_RESPONSE_ACCEPT);
+	gtk_style_context_add_class (gtk_widget_get_style_context (
+		gtk_dialog_get_widget_for_response (GTK_DIALOG (dialog), GTK_RESPONSE_ACCEPT)), "destructive-action");
+	gtk_dialog_set_default_response (GTK_DIALOG (dialog), GTK_RESPONSE_CANCEL);
+	if (gtk_dialog_run (GTK_DIALOG (dialog)) == GTK_RESPONSE_ACCEPT)
+	{
+		gedit_obs_session_forget_all ();
+	}
+	gtk_widget_destroy (dialog);
+}
+
 static GtkWidget *
 create_obs_privacy_component (void)
 {
 	GSettings *obs = g_settings_new (GEDIT_OBS_SCHEMA);
+	GtkWidget *box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 6);
 	GtkWidget *check = gtk_check_button_new_with_mnemonic (_("Remember _recently used files (local files only)"));
+	GtkWidget *restore = gtk_check_button_new_with_mnemonic (_("Restore the _session: windows, tabs and unsaved changes"));
+	GtkWidget *forget = gtk_button_new_with_mnemonic (_("_Forget Everything Now…"));
 
 	g_settings_bind (obs, GEDIT_OBS_KEY_RECENT_FILES_ENABLED, check, "active", G_SETTINGS_BIND_DEFAULT);
-	g_object_set_data_full (G_OBJECT (check), "obs-settings", obs, g_object_unref);
-	gtk_widget_show (check);
-	return check;
+	g_settings_bind (obs, GEDIT_OBS_KEY_RESTORE_SESSION, restore, "active", G_SETTINGS_BIND_DEFAULT);
+	gtk_widget_set_tooltip_text (restore, _("Also the last 20 closed files for Reopen Closed Tab. "
+	                                        "Unsaved changes are stored encrypted; the key is kept in the system keyring. "
+	                                        "Without a keyring they are not stored, and closing asks as before. "
+	                                        "Turned off, everything stored of the session is deleted."));
+	gtk_widget_set_halign (forget, GTK_ALIGN_START);
+	gtk_widget_set_tooltip_text (forget, _("Positions in documents, recently used and closed files, stored unsaved changes."));
+	g_signal_connect (forget, "clicked", G_CALLBACK (forget_clicked_cb), NULL);
+	gtk_container_add (GTK_CONTAINER (box), check);
+	gtk_container_add (GTK_CONTAINER (box), restore);
+	gtk_container_add (GTK_CONTAINER (box), forget);
+	g_object_set_data_full (G_OBJECT (box), "obs-settings", obs, g_object_unref);
+	gtk_widget_show_all (box);
+	return box;
 }
 
-/* ledit: the font of the rendered Markdown, apart from the
- * editor font (which the Markdown source keeps) */
+/* ledit 1.7.0: the editor, Markdown and interface fonts (D-FONT-2). Each
+ * has its own font, the system's, or follows another; choices that would
+ * close a circle are greyed out. Each row of a menu is drawn in the font it
+ * stands for. */
+enum { FONT_COL_ID, FONT_COL_LABEL, FONT_COL_SENSITIVE, FONT_COL_FAMILY, FONT_N_COLS };
+
+typedef struct
+{
+	GeditObsFontOption option;
+	GtkWidget *combo;
+	GtkWidget *button;
+	GtkListStore *store;
+	gulong changed_id;
+} FontRow;
+
+static const gchar *
+font_option_label (GeditObsFontOption o)
+{
+	switch (o)
+	{
+		case GEDIT_OBS_FONT_EDITOR:
+			return _("= Editor font");
+		case GEDIT_OBS_FONT_MARKDOWN:
+			return _("= Markdown font");
+		case GEDIT_OBS_FONT_INTERFACE:
+		case GEDIT_OBS_N_FONTS:
+		default:
+			return _("= Interface font");
+	}
+}
+
+static gchar *
+font_family_of (const gchar *font)
+{
+	PangoFontDescription *d = pango_font_description_from_string (font != NULL ? font : "");
+	const gchar *f = pango_font_description_get_family (d);
+	gchar *family = g_strdup (f != NULL ? f : "Sans");
+
+	pango_font_description_free (d);
+	return family;
+}
+
+static void
+font_row_refresh (FontRow *row)
+{
+	const gchar *src = gedit_obs_fonts_get_source (row->option);
+	GtkTreeIter iter;
+	gboolean valid;
+
+	g_signal_handler_block (row->combo, row->changed_id);
+	valid = gtk_tree_model_get_iter_first (GTK_TREE_MODEL (row->store), &iter);
+	while (valid)
+	{
+		gchar *id = NULL;
+		gint target;
+		gchar *font;
+		gchar *family;
+
+		gtk_tree_model_get (GTK_TREE_MODEL (row->store), &iter, FONT_COL_ID, &id, -1);
+		target = gedit_obs_fonts_option_from_name (id);
+		font = gedit_obs_fonts_font_for_source (row->option, id);
+		family = font_family_of (font);
+		gtk_list_store_set (row->store, &iter,
+		                    FONT_COL_SENSITIVE, target < 0 ||
+		                                        gedit_obs_fonts_can_follow (row->option, (GeditObsFontOption) target),
+		                    FONT_COL_FAMILY, family,
+		                    -1);
+		g_free (family);
+		g_free (font);
+		g_free (id);
+		valid = gtk_tree_model_iter_next (GTK_TREE_MODEL (row->store), &iter);
+	}
+	gtk_combo_box_set_active_id (GTK_COMBO_BOX (row->combo), src);
+	gtk_widget_set_sensitive (row->button, g_strcmp0 (src, GEDIT_OBS_FONT_SOURCE_CUSTOM) == 0);
+	g_signal_handler_unblock (row->combo, row->changed_id);
+}
+
+static void
+font_row_changed_cb (GtkComboBox *combo,
+                     FontRow     *row)
+{
+	const gchar *id = gtk_combo_box_get_active_id (combo);
+	gint target = gedit_obs_fonts_option_from_name (id);
+	GSettings *obs;
+
+	if (id == NULL ||
+	    (target >= 0 && !gedit_obs_fonts_can_follow (row->option, (GeditObsFontOption) target)))
+	{
+		font_row_refresh (row);
+		return;
+	}
+	obs = g_settings_new (GEDIT_OBS_SCHEMA);
+	g_settings_set_string (obs, gedit_obs_fonts_source_key (row->option), id);
+	g_object_unref (obs);
+}
+
+static void
+font_rows_fonts_changed_cb (GeditObsFonts *fonts,
+                            GPtrArray     *rows)
+{
+	guint i;
+
+	for (i = 0; i < rows->len; i++)
+	{
+		font_row_refresh (g_ptr_array_index (rows, i));
+	}
+}
+
+static void
+font_rows_destroy_cb (GtkWidget *component,
+                      GPtrArray *rows)
+{
+	g_signal_handlers_disconnect_by_data (gedit_obs_fonts_get_default (), rows);
+}
+
+static void
+font_row_free (gpointer data)
+{
+	FontRow *row = data;
+
+	g_object_unref (row->store);
+	g_free (row);
+}
+
+static GtkWidget *
+create_obs_fonts_component (void)
+{
+	static const gchar *const own[] = {
+		GEDIT_OBS_FONT_SOURCE_CUSTOM, GEDIT_OBS_FONT_SOURCE_SYSTEM,
+	};
+	GSettings *obs = g_settings_new (GEDIT_OBS_SCHEMA);
+	GSettings *editor = g_settings_new ("org.example.GeditObsidianite.preferences.editor");
+	GtkGrid *grid = GTK_GRID (gtk_grid_new ());
+	GPtrArray *rows = g_ptr_array_new_with_free_func (font_row_free);
+	gint o;
+
+	/* the bundled fonts must be known before the font buttons look up
+	 * their families */
+	(void) gedit_obs_fonts_get_default ();
+	gtk_grid_set_row_spacing (grid, 6);
+	gtk_grid_set_column_spacing (grid, 12);
+
+	for (o = 0; o < GEDIT_OBS_N_FONTS; o++)
+	{
+		static const gchar *const labels[] = {
+			N_("_Editor font:"), N_("_Markdown font:"), N_("_Interface font:"),
+		};
+		static const gchar *const tips[] = {
+			N_("The font of the text you edit. Code in Markdown uses it too when it is monospaced."),
+			N_("The font of the rendered Markdown. Its source keeps the editor font."),
+			N_("The font of menus, dialogs and tabs."),
+		};
+		FontRow *row = g_new0 (FontRow, 1);
+		GtkWidget *label = gtk_label_new_with_mnemonic (_(labels[o]));
+		GtkCellRenderer *cell = gtk_cell_renderer_text_new ();
+		GtkTreeIter iter;
+		gint i;
+
+		row->option = (GeditObsFontOption) o;
+		row->store = gtk_list_store_new (FONT_N_COLS, G_TYPE_STRING, G_TYPE_STRING, G_TYPE_BOOLEAN, G_TYPE_STRING);
+		gtk_list_store_insert_with_values (row->store, &iter, -1,
+		                                   FONT_COL_ID, own[0], FONT_COL_LABEL, _("Own font"),
+		                                   FONT_COL_SENSITIVE, TRUE, -1);
+		gtk_list_store_insert_with_values (row->store, &iter, -1,
+		                                   FONT_COL_ID, own[1], FONT_COL_LABEL, _("System font"),
+		                                   FONT_COL_SENSITIVE, TRUE, -1);
+		for (i = 0; i < GEDIT_OBS_N_FONTS; i++)
+		{
+			static const gchar *const names[] = {
+				GEDIT_OBS_FONT_SOURCE_EDITOR, GEDIT_OBS_FONT_SOURCE_MARKDOWN, GEDIT_OBS_FONT_SOURCE_INTERFACE,
+			};
+
+			if (i != o)
+			{
+				gtk_list_store_insert_with_values (row->store, &iter, -1,
+				                                   FONT_COL_ID, names[i],
+				                                   FONT_COL_LABEL, font_option_label ((GeditObsFontOption) i),
+				                                   FONT_COL_SENSITIVE, TRUE, -1);
+			}
+		}
+		row->combo = gtk_combo_box_new_with_model (GTK_TREE_MODEL (row->store));
+		gtk_combo_box_set_id_column (GTK_COMBO_BOX (row->combo), FONT_COL_ID);
+		gtk_cell_layout_pack_start (GTK_CELL_LAYOUT (row->combo), cell, TRUE);
+		gtk_cell_layout_set_attributes (GTK_CELL_LAYOUT (row->combo), cell,
+		                                "text", FONT_COL_LABEL,
+		                                "sensitive", FONT_COL_SENSITIVE,
+		                                "family", FONT_COL_FAMILY,
+		                                NULL);
+		gtk_widget_set_tooltip_text (row->combo, _(tips[o]));
+		gtk_label_set_mnemonic_widget (GTK_LABEL (label), row->combo);
+		gtk_widget_set_halign (label, GTK_ALIGN_START);
+
+		row->button = gtk_font_button_new ();
+		gtk_font_button_set_use_font (GTK_FONT_BUTTON (row->button), TRUE);
+		gtk_widget_set_hexpand (row->button, TRUE);
+		if (o == GEDIT_OBS_FONT_EDITOR)
+		{
+			g_settings_bind (editor, "editor-font", row->button, "font", G_SETTINGS_BIND_DEFAULT);
+		}
+		else
+		{
+			g_settings_bind (obs, o == GEDIT_OBS_FONT_MARKDOWN ? GEDIT_OBS_KEY_MARKDOWN_FONT : GEDIT_OBS_KEY_INTERFACE_FONT,
+			                 row->button, "font", G_SETTINGS_BIND_DEFAULT);
+		}
+
+		gtk_grid_attach (grid, label, 0, o, 1, 1);
+		gtk_grid_attach (grid, row->combo, 1, o, 1, 1);
+		gtk_grid_attach (grid, row->button, 2, o, 1, 1);
+		row->changed_id = g_signal_connect (row->combo, "changed", G_CALLBACK (font_row_changed_cb), row);
+		g_ptr_array_add (rows, row);
+		font_row_refresh (row);
+	}
+
+	g_signal_connect (gedit_obs_fonts_get_default (), "changed", G_CALLBACK (font_rows_fonts_changed_cb), rows);
+	g_signal_connect (grid, "destroy", G_CALLBACK (font_rows_destroy_cb), rows);
+	g_object_set_data_full (G_OBJECT (grid), "obs-font-rows", rows, (GDestroyNotify) g_ptr_array_unref);
+	g_object_set_data_full (G_OBJECT (grid), "obs-settings", obs, g_object_unref);
+	g_object_set_data_full (G_OBJECT (grid), "obs-editor-settings", editor, g_object_unref);
+	gtk_widget_show_all (GTK_WIDGET (grid));
+	return GTK_WIDGET (grid);
+}
+
+/* ledit: the options of the rendered Markdown */
 static GtkWidget *
 create_obs_markdown_component (void)
 {
 	GSettings *obs = g_settings_new (GEDIT_OBS_SCHEMA);
 	GtkGrid *component = GTK_GRID (gtk_grid_new ());
-	GtkWidget *check;
-	GtkWidget *font;
-	GtkWidget *hgrid;
 	GtkWidget *title;
 	GtkWidget *images;
 	GtkWidget *contrast;
 
 	gtk_orientable_set_orientation (GTK_ORIENTABLE (component), GTK_ORIENTATION_VERTICAL);
 	gtk_grid_set_row_spacing (component, 6);
-
-	hgrid = gtk_grid_new ();
-	gtk_grid_set_column_spacing (GTK_GRID (hgrid), 12);
-	check = gtk_check_button_new_with_mnemonic (_("Use a separate _font for the rendered Markdown:"));
-	gtk_widget_set_tooltip_text (check, _("The Markdown source and the source mode keep the editor font."));
-	font = gtk_font_button_new ();
-	gtk_font_button_set_use_font (GTK_FONT_BUTTON (font), TRUE);
-	gtk_widget_set_hexpand (font, TRUE);
-	g_settings_bind (obs, GEDIT_OBS_KEY_MARKDOWN_FONT_CUSTOM, check, "active", G_SETTINGS_BIND_DEFAULT);
-	g_settings_bind (obs, GEDIT_OBS_KEY_MARKDOWN_FONT, font, "font", G_SETTINGS_BIND_DEFAULT);
-	g_object_bind_property (check, "active", font, "sensitive", G_BINDING_SYNC_CREATE);
-	gtk_container_add (GTK_CONTAINER (hgrid), check);
-	gtk_container_add (GTK_CONTAINER (hgrid), font);
-	gtk_container_add (GTK_CONTAINER (component), hgrid);
 
 	title = gtk_check_button_new_with_mnemonic (_("Show the file name as _title"));
 	g_settings_bind (obs, GEDIT_OBS_KEY_MARKDOWN_INLINE_TITLE, title, "active", G_SETTINGS_BIND_DEFAULT);
@@ -270,8 +526,18 @@ create_obs_new_document_component (void)
 	{
 		gtk_combo_box_set_active (GTK_COMBO_BOX (combo), 0);
 	}
-	gtk_container_add (GTK_CONTAINER (grid), label);
-	gtk_container_add (GTK_CONTAINER (grid), combo);
+	gtk_grid_set_row_spacing (grid, 6);
+	gtk_grid_attach (grid, label, 0, 0, 1, 1);
+	gtk_grid_attach (grid, combo, 1, 0, 1, 1);
+	/* 1.7.0: the type detection (D-DET-1) */
+	{
+		GtkWidget *detect = gtk_check_button_new_with_mnemonic (_("_Detect the type while writing (documents without a file)"));
+
+		gtk_widget_set_tooltip_text (detect, _("After a paste or a short pause, the type is set when the text clearly shows it. "
+		                                       "Never once you chose a type for the document; Undo in the message counts as your choice."));
+		g_settings_bind (obs, GEDIT_OBS_KEY_DETECT_LANGUAGE, detect, "active", G_SETTINGS_BIND_DEFAULT);
+		gtk_grid_attach (grid, detect, 0, 1, 2, 1);
+	}
 	g_object_set_data_full (G_OBJECT (grid), "obs-settings", obs, g_object_unref);
 	gtk_widget_show_all (GTK_WIDGET (grid));
 	return tepl_utils_get_titled_component (_("New Documents"), GTK_WIDGET (grid));
@@ -620,27 +886,18 @@ create_view_page (GeditPreferencesDialog *dialog)
 static GtkWidget *
 create_font_and_colors_page (void)
 {
-	GeditSettings *settings;
-	GSettings *editor_settings;
-	GSettings *ui_settings;
 	GtkGrid *page_vgrid;
-
-	settings = _gedit_settings_get_singleton ();
-	editor_settings = _gedit_settings_peek_editor_settings (settings);
-	ui_settings = _gedit_settings_peek_ui_settings (settings);
 
 	page_vgrid = create_simple_grid_for_page ();
 
 	gtk_container_add (GTK_CONTAINER (page_vgrid),
-			   tepl_prefs_create_font_component (editor_settings,
-							     GEDIT_SETTINGS_USE_DEFAULT_FONT,
-							     GEDIT_SETTINGS_EDITOR_FONT));
+			   tepl_utils_get_titled_component (_("Fonts"), create_obs_fonts_component ()));
 	gtk_container_add (GTK_CONTAINER (page_vgrid), create_obs_markdown_component ());
 	/* ledit: Obsidianite is one of the color schemes; choosing
-	 * it applies the whole theme (D-THM-6) */
+	 * it applies the whole theme (D-THM-6). 1.7.0: the six themes as
+	 * pictures (D-THM-11) */
 	gtk_container_add (GTK_CONTAINER (page_vgrid),
-			   tepl_prefs_create_theme_variant_combo_box (ui_settings,
-								     GEDIT_SETTINGS_THEME_VARIANT));
+			   tepl_utils_get_titled_component (_("Theme"), gedit_obs_theme_picker_new ()));
 	gtk_container_add (GTK_CONTAINER (page_vgrid),
 			   GTK_WIDGET (tepl_style_scheme_chooser_full_new ()));
 

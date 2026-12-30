@@ -17,6 +17,15 @@ test_md_live = executable('test-md-live', 'test-md-live.c',
 test('obs-md-live', test_md_live,
   env: test_env, suite: ['obsidianite', 'markdown'], timeout: 120)
 
+test_save_name = executable('test-save-name', 'test-save-name.c',
+  dependencies: obs_core_dep)
+test('obs-save-name', test_save_name, env: test_env, suite: ['obsidianite'], timeout: 60)
+
+detect_env = environment()
+detect_env.set('OBS_DETECT_CORPUS', meson.current_source_dir() / 'detect-corpus')
+test_detect = executable('test-detect', 'test-detect.c', dependencies: obs_core_dep)
+test('obs-detect', test_detect, env: detect_env, suite: ['obsidianite'], timeout: 120)
+
 math_env = environment()
 math_env.set('GEDIT_OBSIDIANITE_FONTS_DIR', meson.project_source_root() / 'data' / 'fonts')
 test_math = executable('test-math', 'test-math.c',
@@ -30,6 +39,8 @@ gui_tests = [
   ['test-gui-theme', 'gui-theme'],
   ['test-gui-large-view', 'gui-large-view'],
   ['test-gui-view', 'gui-view'],
+  ['test-gui-fonts', 'gui-fonts'],
+  ['test-gui-detect', 'gui-detect'],
 ]
 
 test_schemas = custom_target('obsidianite-test-schemas',
@@ -45,6 +56,7 @@ gui_env.set('GEDIT_OBSIDIANITE_STYLES_DIR', theme_build_dir)
 gui_env.set('NO_AT_BRIDGE', '1')
 # clipboard text with non-ASCII characters (1.6.0 copy tests)
 gui_env.set('LC_ALL', 'C.UTF-8')
+gui_env.set('GEDIT_OBSIDIANITE_LANGS_DIR', meson.project_source_root() / 'data' / 'language-specs')
 gui_env.set('GEDIT_OBSIDIANITE_FONTS_DIR', meson.project_source_root() / 'data' / 'fonts')
 gui_env.set('OBS_TEST_ICON_SRC', meson.project_source_root() / 'data' / 'icons')
 
@@ -54,6 +66,13 @@ foreach t : gui_tests
     build_rpath: meson.project_build_root() / 'gedit')
   test(t[1], exe, env: gui_env, suite: ['gui'], timeout: 600, is_parallel: false)
 endforeach
+
+# T-SES-1 (1.7.0): the session across runs, with a keyring
+test_session = executable('test-gui-session', 'test-gui-session.c', test_schemas,
+  dependencies: [libgedit_dep, obs_core_dep, secret_dep],
+  build_rpath: meson.project_build_root() / 'gedit')
+test('gui-session', find_program('test-gui-session.sh'), args: [test_session],
+  env: gui_env, suite: ['gui'], timeout: 300, is_parallel: false)
 
 # Gate D1 spike (not a test): chunked vs whole-document highlighting.
 executable('spike-d1-highlight', 'spike-d1-highlight.c', dependencies: libgedit_dep)

@@ -1,0 +1,10 @@
+interface User {
+  name: string;
+  age: number;
+}
+
+export function greet(u: User): string {
+  const msg = `Hi ${u.name}`;
+  console.log(msg);
+  return msg;
+}

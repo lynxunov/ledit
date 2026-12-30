@@ -12,8 +12,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gedit\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gedit/issues\n"
-"POT-Creation-Date: 2020-07-08 15:04+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 15:24+0000\n"
 "PO-Revision-Date: 2020-08-26 11:00+0200\n"
 "Last-Translator: Milo Casagrande <milo@milo.name>\n"
 "Language-Team: Italian <tp@lists.linux.it>\n"
@@ -24,119 +24,101 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n!=1);\n"
 "X-Generator: Poedit 2.4.1\n"
 
-#: data/org.gnome.gedit.appdata.xml.in:7
-msgid "gedit"
-msgstr "gedit"
-
-#: data/org.gnome.gedit.appdata.xml.in:8 data/org.gnome.gedit.desktop.in:4
-msgid "Edit text files"
-msgstr "Modifica file di testo"
-
-#: data/org.gnome.gedit.appdata.xml.in:10
-msgid "gedit is the text editor of the GNOME desktop environment."
-msgstr "gedit è l'editor di testo dell'ambiente grafico GNOME"
-
-#: data/org.gnome.gedit.appdata.xml.in:13
-msgid ""
-"The first goal of gedit is to be easy to use, with a simple interface by "
-"default. More advanced features are available by enabling plugins."
+#: data/org.example.GeditObsidianite.desktop.in:3
+#: data/org.example.GeditObsidianite.metainfo.xml.in:7
+msgid "ledit"
 msgstr ""
-"L'obiettivo di gedit è di essere facile da utilizzare, attraverso una "
-"semplice interfaccia grafica. Funzionalità più avanzate sono disponibili "
-"abilitando dei plugin."
 
-#: data/org.gnome.gedit.desktop.in:3 gedit/gedit-print-job.c:730
+#: data/org.example.GeditObsidianite.desktop.in:4 gedit/gedit-print-job.c:726
 msgid "Text Editor"
 msgstr "Editor di testo"
 
-#. TRANSLATORS: Do NOT translate or localize the semicolons!
-#. The list MUST also end with a semicolon!
-#. Search terms to find this application.
-#: data/org.gnome.gedit.desktop.in:18
-msgid "Text;Editor;Plaintext;Write;gedit;"
-msgstr "Editor;Testo;Text;Scrivere;gedit;"
+#: data/org.example.GeditObsidianite.desktop.in:5
+msgid "Edit text files"
+msgstr "Modifica file di testo"
 
-#: data/org.gnome.gedit.desktop.in:22
+#. Translators: Do NOT translate or localize the semicolons. The list MUST also
+#. end with a semicolon. It contains search terms to find this application.
+#: data/org.example.GeditObsidianite.desktop.in:17
+msgid "Text;Editor;Plaintext;Write;Markdown;ledit;Obsidianite;"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.desktop.in:21
 msgid "New Window"
 msgstr "Nuova finestra"
 
-#: data/org.gnome.gedit.desktop.in:26
+#: data/org.example.GeditObsidianite.desktop.in:25
 msgid "New Document"
 msgstr "Nuovo documento"
 
-#: data/org.gnome.gedit.gschema.xml.in:36
-msgid "Use Default Font"
-msgstr "Usa il carattere predefinito"
-
-#: data/org.gnome.gedit.gschema.xml.in:37
-msgid ""
-"Whether to use the system’s default fixed width font for editing text "
-"instead of a font specific to gedit. If this option is turned off, then the "
-"font named in the “Editor Font” option will be used instead of the system "
-"font."
+#: data/org.example.GeditObsidianite.gschema.xml.in:43
+msgid "Use Default Font (before 1.7.0)"
 msgstr ""
-"Indica se utilizzare il carattere a spaziatura fissa predefinito del sistema "
-"per la modifica del testo invece di un carattere specifico di gedit. Se "
-"questa opzione è disabilitata, allora il carattere indicato per mezzo "
-"dell'opzione \"Carattere dell'editor\" verrà utilizzato al posto di quello "
-"di sistema."
 
-#. Translators: This is a GSettings default value. Do NOT change or localize the quotation marks!
-#: data/org.gnome.gedit.gschema.xml.in:41
-msgid "'Monospace 12'"
-msgstr "'Monospace 12'"
+#: data/org.example.GeditObsidianite.gschema.xml.in:44
+msgid ""
+"Read only while “editor-font-source” (in the obsidianite schema) was never "
+"set: true then means the system’s monospace font."
+msgstr ""
 
-#: data/org.gnome.gedit.gschema.xml.in:42
+#: data/org.example.GeditObsidianite.gschema.xml.in:49
 msgid "Editor Font"
 msgstr "Carattere dell'editor"
 
-#: data/org.gnome.gedit.gschema.xml.in:43
+#: data/org.example.GeditObsidianite.gschema.xml.in:50
 msgid ""
-"A custom font that will be used for the editing area. This will only take "
-"effect if the “Use Default Font” option is turned off."
+"The font of the editing area when “editor-font-source” is “custom” (in the "
+"obsidianite schema). JetBrains Mono is installed with the application."
 msgstr ""
-"Un carattere scelto dall'utente che verrà utilizzato nell'area di modifica. "
-"Verrà utilizzato soltanto se l'opzione \"Usa il carattere predefinito\" è "
-"disabilitata."
 
-# (NdT) o Schema dello stile?
-# Ho messo così perché c'è anche Schema colore
-#: data/org.gnome.gedit.gschema.xml.in:47
-msgid "Style Scheme"
-msgstr "Schema stile"
+#: data/org.example.GeditObsidianite.gschema.xml.in:54
+msgid "Style Scheme for Light Theme Variant"
+msgstr ""
 
-#: data/org.gnome.gedit.gschema.xml.in:48
-msgid "The ID of a GtkSourceView Style Scheme used to color the text."
-msgstr "L'ID di uno schema stile GtkSourceView usato per colorare il testo."
+#: data/org.example.GeditObsidianite.gschema.xml.in:55
+msgid ""
+"The ID of a libgedit-gtksourceview style scheme used to color the main text "
+"area when the application has a light theme applied."
+msgstr ""
 
-#: data/org.gnome.gedit.gschema.xml.in:52
+#: data/org.example.GeditObsidianite.gschema.xml.in:59
+msgid "Style Scheme for Dark Theme Variant"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:60
+msgid ""
+"The ID of a libgedit-gtksourceview style scheme used to color the main text "
+"area when the application has a dark theme applied."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:64
 msgid "Create Backup Copies"
 msgstr "Crea copie di backup"
 
-#: data/org.gnome.gedit.gschema.xml.in:53
+#: data/org.example.GeditObsidianite.gschema.xml.in:65
 msgid "Whether gedit should create backup copies for the files it saves."
 msgstr ""
 "Indica se il programma deve creare delle copie di backup per i file che "
 "salva."
 
-#: data/org.gnome.gedit.gschema.xml.in:57
+#: data/org.example.GeditObsidianite.gschema.xml.in:69
 msgid "Autosave"
 msgstr "Salvataggio automatico"
 
-#: data/org.gnome.gedit.gschema.xml.in:58
+#: data/org.example.GeditObsidianite.gschema.xml.in:70
 msgid ""
-"Whether gedit should automatically save modified files after a time "
-"interval. You can set the time interval with the “Autosave Interval” option."
+"Whether gedit should automatically save modified files after a time interval."
+" You can set the time interval with the “Autosave Interval” option."
 msgstr ""
-"Indica se il programma deve salvare automaticamente i file modificati dopo "
-"un certo intervallo di tempo. Tale intervallo è definito in \"Intervallo per "
-"il salvataggio automatico\"."
+"Indica se il programma deve salvare automaticamente i file modificati dopo un"
+" certo intervallo di tempo. Tale intervallo è definito in \"Intervallo per il"
+" salvataggio automatico\"."
 
-#: data/org.gnome.gedit.gschema.xml.in:62
+#: data/org.example.GeditObsidianite.gschema.xml.in:75
 msgid "Autosave Interval"
 msgstr "Intervallo per il salvataggio automatico"
 
-#: data/org.gnome.gedit.gschema.xml.in:63
+#: data/org.example.GeditObsidianite.gschema.xml.in:76
 msgid ""
 "Number of minutes after which gedit will automatically save modified files. "
 "This will only take effect if the “Autosave” option is turned on."
@@ -145,11 +127,11 @@ msgstr ""
 "file modificati. Questo avverrà soltanto se l'opzione \"Salvataggio "
 "automatico\" è abilitata."
 
-#: data/org.gnome.gedit.gschema.xml.in:67
+#: data/org.example.GeditObsidianite.gschema.xml.in:80
 msgid "Maximum Number of Undo Actions"
 msgstr "Numero massimo di azioni annullabili"
 
-#: data/org.gnome.gedit.gschema.xml.in:68
+#: data/org.example.GeditObsidianite.gschema.xml.in:81
 msgid ""
 "Maximum number of actions that gedit will be able to undo or redo. Use “-1” "
 "for unlimited number of actions."
@@ -157,11 +139,11 @@ msgstr ""
 "Numero massimo di azioni che sarà possibile annullare e ripetere. Usare "
 "\"-1\" per un numero illimitato di azioni."
 
-#: data/org.gnome.gedit.gschema.xml.in:77
+#: data/org.example.GeditObsidianite.gschema.xml.in:90
 msgid "Line Wrapping Mode"
 msgstr "Modalità a capo automatico"
 
-#: data/org.gnome.gedit.gschema.xml.in:78
+#: data/org.example.GeditObsidianite.gschema.xml.in:91
 msgid ""
 "Specifies how to wrap long lines in the editing area. Use “none” for no "
 "wrapping, “word” for wrapping at word boundaries, and “char” for wrapping at "
@@ -169,33 +151,33 @@ msgid ""
 "make sure they appear exactly as mentioned here."
 msgstr ""
 "Specifica come effettuare l'a capo automatico di righe troppo lunghe "
-"nell'area di modifica. Usare \"none\" per evitare l'a capo automatico, \"word"
-"\" per effettuarlo in base alle singole parole e \"char\" per effettuarlo in "
-"base ai singoli caratteri. I valori sono sensibili all'uso di maiuscolo/"
-"minuscolo, per cui è necessario digitarli esattamente come sono riportati "
-"qui."
+"nell'area di modifica. Usare \"none\" per evitare l'a capo automatico, "
+"\"word\" per effettuarlo in base alle singole parole e \"char\" per "
+"effettuarlo in base ai singoli caratteri. I valori sono sensibili all'uso di "
+"maiuscolo/minuscolo, per cui è necessario digitarli esattamente come sono "
+"riportati qui."
 
-#: data/org.gnome.gedit.gschema.xml.in:86
+#: data/org.example.GeditObsidianite.gschema.xml.in:99
 msgid "Last split mode choice for line wrapping mode"
 msgstr "Ultima scelta fatta per la modalità di a capo automatico"
 
-#: data/org.gnome.gedit.gschema.xml.in:87
+#: data/org.example.GeditObsidianite.gschema.xml.in:100
 msgid ""
 "Specifies the last split mode used with line wrapping mode, so that when "
 "wrapping mode is off we still remember the split mode choice. Use “word” for "
 "wrapping at word boundaries, and “char” for wrapping at individual character "
 "boundaries."
 msgstr ""
-"Specifica la modalità di divisione della parola in modalità a capo "
-"automatico così da ricordare, quando l'a capo automatico è disabilitato, "
-"come dividere le parole. Usare \"word\" per andare a capo sulle parole e "
-"\"char\" per andare a capo su caratteri singoli."
+"Specifica la modalità di divisione della parola in modalità a capo automatico"
+" così da ricordare, quando l'a capo automatico è disabilitato, come dividere "
+"le parole. Usare \"word\" per andare a capo sulle parole e \"char\" per "
+"andare a capo su caratteri singoli."
 
-#: data/org.gnome.gedit.gschema.xml.in:91
+#: data/org.example.GeditObsidianite.gschema.xml.in:105
 msgid "Tab Size"
 msgstr "Dimensione della scheda"
 
-#: data/org.gnome.gedit.gschema.xml.in:92
+#: data/org.example.GeditObsidianite.gschema.xml.in:106
 msgid ""
 "Specifies the number of spaces that should be displayed instead of Tab "
 "characters."
@@ -203,78 +185,70 @@ msgstr ""
 "Specifica il numero di spazi che verranno mostrati al posto dei caratteri di "
 "tabulazione."
 
-#: data/org.gnome.gedit.gschema.xml.in:96
+#: data/org.example.GeditObsidianite.gschema.xml.in:110
 msgid "Insert spaces"
 msgstr "Inserisci spazi"
 
-#: data/org.gnome.gedit.gschema.xml.in:97
+#: data/org.example.GeditObsidianite.gschema.xml.in:111
 msgid "Whether gedit should insert spaces instead of tabs."
 msgstr "Indica se il programma deve inserire spazi al posto delle tabulazioni."
 
-#: data/org.gnome.gedit.gschema.xml.in:101
+#: data/org.example.GeditObsidianite.gschema.xml.in:115
 msgid "Automatic indent"
 msgstr "Rientro automatico"
 
-#: data/org.gnome.gedit.gschema.xml.in:102
+#: data/org.example.GeditObsidianite.gschema.xml.in:116
 msgid "Whether gedit should enable automatic indentation."
 msgstr "Indica se il programma deve attivare il rientro automatico."
 
-#: data/org.gnome.gedit.gschema.xml.in:106
+#: data/org.example.GeditObsidianite.gschema.xml.in:120
 msgid "Display Line Numbers"
 msgstr "Mostra i numeri di riga"
 
-#: data/org.gnome.gedit.gschema.xml.in:107
+#: data/org.example.GeditObsidianite.gschema.xml.in:121
 msgid "Whether gedit should display line numbers in the editing area."
 msgstr ""
 "Indica se il programma deve visualizzare i numeri di riga nell'area di "
 "modifica."
 
-#: data/org.gnome.gedit.gschema.xml.in:111
+#: data/org.example.GeditObsidianite.gschema.xml.in:125
 msgid "Highlight Current Line"
 msgstr "Evidenzia riga corrente"
 
-#: data/org.gnome.gedit.gschema.xml.in:112
+#: data/org.example.GeditObsidianite.gschema.xml.in:126
 msgid "Whether gedit should highlight the current line."
 msgstr "Indica se il programma deve evidenziare la riga corrente."
 
-#: data/org.gnome.gedit.gschema.xml.in:116
+#: data/org.example.GeditObsidianite.gschema.xml.in:130
 msgid "Highlight Matching Brackets"
 msgstr "Evidenzia parentesi corrispondenti"
 
-#: data/org.gnome.gedit.gschema.xml.in:117
+#: data/org.example.GeditObsidianite.gschema.xml.in:131
 msgid "Whether gedit should highlight matching brackets."
 msgstr "Indica se il programma deve evidenziare le parentesi corrispondenti."
 
-#: data/org.gnome.gedit.gschema.xml.in:121
+#: data/org.example.GeditObsidianite.gschema.xml.in:135
 msgid "Display Right Margin"
 msgstr "Mostra il margine destro"
 
-#: data/org.gnome.gedit.gschema.xml.in:122
+#: data/org.example.GeditObsidianite.gschema.xml.in:136
 msgid "Whether gedit should display the right margin in the editing area."
 msgstr ""
 "Indica se il programma deve mostrare il margine destro nell'area di modifica."
 
-#: data/org.gnome.gedit.gschema.xml.in:126
+#: data/org.example.GeditObsidianite.gschema.xml.in:140
 msgid "Right Margin Position"
 msgstr "Posizione del margine destro"
 
-#: data/org.gnome.gedit.gschema.xml.in:127
+#: data/org.example.GeditObsidianite.gschema.xml.in:141
 msgid "Specifies the position of the right margin."
 msgstr "Specifica la posizione del margine destro."
 
-#: data/org.gnome.gedit.gschema.xml.in:131
-msgid "Document background pattern type"
-msgstr "Motivo di sfondo del documento"
-
-#: data/org.gnome.gedit.gschema.xml.in:132
-msgid "Whether the document will get a background pattern painted."
-msgstr "Indica se il documento avrà un motivo di sfondo."
-
-#: data/org.gnome.gedit.gschema.xml.in:142
+#: data/org.example.GeditObsidianite.gschema.xml.in:151
 msgid "Smart Home End"
 msgstr "Inizio/Fine intelligente"
 
-#: data/org.gnome.gedit.gschema.xml.in:143
+#: data/org.example.GeditObsidianite.gschema.xml.in:152
 msgid ""
 "Specifies how the cursor moves when the HOME and END keys are pressed. Use "
 "“disabled” to always move at the start/end of the line, “after” to move to "
@@ -286,17 +260,17 @@ msgid ""
 msgstr ""
 "Specifica il movimento del cursore alla pressione dei tasti Inizio e Fine. "
 "Usare \"disabled\" per muovere sempre all'inizio/fine della riga, \"after\" "
-"per muovere all'inizio/fine della riga alla prima pressione e all'inizio/"
-"fine del testo, esclusi gli spazi, alla seconda pressione. Usare \"before\" "
-"per muovere all'inizio/fine del testo prima di muovere all'inizio/fine della "
-"riga e \"always\" per muovere sempre all'inizio/fine del testo invece che "
-"della riga."
+"per muovere all'inizio/fine della riga alla prima pressione e all'inizio/fine"
+" del testo, esclusi gli spazi, alla seconda pressione. Usare \"before\" per "
+"muovere all'inizio/fine del testo prima di muovere all'inizio/fine della riga"
+" e \"always\" per muovere sempre all'inizio/fine del testo invece che della "
+"riga."
 
-#: data/org.gnome.gedit.gschema.xml.in:147
+#: data/org.example.GeditObsidianite.gschema.xml.in:156
 msgid "Restore Previous Cursor Position"
 msgstr "Ripristina posizione del cursore"
 
-#: data/org.gnome.gedit.gschema.xml.in:148
+#: data/org.example.GeditObsidianite.gschema.xml.in:157
 msgid ""
 "Whether gedit should restore the previous cursor position when a file is "
 "loaded."
@@ -304,320 +278,610 @@ msgstr ""
 "Indica se il programma deve ripristinare la posizione del cursore al "
 "caricamento di un file."
 
-#: data/org.gnome.gedit.gschema.xml.in:152
+#: data/org.example.GeditObsidianite.gschema.xml.in:161
 msgid "Enable Syntax Highlighting"
 msgstr "Attiva l'evidenziazione della sintassi"
 
-#: data/org.gnome.gedit.gschema.xml.in:153
+#: data/org.example.GeditObsidianite.gschema.xml.in:162
 msgid "Whether gedit should enable syntax highlighting."
 msgstr "Indica se il programma deve abilitare l'evidenziazione della sintassi."
 
-#: data/org.gnome.gedit.gschema.xml.in:157
+#: data/org.example.GeditObsidianite.gschema.xml.in:166
 msgid "Enable Search Highlighting"
 msgstr "Attiva l'evidenziazione del testo cercato"
 
-#: data/org.gnome.gedit.gschema.xml.in:158
+#: data/org.example.GeditObsidianite.gschema.xml.in:167
 msgid ""
 "Whether gedit should highlight all the occurrences of the searched text."
 msgstr ""
 "Indica se il programma deve evidenziare tutte le occorrenze del testo "
 "cercato."
 
-#: data/org.gnome.gedit.gschema.xml.in:162
+#: data/org.example.GeditObsidianite.gschema.xml.in:171
 msgid "Ensure Trailing Newline"
 msgstr "Assicura l'a capo finale"
 
-#: data/org.gnome.gedit.gschema.xml.in:163
+#: data/org.example.GeditObsidianite.gschema.xml.in:172
 msgid ""
 "Whether gedit will ensure that documents always end with a trailing newline."
 msgstr ""
 "Indica se il programma deve assicurarsi che i documenti terminino sempre con "
 "un a capo."
 
+#: data/org.example.GeditObsidianite.gschema.xml.in:176
+msgid "Maximum File Size"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:177
+msgid "The limit on the number of bytes to read when loading a document."
+msgstr ""
+
 # (ndt) certo che l'originale...
-#: data/org.gnome.gedit.gschema.xml.in:169
+#: data/org.example.GeditObsidianite.gschema.xml.in:183
 msgid "Notebook Show Tabs Mode"
 msgstr "Modalità di visualizzazione schede a blocchi"
 
-#: data/org.gnome.gedit.gschema.xml.in:170
+#: data/org.example.GeditObsidianite.gschema.xml.in:184
 msgid ""
-"Specifies when to show the notebook tabs. Use “never” to never show the "
-"tabs, “always” to always show the tabs, and “auto” to show the tabs only "
-"when there is more than one tab. Note that the values are case-sensitive, so "
-"make sure they appear exactly as mentioned here."
+"Specifies when to show the notebook tabs. Use “never” to never show the tabs,"
+" “always” to always show the tabs, and “auto” to show the tabs only when "
+"there is more than one tab. Note that the values are case-sensitive, so make "
+"sure they appear exactly as mentioned here."
 msgstr ""
-"Specifica quando visualizzare il blocco delle schede. Usare \"never\" per "
-"non visualizzare mai le schede, \"always\" per visualizzarle sempre e \"auto"
-"\" per visualizzare le schede solo quando ne è presente più di una. I valori "
-"sono sensibili all'uso di maiuscolo/minuscolo, per cui è necessario "
-"digitarli esattamente come sono riportati qui."
+"Specifica quando visualizzare il blocco delle schede. Usare \"never\" per non"
+" visualizzare mai le schede, \"always\" per visualizzarle sempre e \"auto\" "
+"per visualizzare le schede solo quando ne è presente più di una. I valori "
+"sono sensibili all'uso di maiuscolo/minuscolo, per cui è necessario digitarli"
+" esattamente come sono riportati qui."
 
-#: data/org.gnome.gedit.gschema.xml.in:174
+#: data/org.example.GeditObsidianite.gschema.xml.in:188
 msgid "Status Bar is Visible"
 msgstr "La barra di stato è visibile"
 
-#: data/org.gnome.gedit.gschema.xml.in:175
+#: data/org.example.GeditObsidianite.gschema.xml.in:189
 msgid ""
 "Whether the status bar at the bottom of editing windows should be visible."
 msgstr ""
-"Indica se rendere visibile o meno la barra di stato in fondo alle finestre "
-"di modifica."
+"Indica se rendere visibile o meno la barra di stato in fondo alle finestre di"
+" modifica."
 
-#: data/org.gnome.gedit.gschema.xml.in:179
+#: data/org.example.GeditObsidianite.gschema.xml.in:193
 msgid "Side panel is Visible"
 msgstr "Il riquadro laterale è visibile"
 
-#: data/org.gnome.gedit.gschema.xml.in:180
+#: data/org.example.GeditObsidianite.gschema.xml.in:194
 msgid ""
 "Whether the side panel at the left of editing windows should be visible."
 msgstr ""
 "Indica se rendere visibile o meno il riquadro laterale alla sinistra delle "
 "finestre di modifica."
 
-#: data/org.gnome.gedit.gschema.xml.in:189
+#: data/org.example.GeditObsidianite.gschema.xml.in:201
+msgid "Which theme variant to use"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:207
 msgid "Print Syntax Highlighting"
 msgstr "Stampa l'evidenziazione della sintassi"
 
-#: data/org.gnome.gedit.gschema.xml.in:190
+#: data/org.example.GeditObsidianite.gschema.xml.in:208
 msgid "Whether gedit should print syntax highlighting when printing documents."
 msgstr ""
 "Indica se il programma deve abilitare l'evidenziazione della sintassi nella "
 "stampa."
 
-#: data/org.gnome.gedit.gschema.xml.in:194
+#: data/org.example.GeditObsidianite.gschema.xml.in:212
 msgid "Print Header"
 msgstr "Intestazione di stampa"
 
-#: data/org.gnome.gedit.gschema.xml.in:195
+#: data/org.example.GeditObsidianite.gschema.xml.in:213
 msgid "Whether gedit should include a document header when printing documents."
 msgstr ""
 "Indica se il programma deve creare un'intestazione per i documenti che "
 "verranno stampati."
 
-#: data/org.gnome.gedit.gschema.xml.in:204
+#: data/org.example.GeditObsidianite.gschema.xml.in:222
 msgid "Printing Line Wrapping Mode"
 msgstr "Stampa in modalità a capo automatico"
 
-#: data/org.gnome.gedit.gschema.xml.in:205
+#: data/org.example.GeditObsidianite.gschema.xml.in:223
 msgid ""
 "Specifies how to wrap long lines for printing. Use “none” for no wrapping, "
-"“word” for wrapping at word boundaries, and “char” for wrapping at "
-"individual character boundaries. Note that the values are case-sensitive, so "
-"make sure they appear exactly as mentioned here."
+"“word” for wrapping at word boundaries, and “char” for wrapping at individual"
+" character boundaries. Note that the values are case-sensitive, so make sure "
+"they appear exactly as mentioned here."
 msgstr ""
 "Specifica come effettuare l'a capo automatico di righe troppo lunghe per la "
 "stampa. Usare \"none\" per evitare l'a capo automatico, \"word\" per "
-"effettuarlo in base alle singole parole e \"char\" per effettuarlo in base "
-"ai singoli caratteri. I valori sono sensibili all'uso di maiuscolo/"
-"minuscolo, per cui è necessario digitarli esattamente come sono riportati "
-"qui."
+"effettuarlo in base alle singole parole e \"char\" per effettuarlo in base ai"
+" singoli caratteri. I valori sono sensibili all'uso di maiuscolo/minuscolo, "
+"per cui è necessario digitarli esattamente come sono riportati qui."
 
-#: data/org.gnome.gedit.gschema.xml.in:209
+#: data/org.example.GeditObsidianite.gschema.xml.in:227
 msgid "Print Line Numbers"
 msgstr "Stampa numeri di riga"
 
-#: data/org.gnome.gedit.gschema.xml.in:210
+#: data/org.example.GeditObsidianite.gschema.xml.in:228
 msgid ""
 "If this value is 0, then no line numbers will be inserted when printing a "
 "document. Otherwise, gedit will print line numbers every such number of "
 "lines."
 msgstr ""
-"Se questo valore è pari a 0, allora i numeri di riga non verranno inseriti "
-"al momento della stampa di un documento. In caso contrario, verranno "
-"stampati i numeri di riga ogni n righe, dove n corrisponde al valore "
-"indicato."
+"Se questo valore è pari a 0, allora i numeri di riga non verranno inseriti al"
+" momento della stampa di un documento. In caso contrario, verranno stampati i"
+" numeri di riga ogni n righe, dove n corrisponde al valore indicato."
 
-#. Translators: This is a GSettings default value. Do NOT change or localize the quotation marks!
-#: data/org.gnome.gedit.gschema.xml.in:214
+#. Translators: This is a GSettings default value. Do NOT change or localize
+#. the quotation marks!
+#: data/org.example.GeditObsidianite.gschema.xml.in:232
 msgid "'Monospace 9'"
 msgstr "'Monospace 9'"
 
-#: data/org.gnome.gedit.gschema.xml.in:215
+#: data/org.example.GeditObsidianite.gschema.xml.in:233
 msgid "Body Font for Printing"
 msgstr "Carattere del corpo del testo per la stampa"
 
-#: data/org.gnome.gedit.gschema.xml.in:216
+#: data/org.example.GeditObsidianite.gschema.xml.in:234
 msgid ""
 "Specifies the font to use for a document’s body when printing documents."
 msgstr ""
 "Specifica il carattere usato per il corpo del testo di un documento al "
 "momento della stampa."
 
-#. Translators: This is a GSettings default value. Do NOT change or localize the quotation marks!
-#: data/org.gnome.gedit.gschema.xml.in:220
+#. Translators: This is a GSettings default value. Do NOT change or localize
+#. the quotation marks!
+#: data/org.example.GeditObsidianite.gschema.xml.in:238
 msgid "'Sans 11'"
 msgstr "'Sans 11'"
 
-#: data/org.gnome.gedit.gschema.xml.in:221
+#: data/org.example.GeditObsidianite.gschema.xml.in:239
 msgid "Header Font for Printing"
 msgstr "Carattere dell'intestazione per la stampa"
 
-#: data/org.gnome.gedit.gschema.xml.in:222
+#: data/org.example.GeditObsidianite.gschema.xml.in:240
 msgid ""
 "Specifies the font to use for page headers when printing a document. This "
 "will only take effect if the “Print Header” option is turned on."
 msgstr ""
 "Specifica il carattere da usare per le intestazioni di pagina al momento "
-"della stampa. Verrà utilizzato soltanto se l'opzione \"Intestazione di stampa"
-"\" è abilitata."
+"della stampa. Verrà utilizzato soltanto se l'opzione \"Intestazione di "
+"stampa\" è abilitata."
 
-#. Translators: This is a GSettings default value. Do NOT change or localize the quotation marks!
-#: data/org.gnome.gedit.gschema.xml.in:226
+#. Translators: This is a GSettings default value. Do NOT change or localize
+#. the quotation marks!
+#: data/org.example.GeditObsidianite.gschema.xml.in:244
 msgid "'Sans 8'"
 msgstr "'Sans 8'"
 
-#: data/org.gnome.gedit.gschema.xml.in:227
+#: data/org.example.GeditObsidianite.gschema.xml.in:245
 msgid "Line Number Font for Printing"
 msgstr "Carattere del numero di riga per la stampa"
 
-#: data/org.gnome.gedit.gschema.xml.in:228
+#: data/org.example.GeditObsidianite.gschema.xml.in:246
 msgid ""
-"Specifies the font to use for line numbers when printing. This will only "
-"take effect if the “Print Line Numbers” option is non-zero."
+"Specifies the font to use for line numbers when printing. This will only take"
+" effect if the “Print Line Numbers” option is non-zero."
 msgstr ""
-"Specifica il carattere da usare per i numeri di riga al momento della "
-"stampa. Verrà utilizzato soltanto se il valore impostato per l'opzione "
-"\"Stampa i numeri di riga\" è diverso da zero."
+"Specifica il carattere da usare per i numeri di riga al momento della stampa."
+" Verrà utilizzato soltanto se il valore impostato per l'opzione \"Stampa i "
+"numeri di riga\" è diverso da zero."
 
-#: data/org.gnome.gedit.gschema.xml.in:232
+#: data/org.example.GeditObsidianite.gschema.xml.in:250
 msgid "Margin Left"
 msgstr "Margine sinistro"
 
-#: data/org.gnome.gedit.gschema.xml.in:233
+#: data/org.example.GeditObsidianite.gschema.xml.in:251
 msgid "The left margin, in millimeters."
 msgstr "Il margine sinistro, in millimetri."
 
-#: data/org.gnome.gedit.gschema.xml.in:237
+#: data/org.example.GeditObsidianite.gschema.xml.in:255
 msgid "Margin Top"
 msgstr "Margine alto"
 
-#: data/org.gnome.gedit.gschema.xml.in:238
+#: data/org.example.GeditObsidianite.gschema.xml.in:256
 msgid "The top margin, in millimeters."
 msgstr "Il margine alto, in millimetri."
 
-#: data/org.gnome.gedit.gschema.xml.in:242
+#: data/org.example.GeditObsidianite.gschema.xml.in:260
 msgid "Margin Right"
 msgstr "Margine destro"
 
-#: data/org.gnome.gedit.gschema.xml.in:243
+#: data/org.example.GeditObsidianite.gschema.xml.in:261
 msgid "The right margin, in millimeters."
 msgstr "Il margine destro, in millimetri."
 
-#: data/org.gnome.gedit.gschema.xml.in:247
+#: data/org.example.GeditObsidianite.gschema.xml.in:265
 msgid "Margin Bottom"
 msgstr "Margine basso"
 
-#: data/org.gnome.gedit.gschema.xml.in:248
+#: data/org.example.GeditObsidianite.gschema.xml.in:266
 msgid "The bottom margin, in millimeters."
 msgstr "Il margine basso, in millimetri."
 
-#: data/org.gnome.gedit.gschema.xml.in:254
+#: data/org.example.GeditObsidianite.gschema.xml.in:272
 msgid "Candidate Encodings"
 msgstr "Codifiche possibili"
 
-#: data/org.gnome.gedit.gschema.xml.in:255
+#: data/org.example.GeditObsidianite.gschema.xml.in:273
 msgid ""
-"List of candidate encodings shown in the Character Encoding menu in the open/"
-"save file chooser. “CURRENT” represents the current locale encoding. Only "
-"recognized encodings are used. The default value is the empty list, in which "
-"case gedit will choose good defaults depending on the country and language."
+"List of candidate encodings shown in the Character Encoding menu in the "
+"open/save file chooser. “CURRENT” represents the current locale encoding. "
+"Only recognized encodings are used. The default value is the empty list, in "
+"which case gedit will choose good defaults depending on the country and "
+"language."
 msgstr ""
 "Lista di possibili codifiche mostrate nel menù delle codifiche nel selettore "
 "di apertura/salvataggio file. \"CURRENT\" rappresenta la codifica attuale; "
-"solo le codifiche riconosciute vengono utilizzate. Il valore predefinito è "
-"un elenco vuoto, nel qual caso il programma sceglierà quelle migliori in "
-"base allo paese e alla lingua."
+"solo le codifiche riconosciute vengono utilizzate. Il valore predefinito è un"
+" elenco vuoto, nel qual caso il programma sceglierà quelle migliori in base "
+"allo paese e alla lingua."
 
-#: data/org.gnome.gedit.gschema.xml.in:304
+#: data/org.example.GeditObsidianite.gschema.xml.in:286
+msgid "Maximized"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:287
+msgid "Whether the main window should start maximized."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:291
+msgid "Width"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:292
+msgid "The width of the main window."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:296
+msgid "Height"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:297
+msgid "The height of the main window."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:331
 msgid "Active plugins"
 msgstr "Plugin attivi"
 
-#: data/org.gnome.gedit.gschema.xml.in:305
+#: data/org.example.GeditObsidianite.gschema.xml.in:332
 msgid "List of active plugins."
 msgstr "Elenco di plugin attivi."
 
-#: gedit/gedit-app.c:85
+#: data/org.example.GeditObsidianite.gschema.xml.in:338
+msgid "Interface theme"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:339
+msgid ""
+"“system” uses the system theme and the configured style scheme. “obsidianite”"
+" applies the Obsidianite theme to the window, the text and the Markdown "
+"preview."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:348
+msgid "Variant of the Obsidianite theme"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:349
+msgid ""
+"“obsidianite”: the original colors; “midnight”: very dark; “oled”: true black"
+" (#000000) for OLED screens. Chosen with the style schemes “Obsidianite”, "
+"“Obsidianite Midnight” and “Obsidianite OLED Black”."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:353
+msgid "Remember recently used files"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:354
+msgid ""
+"Whether opened and saved local files are added to the recently used list. "
+"Remote locations are never added."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:358
+msgid "Restore the session"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:359
+msgid ""
+"At the next start, open the windows and tabs of the last session again, with "
+"their unsaved changes (stored encrypted, the key in the system keyring; "
+"without a keyring unsaved changes are not stored and closing asks as before)."
+" Turned off, everything stored of the session is deleted."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:363
+msgid "Detect the type of new documents"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:364
+msgid ""
+"While writing in a document without a file, set its type (Python, Markdown, "
+"JSON, …) when the text shows it clearly: after a paste, or a pause in typing."
+" Never once a type was chosen for the document, or a modeline names one."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:368
+msgid "Type of new documents"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:369
+msgid ""
+"The language (GtkSourceView id, e.g. \"markdown\") new untitled documents "
+"start with. Empty: plain text. Opened and saved files take the type of their "
+"name and content."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:373
+msgid "Large document threshold (bytes)"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:374
+msgid ""
+"Local files of at least this size open in the read-only large-document view. "
+"0 disables the size criterion."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:378
+msgid "Large document threshold (lines)"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:379
+msgid ""
+"Local files with at least this many lines open in the read-only large-"
+"document view. 0 disables the line criterion."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:383
+msgid "Maximum size of a large document"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:384
+msgid ""
+"Refuse to open larger files in the large-document view. 0 means no limit (a "
+"warning is shown above 4 GiB)."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:388
+msgid "Markdown preview size limit"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:389
+msgid ""
+"Documents larger than this many bytes are not rendered in the live preview."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:393
+msgid "Markdown source mode"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:394
+msgid ""
+"Show Markdown documents as plain source instead of the live preview, in which"
+" the formatting of all lines except the current and selected ones is "
+"rendered."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:398
+msgid "Use a font of its own for the Markdown preview (before 1.7.0)"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:399
+msgid ""
+"Read only while “markdown-font-source” was never set: false then means the "
+"editor font."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:403
+msgid "Markdown preview font"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:404
+msgid ""
+"The font of the rendered Markdown when “markdown-font-source” is “custom”, as"
+" a Pango font description (family and size). Lexend is installed with the "
+"application; Cyrillic and Greek come from a fallback font."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:414
+msgid "Where the editor font comes from"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:415
+msgid ""
+"“custom”: the editor schema’s “editor-font”; “system”: the desktop’s "
+"monospace font; “markdown” or “interface”: the same font as that option. A "
+"chain that comes back to itself uses the default font."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:425
+msgid "Where the Markdown preview font comes from"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:426
+msgid ""
+"“custom”: “markdown-font”; “system”: the desktop’s document font; “editor” or"
+" “interface”: the same font as that option. A chain that comes back to itself"
+" uses the default font."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:436
+msgid "Where the interface font comes from"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:437
+msgid ""
+"The font of menus, dialogs and tabs. “custom”: “interface-font”; “system”: "
+"the desktop’s interface font; “editor” or “markdown”: the same font as that "
+"option. A chain that comes back to itself uses the default font."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:441
+msgid "Interface font"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:442
+msgid ""
+"The font of menus, dialogs and tabs when “interface-font-source” is “custom”,"
+" as a Pango font description. Rubik is installed with the application."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:446
+msgid "Show the file name as title"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:447
+msgid ""
+"Whether the live preview shows the name of the file as a title above the "
+"first line, as Obsidian’s inline title."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:451
+msgid "Show local images"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:452
+msgid ""
+"Whether the live preview shows images that are local files, found as Obsidian"
+" finds them: next to the note, from the vault root, in the vault's attachment"
+" folder or by their name anywhere in the vault. An image that is not found "
+"keeps its Markdown source. Remote images are never downloaded."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:456
+msgid "High contrast"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:457
+msgid ""
+"Whether the Obsidianite theme uses brighter text, markup, line numbers and "
+"borders than Obsidian's colors."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:461
+msgid "Style scheme of the native light colors"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:462
+msgid ""
+"The color scheme for light themes that was chosen before the Obsidianite "
+"theme; restored when another scheme is chosen. Kept by the application."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:466
+msgid "Style scheme of the native dark colors"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:467
+msgid ""
+"The color scheme for dark themes that was chosen before the Obsidianite "
+"theme; restored when another scheme is chosen. Kept by the application."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.metainfo.xml.in:8
+msgid "Private, general-purpose text editor"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.metainfo.xml.in:10
+msgid ""
+"An unofficial fork of the gedit 51.1 text editor. It keeps the upstream "
+"features and adds a Markdown live preview, a read-only mode for very large "
+"files, and an optional dark theme."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.metainfo.xml.in:15
+msgid ""
+"It contains no telemetry, no update checks, no crash upload and no analytics."
+" It only accesses the network when you open a remote location yourself."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.metainfo.xml.in:23
+msgid "The ledit contributors"
+msgstr ""
+
+#: gedit/gedit-app.c:99
 msgid "Show the application’s version"
 msgstr "Mostra la versione dell'applicazione"
 
-#: gedit/gedit-app.c:91
+#: gedit/gedit-app.c:105
 msgid "Display list of possible values for the encoding option"
 msgstr "Visualizza l'elenco dei possibili valori per l'opzione di codifica"
 
-#: gedit/gedit-app.c:98
+#: gedit/gedit-app.c:112
 msgid ""
-"Set the character encoding to be used to open the files listed on the "
-"command line"
+"Set the character encoding to be used to open the files listed on the command"
+" line"
 msgstr ""
 "Imposta la codifica dei caratteri da usare per aprire i file elencati nella "
 "riga di comando"
 
-#: gedit/gedit-app.c:99
+#: gedit/gedit-app.c:113
 msgid "ENCODING"
 msgstr "CODIFICA"
 
-#: gedit/gedit-app.c:105
-msgid "Create a new top-level window in an existing instance of gedit"
-msgstr ""
-"Crea una nuova finestra di livello più alto in un'istanza esistente del "
-"programma"
-
-#: gedit/gedit-app.c:112
-msgid "Create a new document in an existing instance of gedit"
-msgstr "Crea un nuovo documento in un'istanza esistente del programma"
-
 #: gedit/gedit-app.c:119
+msgid "Create a new top-level window in an existing instance of ledit"
+msgstr "Crea una nuova finestra in un'istanza esistente di ledit"
+
+#: gedit/gedit-app.c:126
+msgid "Create a new document in an existing instance of ledit"
+msgstr "Crea un nuovo documento in un'istanza esistente di ledit"
+
+#: gedit/gedit-app.c:133
 msgid "Open files and block process until files are closed"
 msgstr "Apre i file e blocca il processo fino alla chiusura dei file"
 
-#: gedit/gedit-app.c:126
-msgid "Run gedit in standalone mode"
-msgstr "Esegue il programma in modalità autonoma"
+#: gedit/gedit-app.c:140
+msgid "Run ledit in standalone mode"
+msgstr "Esegue ledit in modalità autonoma"
 
-#: gedit/gedit-app.c:133
+#: gedit/gedit-app.c:147
 msgid "[FILE…] [+LINE[:COLUMN]]"
 msgstr "[FILE…] [+RIGA[:COLONNA]]"
 
-#: gedit/gedit-app.c:223
+#: gedit/gedit-app.c:239
 msgid "There was an error displaying the help."
 msgstr "Si è verificato un errore nel mostrare l'aiuto."
 
-#: gedit/gedit-app.c:838
+#: gedit/gedit-app.c:720
+#, c-format
+msgid "Untitled Document %d"
+msgstr "Documento %d senza nome"
+
+#: gedit/gedit-app.c:963
 #, c-format
 msgid "%s: invalid encoding."
 msgstr "%s: codifica non valida."
+
+#: gedit/gedit-bottom-panel.c:74
+msgid "Hide panel"
+msgstr "Nascondi riquadro"
 
 #: gedit/gedit-close-confirmation-dialog.c:271
 msgid "Close _without Saving"
 msgstr "Chiudi senza sal_vare"
 
 #: gedit/gedit-close-confirmation-dialog.c:277 gedit/gedit-commands-file.c:492
-#: gedit/gedit-commands-file.c:568 gedit/gedit-commands-file.c:791
-#: gedit/gedit-commands-file.c:1513 gedit/gedit-encodings-dialog.c:192
-#: gedit/gedit-file-chooser-open-dialog.c:78
-#: gedit/gedit-preferences-dialog.c:721 gedit/gedit-progress-info-bar.c:49
-#: gedit/resources/ui/gedit-encodings-dialog.ui:44
-#: gedit/resources/ui/gedit-highlight-mode-dialog.ui:31
+#: gedit/gedit-commands-file.c:568 gedit/gedit-commands-file.c:794
+#: gedit/gedit-commands-file.c:1547 gedit/gedit-encodings-dialog.c:192
+#: gedit/gedit-file-chooser-open-dialog.c:78 gedit/gedit-io-error-info-bar.c:95
+#: gedit/gedit-io-error-info-bar.c:294 gedit/gedit-preferences-dialog.c:110
+#: gedit/gedit-preferences-dialog.c:981
 #: plugins/filebrowser/gedit-file-browser-utils.c:211
-#: plugins/quickopen/quickopen/popup.py:45
-#: plugins/snippets/snippets/manager.py:789
-#: plugins/snippets/snippets/manager.py:874
-#: plugins/snippets/snippets/manager.py:912
 #: plugins/sort/resources/ui/gedit-sort-plugin.ui:143
 #: plugins/time/resources/ui/gedit-time-dialog.ui:150
 msgid "_Cancel"
 msgstr "A_nnulla"
 
-#: gedit/gedit-close-confirmation-dialog.c:295 gedit/resources/gtk/menus.ui:37
-#: gedit/resources/gtk/menus-traditional.ui:33
+#: gedit/gedit-close-confirmation-dialog.c:295
+#: gedit/resources/gtk/menus-traditional.ui:33 gedit/resources/gtk/menus.ui:37
 msgid "_Save As…"
 msgstr "Sa_lva come…"
 
-#: gedit/gedit-close-confirmation-dialog.c:295 gedit/gedit-commands-file.c:790
-#: gedit/resources/gtk/menus-common.ui:127
-#: gedit/resources/ui/gedit-window.ui:59
-#: plugins/snippets/snippets/manager.py:875
-#: plugins/snippets/snippets/manager.py:913
+#: gedit/gedit-close-confirmation-dialog.c:295 gedit/gedit-commands-file.c:793
+#: gedit/gedit-header-bar.c:194 gedit/resources/gtk/menus-common.ui:101
 msgid "_Save"
 msgstr "_Salva"
 
@@ -639,8 +903,8 @@ msgstr[1] ""
 msgid ""
 "If you don’t save, changes from the last minute will be permanently lost."
 msgstr ""
-"Se non si salva, le modifiche apportate nell'ultimo minuto andranno perse "
-"per sempre."
+"Se non si salva, le modifiche apportate nell'ultimo minuto andranno perse per"
+" sempre."
 
 #: gedit/gedit-close-confirmation-dialog.c:327
 #, c-format
@@ -665,8 +929,8 @@ msgid_plural ""
 "If you don’t save, changes from the last %ld minutes will be permanently "
 "lost."
 msgstr[0] ""
-"Se non si salva, le modifiche apportate nell'ultimo %ld minuto andranno "
-"perse per sempre."
+"Se non si salva, le modifiche apportate nell'ultimo %ld minuto andranno perse"
+" per sempre."
 msgstr[1] ""
 "Se non si salva, le modifiche apportate negli ultimi %ld minuti andranno "
 "perse per sempre."
@@ -699,18 +963,18 @@ msgid ""
 msgid_plural ""
 "If you don’t save, changes from the last %d hours will be permanently lost."
 msgstr[0] ""
-"Se non si salva, le modifiche apportate nell'ultima %d ora andranno perse "
-"per sempre."
+"Se non si salva, le modifiche apportate nell'ultima %d ora andranno perse per"
+" sempre."
 msgstr[1] ""
 "Se non si salva, le modifiche apportate nelle ultime %d ore andranno perse "
 "per sempre."
 
-#: gedit/gedit-close-confirmation-dialog.c:400
+#: gedit/gedit-close-confirmation-dialog.c:399
 #, c-format
 msgid "Save changes to document “%s” before closing?"
 msgstr "Salvare le modifiche al documento «%s» prima di chiudere?"
 
-#: gedit/gedit-close-confirmation-dialog.c:470
+#: gedit/gedit-close-confirmation-dialog.c:467
 #, c-format
 msgid "There is %d document with unsaved changes. Save changes before closing?"
 msgid_plural ""
@@ -719,24 +983,24 @@ msgstr[0] ""
 "C'è %d documento con modifiche non salvate. Salvare le modifiche prima di "
 "chiudere?"
 msgstr[1] ""
-"Ci sono %d documenti con modifiche non salvate. Salvare le modifiche prima "
-"di chiudere?"
+"Ci sono %d documenti con modifiche non salvate. Salvare le modifiche prima di"
+" chiudere?"
 
-#: gedit/gedit-close-confirmation-dialog.c:493
+#: gedit/gedit-close-confirmation-dialog.c:490
 msgid "S_elect the documents you want to save:"
 msgstr "S_elezionare i documenti da salvare:"
 
 #. Secondary label
-#: gedit/gedit-close-confirmation-dialog.c:509
+#: gedit/gedit-close-confirmation-dialog.c:506
 msgid "If you don’t save, all your changes will be permanently lost."
 msgstr "Se non si salva, tutte le modifiche andranno perse per sempre."
 
-#: gedit/gedit-commands-file.c:257
+#: gedit/gedit-commands-file.c:252
 #, c-format
 msgid "Loading file “%s”…"
 msgstr "Caricamento del file «%s»…"
 
-#: gedit/gedit-commands-file.c:266
+#: gedit/gedit-commands-file.c:262
 #, c-format
 msgid "Loading %d file…"
 msgid_plural "Loading %d files…"
@@ -782,8 +1046,8 @@ msgstr "_Salva con compressione"
 #: gedit/gedit-commands-file.c:559
 #, c-format
 msgid ""
-"The file “%s” was previously saved using compression and will now be saved "
-"as plain text."
+"The file “%s” was previously saved using compression and will now be saved as"
+" plain text."
 msgstr ""
 "Il file «%s» è stato precedentemente salvato utilizzando una compressione "
 "dati e verrà ora salvato come testo normale."
@@ -792,29 +1056,30 @@ msgstr ""
 msgid "_Save As Plain Text"
 msgstr "_Salva come testo semplice"
 
-#: gedit/gedit-commands-file.c:677 gedit/gedit-commands-file.c:964
+#: gedit/gedit-commands-file.c:678 gedit/gedit-commands-file.c:996
 #, c-format
 msgid "Saving file “%s”…"
 msgstr "Salvataggio del file «%s»…"
 
 #. Translators: "Save As" is the title of the file chooser window.
-#: gedit/gedit-commands-file.c:788
+#: gedit/gedit-commands-file.c:791
 msgctxt "window title"
 msgid "Save As"
 msgstr "Salva come"
 
-#: gedit/gedit-commands-file.c:1374
+#: gedit/gedit-commands-file.c:1408
 #, c-format
 msgid "Reverting the document “%s”…"
 msgstr "Ripristino del documento «%s»…"
 
-# (ndt) l'azione annulla effettivamente le modifiche che non sono state salvate.
-#: gedit/gedit-commands-file.c:1421
+# (ndt) l'azione annulla effettivamente le modifiche che non sono state
+# salvate.
+#: gedit/gedit-commands-file.c:1455
 #, c-format
 msgid "Revert unsaved changes to document “%s”?"
 msgstr "Annullare le modifiche non salvate al documento «%s»?"
 
-#: gedit/gedit-commands-file.c:1430
+#: gedit/gedit-commands-file.c:1464
 #, c-format
 msgid ""
 "Changes made to the document in the last %ld second will be permanently lost."
@@ -828,14 +1093,14 @@ msgstr[1] ""
 "Le modifiche apportate al documento negli ultimi %ld secondi andranno perse "
 "per sempre."
 
-#: gedit/gedit-commands-file.c:1439
+#: gedit/gedit-commands-file.c:1473
 msgid ""
 "Changes made to the document in the last minute will be permanently lost."
 msgstr ""
 "Le modifiche apportate al documento nell'ultimo minuto andranno perse per "
 "sempre."
 
-#: gedit/gedit-commands-file.c:1445
+#: gedit/gedit-commands-file.c:1479
 #, c-format
 msgid ""
 "Changes made to the document in the last minute and %ld second will be "
@@ -844,13 +1109,13 @@ msgid_plural ""
 "Changes made to the document in the last minute and %ld seconds will be "
 "permanently lost."
 msgstr[0] ""
-"Le modifiche apportate al documento nell'ultimo minuto e %ld secondo "
-"andranno perse per sempre."
+"Le modifiche apportate al documento nell'ultimo minuto e %ld secondo andranno"
+" perse per sempre."
 msgstr[1] ""
-"Le modifiche apportate al documento nell'ultimo minuto e %ld secondi "
-"andranno perse per sempre."
+"Le modifiche apportate al documento nell'ultimo minuto e %ld secondi andranno"
+" perse per sempre."
 
-#: gedit/gedit-commands-file.c:1455
+#: gedit/gedit-commands-file.c:1489
 #, c-format
 msgid ""
 "Changes made to the document in the last %ld minute will be permanently lost."
@@ -858,19 +1123,19 @@ msgid_plural ""
 "Changes made to the document in the last %ld minutes will be permanently "
 "lost."
 msgstr[0] ""
-"Le modifiche apportate al documento nell'ultimo %ld minuto andranno perse "
-"per sempre."
+"Le modifiche apportate al documento nell'ultimo %ld minuto andranno perse per"
+" sempre."
 msgstr[1] ""
 "Le modifiche apportate al documento negli ultimi %ld minuti andranno perse "
 "per sempre."
 
-#: gedit/gedit-commands-file.c:1470
+#: gedit/gedit-commands-file.c:1504
 msgid "Changes made to the document in the last hour will be permanently lost."
 msgstr ""
 "Le modifiche apportate al documento nell'ultima ora andranno perse per "
 "sempre."
 
-#: gedit/gedit-commands-file.c:1476
+#: gedit/gedit-commands-file.c:1510
 #, c-format
 msgid ""
 "Changes made to the document in the last hour and %d minute will be "
@@ -885,7 +1150,7 @@ msgstr[1] ""
 "Le modifiche apportate al documento nell'ultima ora e %d minuti andranno "
 "perse per sempre."
 
-#: gedit/gedit-commands-file.c:1491
+#: gedit/gedit-commands-file.c:1525
 #, c-format
 msgid ""
 "Changes made to the document in the last %d hour will be permanently lost."
@@ -898,66 +1163,78 @@ msgstr[1] ""
 "Le modifiche apportate al documento nelle ultime %d ore andranno perse per "
 "sempre."
 
-#: gedit/gedit-commands-file.c:1514
+#: gedit/gedit-commands-file.c:1548
 msgid "_Revert"
 msgstr "_Ripristina"
 
-#: gedit/gedit-commands-help.c:110
-msgid "gedit is a small and lightweight text editor for the GNOME desktop"
+#. Main authors: the top 5 (to not have a too long list), by
+#. * relative contribution (number of commits at the time of
+#. * writing).
+#: gedit/gedit-commands-help.c:45
+msgid "Main authors:"
 msgstr ""
-"gedit è un editor di testo piccolo e leggero per l'ambiente grafico GNOME"
 
-#: gedit/gedit-commands-help.c:115
+#: gedit/gedit-commands-help.c:52
+msgid "Many thanks also to:"
+msgstr ""
+
+#: gedit/gedit-commands-help.c:62
+msgid "and many other contributors."
+msgstr ""
+
+#: gedit/gedit-commands-help.c:78
+msgid ""
+"A general-purpose text editor. Unofficial fork of gedit 51.1, with no "
+"telemetry."
+msgstr ""
+"Un editor di testo per uso generale. Fork non ufficiale di gedit 51.1, senza "
+"telemetria."
+
+#: gedit/gedit-commands-help.c:83
 msgid "translator-credits"
 msgstr ""
 "Milo Casagrande <milo@milo.name>, 2005-2019\n"
 "Roberto Rosselli Del Turco <rosselli@ling.unipi.it>, 2003-2005"
 
-#: gedit/gedit-commands-search.c:106
+#: gedit/gedit-commands-search.c:107
 #, c-format
 msgid "Found and replaced %d occurrence"
 msgid_plural "Found and replaced %d occurrences"
 msgstr[0] "Trovata e sostituita %d occorrenza"
 msgstr[1] "Trovate e sostituite %d occorrenze"
 
-#: gedit/gedit-commands-search.c:115
+#: gedit/gedit-commands-search.c:117
 msgid "Found and replaced one occurrence"
 msgstr "Trovata e sostituita una occorrenza"
 
-#. Translators: %s is replaced by the text
-#. entered by the user in the search box
-#: gedit/gedit-commands-search.c:141
+#. Translators: %s is replaced by the text entered by the user in the
+#. * search entry.
+#: gedit/gedit-commands-search.c:142
 #, c-format
 msgid "“%s” not found"
 msgstr "«%s» non trovato"
 
-#: gedit/gedit-document.c:993 gedit/gedit-document.c:1022
-#, c-format
-msgid "Untitled Document %d"
-msgstr "Documento %d senza nome"
-
-#: gedit/gedit-documents-panel.c:398
+#: gedit/gedit-documents-panel.c:397
 #, c-format
 msgid "Tab Group %i"
 msgstr "Gruppo schede %i"
 
-#: gedit/gedit-documents-panel.c:498 gedit/gedit-window.c:1082
-#: gedit/gedit-window.c:1088 gedit/gedit-window.c:1096
+#: gedit/gedit-documents-panel.c:481 gedit/gedit-window-titles.c:117
 msgid "Read-Only"
 msgstr "Sola lettura"
 
-#: gedit/gedit-encodings-combo-box.c:297
-msgid "Automatically Detected"
-msgstr "Riconoscimento automatico"
-
-#: gedit/gedit-encodings-combo-box.c:326
-msgid "Add or Remove…"
-msgstr "Aggiungi o rimuovi…"
-
-#: gedit/gedit-encoding-items.c:92
+#: gedit/gedit-encoding-items.c:89
 #, c-format
 msgid "Current Locale (%s)"
 msgstr "Locale attuale (%s)"
+
+#: gedit/gedit-encodings-combo-box.c:291
+msgid "Automatically Detected"
+msgstr "Riconoscimento automatico"
+
+#: gedit/gedit-encodings-combo-box.c:320
+msgid "Add or Remove…"
+msgstr "Aggiungi o rimuovi…"
 
 #: gedit/gedit-encodings-dialog.c:93
 #, c-format
@@ -969,33 +1246,25 @@ msgid "Do you really want to reset the character encodings’ preferences?"
 msgstr "Reimpostare le preferenze di codifica dei caratteri?"
 
 #. Reset button
-#: gedit/gedit-encodings-dialog.c:193 gedit/gedit-encodings-dialog.c:818
+#: gedit/gedit-encodings-dialog.c:193 gedit/gedit-encodings-dialog.c:812
 msgid "_Reset"
 msgstr "R_eimposta"
 
-#: gedit/gedit-encodings-dialog.c:729
+#: gedit/gedit-encodings-dialog.c:723
 msgid "Add"
 msgstr "Aggiungi"
 
-#: gedit/gedit-encodings-dialog.c:772
+#: gedit/gedit-encodings-dialog.c:766
 msgid "Remove"
 msgstr "Rimuovi"
 
-#: gedit/gedit-encodings-dialog.c:783
+#: gedit/gedit-encodings-dialog.c:777
 msgid "Move to a higher priority"
 msgstr "Sposta a una priorità maggiore"
 
-#: gedit/gedit-encodings-dialog.c:794
+#: gedit/gedit-encodings-dialog.c:788
 msgid "Move to a lower priority"
 msgstr "Sposta a una priorità minore"
-
-#: gedit/gedit-file-chooser.c:41 gedit/gedit-preferences-dialog.c:730
-msgid "All Files"
-msgstr "Tutti i file"
-
-#: gedit/gedit-file-chooser.c:42
-msgid "All Text Files"
-msgstr "Tutti i file di testo"
 
 #: gedit/gedit-file-chooser-dialog-gtk.c:262
 #: gedit/gedit-file-chooser-open-dialog.c:43
@@ -1013,115 +1282,109 @@ msgctxt "window title"
 msgid "Open Files"
 msgstr "Apri file"
 
-#: gedit/gedit-file-chooser-open-dialog.c:79 gedit/gedit-window.c:2636
-#: gedit/resources/gtk/menus-common.ui:100
-#: gedit/resources/gtk/menus-common.ui:106
+#: gedit/gedit-file-chooser-open-dialog.c:79 gedit/gedit-header-bar.c:59
+#: gedit/resources/gtk/menus-common.ui:74
+#: gedit/resources/gtk/menus-common.ui:80
 #: plugins/filebrowser/resources/ui/gedit-file-browser-menus.ui:7
-#: plugins/quickopen/quickopen/popup.py:46
-#: plugins/snippets/snippets/manager.py:790
 msgid "_Open"
 msgstr "_Apri"
 
-#: gedit/gedit-highlight-mode-selector.c:269 gedit/gedit-window.c:1166
-#: plugins/externaltools/tools/manager.py:115
-#: plugins/externaltools/tools/manager.py:324
-#: plugins/externaltools/tools/manager.py:440
-#: plugins/externaltools/tools/manager.py:776
-msgid "Plain Text"
-msgstr "Testo semplice"
+#: gedit/gedit-file-chooser.c:41
+msgid "All Files"
+msgstr "Tutti i file"
 
-#: gedit/gedit-io-error-info-bar.c:135 gedit/gedit-io-error-info-bar.c:415
+#: gedit/gedit-file-chooser.c:42
+msgid "All Text Files"
+msgstr "Tutti i file di testo"
+
+#: gedit/gedit-header-bar.c:60
+msgid "Open a file"
+msgstr "Apre un file"
+
+#: gedit/gedit-header-bar.c:98
+msgid "Open a recently used file"
+msgstr "Apre un file usato di recente"
+
+#. ledit: accessible name for the icon-only button (T-UX-1).
+#: gedit/gedit-header-bar.c:144 gedit/gedit-header-bar.c:146
+msgid "Create a new document"
+msgstr "Crea un nuovo documento"
+
+#: gedit/gedit-header-bar.c:159
+msgid "Leave Fullscreen"
+msgstr "Finestra normale"
+
+#: gedit/gedit-header-bar.c:195
+msgid "Save the current file"
+msgstr "Salva il file corrente"
+
+#. Translators: header-bar toggle of the Markdown source mode
+#: gedit/gedit-header-bar.c:210
+msgctxt "markdown"
+msgid "Source"
+msgstr "Sorgente"
+
+#: gedit/gedit-header-bar.c:211
+msgid "Show the Markdown source instead of the live preview (Ctrl+Shift+M)"
+msgstr ""
+"Mostra il sorgente Markdown invece dell'anteprima dal vivo (Ctrl+Maiusc+M)"
+
+#: gedit/gedit-io-error-info-bar.c:91 gedit/gedit-io-error-info-bar.c:283
 msgid "_Retry"
 msgstr "_Riprova"
 
-#: gedit/gedit-io-error-info-bar.c:155
-#, c-format
-msgid "Could not find the file “%s”."
-msgstr "Impossibile trovare il file «%s»."
+#: gedit/gedit-io-error-info-bar.c:115
+msgid "File not found."
+msgstr ""
 
-#: gedit/gedit-io-error-info-bar.c:157 gedit/gedit-io-error-info-bar.c:197
-#: gedit/gedit-io-error-info-bar.c:204
-msgid "Please check that you typed the location correctly and try again."
-msgstr "Controllare di aver digitato correttamente la posizione e riprovare."
-
+#. How to reproduce this case: from the command line,
+#. * try to open a URI such as: foo://example.net/file
 #. Translators: %s is a URI scheme (like for example http:, ftp:, etc.)
-#: gedit/gedit-io-error-info-bar.c:176
+#: gedit/gedit-io-error-info-bar.c:134
 #, c-format
-msgid "Unable to handle “%s:” locations."
-msgstr "Impossibile gestire posizioni «%s:»."
+msgid "“%s:” locations are not supported."
+msgstr ""
 
-#: gedit/gedit-io-error-info-bar.c:182
-msgid "Unable to handle this location."
-msgstr "Impossibile gestire questa posizione."
-
-#: gedit/gedit-io-error-info-bar.c:191
+#: gedit/gedit-io-error-info-bar.c:143
 msgid "The location of the file cannot be accessed."
 msgstr "Impossibile accedere alla posizione del file."
 
-#: gedit/gedit-io-error-info-bar.c:195
-#, c-format
-msgid "“%s” is a directory."
-msgstr "«%s» è una directory."
-
-#: gedit/gedit-io-error-info-bar.c:202
+#: gedit/gedit-io-error-info-bar.c:147
 #, c-format
 msgid "“%s” is not a valid location."
 msgstr "«%s» non è una posizione valida."
 
-#. Translators: %s is a host name
-#: gedit/gedit-io-error-info-bar.c:238
+#: gedit/gedit-io-error-info-bar.c:148
+msgid "Please check that you typed the location correctly and try again."
+msgstr "Controllare di aver digitato correttamente la posizione e riprovare."
+
+#: gedit/gedit-io-error-info-bar.c:181
 #, c-format
-msgid ""
-"Host “%s” could not be found. Please check that your proxy settings are "
-"correct and try again."
+msgid "Hostname “%s” not known."
 msgstr ""
-"Non è stato trovato alcun host «%s». Controllare che le impostazioni del "
-"proxy siano corrette e riprovare."
 
-#: gedit/gedit-io-error-info-bar.c:253
-#, c-format
-msgid ""
-"Hostname was invalid. Please check that you typed the location correctly and "
-"try again."
+#: gedit/gedit-io-error-info-bar.c:182
+msgid "The problem could come from the proxy settings."
 msgstr ""
-"Il nome dell'host non è valido. Controllare di aver digitato correttamente "
-"la posizione e riprovare."
 
-#: gedit/gedit-io-error-info-bar.c:261
-#, c-format
-msgid "“%s” is not a regular file."
-msgstr "«%s» non è un file regolare."
-
-#: gedit/gedit-io-error-info-bar.c:266
-msgid "Connection timed out. Please try again."
-msgstr "Connessione scaduta. Riprovare."
-
-#: gedit/gedit-io-error-info-bar.c:299
-#, c-format
-msgid "Unexpected error: %s"
-msgstr "Errore inatteso: %s"
-
-#: gedit/gedit-io-error-info-bar.c:335
-msgid "Cannot find the requested file. Perhaps it has recently been deleted."
+#: gedit/gedit-io-error-info-bar.c:216
+msgid "File not found. Perhaps it has recently been deleted."
 msgstr ""
-"Impossibile trovare il file richiesto: forse è stato eliminato di recente."
 
-#: gedit/gedit-io-error-info-bar.c:345
+#: gedit/gedit-io-error-info-bar.c:226
 #, c-format
 msgid "Could not revert the file “%s”."
 msgstr "Impossibile ripristinare il file «%s»."
 
-#: gedit/gedit-io-error-info-bar.c:372
+#: gedit/gedit-io-error-info-bar.c:251
 msgid "Ch_aracter Encoding:"
 msgstr "Codifica _caratteri:"
 
-#. Translators: the access key chosen for this string should be
-#. different from other main menu access keys (Open, Edit, View...)
-#: gedit/gedit-io-error-info-bar.c:423
-msgid "Edit Any_way"
-msgstr "_Modifica lo stesso"
+#: gedit/gedit-io-error-info-bar.c:289
+msgid "_Edit Anyway"
+msgstr ""
 
-#: gedit/gedit-io-error-info-bar.c:511
+#: gedit/gedit-io-error-info-bar.c:327
 msgid ""
 "The number of followed links is limited and the actual file could not be "
 "found within this limit."
@@ -1129,93 +1392,70 @@ msgstr ""
 "Il numero di collegamenti da seguire è limitato e non è possibile trovare il "
 "file con questo limite."
 
-#: gedit/gedit-io-error-info-bar.c:515
+#: gedit/gedit-io-error-info-bar.c:332
 msgid "You do not have the permissions necessary to open the file."
 msgstr "Permessi non sufficienti per aprire il file."
 
-#: gedit/gedit-io-error-info-bar.c:521
+#: gedit/gedit-io-error-info-bar.c:338
 msgid "Unable to detect the character encoding."
 msgstr "Impossibile determinare la codifica dei caratteri."
 
-#: gedit/gedit-io-error-info-bar.c:522 gedit/gedit-io-error-info-bar.c:546
+#: gedit/gedit-io-error-info-bar.c:339 gedit/gedit-io-error-info-bar.c:362
 msgid "Please check that you are not trying to open a binary file."
 msgstr "Assicurarsi che il file non sia un file binario."
 
-#: gedit/gedit-io-error-info-bar.c:523
+#: gedit/gedit-io-error-info-bar.c:340
 msgid "Select a character encoding from the menu and try again."
 msgstr "Selezionare una codifica dei caratteri dal menù e riprovare."
 
-#: gedit/gedit-io-error-info-bar.c:529
+#: gedit/gedit-io-error-info-bar.c:346
 #, c-format
 msgid "There was a problem opening the file “%s”."
 msgstr "Si è verificato un problema nell'aprire il file «%s»."
 
-#: gedit/gedit-io-error-info-bar.c:531
+#: gedit/gedit-io-error-info-bar.c:347
 msgid ""
-"The file you opened has some invalid characters. If you continue editing "
-"this file you could corrupt this document."
+"The file you opened has some invalid characters. If you continue editing this"
+" file you could corrupt this document."
 msgstr ""
-"Il file aperto contiene alcuni caratteri non validi. Continuando a "
-"modificare il file, il documento potrebbe diventare inutilizzabile."
+"Il file aperto contiene alcuni caratteri non validi. Continuando a modificare"
+" il file, il documento potrebbe diventare inutilizzabile."
 
-#: gedit/gedit-io-error-info-bar.c:534
+#: gedit/gedit-io-error-info-bar.c:350
 msgid "You can also choose another character encoding and try again."
 msgstr ""
 "È possibile scegliere un'altra codifica dei caratteri e provare nuovamente."
 
-#: gedit/gedit-io-error-info-bar.c:543
+#: gedit/gedit-io-error-info-bar.c:359
 #, c-format
 msgid "Could not open the file “%s” using the “%s” character encoding."
 msgstr "Impossibile aprire il file «%s» usando la codifica dei caratteri «%s»."
 
-#: gedit/gedit-io-error-info-bar.c:547 gedit/gedit-io-error-info-bar.c:622
+#: gedit/gedit-io-error-info-bar.c:363 gedit/gedit-io-error-info-bar.c:418
 msgid "Select a different character encoding from the menu and try again."
 msgstr "Selezionare una diversa codifica dei caratteri dal menù e riprovare."
 
-#: gedit/gedit-io-error-info-bar.c:559
+#: gedit/gedit-io-error-info-bar.c:375
 #, c-format
 msgid "Could not open the file “%s”."
 msgstr "Impossibile aprire il file «%s»."
 
-#: gedit/gedit-io-error-info-bar.c:617
+#: gedit/gedit-io-error-info-bar.c:413
 #, c-format
 msgid "Could not save the file “%s” using the “%s” character encoding."
 msgstr ""
 "Impossibile salvare il file «%s» usando la codifica dei caratteri «%s»."
 
-#: gedit/gedit-io-error-info-bar.c:620
+#: gedit/gedit-io-error-info-bar.c:416
 msgid ""
-"The document contains one or more characters that cannot be encoded using "
-"the specified character encoding."
+"The document contains one or more characters that cannot be encoded using the"
+" specified character encoding."
 msgstr ""
 "Il documento contiene uno o più caratteri che non possono essere codificati "
 "utilizzando la codifica specificata."
 
-#: gedit/gedit-io-error-info-bar.c:691
-msgid "S_ave Anyway"
-msgstr "_Salva comunque"
-
-#: gedit/gedit-io-error-info-bar.c:694
-msgid "D_on’t Save"
-msgstr "_Non salvare"
-
-#. FIXME: review this message, it's not clear since for the user the "modification"
-#. * could be interpreted as the changes he made in the document. beside "reading" is
-#. * not accurate (since last load/save)
-#.
-#: gedit/gedit-io-error-info-bar.c:708
-#, c-format
-msgid "The file “%s” has been modified since reading it."
-msgstr "Il file «%s» è stato modificato dall'ultima lettura."
-
-#: gedit/gedit-io-error-info-bar.c:723
-msgid "If you save it, all the external changes could be lost. Save it anyway?"
-msgstr ""
-"Salvare il file può comportare la perdita di tutte le modifiche esterne. "
-"Salvare lo stesso?"
-
 #. Translators: %s is a URI scheme (like for example http:, ftp:, etc.)
-#: gedit/gedit-io-error-info-bar.c:781
+#: gedit/gedit-io-error-info-bar.c:471
 #, c-format
 msgid ""
 "Cannot handle “%s:” locations in write mode. Please check that you typed the "
@@ -1224,7 +1464,7 @@ msgstr ""
 "Impossibile gestire posizioni «%s:» in modalità scrittura: assicurarsi di "
 "aver digitato correttamente la posizione e riprovare."
 
-#: gedit/gedit-io-error-info-bar.c:789
+#: gedit/gedit-io-error-info-bar.c:478
 msgid ""
 "Cannot handle this location in write mode. Please check that you typed the "
 "location correctly and try again."
@@ -1232,7 +1472,7 @@ msgstr ""
 "Impossibile gestire questo tipo di posizioni in modalità scrittura: "
 "assicurarsi di aver digitato correttamente la posizione e riprovare."
 
-#: gedit/gedit-io-error-info-bar.c:798
+#: gedit/gedit-io-error-info-bar.c:487
 #, c-format
 msgid ""
 "“%s” is not a valid location. Please check that you typed the location "
@@ -1241,15 +1481,15 @@ msgstr ""
 "«%s» non è una posizione valida: assicurarsi di aver digitato correttamente "
 "la posizione e riprovare."
 
-#: gedit/gedit-io-error-info-bar.c:805
+#: gedit/gedit-io-error-info-bar.c:494
 msgid ""
-"You do not have the permissions necessary to save the file. Please check "
-"that you typed the location correctly and try again."
+"You do not have the permissions necessary to save the file. Please check that"
+" you typed the location correctly and try again."
 msgstr ""
 "Permessi per salvare il file insufficienti: assicurarsi di aver digitato "
 "correttamente la posizione e riprovare."
 
-#: gedit/gedit-io-error-info-bar.c:811
+#: gedit/gedit-io-error-info-bar.c:500
 msgid ""
 "There is not enough disk space to save the file. Please free some disk space "
 "and try again."
@@ -1257,96 +1497,317 @@ msgstr ""
 "Non c'è abbastanza spazio su disco per salvare il file. Liberare un po' di "
 "spazio e riprovare."
 
-#: gedit/gedit-io-error-info-bar.c:816
+#: gedit/gedit-io-error-info-bar.c:505
 msgid ""
 "You are trying to save the file on a read-only disk. Please check that you "
 "typed the location correctly and try again."
 msgstr ""
-"Si sta cercando di salvare un file su di un disco a sola lettura. "
-"Assicurarsi di aver digitato correttamente la posizione e riprovare."
+"Si sta cercando di salvare un file su di un disco a sola lettura. Assicurarsi"
+" di aver digitato correttamente la posizione e riprovare."
 
-#: gedit/gedit-io-error-info-bar.c:822
+#: gedit/gedit-io-error-info-bar.c:511
 msgid "A file with the same name already exists. Please use a different name."
 msgstr "Un file con lo stesso nome esiste già. Usare un nome differente."
 
-#: gedit/gedit-io-error-info-bar.c:827
+#: gedit/gedit-io-error-info-bar.c:516
 msgid ""
 "The disk where you are trying to save the file has a limitation on length of "
 "the file names. Please use a shorter name."
 msgstr ""
 "Il disco sul quale si sta cercando di salvare il file presenta una "
-"limitazione per quanto riguarda la lunghezza dei nomi dei file. Usare un "
-"nome più corto."
+"limitazione per quanto riguarda la lunghezza dei nomi dei file. Usare un nome"
+" più corto."
 
-#: gedit/gedit-io-error-info-bar.c:838
-msgid ""
-"The disk where you are trying to save the file has a limitation on file "
-"sizes. Please try saving a smaller file or saving it to a disk that does not "
-"have this limitation."
-msgstr ""
-"Il disco sul quale si sta cercando di salvare il file presenta una "
-"limitazione per quanto riguarda le dimensioni dei file. Salvare un file più "
-"piccolo, oppure salvare il file su un disco che non ha questa limitazione."
-
-#: gedit/gedit-io-error-info-bar.c:855
+#: gedit/gedit-io-error-info-bar.c:531
 #, c-format
 msgid "Could not save the file “%s”."
 msgstr "Impossibile salvare il file «%s»."
 
-#: gedit/gedit-preferences-dialog.c:433
-msgid "Click on this button to select the font to be used by the editor"
+#: gedit/gedit-preferences-dialog.c:103
+msgid "Forget everything ledit remembers?"
+msgstr "Dimenticare tutto ciò che ledit ricorda?"
+
+#: gedit/gedit-preferences-dialog.c:106
+msgid ""
+"The positions in documents, the recently used and closed files, and the "
+"stored unsaved changes of the session are deleted now. Open documents stay "
+"open; their unsaved changes are stored again at their next change. This "
+"cannot be undone."
 msgstr ""
-"Fare clic su questo pulsante per selezionare il carattere che verrà usato "
-"dall'editor"
+"Le posizioni nei documenti, i file recenti e chiusi e le modifiche non "
+"salvate conservate della sessione vengono eliminati ora. I documenti aperti "
+"restano aperti; le loro modifiche non salvate verranno conservate di nuovo "
+"alla prossima modifica. L'operazione non può essere annullata."
 
-#: gedit/gedit-preferences-dialog.c:439
-#, c-format
-msgid "_Use the system fixed width font (%s)"
-msgstr "_Usare il carattere a spaziatura fissa di sistema (%s)"
+#: gedit/gedit-preferences-dialog.c:111
+msgid "_Forget Everything"
+msgstr "_Dimentica tutto"
 
-#: gedit/gedit-preferences-dialog.c:685
-#, c-format
-msgid "The selected color scheme cannot be installed: %s"
-msgstr "Lo schema colore selezionato non può essere installato: %s"
+#: gedit/gedit-preferences-dialog.c:127
+msgid "Remember _recently used files (local files only)"
+msgstr "Ricorda i file usati _recentemente (solo file locali)"
 
-#: gedit/gedit-preferences-dialog.c:691
-msgid "The selected color scheme cannot be installed."
-msgstr "Lo schema colore selezionato non può essere installato."
+#: gedit/gedit-preferences-dialog.c:128
+msgid "Restore the _session: windows, tabs and unsaved changes"
+msgstr "Ripristina la _sessione: finestre, schede e modifiche non salvate"
 
-#: gedit/gedit-preferences-dialog.c:717
-msgid "Add Color Scheme"
-msgstr "Aggiungi schema colore"
+#: gedit/gedit-preferences-dialog.c:129
+msgid "_Forget Everything Now…"
+msgstr "_Dimentica tutto ora…"
 
-#: gedit/gedit-preferences-dialog.c:720
-msgid "_Add Scheme"
-msgstr "Aggiungi sc_hema"
+#: gedit/gedit-preferences-dialog.c:133
+msgid ""
+"Also the last 20 closed files for Reopen Closed Tab. Unsaved changes are "
+"stored encrypted; the key is kept in the system keyring. Without a keyring "
+"they are not stored, and closing asks as before. Turned off, everything "
+"stored of the session is deleted."
+msgstr ""
+"Anche gli ultimi 20 file chiusi per «Riapri scheda chiusa». Le modifiche non "
+"salvate sono conservate cifrate; la chiave è custodita nel portachiavi di "
+"sistema. Senza portachiavi non vengono conservate e alla chiusura viene "
+"chiesto come prima. Disattivato, tutto ciò che è conservato della sessione "
+"viene eliminato."
 
-#: gedit/gedit-preferences-dialog.c:725
-msgid "Color Scheme Files"
-msgstr "File schema colore"
+#: gedit/gedit-preferences-dialog.c:138
+msgid ""
+"Positions in documents, recently used and closed files, stored unsaved "
+"changes."
+msgstr ""
+"Posizioni nei documenti, file recenti e chiusi, modifiche non salvate "
+"conservate."
 
-#: gedit/gedit-preferences-dialog.c:763
-#, c-format
-msgid "Could not remove color scheme “%s”."
-msgstr "Impossibile rimuovere lo schema colore «%s»."
+#: gedit/gedit-preferences-dialog.c:169
+msgid "= Editor font"
+msgstr "= Carattere dell'editor"
 
-#: gedit/gedit-print-job.c:227
+#: gedit/gedit-preferences-dialog.c:171
+msgid "= Markdown font"
+msgstr "= Carattere Markdown"
+
+#: gedit/gedit-preferences-dialog.c:175
+msgid "= Interface font"
+msgstr "= Carattere dell'interfaccia"
+
+#: gedit/gedit-preferences-dialog.c:293
+msgid "_Editor font:"
+msgstr "Carattere dell'_editor:"
+
+#: gedit/gedit-preferences-dialog.c:293
+msgid "_Markdown font:"
+msgstr "Carattere _Markdown:"
+
+#: gedit/gedit-preferences-dialog.c:293
+msgid "_Interface font:"
+msgstr "Carattere dell'_interfaccia:"
+
+#: gedit/gedit-preferences-dialog.c:296
+msgid ""
+"The font of the text you edit. Code in Markdown uses it too when it is "
+"monospaced."
+msgstr ""
+"Il carattere del testo che modifichi. Anche il codice in Markdown lo usa se è"
+" a spaziatura fissa."
+
+#: gedit/gedit-preferences-dialog.c:297
+msgid "The font of the rendered Markdown. Its source keeps the editor font."
+msgstr ""
+"Il carattere del Markdown visualizzato. Il suo sorgente mantiene il carattere"
+" dell'editor."
+
+#: gedit/gedit-preferences-dialog.c:298
+msgid "The font of menus, dialogs and tabs."
+msgstr "Il carattere di menu, finestre di dialogo e schede."
+
+#: gedit/gedit-preferences-dialog.c:309
+msgid "Own font"
+msgstr "Carattere proprio"
+
+#: gedit/gedit-preferences-dialog.c:312
+msgid "System font"
+msgstr "Carattere di sistema"
+
+#: gedit/gedit-preferences-dialog.c:383
+msgid "Show the file name as _title"
+msgstr "Mostra il nome del file come _titolo"
+
+#: gedit/gedit-preferences-dialog.c:387
+msgid "Show _local images (remote images are never downloaded)"
+msgstr ""
+"Mostra le immagini _locali (le immagini remote non vengono mai scaricate)"
+
+#: gedit/gedit-preferences-dialog.c:391
+msgid "_High contrast (Obsidianite: brighter text, markup and borders)"
+msgstr "Contrasto _elevato (Obsidianite: testo, marcatura e bordi più chiari)"
+
+#: gedit/gedit-preferences-dialog.c:397
+msgid "Markdown Preview"
+msgstr "Anteprima Markdown"
+
+#: gedit/gedit-preferences-dialog.c:450
+msgid "Insert _spaces instead of tabs"
+msgstr "Inserire _spazi invece di tabulazioni"
+
+#: gedit/gedit-preferences-dialog.c:454
+msgid "Automatic _indentation"
+msgstr "_Rientro automatico"
+
+#: gedit/gedit-preferences-dialog.c:456
+msgid "Tab Stops"
+msgstr "Tabulazioni"
+
+#: gedit/gedit-preferences-dialog.c:487
+msgid "_Type of new documents:"
+msgstr "_Tipo dei nuovi documenti:"
+
+#: gedit/gedit-preferences-dialog.c:493 gedit/gedit-window-status.c:166
+msgid "Plain Text"
+msgstr "Testo semplice"
+
+#: gedit/gedit-preferences-dialog.c:496
+msgid "Markdown"
+msgstr "Markdown"
+
+#: gedit/gedit-preferences-dialog.c:519
+msgid ""
+"Opened files take the type of their name and content. Change the type of one "
+"document with the language button in the status bar."
+msgstr ""
+"I file aperti prendono il tipo dal nome e dal contenuto. Cambia il tipo di un"
+" documento con il pulsante del linguaggio nella barra di stato."
+
+#: gedit/gedit-preferences-dialog.c:533
+msgid "_Detect the type while writing (documents without a file)"
+msgstr "_Rileva il tipo durante la scrittura (documenti senza file)"
+
+#: gedit/gedit-preferences-dialog.c:535
+msgid ""
+"After a paste or a short pause, the type is set when the text clearly shows "
+"it. Never once you chose a type for the document; Undo in the message counts "
+"as your choice."
+msgstr ""
+"Dopo un incolla o una breve pausa, il tipo viene impostato quando il testo lo"
+" mostra chiaramente. Mai dopo che hai scelto un tipo per il documento; "
+"«Annulla» nel messaggio conta come tua scelta."
+
+#: gedit/gedit-preferences-dialog.c:542
+msgid "New Documents"
+msgstr "Nuovi documenti"
+
+#: gedit/gedit-preferences-dialog.c:577
+msgid "Open files of at least"
+msgstr "Apri i file di almeno"
+
+#: gedit/gedit-preferences-dialog.c:579
+msgid "MiB _or"
+msgstr "MiB _o"
+
+#: gedit/gedit-preferences-dialog.c:581
+msgid "lines in the fast read-only viewer"
+msgstr "righe nel visualizzatore veloce in sola lettura"
+
+#: gedit/gedit-preferences-dialog.c:582
+msgid ""
+"It opens files of any size at once; select, copy, search and go to a line as "
+"usual. Editing needs “Open Editable Copy”. 0 turns a limit off."
+msgstr ""
+"Apre subito file di qualsiasi dimensione; seleziona, copia, cerca e vai a una"
+" riga come al solito. Per modificare usa «Apri copia modificabile». 0 "
+"disattiva un limite."
+
+#: gedit/gedit-preferences-dialog.c:598
+msgid "Large file size in MiB"
+msgstr "Dimensione dei file grandi in MiB"
+
+#: gedit/gedit-preferences-dialog.c:599
+msgid "Large file line count"
+msgstr "Numero di righe dei file grandi"
+
+#: gedit/gedit-preferences-dialog.c:608
+msgid "Large Files"
+msgstr "File grandi"
+
+#: gedit/gedit-preferences-dialog.c:762
+#: gedit/resources/ui/gedit-print-preferences.ui:217
+msgid "Enable text _wrapping"
+msgstr "_Attivare a capo automatico"
+
+#: gedit/gedit-preferences-dialog.c:764
+#: gedit/resources/ui/gedit-print-preferences.ui:237
+msgid "Do not _split words over two lines"
+msgstr "Non _dividere le parole su due righe"
+
+#: gedit/gedit-preferences-dialog.c:809
+#: gedit/resources/ui/gedit-print-preferences.ui:197
+msgid "Text Wrapping"
+msgstr "A capo automatico"
+
+#. ledit: Tepl's spin button has no accessible name (found
+#. * by the AT-SPI audit, tests/ux)
+#: gedit/gedit-preferences-dialog.c:864
+msgid "Right margin position"
+msgstr "Posizione del margine destro"
+
+#: gedit/gedit-preferences-dialog.c:893
+#: gedit/resources/ui/gedit-print-preferences.ui:342
+msgid "Fonts"
+msgstr "Caratteri"
+
+#: gedit/gedit-preferences-dialog.c:899
+msgid "Theme"
+msgstr "Tema"
+
+#: gedit/gedit-preferences-dialog.c:932
+msgid "View"
+msgstr "Vista"
+
+#: gedit/gedit-preferences-dialog.c:936
+msgid "Editor"
+msgstr "Editor"
+
+#: gedit/gedit-preferences-dialog.c:940
+msgid "Font & Colors"
+msgstr "Caratteri e colori"
+
+#: gedit/gedit-preferences-dialog.c:944
+msgid "Plugins"
+msgstr "Plugin"
+
+#: gedit/gedit-preferences-dialog.c:975
+msgid "Do you really want to reset all preferences?"
+msgstr "Ripristinare davvero tutte le preferenze?"
+
+#: gedit/gedit-preferences-dialog.c:978
+msgid "Note that plugins will not be affected."
+msgstr "I plugin non saranno modificati."
+
+#: gedit/gedit-preferences-dialog.c:985
+msgid "_Reset All"
+msgstr "_Ripristina tutto"
+
+#: gedit/gedit-preferences-dialog.c:1006
+msgid "_Reset All…"
+msgstr "_Ripristina tutto…"
+
+#: gedit/gedit-preferences-dialog.c:1007
+msgid "Reset all preferences"
+msgstr "Ripristina tutte le preferenze"
+
+#: gedit/gedit-print-job.c:223
 msgid "Preparing…"
 msgstr "Preparazione…"
 
-#: gedit/gedit-print-job.c:539
+#: gedit/gedit-print-job.c:535
 #, c-format
 msgid "File: %s"
 msgstr "File: %s"
 
 #. Translators: %N is the current page number, %Q is the total
 #. * number of pages (ex. Page 2 of 10)
-#.
-#: gedit/gedit-print-job.c:548
+#: gedit/gedit-print-job.c:544
 msgid "Page %N of %Q"
 msgstr "Pagina %N di %Q"
 
-#: gedit/gedit-print-job.c:626
+#: gedit/gedit-print-job.c:622
 #, c-format
 msgid "Rendering page %d of %d…"
 msgstr "Visualizzazione pagina %d di %d…"
@@ -1356,199 +1817,801 @@ msgstr "Visualizzazione pagina %d di %d…"
 msgid "Page %d of %d"
 msgstr "Pagina %d di %d"
 
-#: gedit/gedit-replace-dialog.c:688 plugins/externaltools/tools/tools.ui:49
-#: plugins/externaltools/tools/tools.ui:83
-#: plugins/externaltools/tools/tools.ui:121
+#: gedit/gedit-replace-dialog.c:690
 msgid "Nothing"
 msgstr "Niente"
 
-#: gedit/gedit-replace-dialog.c:777
+#: gedit/gedit-replace-dialog.c:779
 #: gedit/resources/ui/gedit-replace-dialog.ui:7
 msgid "Find and Replace"
 msgstr "Trova e sostituisci"
 
-#. Use spaces to leave padding proportional to the font size
-#: gedit/gedit-statusbar.c:56 gedit/gedit-statusbar.c:62
-msgid "OVR"
-msgstr "SSC"
+#: gedit/gedit-tab-label.c:303
+msgid "Close Document"
+msgstr "Chiudi documento"
 
-#: gedit/gedit-statusbar.c:56 gedit/gedit-statusbar.c:62
-msgid "INS"
-msgstr "INS"
-
-#: gedit/gedit-statusbar.c:242
+#: gedit/gedit-tab-utils.c:27
 #, c-format
-msgid "There is a tab with errors"
-msgid_plural "There are %d tabs with errors"
-msgstr[0] "C'è una scheda con errori"
-msgstr[1] "Ci sono %d schede con errori"
+msgid "Error opening file %s"
+msgstr "Errore nell'aprire il file %s"
 
-#. Translators: the first %s is a file name (e.g. test.txt) the second one
-#. is a directory (e.g. ssh://master.gnome.org/home/users/paolo)
-#: gedit/gedit-tab.c:824
+#: gedit/gedit-tab-utils.c:31
 #, c-format
-msgid "Reverting %s from %s"
-msgstr "Ripristino di %s da %s"
+msgid "Error reverting file %s"
+msgstr "Errore nel ripristinare il file %s"
 
-#: gedit/gedit-tab.c:831
+#: gedit/gedit-tab-utils.c:35
+#, c-format
+msgid "Error saving file %s"
+msgstr "Errore nel salvare il file %s"
+
+#: gedit/gedit-tab-utils.c:85
+msgid "Name:"
+msgstr "Nome:"
+
+#: gedit/gedit-tab-utils.c:86
+msgid "MIME Type:"
+msgstr "Tipo MIME:"
+
+#: gedit/gedit-tab-utils.c:87
+msgid "Encoding:"
+msgstr "Codifica:"
+
+#. Translators: the %s is a path to a file.
+#: gedit/gedit-tab.c:727
 #, c-format
 msgid "Reverting %s"
 msgstr "Ripristino di %s"
 
-#. Translators: the first %s is a file name (e.g. test.txt) the second one
-#. is a directory (e.g. ssh://master.gnome.org/home/users/paolo)
-#: gedit/gedit-tab.c:844
-#, c-format
-msgid "Loading %s from %s"
-msgstr "Caricamento di %s da %s"
-
-#: gedit/gedit-tab.c:851
+#. Translators: the %s is a path to a file.
+#: gedit/gedit-tab.c:733
 #, c-format
 msgid "Loading %s"
 msgstr "Caricamento di %s"
 
 #. Translators: the first %s is a file name (e.g. test.txt) the second one
 #. is a directory (e.g. ssh://master.gnome.org/home/users/paolo)
-#: gedit/gedit-tab.c:931
+#: gedit/gedit-tab.c:812
 #, c-format
 msgid "Saving %s to %s"
 msgstr "Salvataggio di %s in %s"
 
-#: gedit/gedit-tab.c:936
+#: gedit/gedit-tab.c:817
 #, c-format
 msgid "Saving %s"
 msgstr "Salvataggio di %s"
 
-#: gedit/gedit-tab.c:1484
+#: gedit/gedit-tab.c:1753
+msgid "Remote locations are disabled in this build."
+msgstr "Le posizioni remote sono disattivate in questa build."
+
+#. Translators: accessible name of the text area; %s is the document name.
+#: gedit/gedit-tab.c:2845
 #, c-format
-msgid "Error opening file %s"
-msgstr "Errore nell'aprire il file %s"
+msgid "Text of %s"
+msgstr "Testo di %s"
 
-#: gedit/gedit-tab.c:1489
-#, c-format
-msgid "Error reverting file %s"
-msgstr "Errore nel ripristinare il file %s"
-
-#: gedit/gedit-tab.c:1494
-#, c-format
-msgid "Error saving file %s"
-msgstr "Errore nel salvare il file %s"
-
-#: gedit/gedit-tab.c:1525
-msgid "Name:"
-msgstr "Nome:"
-
-#: gedit/gedit-tab.c:1526
-msgid "MIME Type:"
-msgstr "Tipo MIME:"
-
-#: gedit/gedit-tab.c:1527
-msgid "Encoding:"
-msgstr "Codifica:"
+#: gedit/gedit-tab.c:3040
+msgid "The file is larger than the configured maximum size."
+msgstr "Il file supera la dimensione massima configurata."
 
 #. Translators: '/ on <remote-share>'
-#: gedit/gedit-utils.c:436
+#: gedit/gedit-utils.c:362
 #, c-format
 msgid "/ on %s"
 msgstr "/ su %s"
 
-#: gedit/gedit-utils.c:610
+#: gedit/gedit-utils.c:508
 msgid "Unix/Linux"
 msgstr "Unix/Linux"
 
-#: gedit/gedit-utils.c:612
+#: gedit/gedit-utils.c:510
 msgid "Mac OS Classic"
 msgstr "Mac OS Classic"
 
-#: gedit/gedit-utils.c:614
+#: gedit/gedit-utils.c:512
 msgid "Windows"
 msgstr "Windows"
-
-#: gedit/gedit-view.c:438 gedit/resources/ui/gedit-preferences-dialog.ui:41
-msgid "_Display line numbers"
-msgstr "Mostrare i numeri di _riga"
 
 #. Translators: the first %d is the position of the current search
 #. * occurrence, and the second %d is the total number of search
 #. * occurrences.
-#.
-#: gedit/gedit-view-frame.c:668
+#: gedit/gedit-view-frame.c:658
 #, c-format
 msgid "%d of %d"
 msgstr "%d di %d"
 
 #. create "Wrap Around" menu item.
-#: gedit/gedit-view-frame.c:760
+#: gedit/gedit-view-frame.c:750
 msgid "_Wrap Around"
 msgstr "_Ricomincia dall'inizio"
 
 #. create "Match as Regular Expression" menu item.
-#: gedit/gedit-view-frame.c:770
+#: gedit/gedit-view-frame.c:760
 msgid "Match as _Regular Expression"
 msgstr "Espressione _regolare"
 
 #. create "Match Entire Word Only" menu item.
-#: gedit/gedit-view-frame.c:784
+#: gedit/gedit-view-frame.c:774
 msgid "Match _Entire Word Only"
 msgstr "Solo parole int_ere"
 
 #. create "Match Case" menu item.
-#: gedit/gedit-view-frame.c:798
+#: gedit/gedit-view-frame.c:788
 msgid "_Match Case"
 msgstr "_Maiuscole/Minuscole"
 
-#: gedit/gedit-view-frame.c:1023
+#: gedit/gedit-view-frame.c:1013
 msgid "String you want to search for"
 msgstr "Stringa da cercare"
 
-#: gedit/gedit-view-frame.c:1035
+#: gedit/gedit-view-frame.c:1025
 msgid "Line you want to move the cursor to"
 msgstr "Riga su cui spostare il cursore"
 
-#: gedit/gedit-window.c:919
-msgid "Bracket match is out of range"
-msgstr "Corrispondenza parentesi oltre l'intervallo"
-
-#: gedit/gedit-window.c:924
-msgid "Bracket match not found"
-msgstr "Corrispondenza parentesi non trovata"
-
-#: gedit/gedit-window.c:929
-#, c-format
-msgid "Bracket match found on line: %d"
-msgstr "Corrispondenza parentesi trovata alla riga: %d"
-
-#. Translators: "Ln" is an abbreviation for "Line", Col is an abbreviation for "Column". Please,
-#. use abbreviations if possible to avoid space problems.
-#: gedit/gedit-window.c:964
-#, c-format
-msgid "  Ln %d, Col %d"
-msgstr "  Rg %d, Col %d"
-
-#: gedit/gedit-window.c:1148
+#: gedit/gedit-window-status.c:131
 #, c-format
 msgid "Tab Width: %u"
 msgstr "Larg. tab.: %u"
 
-#: gedit/gedit-window.c:1493
+#: gedit/gedit-window.c:1065
 msgid "There are unsaved documents"
 msgstr "Sono presenti documenti non salvati"
 
-#: gedit/gedit-window.c:2330
-msgid "Change side panel page"
-msgstr "Modifica pagina riquadro laterale"
-
-#: gedit/gedit-window.c:2350 gedit/resources/ui/gedit-window.ui:19
+#: gedit/gedit-window.c:1838
 msgid "Documents"
 msgstr "Documenti"
 
-#: gedit/gedit-window.c:2637
-msgid "Open a file"
-msgstr "Apre un file"
+#. Translators: %s is a type of document, such as "Python 3" or "Markdown"
+#: gedit/obsidianite/gedit-obs-detect.c:126
+#, c-format
+msgid "Detected type: %s"
+msgstr "Tipo rilevato: %s"
 
-#: gedit/gedit-window.c:2641
-msgid "Open a recently used file"
-msgstr "Apre un file usato di recente"
+#: gedit/obsidianite/gedit-obs-detect.c:129
+#: gedit/resources/gtk/menus-common.ui:154
+msgid "_Undo"
+msgstr "_Annulla"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:197
+msgid "very long lines: shown in fixed-width byte rows"
+msgstr "righe molto lunghe: mostrate in righe di byte a larghezza fissa"
+
+#. Translators: %s is a number of lines.
+#: gedit/obsidianite/gedit-obs-large-view.c:204
+#, c-format
+msgid "%s lines"
+msgstr "%s righe"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:211
+#, c-format
+msgid "indexing lines… %u%%"
+msgstr "indicizzazione delle righe… %u%%"
+
+#. Translators: the first %s is a size, the second a number of lines, the
+#. * third an encoding.
+#: gedit/obsidianite/gedit-obs-large-view.c:216
+#, c-format
+msgid "Large file (%s, %s, %s) in the fast read-only viewer"
+msgstr "File grande (%s, %s, %s) nel visualizzatore veloce in sola lettura"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:368
+msgid " … [line truncated]"
+msgstr " … [riga troncata]"
+
+#. Translators: %s is a size, e.g. "1.2 MB".
+#: gedit/obsidianite/gedit-obs-large-view.c:1350
+#, c-format
+msgid "Copied %s"
+msgstr "%s copiato"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:1357
+msgid "Could not copy: not enough memory"
+msgstr "Impossibile copiare: memoria insufficiente"
+
+#. Translators: both %s are sizes.
+#: gedit/obsidianite/gedit-obs-large-view.c:1379
+#, c-format
+msgid "Selection too large to copy (%s; at most %s)"
+msgstr "Selezione troppo grande da copiare (%s; al massimo %s)"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:1398
+msgid "Copying…"
+msgstr "Copia in corso…"
+
+#. Translators: position in a file shown in byte rows; %s are numbers.
+#: gedit/obsidianite/gedit-obs-large-view.c:1497
+#, c-format
+msgid "Row %s of %s"
+msgstr "Riga di byte %s di %s"
+
+#. Translators: %s are line numbers.
+#: gedit/obsidianite/gedit-obs-large-view.c:1502
+#, c-format
+msgid "Line %s of %s"
+msgstr "Riga %s di %s"
+
+#. Translators: %s are line numbers; the total is an estimate.
+#: gedit/obsidianite/gedit-obs-large-view.c:1507
+#, c-format
+msgid "Line %s of ~%s"
+msgstr "Riga %s di ~%s"
+
+#. Translators: %s is a size, e.g. "4.1 kB".
+#: gedit/obsidianite/gedit-obs-large-view.c:1515
+#, c-format
+msgid "%s · %s selected"
+msgstr "%s · %s selezionati"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2174
+#: gedit/resources/gtk/menus-common.ui:171
+msgid "_Copy"
+msgstr "_Copia"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2175
+#: gedit/resources/gtk/menus-common.ui:197
+msgid "Select _All"
+msgstr "Seleziona _tutti"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2177
+msgid "Find _Selection"
+msgstr "Cerca la _selezione"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2178
+#: gedit/resources/gtk/menus-common.ui:290
+#: gedit/resources/gtk/menus-traditional.ui:50 gedit/resources/gtk/menus.ui:54
+msgid "_Find…"
+msgstr "_Trova…"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2179
+#: gedit/resources/gtk/menus-common.ui:324
+msgid "Go to _Line…"
+msgstr "Vai alla _riga…"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2181
+#: gedit/obsidianite/gedit-obs-large-view.c:2749
+msgid "Open _Editable Copy"
+msgstr "Apri copia _modificabile"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2344
+msgid "Found (still indexing lines)"
+msgstr "Trovato (indicizzazione delle righe in corso)"
+
+#. Translators: %s is a line number.
+#: gedit/obsidianite/gedit-obs-large-view.c:2406
+#, c-format
+msgid "Found on line %s (wrapped around)"
+msgstr "Trovato alla riga %s (ricominciando dall'inizio)"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2406
+#, c-format
+msgid "Found on line %s"
+msgstr "Trovato alla riga %s"
+
+#. Translators: %s is a byte offset in the file.
+#: gedit/obsidianite/gedit-obs-large-view.c:2412
+#, c-format
+msgid "Found at byte %s (wrapped around)"
+msgstr "Trovato al byte %s (ricominciando dall'inizio)"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2412
+#, c-format
+msgid "Found at byte %s"
+msgstr "Trovato al byte %s"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2429
+msgid "No match"
+msgstr "Nessuna corrispondenza"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2488
+msgid "Searching…"
+msgstr "Ricerca…"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2574
+msgid "No such line (yet)"
+msgstr "Questa riga non esiste (ancora)"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2768
+msgid "Large file content"
+msgstr "Contenuto del file grande"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2784
+msgid "Scroll position"
+msgstr "Posizione di scorrimento"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2787
+msgid "Horizontal scroll position"
+msgstr "Posizione di scorrimento orizzontale"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2797
+msgid "Find (Ctrl+F)"
+msgstr "Cerca (Ctrl+F)"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2799
+msgid "Find text"
+msgstr "Cerca testo"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2802
+#: gedit/obsidianite/gedit-obs-large-view.c:2804
+msgid "Find previous"
+msgstr "Cerca precedente"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2803
+#: gedit/obsidianite/gedit-obs-large-view.c:2805
+msgid "Find next"
+msgstr "Cerca successivo"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2806
+#: gedit/resources/ui/gedit-replace-dialog.ui:138
+msgid "_Match case"
+msgstr "_Maiuscole/Minuscole"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2810
+msgid "_Line:"
+msgstr "_Riga:"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2813
+msgid "Ctrl+I"
+msgstr "Ctrl+I"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2816
+msgid "Go to line"
+msgstr "Vai alla riga"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2817
+msgid "Go to line (Ctrl+I)"
+msgstr "Vai alla riga (Ctrl+I)"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2818
+msgid ""
+"Find text: Enter for the next match, Shift+Enter or Ctrl+Shift+G for the "
+"previous one"
+msgstr ""
+"Cerca testo: Invio per la corrispondenza successiva, Maiusc+Invio o "
+"Ctrl+Maiusc+G per la precedente"
+
+#. Translators: heading of the frontmatter panel of the Markdown preview (as in
+#. Obsidian)
+#: gedit/obsidianite/gedit-obs-md-live.c:2297
+msgid "Properties"
+msgstr "Proprietà"
+
+#: gedit/obsidianite/gedit-obs-md-live.c:8440
+msgid "Ctrl+click to open"
+msgstr "Ctrl+clic per aprire"
+
+#. Translators: tooltip of a refused link in the Markdown live preview
+#: gedit/obsidianite/gedit-obs-md-live.c:8446
+msgid "This link is blocked"
+msgstr "Questo collegamento è bloccato"
+
+#: gedit/obsidianite/gedit-obs-session.c:295
+msgid "ledit: key of the unsaved texts of the session"
+msgstr "ledit: chiave dei testi non salvati della sessione"
+
+#: gedit/obsidianite/gedit-obs-session.c:965
+#, c-format
+msgid "“%s” changed on disk after your unsaved changes were stored."
+msgstr ""
+"«%s» è stato modificato sul disco dopo la conservazione delle tue modifiche "
+"non salvate."
+
+#: gedit/obsidianite/gedit-obs-session.c:969
+msgid ""
+"The tab shows the file as it is on disk now. Your changes stay stored until "
+"you choose."
+msgstr ""
+"La scheda mostra il file com'è ora sul disco. Le tue modifiche restano "
+"conservate finché non scegli."
+
+#: gedit/obsidianite/gedit-obs-session.c:971
+msgid "_Keep My Changes"
+msgstr "_Mantieni le mie modifiche"
+
+#: gedit/obsidianite/gedit-obs-session.c:972
+msgid "Disk Version, My Changes in a _New Tab"
+msgstr "Versione del disco, le mie modifiche in una _nuova scheda"
+
+#: gedit/obsidianite/gedit-obs-session.c:1209
+msgid "A file of your unsaved changes no longer exists."
+msgstr "Un file delle tue modifiche non salvate non esiste più."
+
+#: gedit/obsidianite/gedit-obs-session.c:1210
+msgid "Its changes were restored; saving creates the file again."
+msgstr ""
+"Le sue modifiche sono state ripristinate; salvando il file viene ricreato."
+
+#: gedit/obsidianite/gedit-obs-session.c:1332
+msgid "The unsaved changes of the last session could not be restored."
+msgstr ""
+"Impossibile ripristinare le modifiche non salvate dell'ultima sessione."
+
+#: gedit/obsidianite/gedit-obs-session.c:1333
+msgid "Some unsaved changes of the last session could not be read."
+msgstr "Impossibile leggere alcune modifiche non salvate dell'ultima sessione."
+
+#: gedit/obsidianite/gedit-obs-session.c:1334
+msgid ""
+"The keyring with their key is not available. They stay stored, and ledit "
+"tries again the next time; this session is not stored."
+msgstr ""
+"Il portachiavi con la loro chiave non è disponibile. Restano conservate e "
+"ledit riproverà la prossima volta; questa sessione non viene conservata."
+
+#: gedit/obsidianite/gedit-obs-theme-picker.c:31
+msgid "Obsidianite"
+msgstr "Obsidianite"
+
+#: gedit/obsidianite/gedit-obs-theme-picker.c:32
+msgid "Midnight"
+msgstr "Mezzanotte"
+
+#: gedit/obsidianite/gedit-obs-theme-picker.c:33
+msgid "OLED Black"
+msgstr "Nero OLED"
+
+#: gedit/obsidianite/gedit-obs-theme-picker.c:34
+msgid "Follow System"
+msgstr "Segui il sistema"
+
+#: gedit/obsidianite/gedit-obs-theme-picker.c:35
+msgid "Light"
+msgstr "Chiaro"
+
+#: gedit/obsidianite/gedit-obs-theme-picker.c:36
+msgid "Dark"
+msgstr "Scuro"
+
+#: gedit/resources/gtk/help-overlay.ui:14
+msgctxt "shortcut window"
+msgid "Documents"
+msgstr "Documenti"
+
+#: gedit/resources/gtk/help-overlay.ui:19
+msgctxt "shortcut window"
+msgid "Create a new document in a tab"
+msgstr "Crea un nuovo documento in una scheda"
+
+#: gedit/resources/gtk/help-overlay.ui:26
+msgctxt "shortcut window"
+msgid "Open a document"
+msgstr "Apre un documento"
+
+#: gedit/resources/gtk/help-overlay.ui:33
+msgctxt "shortcut window"
+msgid "Save the document"
+msgstr "Salva il documento"
+
+#: gedit/resources/gtk/help-overlay.ui:40
+msgctxt "shortcut window"
+msgid "Save the document with a new filename"
+msgstr "Salva il documento con un nuovo nome"
+
+#: gedit/resources/gtk/help-overlay.ui:47
+msgctxt "shortcut window"
+msgid "Save all the documents"
+msgstr "Salva tutti i documenti"
+
+#: gedit/resources/gtk/help-overlay.ui:54
+msgctxt "shortcut window"
+msgid "Close the document"
+msgstr "Chiude il documento"
+
+#: gedit/resources/gtk/help-overlay.ui:61
+msgctxt "shortcut window"
+msgid "Close all the documents"
+msgstr "Chiude tutti i documenti"
+
+#: gedit/resources/gtk/help-overlay.ui:68
+msgctxt "shortcut window"
+msgid "Reopen the most recently closed document"
+msgstr "Riapre il documento chiuso più recentemente"
+
+#: gedit/resources/gtk/help-overlay.ui:75
+msgctxt "shortcut window"
+msgid "Switch to the next document"
+msgstr "Passa al documento successivo"
+
+#: gedit/resources/gtk/help-overlay.ui:82
+msgctxt "shortcut window"
+msgid "Switch to the previous document"
+msgstr "Passa al documento precedente"
+
+#: gedit/resources/gtk/help-overlay.ui:89
+msgctxt "shortcut window"
+msgid "Switch to the first — ninth document"
+msgstr "Passa al primo o n-esimo documento"
+
+#: gedit/resources/gtk/help-overlay.ui:97
+msgctxt "shortcut window"
+msgid "Windows and Panels"
+msgstr "Finestre e riquadri"
+
+#: gedit/resources/gtk/help-overlay.ui:102
+msgctxt "shortcut window"
+msgid "Create a new document in a window"
+msgstr "Crea un nuovo documento in una finestra"
+
+#: gedit/resources/gtk/help-overlay.ui:109
+msgctxt "shortcut window"
+msgid "Create a new tab group"
+msgstr "Crea un nuovo gruppo di schede"
+
+#: gedit/resources/gtk/help-overlay.ui:116
+msgctxt "shortcut window"
+msgid "Show side panel"
+msgstr "Mostra il riquadro laterale"
+
+#: gedit/resources/gtk/help-overlay.ui:123
+msgctxt "shortcut window"
+msgid "Toggle the Markdown source mode"
+msgstr "Attiva/disattiva la modalità sorgente Markdown"
+
+#: gedit/resources/gtk/help-overlay.ui:130
+msgctxt "shortcut window"
+msgid "Show bottom panel"
+msgstr "Mostra riquadro inferiore"
+
+#: gedit/resources/gtk/help-overlay.ui:137
+msgctxt "shortcut window"
+msgid "Fullscreen on / off"
+msgstr "Attiva/Disattiva schermo intero"
+
+#: gedit/resources/gtk/help-overlay.ui:144
+msgctxt "shortcut window"
+msgid "Quit the application"
+msgstr "Esce dall'applicazione"
+
+#: gedit/resources/gtk/help-overlay.ui:152
+#: gedit/resources/gtk/help-overlay.ui:178
+msgctxt "shortcut window"
+msgid "Find and Replace"
+msgstr "Trova e sostituisci"
+
+#: gedit/resources/gtk/help-overlay.ui:157
+msgctxt "shortcut window"
+msgid "Find"
+msgstr "Trova"
+
+#: gedit/resources/gtk/help-overlay.ui:164
+msgctxt "shortcut window"
+msgid "Find the next match"
+msgstr "Trova la corrispondenza successiva"
+
+#: gedit/resources/gtk/help-overlay.ui:171
+msgctxt "shortcut window"
+msgid "Find the previous match"
+msgstr "Trova la corrispondenza precedente"
+
+#: gedit/resources/gtk/help-overlay.ui:185
+msgctxt "shortcut window"
+msgid "Clear highlight"
+msgstr "Azzera l'evidenziazione"
+
+#: gedit/resources/gtk/help-overlay.ui:193
+msgctxt "shortcut window"
+msgid "Undo and Redo"
+msgstr "Annulla e ripeti"
+
+#: gedit/resources/gtk/help-overlay.ui:198
+msgctxt "shortcut window"
+msgid "Undo previous command"
+msgstr "Annulla il comando precedente"
+
+#: gedit/resources/gtk/help-overlay.ui:205
+msgctxt "shortcut window"
+msgid "Redo previous command"
+msgstr "Ripete il comando precedente"
+
+#: gedit/resources/gtk/help-overlay.ui:213
+msgctxt "shortcut window"
+msgid "Selection"
+msgstr "Selezione"
+
+#: gedit/resources/gtk/help-overlay.ui:218
+msgctxt "shortcut window"
+msgid "Select all text"
+msgstr "Seleziona tutto il testo"
+
+#: gedit/resources/gtk/help-overlay.ui:225
+msgctxt "shortcut window"
+msgid "Unselect all text"
+msgstr "Deseleziona tutto il testo"
+
+#: gedit/resources/gtk/help-overlay.ui:233
+msgctxt "shortcut window"
+msgid "Copy and Paste"
+msgstr "Copia e incolla"
+
+#: gedit/resources/gtk/help-overlay.ui:238
+msgctxt "shortcut window"
+msgid "Copy selected text to clipboard"
+msgstr "Copia il testo selezionato negli appunti"
+
+#: gedit/resources/gtk/help-overlay.ui:245
+msgctxt "shortcut window"
+msgid "Cut selected text to clipboard"
+msgstr "Taglia il testo selezionato negli appunti"
+
+#: gedit/resources/gtk/help-overlay.ui:252
+msgctxt "shortcut window"
+msgid "Paste text from clipboard"
+msgstr "Incolla il testo dagli appunti"
+
+#: gedit/resources/gtk/help-overlay.ui:260
+msgctxt "shortcut window"
+msgid "Navigation"
+msgstr "Navigazione"
+
+#: gedit/resources/gtk/help-overlay.ui:265
+msgctxt "shortcut window"
+msgid "Go to line"
+msgstr "Va alla riga"
+
+#: gedit/resources/gtk/help-overlay.ui:272
+msgctxt "shortcut window"
+msgid "Move to the beginning of the current line"
+msgstr "Sposta all'inizio della riga corrente"
+
+#: gedit/resources/gtk/help-overlay.ui:279
+msgctxt "shortcut window"
+msgid "Move to the end of the current line"
+msgstr "Sposta alla fine della riga corrente"
+
+#: gedit/resources/gtk/help-overlay.ui:286
+msgctxt "shortcut window"
+msgid "Move to the beginning of the document"
+msgstr "Sposta all'inizio del documento"
+
+#: gedit/resources/gtk/help-overlay.ui:293
+msgctxt "shortcut window"
+msgid "Move to the end of the document"
+msgstr "Sposta alla fine del documento"
+
+#: gedit/resources/gtk/help-overlay.ui:300
+msgctxt "shortcut window"
+msgid "Move viewport up within the file"
+msgstr "Sposta visualizzazione in su nel file"
+
+#: gedit/resources/gtk/help-overlay.ui:307
+msgctxt "shortcut window"
+msgid "Move viewport down within the file"
+msgstr "Sposta visualizzazione in giù nel file"
+
+#: gedit/resources/gtk/help-overlay.ui:314
+msgctxt "shortcut window"
+msgid "Move viewport to end of file"
+msgstr "Sposta visualizzazione alla fine del file"
+
+#: gedit/resources/gtk/help-overlay.ui:321
+msgctxt "shortcut window"
+msgid "Move viewport to beginning of file"
+msgstr "Sposta visualizzazione all'inizio del file"
+
+#: gedit/resources/gtk/help-overlay.ui:328
+msgctxt "shortcut window"
+msgid "Move to matching bracket"
+msgstr "Sposta alla parentesi corrispondente"
+
+#: gedit/resources/gtk/help-overlay.ui:335
+msgctxt "shortcut window"
+msgid "Go to previous tab group"
+msgstr "Va al gruppo di schede precedente"
+
+#: gedit/resources/gtk/help-overlay.ui:342
+msgctxt "shortcut window"
+msgid "Go to next tab group"
+msgstr "Va al gruppo di schede successivo"
+
+#: gedit/resources/gtk/help-overlay.ui:350
+msgctxt "shortcut window"
+msgid "Editing"
+msgstr "Modifica"
+
+#: gedit/resources/gtk/help-overlay.ui:355
+msgctxt "shortcut window"
+msgid "Toggle insert / overwrite"
+msgstr "Attiva/Disattiva sovrascrittura/inserimento"
+
+#: gedit/resources/gtk/help-overlay.ui:362
+msgctxt "shortcut window"
+msgid "Toggle cursor visibility"
+msgstr "Attiva/Disattiva visibilità del cursore"
+
+#: gedit/resources/gtk/help-overlay.ui:369
+msgctxt "shortcut window"
+msgid "Delete current line"
+msgstr "Elimina la riga corrente"
+
+#: gedit/resources/gtk/help-overlay.ui:376
+msgctxt "shortcut window"
+msgid "Move current line up"
+msgstr "Sposta la riga corrente in su"
+
+#: gedit/resources/gtk/help-overlay.ui:383
+msgctxt "shortcut window"
+msgid "Move current line down"
+msgstr "Sposta la riga corrente in giù"
+
+#: gedit/resources/gtk/help-overlay.ui:390
+msgctxt "shortcut window"
+msgid "Move current word left"
+msgstr "Sposta la parola corrente a sinistra"
+
+#: gedit/resources/gtk/help-overlay.ui:397
+msgctxt "shortcut window"
+msgid "Move current word right"
+msgstr "Sposta la parola corrente a destra"
+
+#: gedit/resources/gtk/help-overlay.ui:404
+msgctxt "shortcut window"
+msgid "Convert to uppercase"
+msgstr "Converte in maiuscolo"
+
+#: gedit/resources/gtk/help-overlay.ui:411
+msgctxt "shortcut window"
+msgid "Convert to lowercase"
+msgstr "Converte in minuscolo"
+
+#: gedit/resources/gtk/help-overlay.ui:418
+msgctxt "shortcut window"
+msgid "Invert case"
+msgstr "Inverte maiuscole/minuscole"
+
+#: gedit/resources/gtk/help-overlay.ui:425
+msgctxt "shortcut window"
+msgid "Increment number at cursor"
+msgstr "Incrementa il numero sul cursore"
+
+#: gedit/resources/gtk/help-overlay.ui:432
+msgctxt "shortcut window"
+msgid "Decrement number at cursor"
+msgstr "Riduce il numero sul cursore"
+
+#: gedit/resources/gtk/help-overlay.ui:440
+msgctxt "shortcut window"
+msgid "Tools"
+msgstr "Strumenti"
+
+#: gedit/resources/gtk/help-overlay.ui:445
+msgctxt "shortcut window"
+msgid "Check spelling"
+msgstr "Controlla l'ortografia"
+
+#: gedit/resources/gtk/help-overlay.ui:452
+msgctxt "shortcut window"
+msgid "Print the document"
+msgstr "Stampa il documento"
+
+#: gedit/resources/gtk/help-overlay.ui:459
+msgctxt "shortcut window"
+msgid "Show completion window"
+msgstr "Mostra la finestra di completamento"
+
+#: gedit/resources/gtk/help-overlay.ui:467
+msgctxt "shortcut window"
+msgid "General"
+msgstr "Generale"
+
+#: gedit/resources/gtk/help-overlay.ui:472
+msgctxt "shortcut window"
+msgid "Show help"
+msgstr "Mostra l'aiuto"
+
+#: gedit/resources/gtk/help-overlay.ui:479
+msgctxt "shortcut window"
+msgid "Keyboard shortcuts"
+msgstr "Scorciatoie da tastiera"
+
+#: gedit/resources/gtk/help-overlay.ui:486
+msgctxt "shortcut window"
+msgid "Open menu"
+msgstr "Apre il menù"
+
+#: gedit/resources/gtk/help-overlay.ui:493
+msgctxt "shortcut window"
+msgid "Show preferences"
+msgstr ""
 
 #: gedit/resources/gtk/menus-common.ui:7
 msgid "Move _Left"
@@ -1567,248 +2630,261 @@ msgid "Move to New Tab _Group"
 msgstr "Sposta in nuovo _gruppo di schede"
 
 #: gedit/resources/gtk/menus-common.ui:27
-#: gedit/resources/gtk/menus-common.ui:163
-#: gedit/resources/gtk/menus-traditional.ui:134
+#: gedit/resources/gtk/menus-common.ui:137
+#: gedit/resources/gtk/menus-traditional.ui:177
 #: gedit/resources/ui/gedit-replace-dialog.ui:23
-#: plugins/spell/resources/ui/gedit-spell-setup-dialog.ui:25
 #: plugins/time/resources/ui/gedit-time-setup-dialog.ui:21
 msgid "_Close"
 msgstr "_Chiudi"
 
-#: gedit/resources/gtk/menus-common.ui:35
-msgid "Automatic Indentation"
-msgstr "Rientro automatico"
-
 # (ndt) opzione quando si seleziona la dimensione
 # della tabulazione
-#: gedit/resources/gtk/menus-common.ui:58
+#: gedit/resources/gtk/menus-common.ui:52
 msgid "Use Spaces"
 msgstr "Usare spazi"
 
-#: gedit/resources/gtk/menus-common.ui:66
-msgid "Display line numbers"
-msgstr "Mostra i numeri di riga"
-
-#: gedit/resources/gtk/menus-common.ui:70
-msgid "Display right margin"
-msgstr "Mostra il margine destro"
-
-#: gedit/resources/gtk/menus-common.ui:74
-msgid "Highlight current line"
-msgstr "Evidenzia la riga corrente"
-
-#: gedit/resources/gtk/menus-common.ui:78
-msgid "Text wrapping"
-msgstr "A capo automatico"
-
-#: gedit/resources/gtk/menus-common.ui:88
+#: gedit/resources/gtk/menus-common.ui:62
 msgid "_File"
 msgstr "_File"
 
-#. _New is the menu item under the File menu on OS X which creates a new empty document.
-#: gedit/resources/gtk/menus-common.ui:92
+#. _New is the menu item under the File menu on OS X which creates a new empty
+#. document.
+#: gedit/resources/gtk/menus-common.ui:66
 msgid "_New"
 msgstr "_Nuovo"
 
-#: gedit/resources/gtk/menus-common.ui:111
+#: gedit/resources/gtk/menus-common.ui:85
 msgid "Open _Recent"
 msgstr "Apri _recenti"
 
-#: gedit/resources/gtk/menus-common.ui:114
+#: gedit/resources/gtk/menus-common.ui:88
 msgid "Reopen Closed _Tab"
 msgstr "Ria_pri schede chiuse"
 
-#: gedit/resources/gtk/menus-common.ui:132
+#: gedit/resources/gtk/menus-common.ui:106
 msgid "Save _As…"
 msgstr "Sa_lva come…"
 
-#: gedit/resources/gtk/menus-common.ui:140 gedit/resources/gtk/menus.ui:27
+#: gedit/resources/gtk/menus-common.ui:114 gedit/resources/gtk/menus.ui:27
 msgid "_New Window"
 msgstr "_Nuova finestra"
 
-#: gedit/resources/gtk/menus-common.ui:148 gedit/resources/gtk/menus.ui:9
-#: gedit/resources/gtk/menus-traditional.ui:9
+#: gedit/resources/gtk/menus-common.ui:122
+#: gedit/resources/gtk/menus-traditional.ui:9 gedit/resources/gtk/menus.ui:9
 msgid "_Reload"
 msgstr "_Ricarica"
 
-#: gedit/resources/gtk/menus-common.ui:155 gedit/resources/gtk/menus.ui:14
-#: gedit/resources/gtk/menus-traditional.ui:14
+#: gedit/resources/gtk/menus-common.ui:129
+#: gedit/resources/gtk/menus-traditional.ui:14 gedit/resources/gtk/menus.ui:14
 msgid "_Print…"
 msgstr "S_tampa…"
 
-#: gedit/resources/gtk/menus-common.ui:168
-#: gedit/resources/gtk/menus-traditional.ui:138
+#: gedit/resources/gtk/menus-common.ui:142
+#: gedit/resources/gtk/menus-traditional.ui:181
 msgid "_Quit"
 msgstr "_Esci"
 
-#: gedit/resources/gtk/menus-common.ui:176
+#: gedit/resources/gtk/menus-common.ui:150
 msgid "_Edit"
 msgstr "_Modifica"
 
-#: gedit/resources/gtk/menus-common.ui:180
-msgid "_Undo"
-msgstr "_Annulla"
-
-#: gedit/resources/gtk/menus-common.ui:185
+#: gedit/resources/gtk/menus-common.ui:159
 msgid "_Redo"
 msgstr "_Ripeti"
 
-#: gedit/resources/gtk/menus-common.ui:192
+#: gedit/resources/gtk/menus-common.ui:166
 msgid "C_ut"
 msgstr "_Taglia"
 
-#: gedit/resources/gtk/menus-common.ui:197
-msgid "_Copy"
-msgstr "_Copia"
-
-#: gedit/resources/gtk/menus-common.ui:202
+#: gedit/resources/gtk/menus-common.ui:176
 msgid "_Paste"
 msgstr "_Incolla"
 
-#: gedit/resources/gtk/menus-common.ui:207
-#: plugins/filebrowser/gedit-file-browser-plugin.c:917
-#: plugins/filebrowser/gedit-file-browser-plugin.c:955
+#: gedit/resources/gtk/menus-common.ui:181
+#: plugins/filebrowser/gedit-file-browser-plugin.c:894
+#: plugins/filebrowser/gedit-file-browser-plugin.c:929
 #: plugins/filebrowser/resources/ui/gedit-file-browser-menus.ui:37
 msgid "_Delete"
 msgstr "Elimi_na"
 
-#: gedit/resources/gtk/menus-common.ui:215
+#: gedit/resources/gtk/menus-common.ui:189
 msgid "Overwrite _Mode"
 msgstr "Modalità so_vrascrittura"
 
-#: gedit/resources/gtk/menus-common.ui:223
-msgid "Select _All"
-msgstr "Seleziona _tutti"
-
-#: gedit/resources/gtk/menus-common.ui:230 gedit/resources/gtk/menus.ui:112
-#: gedit/resources/gtk/menus-traditional.ui:108
+#: gedit/resources/gtk/menus-common.ui:204
+#: gedit/resources/gtk/menus-traditional.ui:151
+#: gedit/resources/gtk/menus.ui:155
 msgid "_Preferences"
 msgstr "Preferen_ze"
 
-#: gedit/resources/gtk/menus-common.ui:237 gedit/resources/gtk/menus.ui:72
-#: gedit/resources/gtk/menus-traditional.ui:68
+#: gedit/resources/gtk/menus-common.ui:211
+#: gedit/resources/gtk/menus-traditional.ui:68 gedit/resources/gtk/menus.ui:72
 msgid "_View"
 msgstr "_Visualizza"
 
-#: gedit/resources/gtk/menus-common.ui:241 gedit/resources/gtk/menus.ui:76
-#: gedit/resources/gtk/menus-traditional.ui:72
+#: gedit/resources/gtk/menus-common.ui:215
+#: gedit/resources/gtk/menus-traditional.ui:72 gedit/resources/gtk/menus.ui:76
 msgid "Side _Panel"
 msgstr "Riquadro _laterale"
 
-#: gedit/resources/gtk/menus-common.ui:246 gedit/resources/gtk/menus.ui:80
-#: gedit/resources/gtk/menus-traditional.ui:76
+#: gedit/resources/gtk/menus-common.ui:220
+#: gedit/resources/gtk/menus-traditional.ui:76 gedit/resources/gtk/menus.ui:80
 msgid "_Bottom Panel"
 msgstr "_Riquadro inferiore"
 
-#: gedit/resources/gtk/menus-common.ui:255 gedit/resources/gtk/menus.ui:19
-#: gedit/resources/gtk/menus-traditional.ui:19
+#: gedit/resources/gtk/menus-common.ui:226
+#: gedit/resources/gtk/menus-traditional.ui:81 gedit/resources/gtk/menus.ui:85
+msgid "Markdown _Source Mode"
+msgstr "Modalità _sorgente Markdown"
+
+#: gedit/resources/gtk/menus-common.ui:231
+#: gedit/resources/gtk/menus-traditional.ui:86 gedit/resources/gtk/menus.ui:90
+msgid "_Theme"
+msgstr "_Tema"
+
+#: gedit/resources/gtk/menus-common.ui:234
+#: gedit/resources/gtk/menus-traditional.ui:89 gedit/resources/gtk/menus.ui:93
+msgid "_ledit"
+msgstr "_ledit"
+
+#: gedit/resources/gtk/menus-common.ui:239
+#: gedit/resources/gtk/menus-traditional.ui:94 gedit/resources/gtk/menus.ui:98
+msgid "ledit _Midnight (very dark)"
+msgstr "ledit _Mezzanotte (molto scuro)"
+
+#: gedit/resources/gtk/menus-common.ui:244
+#: gedit/resources/gtk/menus-traditional.ui:99 gedit/resources/gtk/menus.ui:103
+msgid "ledit _OLED Black"
+msgstr "ledit Nero _OLED"
+
+#: gedit/resources/gtk/menus-common.ui:250
+#: gedit/resources/gtk/menus-traditional.ui:105
+#: gedit/resources/gtk/menus.ui:109
+msgid "Native Colors"
+msgstr "Colori nativi"
+
+#: gedit/resources/gtk/menus-common.ui:252
+#: gedit/resources/gtk/menus-traditional.ui:107
+#: gedit/resources/gtk/menus.ui:111
+msgid "Follow _System"
+msgstr "Segui il _sistema"
+
+#: gedit/resources/gtk/menus-common.ui:257
+#: gedit/resources/gtk/menus-traditional.ui:112
+#: gedit/resources/gtk/menus.ui:116
+msgid "_Light"
+msgstr "_Chiaro"
+
+#: gedit/resources/gtk/menus-common.ui:262
+#: gedit/resources/gtk/menus-traditional.ui:117
+#: gedit/resources/gtk/menus.ui:121
+msgid "_Dark"
+msgstr "_Scuro"
+
+#: gedit/resources/gtk/menus-common.ui:272
+#: gedit/resources/gtk/menus-traditional.ui:19 gedit/resources/gtk/menus.ui:19
 msgid "_Fullscreen"
 msgstr "_Schermo intero"
 
-#: gedit/resources/gtk/menus-common.ui:263 gedit/resources/gtk/menus.ui:91
-#: gedit/resources/gtk/menus-traditional.ui:87
+#: gedit/resources/gtk/menus-common.ui:280
+#: gedit/resources/gtk/menus-traditional.ui:130
+#: gedit/resources/gtk/menus.ui:134
 msgid "_Highlight Mode…"
 msgstr "Modalità e_videnziazione…"
 
-#: gedit/resources/gtk/menus-common.ui:269
+#: gedit/resources/gtk/menus-common.ui:286
 msgid "_Search"
 msgstr "C_erca"
 
-#: gedit/resources/gtk/menus-common.ui:273 gedit/resources/gtk/menus.ui:54
-#: gedit/resources/gtk/menus-traditional.ui:50
-msgid "_Find…"
-msgstr "_Trova…"
-
-#: gedit/resources/gtk/menus-common.ui:278
+#: gedit/resources/gtk/menus-common.ui:295
 msgid "Find Ne_xt"
 msgstr "Trova _successivo"
 
-#: gedit/resources/gtk/menus-common.ui:283
+#: gedit/resources/gtk/menus-common.ui:300
 msgid "Find Pre_vious"
 msgstr "Trova _precedente"
 
-#: gedit/resources/gtk/menus-common.ui:291
+#: gedit/resources/gtk/menus-common.ui:308
 msgid "Find and _Replace…"
 msgstr "Trova e _sostituisci…"
 
-#: gedit/resources/gtk/menus-common.ui:299 gedit/resources/gtk/menus.ui:62
-#: gedit/resources/gtk/menus-traditional.ui:58
+#: gedit/resources/gtk/menus-common.ui:316
+#: gedit/resources/gtk/menus-traditional.ui:58 gedit/resources/gtk/menus.ui:62
 msgid "_Clear Highlight"
 msgstr "_Azzera evidenziazione"
 
-#: gedit/resources/gtk/menus-common.ui:307
-msgid "Go to _Line…"
-msgstr "Vai alla _riga…"
-
-#: gedit/resources/gtk/menus-common.ui:314 gedit/resources/gtk/menus.ui:97
-#: gedit/resources/gtk/menus-traditional.ui:93
+#: gedit/resources/gtk/menus-common.ui:331
+#: gedit/resources/gtk/menus-traditional.ui:136
+#: gedit/resources/gtk/menus.ui:140
 msgid "_Tools"
 msgstr "_Strumenti"
 
-#: gedit/resources/gtk/menus-common.ui:329
+#: gedit/resources/gtk/menus-common.ui:346
 msgid "_Documents"
 msgstr "_Documenti"
 
-#: gedit/resources/gtk/menus-common.ui:333
+#: gedit/resources/gtk/menus-common.ui:350
 msgid "_Save All"
 msgstr "Sal_va tutti"
 
-#: gedit/resources/gtk/menus-common.ui:338
-#: gedit/resources/gtk/menus-traditional.ui:130
+#: gedit/resources/gtk/menus-common.ui:355
+#: gedit/resources/gtk/menus-traditional.ui:173
 msgid "_Close All"
 msgstr "_Chiudi tutti"
 
-#: gedit/resources/gtk/menus-common.ui:346
+#: gedit/resources/gtk/menus-common.ui:363
 msgid "_New Tab Group"
 msgstr "Nuovo _gruppo di schede"
 
-#: gedit/resources/gtk/menus-common.ui:351
+#: gedit/resources/gtk/menus-common.ui:368
 msgid "P_revious Tab Group"
 msgstr "Gruppo schede _precedente"
 
-#: gedit/resources/gtk/menus-common.ui:356
+#: gedit/resources/gtk/menus-common.ui:373
 msgid "Nex_t Tab Group"
 msgstr "Gruppo schede _successivo"
 
-#: gedit/resources/gtk/menus-common.ui:364
+#: gedit/resources/gtk/menus-common.ui:381
 msgid "_Previous Document"
 msgstr "Docu_mento precedente"
 
-#: gedit/resources/gtk/menus-common.ui:369
+#: gedit/resources/gtk/menus-common.ui:386
 msgid "N_ext Document"
 msgstr "Documento successi_vo"
 
-#: gedit/resources/gtk/menus-common.ui:377
+#: gedit/resources/gtk/menus-common.ui:394
 msgid "_Move To New Window"
 msgstr "_Sposta in nuova finestra"
 
-#: gedit/resources/gtk/menus-common.ui:383
-#: gedit/resources/gtk/menus-common.ui:387 gedit/resources/gtk/menus.ui:123
-#: gedit/resources/gtk/menus-traditional.ui:119
-#: plugins/spell/gedit-spell-plugin.c:260
+#: gedit/resources/gtk/menus-common.ui:400
+#: gedit/resources/gtk/menus-common.ui:404
+#: gedit/resources/gtk/menus-traditional.ui:162
+#: gedit/resources/gtk/menus.ui:166
+#: plugins/spell/gedit-spell-window-activatable.c:180
 #: plugins/time/resources/ui/gedit-time-dialog.ui:133
 msgid "_Help"
 msgstr "A_iuto"
 
-#: gedit/resources/gtk/menus-common.ui:394 gedit/resources/gtk/menus.ui:127
-#: gedit/resources/gtk/menus-traditional.ui:123
-msgid "_About Text Editor"
-msgstr "I_nformazioni su Editor di testo"
+#: gedit/resources/gtk/menus-common.ui:411
+#: gedit/resources/gtk/menus-traditional.ui:166
+#: gedit/resources/gtk/menus.ui:170
+msgid "_About ledit"
+msgstr "_Informazioni su ledit"
 
-#: gedit/resources/gtk/menus.ui:41 gedit/resources/gtk/menus-traditional.ui:37
+#: gedit/resources/gtk/menus-traditional.ui:37 gedit/resources/gtk/menus.ui:41
 msgid "Save _All"
 msgstr "Sal_va tutti"
 
-#: gedit/resources/gtk/menus.ui:58 gedit/resources/gtk/menus-traditional.ui:54
+#: gedit/resources/gtk/menus-traditional.ui:54 gedit/resources/gtk/menus.ui:58
 msgid "_Find and Replace…"
 msgstr "Trova e _sostituisci…"
 
-#: gedit/resources/gtk/menus.ui:66 gedit/resources/gtk/menus-traditional.ui:62
+#: gedit/resources/gtk/menus-traditional.ui:62 gedit/resources/gtk/menus.ui:66
 msgid "_Go to Line…"
 msgstr "Vai alla _riga…"
 
-#: gedit/resources/gtk/menus.ui:119
-#: gedit/resources/gtk/menus-traditional.ui:115
+#: gedit/resources/gtk/menus-traditional.ui:158
+#: gedit/resources/gtk/menus.ui:162
 msgid "_Keyboard Shortcuts"
 msgstr "_Scorciatoie da tastiera"
 
@@ -1816,169 +2892,31 @@ msgstr "_Scorciatoie da tastiera"
 msgid "Character Encodings"
 msgstr "Codifica caratteri"
 
+#: gedit/resources/ui/gedit-encodings-dialog.ui:44
+msgid "_Cancel Changes"
+msgstr ""
+
 #: gedit/resources/ui/gedit-encodings-dialog.ui:51
-msgid "_Apply"
-msgstr "A_pplica"
+msgid "_Save Settings"
+msgstr ""
 
 #: gedit/resources/ui/gedit-encodings-dialog.ui:82
-msgid "A_vailable Encodings"
-msgstr "Codifiche _disponibili"
+msgid "_Other Available Encodings"
+msgstr ""
 
 #: gedit/resources/ui/gedit-encodings-dialog.ui:100
-msgid "Cho_sen Encodings"
-msgstr "Codifiche _scelte"
+msgid "_Favorites"
+msgstr ""
 
 #: gedit/resources/ui/gedit-encodings-dialog.ui:139
 #: gedit/resources/ui/gedit-encodings-dialog.ui:217
-msgid "_Description"
-msgstr "_Descrizione"
+msgid "Ca_tegory"
+msgstr ""
 
 #: gedit/resources/ui/gedit-encodings-dialog.ui:151
 #: gedit/resources/ui/gedit-encodings-dialog.ui:228
 msgid "_Encoding"
 msgstr "_Codifica"
-
-#: gedit/resources/ui/gedit-highlight-mode-dialog.ui:11
-msgid "Highlight Mode"
-msgstr "Modalità evidenziazione"
-
-#: gedit/resources/ui/gedit-highlight-mode-dialog.ui:47
-msgid "_Select"
-msgstr "_Seleziona"
-
-#: gedit/resources/ui/gedit-highlight-mode-selector.ui:31
-msgid "Search highlight mode…"
-msgstr "Modalità ricerca evidenziazione…"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:8
-#: gedit/resources/ui/gedit-preferences-dialog.ui:15
-msgid "Preferences"
-msgstr "Preferenze"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:56
-msgid "Display right _margin at column:"
-msgstr "Mostrare _il margine destro alla colonna:"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:95
-msgid "Display _statusbar"
-msgstr "Visualizza barra di _stato"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:110
-msgid "Display _grid pattern"
-msgstr "Visualizza motivo _griglia"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:139
-#: gedit/resources/ui/gedit-print-preferences.ui:197
-msgid "Text Wrapping"
-msgstr "A capo automatico"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:157
-#: gedit/resources/ui/gedit-print-preferences.ui:217
-msgid "Enable text _wrapping"
-msgstr "_Attivare a capo automatico"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:171
-#: gedit/resources/ui/gedit-print-preferences.ui:237
-msgid "Do not _split words over two lines"
-msgstr "Non _dividere le parole su due righe"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:205
-msgid "Highlighting"
-msgstr "Evidenziazione"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:223
-msgid "Highlight current _line"
-msgstr "Evidenziare la ri_ga corrente"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:237
-msgid "Highlight matching _brackets"
-msgstr "Evidenziare le _parentesi corrispondenti"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:270
-msgid "View"
-msgstr "Vista"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:292
-msgid "Tab Stops"
-msgstr "Tabulazioni"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:315
-msgid "_Tab width:"
-msgstr "Ampiezza _tabulazione:"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:344
-msgid "Insert _spaces instead of tabs"
-msgstr "Inserire _spazi invece di tabulazioni"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:359
-msgid "_Enable automatic indentation"
-msgstr "_Attivare rientro automatico"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:394
-msgid "File Saving"
-msgstr "Salvataggio file"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:413
-msgid "Create a _backup copy of files before saving"
-msgstr "Creare una copia di _backup dei file prima di salvare"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:428
-msgid "_Autosave files every"
-msgstr "Salvare _automaticamente i file ogni"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:444
-msgid "_minutes"
-msgstr "_minuti"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:491
-msgid "Editor"
-msgstr "Editor"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:514
-#: plugins/externaltools/org.gnome.gedit.plugins.externaltools.gschema.xml:14
-#: plugins/pythonconsole/org.gnome.gedit.plugins.pythonconsole.gschema.xml:24
-msgid "Font"
-msgstr "Carattere"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:558
-msgid "Editor _font: "
-msgstr "_Carattere dell'editor: "
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:575
-msgid "Pick the editor font"
-msgstr "Scelta del carattere dell'editor"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:616
-msgid "Color Scheme"
-msgstr "Schema colore"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:652
-#: gedit/resources/ui/gedit-preferences-dialog.ui:653
-msgid "Install scheme"
-msgstr "Installa uno schema"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:654
-msgid "Install Scheme"
-msgstr "Installa schema"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:668
-#: gedit/resources/ui/gedit-preferences-dialog.ui:669
-msgid "Uninstall scheme"
-msgstr "Rimuove uno schema"
-
-# (NdT) o Schema dello stile?
-# Ho messo così perché c'è anche Schema colore
-#: gedit/resources/ui/gedit-preferences-dialog.ui:670
-msgid "Uninstall Scheme"
-msgstr "Rimuovi schema"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:710
-msgid "Font & Colors"
-msgstr "Caratteri e colori"
-
-#: gedit/resources/ui/gedit-preferences-dialog.ui:735
-msgid "Plugins"
-msgstr "Plugin"
 
 #: gedit/resources/ui/gedit-print-preferences.ui:39
 msgid "Syntax Highlighting"
@@ -1996,12 +2934,14 @@ msgstr "Numeri di riga"
 msgid "Print line nu_mbers"
 msgstr "Stampare numeri di _riga"
 
-#. 'Number every' from 'Number every 3 lines' in the 'Text Editor' tab of the print preferences.
+#. 'Number every' from 'Number every 3 lines' in the 'Text Editor' tab of the
+#. print preferences.
 #: gedit/resources/ui/gedit-print-preferences.ui:129
 msgid "_Number every"
 msgstr "Numeri _ogni"
 
-#. 'lines' from 'Number every 3 lines' in the 'Text Editor' tab of the print preferences.
+#. 'lines' from 'Number every 3 lines' in the 'Text Editor' tab of the print
+#. preferences.
 #: gedit/resources/ui/gedit-print-preferences.ui:157
 msgid "lines"
 msgstr "righe"
@@ -2013,10 +2953,6 @@ msgstr "Intestazione pagina"
 #: gedit/resources/ui/gedit-print-preferences.ui:296
 msgid "Print page _headers"
 msgstr "_Stampare intestazioni di pagina"
-
-#: gedit/resources/ui/gedit-print-preferences.ui:342
-msgid "Fonts"
-msgstr "Caratteri"
 
 #: gedit/resources/ui/gedit-print-preferences.ui:371
 msgid "_Body:"
@@ -2114,10 +3050,6 @@ msgstr "T_rova "
 msgid "Replace _with "
 msgstr "S_ostituisci con "
 
-#: gedit/resources/ui/gedit-replace-dialog.ui:138
-msgid "_Match case"
-msgstr "_Maiuscole/Minuscole"
-
 #: gedit/resources/ui/gedit-replace-dialog.ui:155
 msgid "Match _entire word only"
 msgstr "Solo parole _intere"
@@ -2134,381 +3066,50 @@ msgstr "Cercare all'in_dietro"
 msgid "Wra_p around"
 msgstr "_Ricominciare dall'inizio"
 
-#: gedit/resources/ui/gedit-shortcuts.ui:14
-msgctxt "shortcut window"
-msgid "Documents"
-msgstr "Documenti"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:19
-msgctxt "shortcut window"
-msgid "Create a new document in a tab"
-msgstr "Crea un nuovo documento in una scheda"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:26
-msgctxt "shortcut window"
-msgid "Open a document"
-msgstr "Apre un documento"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:33
-msgctxt "shortcut window"
-msgid "Save the document"
-msgstr "Salva il documento"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:40
-msgctxt "shortcut window"
-msgid "Save the document with a new filename"
-msgstr "Salva il documento con un nuovo nome"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:47
-msgctxt "shortcut window"
-msgid "Save all the documents"
-msgstr "Salva tutti i documenti"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:54
-msgctxt "shortcut window"
-msgid "Close the document"
-msgstr "Chiude il documento"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:61
-msgctxt "shortcut window"
-msgid "Close all the documents"
-msgstr "Chiude tutti i documenti"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:68
-msgctxt "shortcut window"
-msgid "Reopen the most recently closed document"
-msgstr "Riapre il documento chiuso più recentemente"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:75
-msgctxt "shortcut window"
-msgid "Switch to the next document"
-msgstr "Passa al documento successivo"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:82
-msgctxt "shortcut window"
-msgid "Switch to the previous document"
-msgstr "Passa al documento precedente"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:89
-msgctxt "shortcut window"
-msgid "Switch to the first — ninth document"
-msgstr "Passa al primo o n-esimo documento"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:97
-msgctxt "shortcut window"
-msgid "Windows and Panels"
-msgstr "Finestre e riquadri"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:102
-msgctxt "shortcut window"
-msgid "Create a new document in a window"
-msgstr "Crea un nuovo documento in una finestra"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:109
-msgctxt "shortcut window"
-msgid "Create a new tab group"
-msgstr "Crea un nuovo gruppo di schede"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:116
-msgctxt "shortcut window"
-msgid "Show side panel"
-msgstr "Mostra il riquadro laterale"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:123
-msgctxt "shortcut window"
-msgid "Show bottom panel"
-msgstr "Mostra riquadro inferiore"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:130
-msgctxt "shortcut window"
-msgid "Fullscreen on / off"
-msgstr "Attiva/Disattiva schermo intero"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:137
-msgctxt "shortcut window"
-msgid "Quit the application"
-msgstr "Esce dall'applicazione"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:145
-#: gedit/resources/ui/gedit-shortcuts.ui:171
-msgctxt "shortcut window"
-msgid "Find and Replace"
-msgstr "Trova e sostituisci"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:150
-msgctxt "shortcut window"
-msgid "Find"
-msgstr "Trova"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:157
-msgctxt "shortcut window"
-msgid "Find the next match"
-msgstr "Trova la corrispondenza successiva"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:164
-msgctxt "shortcut window"
-msgid "Find the previous match"
-msgstr "Trova la corrispondenza precedente"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:178
-msgctxt "shortcut window"
-msgid "Clear highlight"
-msgstr "Azzera l'evidenziazione"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:186
-msgctxt "shortcut window"
-msgid "Undo and Redo"
-msgstr "Annulla e ripeti"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:191
-msgctxt "shortcut window"
-msgid "Undo previous command"
-msgstr "Annulla il comando precedente"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:198
-msgctxt "shortcut window"
-msgid "Redo previous command"
-msgstr "Ripete il comando precedente"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:206
-msgctxt "shortcut window"
-msgid "Selection"
-msgstr "Selezione"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:211
-msgctxt "shortcut window"
-msgid "Select all text"
-msgstr "Seleziona tutto il testo"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:218
-msgctxt "shortcut window"
-msgid "Unselect all text"
-msgstr "Deseleziona tutto il testo"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:226
-msgctxt "shortcut window"
-msgid "Copy and Paste"
-msgstr "Copia e incolla"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:231
-msgctxt "shortcut window"
-msgid "Copy selected text to clipboard"
-msgstr "Copia il testo selezionato negli appunti"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:238
-msgctxt "shortcut window"
-msgid "Cut selected text to clipboard"
-msgstr "Taglia il testo selezionato negli appunti"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:245
-msgctxt "shortcut window"
-msgid "Paste text from clipboard"
-msgstr "Incolla il testo dagli appunti"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:253
-msgctxt "shortcut window"
-msgid "Navigation"
-msgstr "Navigazione"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:258
-msgctxt "shortcut window"
-msgid "Go to line"
-msgstr "Va alla riga"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:265
-msgctxt "shortcut window"
-msgid "Move to the beginning of the current line"
-msgstr "Sposta all'inizio della riga corrente"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:272
-msgctxt "shortcut window"
-msgid "Move to the end of the current line"
-msgstr "Sposta alla fine della riga corrente"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:279
-msgctxt "shortcut window"
-msgid "Move to the beginning of the document"
-msgstr "Sposta all'inizio del documento"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:286
-msgctxt "shortcut window"
-msgid "Move to the end of the document"
-msgstr "Sposta alla fine del documento"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:293
-msgctxt "shortcut window"
-msgid "Move viewport up within the file"
-msgstr "Sposta visualizzazione in su nel file"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:300
-msgctxt "shortcut window"
-msgid "Move viewport down within the file"
-msgstr "Sposta visualizzazione in giù nel file"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:307
-msgctxt "shortcut window"
-msgid "Move viewport to end of file"
-msgstr "Sposta visualizzazione alla fine del file"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:314
-msgctxt "shortcut window"
-msgid "Move viewport to beginning of file"
-msgstr "Sposta visualizzazione all'inizio del file"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:321
-msgctxt "shortcut window"
-msgid "Move to matching bracket"
-msgstr "Sposta alla parentesi corrispondente"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:328
-msgctxt "shortcut window"
-msgid "Go to previous tab group"
-msgstr "Va al gruppo di schede precedente"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:335
-msgctxt "shortcut window"
-msgid "Go to next tab group"
-msgstr "Va al gruppo di schede successivo"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:343
-msgctxt "shortcut window"
-msgid "Editing"
-msgstr "Modifica"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:348
-msgctxt "shortcut window"
-msgid "Toggle insert / overwrite"
-msgstr "Attiva/Disattiva sovrascrittura/inserimento"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:355
-msgctxt "shortcut window"
-msgid "Toggle cursor visibility"
-msgstr "Attiva/Disattiva visibilità del cursore"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:362
-msgctxt "shortcut window"
-msgid "Delete current line"
-msgstr "Elimina la riga corrente"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:369
-msgctxt "shortcut window"
-msgid "Move current line up"
-msgstr "Sposta la riga corrente in su"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:376
-msgctxt "shortcut window"
-msgid "Move current line down"
-msgstr "Sposta la riga corrente in giù"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:383
-msgctxt "shortcut window"
-msgid "Move current word left"
-msgstr "Sposta la parola corrente a sinistra"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:390
-msgctxt "shortcut window"
-msgid "Move current word right"
-msgstr "Sposta la parola corrente a destra"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:397
-msgctxt "shortcut window"
-msgid "Convert to uppercase"
-msgstr "Converte in maiuscolo"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:404
-msgctxt "shortcut window"
-msgid "Convert to lowercase"
-msgstr "Converte in minuscolo"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:411
-msgctxt "shortcut window"
-msgid "Invert case"
-msgstr "Inverte maiuscole/minuscole"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:418
-msgctxt "shortcut window"
-msgid "Increment number at cursor"
-msgstr "Incrementa il numero sul cursore"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:425
-msgctxt "shortcut window"
-msgid "Decrement number at cursor"
-msgstr "Riduce il numero sul cursore"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:433
-msgctxt "shortcut window"
-msgid "Tools"
-msgstr "Strumenti"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:438
-msgctxt "shortcut window"
-msgid "Check spelling"
-msgstr "Controlla l'ortografia"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:445
-msgctxt "shortcut window"
-msgid "Print the document"
-msgstr "Stampa il documento"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:452
-msgctxt "shortcut window"
-msgid "Show completion window"
-msgstr "Mostra la finestra di completamento"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:460
-msgctxt "shortcut window"
-msgid "General"
-msgstr "Generale"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:465
-msgctxt "shortcut window"
-msgid "Show help"
-msgstr "Mostra l'aiuto"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:472
-msgctxt "shortcut window"
-msgid "Open menu"
-msgstr "Apre il menù"
-
-#: gedit/resources/ui/gedit-shortcuts.ui:479
-msgctxt "shortcut window"
-msgid "Keyboard shortcuts"
-msgstr "Scorciatoie da tastiera"
-
-#: gedit/resources/ui/gedit-tab-label.ui:34
-msgid "Close Document"
-msgstr "Chiudi documento"
-
-#: gedit/resources/ui/gedit-window.ui:36 gedit/resources/ui/gedit-window.ui:42
-#: gedit/resources/ui/gedit-window.ui:327
-#: gedit/resources/ui/gedit-window.ui:333
-msgid "Create a new document"
-msgstr "Crea un nuovo documento"
-
-#: gedit/resources/ui/gedit-window.ui:41 gedit/resources/ui/gedit-window.ui:332
-msgid "New"
-msgstr "Nuovo"
-
-#: gedit/resources/ui/gedit-window.ui:62 gedit/resources/ui/gedit-window.ui:67
-#: gedit/resources/ui/gedit-window.ui:368
-#: gedit/resources/ui/gedit-window.ui:373
-msgid "Save the current file"
-msgstr "Salva il file corrente"
-
-#: gedit/resources/ui/gedit-window.ui:66 gedit/resources/ui/gedit-window.ui:366
-#: gedit/resources/ui/gedit-window.ui:372
-msgid "Save"
-msgstr "Salva"
-
-#: gedit/resources/ui/gedit-window.ui:209
-msgid "Hide panel"
-msgstr "Nascondi riquadro"
-
-#: gedit/resources/ui/gedit-window.ui:341
-#: gedit/resources/ui/gedit-window.ui:346
-#: gedit/resources/ui/gedit-window.ui:347
-msgid "Leave Fullscreen"
-msgstr "Finestra normale"
+#: gedit/resources/ui/gedit-view-frame.ui:63
+msgid "Previous Result"
+msgstr ""
+
+#: gedit/resources/ui/gedit-view-frame.ui:78
+msgid "Next Result"
+msgstr ""
+
+#: plugins/bookmarks/bookmarks.plugin.desktop.in:5
+#: plugins/filebrowser/gedit-file-browser-widget.c:755
+msgid "Bookmarks"
+msgstr "Segnalibri"
+
+#: plugins/bookmarks/bookmarks.plugin.desktop.in:6
+msgid "Easy document navigation with bookmarks."
+msgstr ""
+
+#: plugins/bookmarks/gedit-bookmarks-app-activatable.c:141
+msgid "Toggle Bookmark"
+msgstr "Attiva/disattiva segnalibro"
+
+#: plugins/bookmarks/gedit-bookmarks-app-activatable.c:145
+msgid "Go to Next Bookmark"
+msgstr "Vai al segnalibro successivo"
+
+#: plugins/bookmarks/gedit-bookmarks-app-activatable.c:149
+msgid "Go to Previous Bookmark"
+msgstr "Vai al segnalibro precedente"
+
+#: plugins/codecomment/codecomment.plugin.desktop.in:5
+msgid "Code Comment"
+msgstr ""
+
+#: plugins/codecomment/codecomment.plugin.desktop.in:6
+msgid "Comment out or uncomment a selected block of code."
+msgstr ""
+
+#: plugins/codecomment/gedit-code-comment-view-activatable.c:124
+msgid "Co_mment Code"
+msgstr "Co_mmenta codice"
+
+#: plugins/codecomment/gedit-code-comment-view-activatable.c:129
+msgid "U_ncomment Code"
+msgstr "_Decommenta codice"
 
 #: plugins/docinfo/docinfo.plugin.desktop.in:5
 #: plugins/docinfo/resources/ui/gedit-docinfo-plugin.ui:7
@@ -2552,268 +3153,13 @@ msgstr "Caratteri (esclusi gli spazi)"
 msgid "Bytes"
 msgstr "Byte"
 
-#: plugins/externaltools/data/build.desktop.in:3
-msgid "Build"
-msgstr "Crea"
-
-#: plugins/externaltools/data/build.desktop.in:4
-msgid "Run “make” in the document directory"
-msgstr "Esegue «make» nella directory del documento"
-
-#: plugins/externaltools/data/open-terminal-here.desktop.in:3
-#: plugins/externaltools/data/open-terminal-here-osx.desktop.in:3
-msgid "Open terminal here"
-msgstr "Apri terminale qui"
-
-#: plugins/externaltools/data/open-terminal-here.desktop.in:4
-#: plugins/externaltools/data/open-terminal-here-osx.desktop.in:4
-msgid "Open a terminal in the document location"
-msgstr "Apre un terminale nella posizione del documento"
-
-#: plugins/externaltools/data/remove-trailing-spaces.desktop.in:3
-msgid "Remove trailing spaces"
-msgstr "Rimuovi gli spazi di fine riga"
-
-#: plugins/externaltools/data/remove-trailing-spaces.desktop.in:4
-msgid "Remove useless trailing spaces in your file"
-msgstr "Rimuove gli spazi di fine riga dal file"
-
-#: plugins/externaltools/data/run-command.desktop.in:3
-msgid "Run command"
-msgstr "Esegui un comando"
-
-#: plugins/externaltools/data/run-command.desktop.in:4
-msgid "Execute a custom command and put its output in a new document"
+#: plugins/drawspaces/drawspaces.plugin.desktop.in:5
+msgid "Draw Spaces"
 msgstr ""
-"Esegue un comando personalizzato e inserisce l'output in un nuovo documento"
 
-#: plugins/externaltools/data/send-to-fpaste.desktop.in:3
-msgid "Send to fpaste"
-msgstr "Inva a fpaste"
-
-#: plugins/externaltools/data/send-to-fpaste.desktop.in:4
-msgid "Paste selected text or current document to fpaste"
-msgstr "Incolla il testo selezionato o il documento attuale su fpaste"
-
-#: plugins/externaltools/externaltools.plugin.desktop.in:6
-msgid "External Tools"
-msgstr "Strumenti esterni"
-
-#: plugins/externaltools/externaltools.plugin.desktop.in:7
-msgid "Execute external commands and shell scripts."
-msgstr "Esegue comandi esterni e script della shell."
-
-#: plugins/externaltools/org.gnome.gedit.plugins.externaltools.gschema.xml:5
-#: plugins/pythonconsole/org.gnome.gedit.plugins.pythonconsole.gschema.xml:15
-msgid "Whether to use the system font"
-msgstr "Indica se usare o meno il tipo di carattere di sistema"
-
-#: plugins/externaltools/org.gnome.gedit.plugins.externaltools.gschema.xml:6
-msgid ""
-"If true, the external tools will use the desktop-global standard font if "
-"it’s monospace (and the most similar font it can come up with otherwise)."
+#: plugins/drawspaces/drawspaces.plugin.desktop.in:6
+msgid "Draw spaces and tabs."
 msgstr ""
-"Se VERO, gli strumenti esterni utilizzeranno il carattere a spaziatura fissa "
-"definito a livello di ambiente grafico (o il carattere più idoneo "
-"altrimenti)."
-
-#: plugins/externaltools/org.gnome.gedit.plugins.externaltools.gschema.xml:15
-#: plugins/pythonconsole/org.gnome.gedit.plugins.pythonconsole.gschema.xml:25
-msgid "A Pango font name. Examples are “Sans 12” or “Monospace Bold 14”."
-msgstr ""
-"Il nome di un carattere Pango. Per esempio \"Sans 12\" o \"Monospace Bold "
-"14\"."
-
-#: plugins/externaltools/tools/appactivatable.py:133
-msgid "Manage _External Tools…"
-msgstr "Gestione strumenti _esterni…"
-
-#: plugins/externaltools/tools/appactivatable.py:138
-msgid "External _Tools"
-msgstr "S_trumenti esterni"
-
-#: plugins/externaltools/tools/capture.py:106
-#, python-format
-msgid "Could not execute command: %s"
-msgstr "Impossibile eseguire il comando: %s"
-
-#: plugins/externaltools/tools/functions.py:191
-msgid "You must be inside a word to run this command"
-msgstr "È necessario essere su una parola per eseguire questo comando"
-
-#: plugins/externaltools/tools/functions.py:309
-msgid "Running tool:"
-msgstr "Strumento in esecuzione:"
-
-#: plugins/externaltools/tools/functions.py:340
-msgid "Done."
-msgstr "Fatto."
-
-#: plugins/externaltools/tools/functions.py:342
-msgid "Exited"
-msgstr "Uscito"
-
-# (ndt) in entrambe le stringhe si intendo 'linguaggi' di programmazione
-#: plugins/externaltools/tools/manager.py:113
-msgid "All languages"
-msgstr "Tutti i linguaggi"
-
-#: plugins/externaltools/tools/manager.py:429
-#: plugins/externaltools/tools/manager.py:433
-#: plugins/externaltools/tools/manager.py:774
-#: plugins/externaltools/tools/tools.ui:473
-msgid "All Languages"
-msgstr "Tutti i linguaggi"
-
-#: plugins/externaltools/tools/manager.py:546
-msgid "New tool"
-msgstr "Nuovo strumento"
-
-#: plugins/externaltools/tools/manager.py:683
-#, python-format
-msgid "This accelerator is already bound to %s"
-msgstr "Questa scorciatoia è associata con %s"
-
-#: plugins/externaltools/tools/manager.py:729
-msgid "Type a new accelerator, or press Backspace to clear"
-msgstr "Inserire una nuova scorciatoia o premere Backspace per annullare"
-
-#: plugins/externaltools/tools/manager.py:731
-msgid "Type a new accelerator"
-msgstr "Inserire una nuova scorciatoia"
-
-#: plugins/externaltools/tools/outputpanel.py:129
-msgid "Stopped."
-msgstr "Interrotto."
-
-#: plugins/externaltools/tools/outputpanel.ui:37
-msgid "Stop Tool"
-msgstr "Ferma strumento"
-
-#: plugins/externaltools/tools/tools.ui:15
-msgid "Always available"
-msgstr "Sempre disponibile"
-
-#: plugins/externaltools/tools/tools.ui:19
-#: plugins/externaltools/tools/tools.ui:129
-msgid "All documents"
-msgstr "Tutti i documenti"
-
-#: plugins/externaltools/tools/tools.ui:23
-msgid "All documents except untitled ones"
-msgstr "Tutti i documenti esclusi quelli non salvati"
-
-#: plugins/externaltools/tools/tools.ui:27
-msgid "Local files only"
-msgstr "Solo file locali"
-
-#: plugins/externaltools/tools/tools.ui:31
-msgid "Remote files only"
-msgstr "Solo file remoti"
-
-#: plugins/externaltools/tools/tools.ui:35
-msgid "Untitled documents only"
-msgstr "Solo documenti senza nome"
-
-#: plugins/externaltools/tools/tools.ui:53
-#: plugins/externaltools/tools/tools.ui:125
-msgid "Current document"
-msgstr "Documento corrente"
-
-#: plugins/externaltools/tools/tools.ui:57
-msgid "Current selection"
-msgstr "Selezione corrente"
-
-#: plugins/externaltools/tools/tools.ui:61
-msgid "Current selection (default to document)"
-msgstr "Selezione corrente (predefinita al documento)"
-
-#: plugins/externaltools/tools/tools.ui:65
-msgid "Current line"
-msgstr "Riga corrente"
-
-#: plugins/externaltools/tools/tools.ui:69
-msgid "Current word"
-msgstr "Parola corrente"
-
-#: plugins/externaltools/tools/tools.ui:87
-msgid "Display in bottom pane"
-msgstr "Visualizza nel pannello inferiore"
-
-#: plugins/externaltools/tools/tools.ui:91
-msgid "Create new document"
-msgstr "Crea nuovo documento"
-
-#: plugins/externaltools/tools/tools.ui:95
-msgid "Append to current document"
-msgstr "Aggiungi al documento corrente"
-
-#: plugins/externaltools/tools/tools.ui:99
-msgid "Replace current document"
-msgstr "Sostituisci il documento corrente"
-
-#: plugins/externaltools/tools/tools.ui:103
-msgid "Replace current selection"
-msgstr "Sostituisci la selezione corrente"
-
-#: plugins/externaltools/tools/tools.ui:107
-msgid "Insert at cursor position"
-msgstr "Inserisci alla posizione del cursore"
-
-# (ndt) titolo
-#: plugins/externaltools/tools/tools.ui:136
-#: plugins/externaltools/tools/tools.ui:146
-msgid "Manage External Tools"
-msgstr "Gestione strumenti esterni"
-
-#: plugins/externaltools/tools/tools.ui:204
-msgid "Add a new tool"
-msgstr "Aggiunge un nuovo strumento"
-
-#: plugins/externaltools/tools/tools.ui:205
-msgid "Add Tool"
-msgstr "Aggiungi strumento"
-
-#: plugins/externaltools/tools/tools.ui:219
-msgid "Remove selected tool"
-msgstr "Rimuove lo strumento selezionato"
-
-#: plugins/externaltools/tools/tools.ui:220
-msgid "Remove Tool"
-msgstr "Rimuovi strumento"
-
-#: plugins/externaltools/tools/tools.ui:234
-msgid "Revert tool"
-msgstr "Ripristina lo strumento"
-
-#: plugins/externaltools/tools/tools.ui:235
-msgid "Revert Tool"
-msgstr "Ripristina strumento"
-
-#: plugins/externaltools/tools/tools.ui:287
-msgid "Shortcut _key:"
-msgstr "_Tasto scorciatoia:"
-
-#: plugins/externaltools/tools/tools.ui:321
-msgid "_Save:"
-msgstr "_Salva:"
-
-#: plugins/externaltools/tools/tools.ui:356
-msgid "_Input:"
-msgstr "_Input:"
-
-#: plugins/externaltools/tools/tools.ui:391
-msgid "_Output:"
-msgstr "_Output:"
-
-#: plugins/externaltools/tools/tools.ui:426
-msgid "_Applicability:"
-msgstr "_Applicabilità:"
-
-# (NdT) nome del tab del plugin
-#: plugins/externaltools/tools/windowactivatable.py:126
-msgid "Tool Output"
-msgstr "Output dello strumento"
 
 #: plugins/filebrowser/filebrowser.plugin.desktop.in:6
 msgid "File Browser Panel"
@@ -2823,51 +3169,51 @@ msgstr "Riquadro esplorazione file"
 msgid "Easy file access from the side panel."
 msgstr "Accesso semplice ai file dal riquadro laterale."
 
-#: plugins/filebrowser/gedit-file-bookmarks-store.c:200
+#: plugins/filebrowser/gedit-file-bookmarks-store.c:202
 msgid "Home"
 msgstr "Home"
 
-#: plugins/filebrowser/gedit-file-bookmarks-store.c:233
+#: plugins/filebrowser/gedit-file-bookmarks-store.c:235
 msgid "File System"
 msgstr "File system"
 
-#: plugins/filebrowser/gedit-file-browser-plugin.c:521
+#: plugins/filebrowser/gedit-file-browser-plugin.c:501
 msgid "File Browser"
 msgstr "Esplorazione file"
 
-#: plugins/filebrowser/gedit-file-browser-plugin.c:657
+#: plugins/filebrowser/gedit-file-browser-plugin.c:634
 msgid "An error occurred while creating a new directory"
 msgstr "Si è verificato un errore nel creare una nuova directory"
 
-#: plugins/filebrowser/gedit-file-browser-plugin.c:660
+#: plugins/filebrowser/gedit-file-browser-plugin.c:637
 msgid "An error occurred while creating a new file"
 msgstr "Si è verificato un errore nel creare un nuovo file"
 
-#: plugins/filebrowser/gedit-file-browser-plugin.c:663
+#: plugins/filebrowser/gedit-file-browser-plugin.c:640
 msgid "An error occurred while renaming a file or directory"
 msgstr "Si è verificato un errore nel rinominare un file o una directory"
 
-#: plugins/filebrowser/gedit-file-browser-plugin.c:666
+#: plugins/filebrowser/gedit-file-browser-plugin.c:643
 msgid "An error occurred while deleting a file or directory"
 msgstr "Si è verificato un errore nell'eliminare un file o una directory"
 
-#: plugins/filebrowser/gedit-file-browser-plugin.c:669
+#: plugins/filebrowser/gedit-file-browser-plugin.c:646
 msgid "An error occurred while opening a directory in the file manager"
 msgstr "Si è verificato un errore nell'aprire una directory nel file manager"
 
-#: plugins/filebrowser/gedit-file-browser-plugin.c:672
+#: plugins/filebrowser/gedit-file-browser-plugin.c:649
 msgid "An error occurred while setting a root directory"
 msgstr "Si è verificato un errore nell'impostazione della directory radice"
 
-#: plugins/filebrowser/gedit-file-browser-plugin.c:675
+#: plugins/filebrowser/gedit-file-browser-plugin.c:652
 msgid "An error occurred while loading a directory"
 msgstr "Si è verificato un errore nel caricare una directory"
 
-#: plugins/filebrowser/gedit-file-browser-plugin.c:678
+#: plugins/filebrowser/gedit-file-browser-plugin.c:655
 msgid "An error occurred"
 msgstr "Si è verificato un errore"
 
-#: plugins/filebrowser/gedit-file-browser-plugin.c:900
+#: plugins/filebrowser/gedit-file-browser-plugin.c:877
 msgid ""
 "Cannot move file to trash, do you\n"
 "want to delete permanently?"
@@ -2875,46 +3221,47 @@ msgstr ""
 "Impossibile spostare il file nel cestino,\n"
 "eliminarlo definitivamente?"
 
-#: plugins/filebrowser/gedit-file-browser-plugin.c:905
+#: plugins/filebrowser/gedit-file-browser-plugin.c:882
 #, c-format
 msgid "The file “%s” cannot be moved to the trash."
 msgstr "Impossibile spostare il file «%s» nel cestino."
 
-#: plugins/filebrowser/gedit-file-browser-plugin.c:910
+#: plugins/filebrowser/gedit-file-browser-plugin.c:887
 msgid "The selected files cannot be moved to the trash."
 msgstr "Non è possibile spostare i file selezionati nel cestino."
 
-#: plugins/filebrowser/gedit-file-browser-plugin.c:941
+#: plugins/filebrowser/gedit-file-browser-plugin.c:915
 #, c-format
 msgid "Are you sure you want to permanently delete “%s”?"
 msgstr "Eliminare definitivamente «%s»?"
 
-#: plugins/filebrowser/gedit-file-browser-plugin.c:946
+#: plugins/filebrowser/gedit-file-browser-plugin.c:920
 msgid "Are you sure you want to permanently delete the selected files?"
 msgstr "Eliminare definitivamente i file selezionati?"
 
-#: plugins/filebrowser/gedit-file-browser-plugin.c:949
+#: plugins/filebrowser/gedit-file-browser-plugin.c:923
 msgid "If you delete an item, it is permanently lost."
 msgstr "Se si elimina un oggetto sarà perso per sempre."
 
-#: plugins/filebrowser/gedit-file-browser-store.c:1701
+#: plugins/filebrowser/gedit-file-browser-store.c:1698
 msgid "(Empty)"
 msgstr "(Vuoto)"
 
-#: plugins/filebrowser/gedit-file-browser-store.c:3325
+#: plugins/filebrowser/gedit-file-browser-store.c:3330
 msgid ""
 "The renamed file is currently filtered out. You need to adjust your filter "
 "settings to make the file visible"
 msgstr ""
-"Il file rinominato è stato escluso dal filtro. Modificare le impostazioni "
-"del filtro per rendere visibile il file"
+"Il file rinominato è stato escluso dal filtro. Modificare le impostazioni del"
+" filtro per rendere visibile il file"
 
-#. Translators: This is the default name of new files created by the file browser pane.
-#: plugins/filebrowser/gedit-file-browser-store.c:3576
+#. Translators: This is the default name of new files created by the file
+#. browser pane.
+#: plugins/filebrowser/gedit-file-browser-store.c:3581
 msgid "Untitled File"
 msgstr "File senza nome"
 
-#: plugins/filebrowser/gedit-file-browser-store.c:3604
+#: plugins/filebrowser/gedit-file-browser-store.c:3609
 msgid ""
 "The new file is currently filtered out. You need to adjust your filter "
 "settings to make the file visible"
@@ -2922,22 +3269,19 @@ msgstr ""
 "Il nuovo file è stato escluso dal filtro. Modificare le impostazioni del "
 "filtro per rendere visibile il file"
 
-#. Translators: This is the default name of new directories created by the file browser pane.
-#: plugins/filebrowser/gedit-file-browser-store.c:3633
+#. Translators: This is the default name of new directories created by the file
+#. browser pane.
+#: plugins/filebrowser/gedit-file-browser-store.c:3638
 msgid "Untitled Folder"
 msgstr "Cartella senza nome"
 
-#: plugins/filebrowser/gedit-file-browser-store.c:3656
+#: plugins/filebrowser/gedit-file-browser-store.c:3661
 msgid ""
 "The new directory is currently filtered out. You need to adjust your filter "
 "settings to make the directory visible"
 msgstr ""
-"La nuova directory è stata esclusa dal filtro. Modificare le impostazioni "
-"del filtro per renderla visibile"
-
-#: plugins/filebrowser/gedit-file-browser-widget.c:755
-msgid "Bookmarks"
-msgstr "Segnalibri"
+"La nuova directory è stata esclusa dal filtro. Modificare le impostazioni del"
+" filtro per renderla visibile"
 
 #: plugins/filebrowser/gedit-file-browser-widget.c:1955
 #, c-format
@@ -2954,16 +3298,16 @@ msgstr "Impossibile aprire il supporto: %s"
 msgid "Could not mount volume: %s"
 msgstr "Impossibile montare il volume: %s"
 
-#: plugins/filebrowser/gedit-file-browser-widget.c:2579
+#: plugins/filebrowser/gedit-file-browser-widget.c:2581
 #, c-format
 msgid "Error when loading “%s”: No such directory"
 msgstr "Errore nel caricare «%s»: directory inesistente"
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:5
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:5
 msgid "Open With Tree View"
 msgstr "Apri vista ad albero"
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:6
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:6
 msgid ""
 "Open the tree view when the file browser plugin gets loaded instead of the "
 "bookmarks view"
@@ -2971,11 +3315,11 @@ msgstr ""
 "Apre la vista ad albero all'avvio del plugin dell'esplorazione file invece "
 "della vista a segnalibri"
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:10
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:10
 msgid "File Browser Root Directory"
 msgstr "Directory radice dell'esplorazione file"
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:11
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:11
 msgid ""
 "The file browser root directory to use when loading the file browser plugin "
 "and onload/tree_view is TRUE."
@@ -2983,11 +3327,11 @@ msgstr ""
 "La directory radice da usare all'avvio del plugin dell'esplorazione file se "
 "onload/tree_view è VERO."
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:15
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:15
 msgid "File Browser Virtual Root Directory"
 msgstr "Directory radice virtuale dell'esplorazione file"
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:16
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:16
 msgid ""
 "The file browser virtual root directory to use when loading the file browser "
 "plugin when onload/tree_view is TRUE. The virtual root must always be below "
@@ -2997,19 +3341,19 @@ msgstr ""
 "file quando onload/tree_view è VERO. Deve essere sempre un livello più sotto "
 "della directory principale."
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:20
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:20
 msgid "Enable Restore of Remote Locations"
 msgstr "Abilitare il ripristino delle posizioni remote"
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:21
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:21
 msgid "Sets whether to enable restoring of remote locations."
 msgstr "Indica se abilitare il ripristino di posizioni remote."
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:25
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:25
 msgid "Set Location to First Document"
 msgstr "Imposta posizione al primo documento"
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:26
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:26
 msgid ""
 "If TRUE the file browser plugin will view the directory of the first opened "
 "document given that the file browser hasn’t been used yet. (Thus this "
@@ -3021,11 +3365,11 @@ msgstr ""
 "(generalmente si applica nell'apertura di un documento dalla riga di comando "
 "o tramite il gestore di file)."
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:30
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:30
 msgid "File Browser Filter Mode"
 msgstr "Modalità di filtro dell'esplorazione file"
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:31
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:31
 msgid ""
 "This value determines what files get filtered from the file browser. Valid "
 "values are: none (filter nothing), hide-hidden (filter hidden files) and "
@@ -3035,11 +3379,11 @@ msgstr ""
 "file. Valori possibili sono: none (non filtra nulla), hide-hidden (filtra i "
 "file nascosti) e hide-binary (filtra i file binari)."
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:35
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:35
 msgid "File Browser Filter Pattern"
 msgstr "Modello di filtro dell'esplorazione file"
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:36
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:36
 msgid ""
 "The filter pattern to filter the file browser with. This filter works on top "
 "of the filter_mode."
@@ -3047,11 +3391,11 @@ msgstr ""
 "Il modello di filtro con cui filtrare l'esplorazione dei file. Questo filtro "
 "viene applicato in modalità filter_mode."
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:40
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:40
 msgid "File Browser Binary Patterns"
 msgstr "Modelli di file binari dell'esplorazione file"
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:41
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:41
 msgid "The supplemental patterns to use when filtering binary files."
 msgstr ""
 "Modelli aggiuntivi da usare durante l'operazione di filtro dei file binari."
@@ -3102,6 +3446,7 @@ msgid "Show _Binary"
 msgstr "Mostra file _binari"
 
 #: plugins/filebrowser/resources/ui/gedit-file-browser-menus.ui:67
+#: plugins/filebrowser/resources/ui/gedit-file-browser-widget.ui:248
 msgid "Match Filename"
 msgstr "Corrispondenza nome file"
 
@@ -3121,47 +3466,6 @@ msgstr "Modeline"
 msgid "Emacs, Kate and Vim-style modelines support for gedit."
 msgstr "Supporto per le modeline di Emacs, Kate e Vim."
 
-#: plugins/pythonconsole/org.gnome.gedit.plugins.pythonconsole.gschema.xml:5
-msgid "Command Color Text"
-msgstr "Colore testo del comando"
-
-#: plugins/pythonconsole/org.gnome.gedit.plugins.pythonconsole.gschema.xml:6
-msgid "The command color text"
-msgstr "Il colore del testo del comando"
-
-#: plugins/pythonconsole/org.gnome.gedit.plugins.pythonconsole.gschema.xml:10
-msgid "Error Color Text"
-msgstr "Colore testo dell'errore"
-
-#: plugins/pythonconsole/org.gnome.gedit.plugins.pythonconsole.gschema.xml:11
-msgid "The error color text"
-msgstr "Il colore del testo dell'errore"
-
-#: plugins/pythonconsole/org.gnome.gedit.plugins.pythonconsole.gschema.xml:16
-msgid ""
-"If true, the terminal will use the desktop-global standard font if it’s "
-"monospace (and the most similar font it can come up with otherwise)."
-msgstr ""
-"Se VERO, il terminale utilizzerà il carattere a spaziatura fissa definito a "
-"livello di ambiente grafico (o il carattere più idoneo altrimenti)."
-
-#: plugins/pythonconsole/pythonconsole/config.ui:18
-msgid "C_ommand color:"
-msgstr "Colore del c_omando:"
-
-#: plugins/pythonconsole/pythonconsole/config.ui:32
-msgid "_Error color:"
-msgstr "Colore dell'_errore:"
-
-#: plugins/pythonconsole/pythonconsole/__init__.py:60
-#: plugins/pythonconsole/pythonconsole.plugin.desktop.in:6
-msgid "Python Console"
-msgstr "Console Python"
-
-#: plugins/pythonconsole/pythonconsole.plugin.desktop.in:7
-msgid "Interactive Python console standing in the bottom panel."
-msgstr "Console Python interattiva nel pannello inferiore."
-
 #: plugins/quickhighlight/quickhighlight.plugin.desktop.in:5
 msgid "Quick Highlight"
 msgstr "Evidenziazione rapida"
@@ -3170,272 +3474,15 @@ msgstr "Evidenziazione rapida"
 msgid "Highlights every occurrences of selected text."
 msgstr "Evidenzia tutte le occorrenze del testo selezionato."
 
-#: plugins/quickopen/quickopen/__init__.py:47
-msgid "Quick Open…"
-msgstr "Apri velocemente…"
-
-# (ndt) nome del plugin e titolo di dialogo
-#: plugins/quickopen/quickopen.plugin.desktop.in:6
-#: plugins/quickopen/quickopen/popup.py:40
-msgid "Quick Open"
-msgstr "Apri velocemente"
-
-# (ndt) questa è la descrizione del plugin
-#: plugins/quickopen/quickopen.plugin.desktop.in:7
-msgid "Quickly open files."
-msgstr "Apre velocemente i file."
-
-#: plugins/quickopen/quickopen/popup.py:90
-msgid "Type to search…"
-msgstr "Ricerca…"
-
-#: plugins/snippets/snippets/appactivatable.py:88
-msgid "Manage _Snippets…"
-msgstr "Gestione _snippet…"
-
-#. Do the fancy completion dialog
-#: plugins/snippets/snippets/document.py:64
-#: plugins/snippets/snippets/document.py:153
-#: plugins/snippets/snippets/document.py:667
-#: plugins/snippets/snippets.plugin.desktop.in:6
-msgid "Snippets"
-msgstr "Snippet"
-
-#: plugins/snippets/snippets/exporter.py:88
-#, python-format
-msgid "The archive “%s” could not be created"
-msgstr "L'archivio «%s» non può essere creato"
-
-#: plugins/snippets/snippets/exporter.py:105
-#, python-format
-msgid "Target directory “%s” does not exist"
-msgstr "La directory di destinazione «%s» non esiste"
-
-#: plugins/snippets/snippets/exporter.py:108
-#, python-format
-msgid "Target directory “%s” is not a valid directory"
-msgstr "La directory di destinazione «%s» non è valida"
-
-#: plugins/snippets/snippets/importer.py:55
-#: plugins/snippets/snippets/importer.py:116
-#, python-format
-msgid "File “%s” does not exist"
-msgstr "Il file «%s» non esiste"
-
-#: plugins/snippets/snippets/importer.py:58
-#, python-format
-msgid "File “%s” is not a valid snippets file"
-msgstr "Il file «%s» non è un file snippet valido"
-
-#: plugins/snippets/snippets/importer.py:75
-#, python-format
-msgid "Imported file “%s” is not a valid snippets file"
-msgstr "Il file «%s» importato non è un file snippet valido"
-
-#: plugins/snippets/snippets/importer.py:85
-#, python-format
-msgid "The archive “%s” could not be extracted"
-msgstr "L'archivio «%s» non può essere estratto"
-
-#: plugins/snippets/snippets/importer.py:103
-#, python-format
-msgid "The following files could not be imported: %s"
-msgstr "I seguenti file non possono essere importati: %s"
-
-#: plugins/snippets/snippets/importer.py:119
-#: plugins/snippets/snippets/importer.py:132
-#, python-format
-msgid "File “%s” is not a valid snippets archive"
-msgstr "Il file «%s» non è un archivio snippet valido"
-
-#: plugins/snippets/snippets/manager.py:50
-msgid "Snippets archive"
-msgstr "Archivio snippet"
-
-#: plugins/snippets/snippets/manager.py:74
-msgid "Add a new snippet…"
-msgstr "Aggiungi nuova snippet…"
-
-#: plugins/snippets/snippets/manager.py:124
-msgid "Global"
-msgstr "Globale"
-
-#: plugins/snippets/snippets/manager.py:414
-msgid "Revert selected snippet"
-msgstr "Ripristina snippet selezionata"
-
-#: plugins/snippets/snippets/manager.py:417
-#: plugins/snippets/snippets/snippets.ui:120
-#: plugins/snippets/snippets/snippets.ui:121
-msgid "Delete selected snippet"
-msgstr "Elimina snippet selezionata"
-
-#. self['hbox_tab_trigger'].set_spacing(3)
-#: plugins/snippets/snippets/manager.py:670
-msgid ""
-"This is not a valid Tab trigger. Triggers can either contain alphanumeric "
-"characters (or _, : and .) or a single (non-alphanumeric) character like: {, "
-"[, etc."
+#: plugins/smartspaces/smartspaces.plugin.desktop.in:5
+msgid "Smart Spaces"
 msgstr ""
-"Questo non è un tab trigger valido. I trigger possono contenere caratteri "
-"alfanumerici (oppure _, : e .) o un singolo carattere non-alfanumerico come: "
-"{, [, ecc..."
 
-#. self['hbox_tab_trigger'].set_spacing(0)
-#: plugins/snippets/snippets/manager.py:677
-#: plugins/snippets/snippets/snippets.ui:283
-msgid "Single word the snippet is activated with after pressing Tab"
+#: plugins/smartspaces/smartspaces.plugin.desktop.in:6
+msgid "Forget you’re not using tabulations."
 msgstr ""
-"Singola parola con cui la snippet è attivata dopo la pressione del tasto "
-"tabulatore"
 
-#: plugins/snippets/snippets/manager.py:766
-#, python-format
-msgid "The following error occurred while importing: %s"
-msgstr "Si è verificato il seguente errore durante l'importazione: %s"
-
-#: plugins/snippets/snippets/manager.py:773
-msgid "Import successfully completed"
-msgstr "Importazione completata con successo"
-
-#: plugins/snippets/snippets/manager.py:787
-#: plugins/snippets/snippets/snippets.ui:137
-#: plugins/snippets/snippets/snippets.ui:138
-msgid "Import snippets"
-msgstr "Importa snippet"
-
-#: plugins/snippets/snippets/manager.py:792
-#: plugins/snippets/snippets/manager.py:878
-#: plugins/snippets/snippets/manager.py:941
-msgid "All supported archives"
-msgstr "Tutti gli archivi supportati"
-
-#: plugins/snippets/snippets/manager.py:793
-#: plugins/snippets/snippets/manager.py:879
-#: plugins/snippets/snippets/manager.py:942
-msgid "Gzip compressed archive"
-msgstr "Archivio compresso con gzip"
-
-#: plugins/snippets/snippets/manager.py:794
-#: plugins/snippets/snippets/manager.py:880
-#: plugins/snippets/snippets/manager.py:943
-msgid "Bzip2 compressed archive"
-msgstr "Archivio compresso con bzip2"
-
-#: plugins/snippets/snippets/manager.py:795
-msgid "Single snippets file"
-msgstr "File snippet singolo"
-
-#: plugins/snippets/snippets/manager.py:796
-#: plugins/snippets/snippets/manager.py:882
-#: plugins/snippets/snippets/manager.py:945
-msgid "All files"
-msgstr "Tutti i file"
-
-#: plugins/snippets/snippets/manager.py:808
-#, python-format
-msgid "The following error occurred while exporting: %s"
-msgstr "Si è verificato il seguente errore durante l'esportazione: %s"
-
-#: plugins/snippets/snippets/manager.py:812
-msgid "Export successfully completed"
-msgstr "Esportazione completata con successo"
-
-#. Ask if system snippets should also be exported
-#: plugins/snippets/snippets/manager.py:852
-#: plugins/snippets/snippets/manager.py:919
-msgid "Do you want to include selected <b>system</b> snippets in your export?"
-msgstr "Includere nell'esportazione le snippet di <b>sistema</b> selezionate?"
-
-#: plugins/snippets/snippets/manager.py:867
-#: plugins/snippets/snippets/manager.py:937
-msgid "There are no snippets selected to be exported"
-msgstr "Non ci sono snippet selezionate per l'esportazione"
-
-#: plugins/snippets/snippets/manager.py:872
-#: plugins/snippets/snippets/manager.py:910
-msgid "Export snippets"
-msgstr "Esporta snippet"
-
-#: plugins/snippets/snippets/manager.py:1049
-msgid "Type a new shortcut, or press Backspace to clear"
-msgstr "Inserire una nuova scorciatoia o premere Backspace per pulire"
-
-#: plugins/snippets/snippets/manager.py:1051
-msgid "Type a new shortcut"
-msgstr "Inserire una nuova scorciatoia"
-
-#: plugins/snippets/snippets/placeholder.py:605
-#, python-format
-msgid ""
-"Execution of the Python command (%s) exceeds the maximum time, execution "
-"aborted."
-msgstr ""
-"L'esecuzione del comando Python (%s) ha superato il tempo massimo, verrà "
-"terminata."
-
-#: plugins/snippets/snippets/placeholder.py:613
-#, python-format
-msgid "Execution of the Python command (%s) failed: %s"
-msgstr "Esecuzione del comando Python (%s) non riuscita: %s"
-
-#: plugins/snippets/snippets.plugin.desktop.in:7
-msgid "Insert often-used pieces of text in a fast way."
-msgstr "Inserisce velocemente parti di testo molto usate."
-
-#: plugins/snippets/snippets/snippets.ui:40
-#: plugins/snippets/snippets/snippets.ui:47
-msgid "Manage Snippets"
-msgstr "Gestione snippet"
-
-#: plugins/snippets/snippets/snippets.ui:103
-#: plugins/snippets/snippets/snippets.ui:104
-msgid "Create new snippet"
-msgstr "Crea una nuova snippet"
-
-#: plugins/snippets/snippets/snippets.ui:105
-msgid "Add Snippet"
-msgstr "Aggiungi snippet"
-
-#: plugins/snippets/snippets/snippets.ui:122
-msgid "Remove Snippet"
-msgstr "Rimuovi snippet"
-
-#: plugins/snippets/snippets/snippets.ui:139
-msgid "Import Snippets"
-msgstr "Importa snippet"
-
-#: plugins/snippets/snippets/snippets.ui:154
-#: plugins/snippets/snippets/snippets.ui:155
-msgid "Export selected snippets"
-msgstr "Esporta snippet selezionate"
-
-#: plugins/snippets/snippets/snippets.ui:156
-msgid "Export Snippets"
-msgstr "Esporta snippet"
-
-#: plugins/snippets/snippets/snippets.ui:224
-msgid "Activation"
-msgstr "Attivazione"
-
-#. "tab" here means the tab key, not the notebook tab!
-#: plugins/snippets/snippets/snippets.ui:263
-msgid "_Tab trigger:"
-msgstr "_Tab trigger:"
-
-#: plugins/snippets/snippets/snippets.ui:317
-msgid "S_hortcut key:"
-msgstr "Tasto _scorciatoia:"
-
-#: plugins/snippets/snippets/snippets.ui:333
-msgid "Shortcut key with which the snippet is activated"
-msgstr "Tasto scorciatoia con cui la snippet è attivata"
-
-#: plugins/snippets/snippets/snippets.ui:351
-msgid "_Drop targets:"
-msgstr "_Destinazioni:"
-
-#: plugins/sort/gedit-sort-plugin.c:241
+#: plugins/sort/gedit-sort-plugin.c:228
 msgid "S_ort…"
 msgstr "_Ordina…"
 
@@ -3468,34 +3515,48 @@ msgstr "_Ordina"
 msgid "Sorts a document or selected text."
 msgstr "Ordina un documento o il testo selezionato."
 
-#: plugins/spell/gedit-spell-app-activatable.c:143
+#: plugins/spell/gedit-spell-app-activatable.c:133
 msgid "_Check Spelling…"
 msgstr "_Controllo ortografico…"
 
-#: plugins/spell/gedit-spell-app-activatable.c:147
+#: plugins/spell/gedit-spell-app-activatable.c:137
 msgid "Set _Language…"
 msgstr "Configura _lingua…"
 
-#: plugins/spell/gedit-spell-app-activatable.c:151
+#: plugins/spell/gedit-spell-app-activatable.c:141
 msgid "_Highlight Misspelled Words"
 msgstr "_Evidenzia errori ortografici"
 
-#: plugins/spell/org.gnome.gedit.plugins.spell.gschema.xml:5
-#: plugins/spell/resources/ui/gedit-spell-setup-dialog.ui:75
-msgid "Highlight misspelled words"
-msgstr "Evidenzia errori ortografici"
+#. Translators: For a natural language.
+#: plugins/spell/gedit-spell-config.c:67
+msgid "_Language:"
+msgstr "_Lingua:"
 
-#: plugins/spell/org.gnome.gedit.plugins.spell.gschema.xml:6
-msgid "Default setting for highlight misspelled words."
-msgstr "Impostazione predefinita per evidenziare gli errori ortografici."
+#: plugins/spell/gedit-spell-config.c:85
+msgid "_Highlight misspelled words"
+msgstr "_Evidenzia le parole errate"
 
-#: plugins/spell/resources/ui/gedit-spell-setup-dialog.ui:7
-msgid "Configure spell plugin"
-msgstr "Configura il plugin dell'ortografia"
+#: plugins/spell/gedit-spell-config.c:105
+msgid "Default Settings"
+msgstr "Impostazioni predefinite"
 
-#: plugins/spell/resources/ui/gedit-spell-setup-dialog.ui:61
-msgid "Defaults for new documents"
-msgstr "Predefiniti per i nuovi documenti"
+#: plugins/spell/org.example.GeditObsidianite.plugins.spell.gschema.xml:5
+msgid "Highlight Misspelled Words"
+msgstr ""
+
+#: plugins/spell/org.example.GeditObsidianite.plugins.spell.gschema.xml:6
+msgid "Whether misspelled words are highlighted by default."
+msgstr ""
+
+#: plugins/spell/org.example.GeditObsidianite.plugins.spell.gschema.xml:10
+msgid "Spell-Checking Language"
+msgstr ""
+
+#: plugins/spell/org.example.GeditObsidianite.plugins.spell.gschema.xml:11
+msgid ""
+"The default language used for the spell-checking. Set to the empty string to "
+"take the best language available based on the environment."
+msgstr ""
 
 #: plugins/spell/spell.plugin.desktop.in:5
 msgid "Spell Checker"
@@ -3505,19 +3566,39 @@ msgstr "Correttore ortografico"
 msgid "Checks the spelling of the current document."
 msgstr "Controlla l'ortografia del documento corrente."
 
-#: plugins/time/gedit-time-plugin.c:263
+#: plugins/textsize/gedit-text-size-app-activatable.c:145
+msgid "_Normal size"
+msgstr ""
+
+#: plugins/textsize/gedit-text-size-app-activatable.c:149
+msgid "S_maller Text"
+msgstr ""
+
+#: plugins/textsize/gedit-text-size-app-activatable.c:153
+msgid "_Larger Text"
+msgstr ""
+
+#: plugins/textsize/textsize.plugin.desktop.in:5
+msgid "Text Size"
+msgstr ""
+
+#: plugins/textsize/textsize.plugin.desktop.in:6
+msgid "Easily increase and decrease the text size."
+msgstr ""
+
+#: plugins/time/gedit-time-plugin.c:279
 msgid "In_sert Date and Time…"
 msgstr "Inserisci _data e ora…"
 
-#: plugins/time/gedit-time-plugin.c:489
+#: plugins/time/gedit-time-plugin.c:507
 msgid "Available formats"
 msgstr "Formati disponibili"
 
-#: plugins/time/org.gnome.gedit.plugins.time.gschema.xml:5
+#: plugins/time/org.example.GeditObsidianite.plugins.time.gschema.xml:5
 msgid "Prompt Type"
 msgstr "Richiedi tipo"
 
-#: plugins/time/org.gnome.gedit.plugins.time.gschema.xml:6
+#: plugins/time/org.example.GeditObsidianite.plugins.time.gschema.xml:6
 msgid ""
 "If the user should be prompted for a format or if the selected or custom "
 "format should be used."
@@ -3525,19 +3606,19 @@ msgstr ""
 "Indica se richiedere all'utente un formato oppure se usare il formato "
 "selezionato o quello personalizzato."
 
-#: plugins/time/org.gnome.gedit.plugins.time.gschema.xml:10
+#: plugins/time/org.example.GeditObsidianite.plugins.time.gschema.xml:10
 msgid "Selected Format"
 msgstr "Formato selezionato"
 
-#: plugins/time/org.gnome.gedit.plugins.time.gschema.xml:11
+#: plugins/time/org.example.GeditObsidianite.plugins.time.gschema.xml:11
 msgid "The selected format used when inserting the date/time."
 msgstr "Il formato selezionato usato per inserire data e ora."
 
-#: plugins/time/org.gnome.gedit.plugins.time.gschema.xml:15
+#: plugins/time/org.example.GeditObsidianite.plugins.time.gschema.xml:15
 msgid "Custom Format"
 msgstr "Formato personalizzato"
 
-#: plugins/time/org.gnome.gedit.plugins.time.gschema.xml:16
+#: plugins/time/org.example.GeditObsidianite.plugins.time.gschema.xml:16
 msgid "The custom format used when inserting the date/time."
 msgstr "Il formato personalizzato usato per inserire data e ora."
 
@@ -3561,7 +3642,8 @@ msgstr "_Usare un formato personalizzato"
 msgid "%d/%m/%Y %H:%M:%S"
 msgstr "%d/%m/%Y %H:%M:%S"
 
-#. Translators: This example should follow the date format defined in the entry above
+#. Translators: This example should follow the date format defined in the entry
+#. above
 #: plugins/time/resources/ui/gedit-time-dialog.ui:106
 #: plugins/time/resources/ui/gedit-time-setup-dialog.ui:181
 msgid "01/11/2009 17:52:00"
@@ -3590,3 +3672,781 @@ msgstr "Inserisci data e ora"
 #: plugins/time/time.plugin.desktop.in:6
 msgid "Inserts current date and time at the cursor position."
 msgstr "Inserisce la data e l'ora nella posizione corrente."
+
+#: plugins/wordcompletion/gedit-word-completion-configure.ui:18
+msgid "Interactive completion"
+msgstr "Completamento interattivo"
+
+#: plugins/wordcompletion/gedit-word-completion-configure.ui:43
+msgid "Minimum word size:"
+msgstr "Lunghezza minima delle parole:"
+
+#: plugins/wordcompletion/gedit-word-completion-plugin.c:181
+msgid "Document Words"
+msgstr "Parole del documento"
+
+#: plugins/wordcompletion/org.example.GeditObsidianite.plugins.wordcompletion.gschema.xml:5
+msgid "Interactive Completion"
+msgstr ""
+
+#: plugins/wordcompletion/org.example.GeditObsidianite.plugins.wordcompletion.gschema.xml:6
+msgid "Whether to enable interactive completion."
+msgstr ""
+
+#: plugins/wordcompletion/org.example.GeditObsidianite.plugins.wordcompletion.gschema.xml:11
+msgid "Minimum Word Size"
+msgstr ""
+
+#: plugins/wordcompletion/org.example.GeditObsidianite.plugins.wordcompletion.gschema.xml:12
+msgid "The minimum word size to complete."
+msgstr ""
+
+#: plugins/wordcompletion/wordcompletion.plugin.desktop.in:5
+msgid "Word Completion"
+msgstr ""
+
+#: plugins/wordcompletion/wordcompletion.plugin.desktop.in:6
+msgid "Auto-completion using words already present in open documents."
+msgstr ""
+
+#~ msgid "gedit"
+#~ msgstr "gedit"
+
+#~ msgid "gedit is the text editor of the GNOME desktop environment."
+#~ msgstr "gedit è l'editor di testo dell'ambiente grafico GNOME"
+
+#~ msgid ""
+#~ "The first goal of gedit is to be easy to use, with a simple interface by "
+#~ "default. More advanced features are available by enabling plugins."
+#~ msgstr ""
+#~ "L'obiettivo di gedit è di essere facile da utilizzare, attraverso una "
+#~ "semplice interfaccia grafica. Funzionalità più avanzate sono disponibili "
+#~ "abilitando dei plugin."
+
+#~ msgid "Text;Editor;Plaintext;Write;gedit;"
+#~ msgstr "Editor;Testo;Text;Scrivere;gedit;"
+
+#~ msgid "Use Default Font"
+#~ msgstr "Usa il carattere predefinito"
+
+#~ msgid ""
+#~ "Whether to use the system’s default fixed width font for editing text instead"
+#~ " of a font specific to gedit. If this option is turned off, then the font "
+#~ "named in the “Editor Font” option will be used instead of the system font."
+#~ msgstr ""
+#~ "Indica se utilizzare il carattere a spaziatura fissa predefinito del sistema "
+#~ "per la modifica del testo invece di un carattere specifico di gedit. Se "
+#~ "questa opzione è disabilitata, allora il carattere indicato per mezzo "
+#~ "dell'opzione \"Carattere dell'editor\" verrà utilizzato al posto di quello di"
+#~ " sistema."
+
+#~ msgid "'Monospace 12'"
+#~ msgstr "'Monospace 12'"
+
+#~ msgid ""
+#~ "A custom font that will be used for the editing area. This will only take "
+#~ "effect if the “Use Default Font” option is turned off."
+#~ msgstr ""
+#~ "Un carattere scelto dall'utente che verrà utilizzato nell'area di modifica. "
+#~ "Verrà utilizzato soltanto se l'opzione \"Usa il carattere predefinito\" è "
+#~ "disabilitata."
+
+# (NdT) o Schema dello stile?
+# Ho messo così perché c'è anche Schema colore
+#~ msgid "Style Scheme"
+#~ msgstr "Schema stile"
+
+#~ msgid "The ID of a GtkSourceView Style Scheme used to color the text."
+#~ msgstr "L'ID di uno schema stile GtkSourceView usato per colorare il testo."
+
+#~ msgid "Document background pattern type"
+#~ msgstr "Motivo di sfondo del documento"
+
+#~ msgid "Whether the document will get a background pattern painted."
+#~ msgstr "Indica se il documento avrà un motivo di sfondo."
+
+#~ msgid "Create a new top-level window in an existing instance of gedit"
+#~ msgstr ""
+#~ "Crea una nuova finestra di livello più alto in un'istanza esistente del "
+#~ "programma"
+
+#~ msgid "Create a new document in an existing instance of gedit"
+#~ msgstr "Crea un nuovo documento in un'istanza esistente del programma"
+
+#~ msgid "Run gedit in standalone mode"
+#~ msgstr "Esegue il programma in modalità autonoma"
+
+#~ msgid "gedit is a small and lightweight text editor for the GNOME desktop"
+#~ msgstr ""
+#~ "gedit è un editor di testo piccolo e leggero per l'ambiente grafico GNOME"
+
+#, c-format
+#~ msgid "Could not find the file “%s”."
+#~ msgstr "Impossibile trovare il file «%s»."
+
+#, c-format
+#~ msgid "Unable to handle “%s:” locations."
+#~ msgstr "Impossibile gestire posizioni «%s:»."
+
+#~ msgid "Unable to handle this location."
+#~ msgstr "Impossibile gestire questa posizione."
+
+#, c-format
+#~ msgid "“%s” is a directory."
+#~ msgstr "«%s» è una directory."
+
+#, c-format
+#~ msgid ""
+#~ "Host “%s” could not be found. Please check that your proxy settings are "
+#~ "correct and try again."
+#~ msgstr ""
+#~ "Non è stato trovato alcun host «%s». Controllare che le impostazioni del "
+#~ "proxy siano corrette e riprovare."
+
+#, c-format
+#~ msgid ""
+#~ "Hostname was invalid. Please check that you typed the location correctly and "
+#~ "try again."
+#~ msgstr ""
+#~ "Il nome dell'host non è valido. Controllare di aver digitato correttamente la"
+#~ " posizione e riprovare."
+
+#, c-format
+#~ msgid "“%s” is not a regular file."
+#~ msgstr "«%s» non è un file regolare."
+
+#~ msgid "Connection timed out. Please try again."
+#~ msgstr "Connessione scaduta. Riprovare."
+
+#, c-format
+#~ msgid "Unexpected error: %s"
+#~ msgstr "Errore inatteso: %s"
+
+#~ msgid "Cannot find the requested file. Perhaps it has recently been deleted."
+#~ msgstr ""
+#~ "Impossibile trovare il file richiesto: forse è stato eliminato di recente."
+
+#~ msgid "Edit Any_way"
+#~ msgstr "_Modifica lo stesso"
+
+#~ msgid "S_ave Anyway"
+#~ msgstr "_Salva comunque"
+
+#~ msgid "D_on’t Save"
+#~ msgstr "_Non salvare"
+
+#, c-format
+#~ msgid "The file “%s” has been modified since reading it."
+#~ msgstr "Il file «%s» è stato modificato dall'ultima lettura."
+
+#~ msgid "If you save it, all the external changes could be lost. Save it anyway?"
+#~ msgstr ""
+#~ "Salvare il file può comportare la perdita di tutte le modifiche esterne. "
+#~ "Salvare lo stesso?"
+
+#~ msgid ""
+#~ "The disk where you are trying to save the file has a limitation on file "
+#~ "sizes. Please try saving a smaller file or saving it to a disk that does not "
+#~ "have this limitation."
+#~ msgstr ""
+#~ "Il disco sul quale si sta cercando di salvare il file presenta una "
+#~ "limitazione per quanto riguarda le dimensioni dei file. Salvare un file più "
+#~ "piccolo, oppure salvare il file su un disco che non ha questa limitazione."
+
+#~ msgid "Click on this button to select the font to be used by the editor"
+#~ msgstr ""
+#~ "Fare clic su questo pulsante per selezionare il carattere che verrà usato "
+#~ "dall'editor"
+
+#, c-format
+#~ msgid "_Use the system fixed width font (%s)"
+#~ msgstr "_Usare il carattere a spaziatura fissa di sistema (%s)"
+
+#, c-format
+#~ msgid "The selected color scheme cannot be installed: %s"
+#~ msgstr "Lo schema colore selezionato non può essere installato: %s"
+
+#~ msgid "The selected color scheme cannot be installed."
+#~ msgstr "Lo schema colore selezionato non può essere installato."
+
+#~ msgid "Add Color Scheme"
+#~ msgstr "Aggiungi schema colore"
+
+#~ msgid "_Add Scheme"
+#~ msgstr "Aggiungi sc_hema"
+
+#~ msgid "Color Scheme Files"
+#~ msgstr "File schema colore"
+
+#, c-format
+#~ msgid "Could not remove color scheme “%s”."
+#~ msgstr "Impossibile rimuovere lo schema colore «%s»."
+
+#~ msgid "OVR"
+#~ msgstr "SSC"
+
+#~ msgid "INS"
+#~ msgstr "INS"
+
+#, c-format
+#~ msgid "There is a tab with errors"
+#~ msgid_plural "There are %d tabs with errors"
+#~ msgstr[0] "C'è una scheda con errori"
+#~ msgstr[1] "Ci sono %d schede con errori"
+
+#, c-format
+#~ msgid "Reverting %s from %s"
+#~ msgstr "Ripristino di %s da %s"
+
+#, c-format
+#~ msgid "Loading %s from %s"
+#~ msgstr "Caricamento di %s da %s"
+
+#~ msgid "_Display line numbers"
+#~ msgstr "Mostrare i numeri di _riga"
+
+#~ msgid "Bracket match is out of range"
+#~ msgstr "Corrispondenza parentesi oltre l'intervallo"
+
+#~ msgid "Bracket match not found"
+#~ msgstr "Corrispondenza parentesi non trovata"
+
+#, c-format
+#~ msgid "Bracket match found on line: %d"
+#~ msgstr "Corrispondenza parentesi trovata alla riga: %d"
+
+#, c-format
+#~ msgid "  Ln %d, Col %d"
+#~ msgstr "  Rg %d, Col %d"
+
+#~ msgid "Change side panel page"
+#~ msgstr "Modifica pagina riquadro laterale"
+
+#~ msgid "Automatic Indentation"
+#~ msgstr "Rientro automatico"
+
+#~ msgid "Display line numbers"
+#~ msgstr "Mostra i numeri di riga"
+
+#~ msgid "Display right margin"
+#~ msgstr "Mostra il margine destro"
+
+#~ msgid "Highlight current line"
+#~ msgstr "Evidenzia la riga corrente"
+
+#~ msgid "Text wrapping"
+#~ msgstr "A capo automatico"
+
+#~ msgid "_About Text Editor"
+#~ msgstr "I_nformazioni su Editor di testo"
+
+#~ msgid "_Apply"
+#~ msgstr "A_pplica"
+
+#~ msgid "A_vailable Encodings"
+#~ msgstr "Codifiche _disponibili"
+
+#~ msgid "Cho_sen Encodings"
+#~ msgstr "Codifiche _scelte"
+
+#~ msgid "_Description"
+#~ msgstr "_Descrizione"
+
+#~ msgid "Highlight Mode"
+#~ msgstr "Modalità evidenziazione"
+
+#~ msgid "_Select"
+#~ msgstr "_Seleziona"
+
+#~ msgid "Search highlight mode…"
+#~ msgstr "Modalità ricerca evidenziazione…"
+
+#~ msgid "Preferences"
+#~ msgstr "Preferenze"
+
+#~ msgid "Display right _margin at column:"
+#~ msgstr "Mostrare _il margine destro alla colonna:"
+
+#~ msgid "Display _statusbar"
+#~ msgstr "Visualizza barra di _stato"
+
+#~ msgid "Display _grid pattern"
+#~ msgstr "Visualizza motivo _griglia"
+
+#~ msgid "Highlighting"
+#~ msgstr "Evidenziazione"
+
+#~ msgid "Highlight current _line"
+#~ msgstr "Evidenziare la ri_ga corrente"
+
+#~ msgid "Highlight matching _brackets"
+#~ msgstr "Evidenziare le _parentesi corrispondenti"
+
+#~ msgid "_Tab width:"
+#~ msgstr "Ampiezza _tabulazione:"
+
+#~ msgid "_Enable automatic indentation"
+#~ msgstr "_Attivare rientro automatico"
+
+#~ msgid "File Saving"
+#~ msgstr "Salvataggio file"
+
+#~ msgid "Create a _backup copy of files before saving"
+#~ msgstr "Creare una copia di _backup dei file prima di salvare"
+
+#~ msgid "_Autosave files every"
+#~ msgstr "Salvare _automaticamente i file ogni"
+
+#~ msgid "_minutes"
+#~ msgstr "_minuti"
+
+#~ msgid "Font"
+#~ msgstr "Carattere"
+
+#~ msgid "Editor _font: "
+#~ msgstr "_Carattere dell'editor: "
+
+#~ msgid "Pick the editor font"
+#~ msgstr "Scelta del carattere dell'editor"
+
+#~ msgid "Color Scheme"
+#~ msgstr "Schema colore"
+
+#~ msgid "Install scheme"
+#~ msgstr "Installa uno schema"
+
+#~ msgid "Install Scheme"
+#~ msgstr "Installa schema"
+
+#~ msgid "Uninstall scheme"
+#~ msgstr "Rimuove uno schema"
+
+# (NdT) o Schema dello stile?
+# Ho messo così perché c'è anche Schema colore
+#~ msgid "Uninstall Scheme"
+#~ msgstr "Rimuovi schema"
+
+#~ msgid "New"
+#~ msgstr "Nuovo"
+
+#~ msgid "Save"
+#~ msgstr "Salva"
+
+#~ msgid "Build"
+#~ msgstr "Crea"
+
+#~ msgid "Run “make” in the document directory"
+#~ msgstr "Esegue «make» nella directory del documento"
+
+#~ msgid "Open terminal here"
+#~ msgstr "Apri terminale qui"
+
+#~ msgid "Open a terminal in the document location"
+#~ msgstr "Apre un terminale nella posizione del documento"
+
+#~ msgid "Remove trailing spaces"
+#~ msgstr "Rimuovi gli spazi di fine riga"
+
+#~ msgid "Remove useless trailing spaces in your file"
+#~ msgstr "Rimuove gli spazi di fine riga dal file"
+
+#~ msgid "Run command"
+#~ msgstr "Esegui un comando"
+
+#~ msgid "Execute a custom command and put its output in a new document"
+#~ msgstr ""
+#~ "Esegue un comando personalizzato e inserisce l'output in un nuovo documento"
+
+#~ msgid "Send to fpaste"
+#~ msgstr "Inva a fpaste"
+
+#~ msgid "Paste selected text or current document to fpaste"
+#~ msgstr "Incolla il testo selezionato o il documento attuale su fpaste"
+
+#~ msgid "External Tools"
+#~ msgstr "Strumenti esterni"
+
+#~ msgid "Execute external commands and shell scripts."
+#~ msgstr "Esegue comandi esterni e script della shell."
+
+#~ msgid "Whether to use the system font"
+#~ msgstr "Indica se usare o meno il tipo di carattere di sistema"
+
+#~ msgid ""
+#~ "If true, the external tools will use the desktop-global standard font if it’s"
+#~ " monospace (and the most similar font it can come up with otherwise)."
+#~ msgstr ""
+#~ "Se VERO, gli strumenti esterni utilizzeranno il carattere a spaziatura fissa "
+#~ "definito a livello di ambiente grafico (o il carattere più idoneo "
+#~ "altrimenti)."
+
+#~ msgid "A Pango font name. Examples are “Sans 12” or “Monospace Bold 14”."
+#~ msgstr ""
+#~ "Il nome di un carattere Pango. Per esempio \"Sans 12\" o \"Monospace Bold "
+#~ "14\"."
+
+#~ msgid "Manage _External Tools…"
+#~ msgstr "Gestione strumenti _esterni…"
+
+#~ msgid "External _Tools"
+#~ msgstr "S_trumenti esterni"
+
+#, python-format
+#~ msgid "Could not execute command: %s"
+#~ msgstr "Impossibile eseguire il comando: %s"
+
+#~ msgid "You must be inside a word to run this command"
+#~ msgstr "È necessario essere su una parola per eseguire questo comando"
+
+#~ msgid "Running tool:"
+#~ msgstr "Strumento in esecuzione:"
+
+#~ msgid "Done."
+#~ msgstr "Fatto."
+
+#~ msgid "Exited"
+#~ msgstr "Uscito"
+
+# (ndt) in entrambe le stringhe si intendo 'linguaggi' di programmazione
+#~ msgid "All languages"
+#~ msgstr "Tutti i linguaggi"
+
+#~ msgid "All Languages"
+#~ msgstr "Tutti i linguaggi"
+
+#~ msgid "New tool"
+#~ msgstr "Nuovo strumento"
+
+#, python-format
+#~ msgid "This accelerator is already bound to %s"
+#~ msgstr "Questa scorciatoia è associata con %s"
+
+#~ msgid "Type a new accelerator, or press Backspace to clear"
+#~ msgstr "Inserire una nuova scorciatoia o premere Backspace per annullare"
+
+#~ msgid "Type a new accelerator"
+#~ msgstr "Inserire una nuova scorciatoia"
+
+#~ msgid "Stopped."
+#~ msgstr "Interrotto."
+
+#~ msgid "Stop Tool"
+#~ msgstr "Ferma strumento"
+
+#~ msgid "Always available"
+#~ msgstr "Sempre disponibile"
+
+#~ msgid "All documents"
+#~ msgstr "Tutti i documenti"
+
+#~ msgid "All documents except untitled ones"
+#~ msgstr "Tutti i documenti esclusi quelli non salvati"
+
+#~ msgid "Local files only"
+#~ msgstr "Solo file locali"
+
+#~ msgid "Remote files only"
+#~ msgstr "Solo file remoti"
+
+#~ msgid "Untitled documents only"
+#~ msgstr "Solo documenti senza nome"
+
+#~ msgid "Current document"
+#~ msgstr "Documento corrente"
+
+#~ msgid "Current selection"
+#~ msgstr "Selezione corrente"
+
+#~ msgid "Current selection (default to document)"
+#~ msgstr "Selezione corrente (predefinita al documento)"
+
+#~ msgid "Current line"
+#~ msgstr "Riga corrente"
+
+#~ msgid "Current word"
+#~ msgstr "Parola corrente"
+
+#~ msgid "Display in bottom pane"
+#~ msgstr "Visualizza nel pannello inferiore"
+
+#~ msgid "Create new document"
+#~ msgstr "Crea nuovo documento"
+
+#~ msgid "Append to current document"
+#~ msgstr "Aggiungi al documento corrente"
+
+#~ msgid "Replace current document"
+#~ msgstr "Sostituisci il documento corrente"
+
+#~ msgid "Replace current selection"
+#~ msgstr "Sostituisci la selezione corrente"
+
+#~ msgid "Insert at cursor position"
+#~ msgstr "Inserisci alla posizione del cursore"
+
+# (ndt) titolo
+#~ msgid "Manage External Tools"
+#~ msgstr "Gestione strumenti esterni"
+
+#~ msgid "Add a new tool"
+#~ msgstr "Aggiunge un nuovo strumento"
+
+#~ msgid "Add Tool"
+#~ msgstr "Aggiungi strumento"
+
+#~ msgid "Remove selected tool"
+#~ msgstr "Rimuove lo strumento selezionato"
+
+#~ msgid "Remove Tool"
+#~ msgstr "Rimuovi strumento"
+
+#~ msgid "Revert tool"
+#~ msgstr "Ripristina lo strumento"
+
+#~ msgid "Revert Tool"
+#~ msgstr "Ripristina strumento"
+
+#~ msgid "Shortcut _key:"
+#~ msgstr "_Tasto scorciatoia:"
+
+#~ msgid "_Save:"
+#~ msgstr "_Salva:"
+
+#~ msgid "_Input:"
+#~ msgstr "_Input:"
+
+#~ msgid "_Output:"
+#~ msgstr "_Output:"
+
+#~ msgid "_Applicability:"
+#~ msgstr "_Applicabilità:"
+
+# (NdT) nome del tab del plugin
+#~ msgid "Tool Output"
+#~ msgstr "Output dello strumento"
+
+#~ msgid "Command Color Text"
+#~ msgstr "Colore testo del comando"
+
+#~ msgid "The command color text"
+#~ msgstr "Il colore del testo del comando"
+
+#~ msgid "Error Color Text"
+#~ msgstr "Colore testo dell'errore"
+
+#~ msgid "The error color text"
+#~ msgstr "Il colore del testo dell'errore"
+
+#~ msgid ""
+#~ "If true, the terminal will use the desktop-global standard font if it’s "
+#~ "monospace (and the most similar font it can come up with otherwise)."
+#~ msgstr ""
+#~ "Se VERO, il terminale utilizzerà il carattere a spaziatura fissa definito a "
+#~ "livello di ambiente grafico (o il carattere più idoneo altrimenti)."
+
+#~ msgid "C_ommand color:"
+#~ msgstr "Colore del c_omando:"
+
+#~ msgid "_Error color:"
+#~ msgstr "Colore dell'_errore:"
+
+#~ msgid "Python Console"
+#~ msgstr "Console Python"
+
+#~ msgid "Interactive Python console standing in the bottom panel."
+#~ msgstr "Console Python interattiva nel pannello inferiore."
+
+#~ msgid "Quick Open…"
+#~ msgstr "Apri velocemente…"
+
+# (ndt) nome del plugin e titolo di dialogo
+#~ msgid "Quick Open"
+#~ msgstr "Apri velocemente"
+
+# (ndt) questa è la descrizione del plugin
+#~ msgid "Quickly open files."
+#~ msgstr "Apre velocemente i file."
+
+#~ msgid "Type to search…"
+#~ msgstr "Ricerca…"
+
+#~ msgid "Manage _Snippets…"
+#~ msgstr "Gestione _snippet…"
+
+#~ msgid "Snippets"
+#~ msgstr "Snippet"
+
+#, python-format
+#~ msgid "The archive “%s” could not be created"
+#~ msgstr "L'archivio «%s» non può essere creato"
+
+#, python-format
+#~ msgid "Target directory “%s” does not exist"
+#~ msgstr "La directory di destinazione «%s» non esiste"
+
+#, python-format
+#~ msgid "Target directory “%s” is not a valid directory"
+#~ msgstr "La directory di destinazione «%s» non è valida"
+
+#, python-format
+#~ msgid "File “%s” does not exist"
+#~ msgstr "Il file «%s» non esiste"
+
+#, python-format
+#~ msgid "File “%s” is not a valid snippets file"
+#~ msgstr "Il file «%s» non è un file snippet valido"
+
+#, python-format
+#~ msgid "Imported file “%s” is not a valid snippets file"
+#~ msgstr "Il file «%s» importato non è un file snippet valido"
+
+#, python-format
+#~ msgid "The archive “%s” could not be extracted"
+#~ msgstr "L'archivio «%s» non può essere estratto"
+
+#, python-format
+#~ msgid "The following files could not be imported: %s"
+#~ msgstr "I seguenti file non possono essere importati: %s"
+
+#, python-format
+#~ msgid "File “%s” is not a valid snippets archive"
+#~ msgstr "Il file «%s» non è un archivio snippet valido"
+
+#~ msgid "Snippets archive"
+#~ msgstr "Archivio snippet"
+
+#~ msgid "Add a new snippet…"
+#~ msgstr "Aggiungi nuova snippet…"
+
+#~ msgid "Global"
+#~ msgstr "Globale"
+
+#~ msgid "Revert selected snippet"
+#~ msgstr "Ripristina snippet selezionata"
+
+#~ msgid "Delete selected snippet"
+#~ msgstr "Elimina snippet selezionata"
+
+#~ msgid ""
+#~ "This is not a valid Tab trigger. Triggers can either contain alphanumeric "
+#~ "characters (or _, : and .) or a single (non-alphanumeric) character like: {, "
+#~ "[, etc."
+#~ msgstr ""
+#~ "Questo non è un tab trigger valido. I trigger possono contenere caratteri "
+#~ "alfanumerici (oppure _, : e .) o un singolo carattere non-alfanumerico come: "
+#~ "{, [, ecc..."
+
+#~ msgid "Single word the snippet is activated with after pressing Tab"
+#~ msgstr ""
+#~ "Singola parola con cui la snippet è attivata dopo la pressione del tasto "
+#~ "tabulatore"
+
+#, python-format
+#~ msgid "The following error occurred while importing: %s"
+#~ msgstr "Si è verificato il seguente errore durante l'importazione: %s"
+
+#~ msgid "Import successfully completed"
+#~ msgstr "Importazione completata con successo"
+
+#~ msgid "Import snippets"
+#~ msgstr "Importa snippet"
+
+#~ msgid "All supported archives"
+#~ msgstr "Tutti gli archivi supportati"
+
+#~ msgid "Gzip compressed archive"
+#~ msgstr "Archivio compresso con gzip"
+
+#~ msgid "Bzip2 compressed archive"
+#~ msgstr "Archivio compresso con bzip2"
+
+#~ msgid "Single snippets file"
+#~ msgstr "File snippet singolo"
+
+#~ msgid "All files"
+#~ msgstr "Tutti i file"
+
+#, python-format
+#~ msgid "The following error occurred while exporting: %s"
+#~ msgstr "Si è verificato il seguente errore durante l'esportazione: %s"
+
+#~ msgid "Export successfully completed"
+#~ msgstr "Esportazione completata con successo"
+
+#~ msgid "Do you want to include selected <b>system</b> snippets in your export?"
+#~ msgstr "Includere nell'esportazione le snippet di <b>sistema</b> selezionate?"
+
+#~ msgid "There are no snippets selected to be exported"
+#~ msgstr "Non ci sono snippet selezionate per l'esportazione"
+
+#~ msgid "Export snippets"
+#~ msgstr "Esporta snippet"
+
+#~ msgid "Type a new shortcut, or press Backspace to clear"
+#~ msgstr "Inserire una nuova scorciatoia o premere Backspace per pulire"
+
+#~ msgid "Type a new shortcut"
+#~ msgstr "Inserire una nuova scorciatoia"
+
+#, python-format
+#~ msgid ""
+#~ "Execution of the Python command (%s) exceeds the maximum time, execution "
+#~ "aborted."
+#~ msgstr ""
+#~ "L'esecuzione del comando Python (%s) ha superato il tempo massimo, verrà "
+#~ "terminata."
+
+#, python-format
+#~ msgid "Execution of the Python command (%s) failed: %s"
+#~ msgstr "Esecuzione del comando Python (%s) non riuscita: %s"
+
+#~ msgid "Insert often-used pieces of text in a fast way."
+#~ msgstr "Inserisce velocemente parti di testo molto usate."
+
+#~ msgid "Manage Snippets"
+#~ msgstr "Gestione snippet"
+
+#~ msgid "Create new snippet"
+#~ msgstr "Crea una nuova snippet"
+
+#~ msgid "Add Snippet"
+#~ msgstr "Aggiungi snippet"
+
+#~ msgid "Remove Snippet"
+#~ msgstr "Rimuovi snippet"
+
+#~ msgid "Import Snippets"
+#~ msgstr "Importa snippet"
+
+#~ msgid "Export selected snippets"
+#~ msgstr "Esporta snippet selezionate"
+
+#~ msgid "Export Snippets"
+#~ msgstr "Esporta snippet"
+
+#~ msgid "Activation"
+#~ msgstr "Attivazione"
+
+#~ msgid "_Tab trigger:"
+#~ msgstr "_Tab trigger:"
+
+#~ msgid "S_hortcut key:"
+#~ msgstr "Tasto _scorciatoia:"
+
+#~ msgid "Shortcut key with which the snippet is activated"
+#~ msgstr "Tasto scorciatoia con cui la snippet è attivata"
+
+#~ msgid "_Drop targets:"
+#~ msgstr "_Destinazioni:"
+
+#~ msgid "Highlight misspelled words"
+#~ msgstr "Evidenzia errori ortografici"
+
+#~ msgid "Default setting for highlight misspelled words."
+#~ msgstr "Impostazione predefinita per evidenziare gli errori ortografici."
+
+#~ msgid "Configure spell plugin"
+#~ msgstr "Configura il plugin dell'ortografia"
+
+#~ msgid "Defaults for new documents"
+#~ msgstr "Predefiniti per i nuovi documenti"

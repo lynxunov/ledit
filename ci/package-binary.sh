@@ -258,6 +258,8 @@ declare -A DEB=(
 	[libpcre2-8.so.0]="libpcre2-8-0 (>= 10.39)" [libmount.so.1]="libmount1 (>= 2.37)"
 	[libdl.so.2]="libc6 (>= 2.35)" [libpthread.so.0]="libc6 (>= 2.35)" [ld-linux-x86-64.so.2]="libc6 (>= 2.35)"
 	[libharfbuzz.so.0]="libharfbuzz0b (>= 2.7)"
+	[libsecret-1.so.0]="libsecret-1-0 (>= 0.20)" [libgcrypt.so.20]="libgcrypt20 (>= 1.9)"
+	[libgpg-error.so.0]="libgpg-error0 (>= 1.43)"
 )
 PRIVATE_RE='^lib(gedit-51|gedit-amtk-5|gedit-gfls-1|gedit-gtksourceview-300|gedit-tepl-6|gspell-1|icuuc|icui18n|icudata|xml2|glib-2.0|gobject-2.0|gio-2.0|gmodule-2.0|gthread-2.0)\.so'
 deps=()
@@ -290,7 +292,7 @@ SIZE=$(du -sk --exclude=DEBIAN "$DEBROOT" | cut -f1)
 	echo "Maintainer: $MAINT"
 	echo "Installed-Size: $SIZE"
 	echo "Depends: $DEPENDS"
-	echo "Recommends: hunspell-en-us | hunspell-dictionary | myspell-dictionary"
+	echo "Recommends: hunspell-en-us | hunspell-dictionary | myspell-dictionary, gnome-keyring | org.freedesktop.secrets"
 	echo "Conflicts: gedit-obsidianite"
 	echo "Section: editors"
 	echo "Priority: optional"

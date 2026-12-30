@@ -225,7 +225,7 @@
      {
       "diff": {
        "text": {
-        "content": "SPDX-License-Identifier: BSD-2-Clause\nautolink: keep the backward offset signed (UBSan pointer-overflow found by\ntests/fuzz/fuzz-markdown; see DECISIONS.md D-DEP-4).\n\n--- a/extensions/autolink.c\n+++ b/extensions/autolink.c\n@@ -312,7 +312,8 @@\n     return true;\n   }\n \n-  char prev_char = data[-((ptrdiff_t)rewind) - len - 1];\n+  /* gedit-obsidianite: keep the whole offset signed (UBSan pointer-overflow). */\n+  char prev_char = data[-(ptrdiff_t)(rewind + len + 1)];\n \n   // Make sure the character before the protocol is non-alphanumeric\n   return !cmark_isalnum(prev_char);\n",
+        "content": "SPDX-License-Identifier: BSD-2-Clause\nledit patches for cmark-gfm 0.29.0.gfm.13 (see DECISIONS.md D-DEP-4, D-MD-32):\n- autolink: keep the backward offset signed (UBSan pointer-overflow found by\n  tests/fuzz/fuzz-markdown).\n- table: the paragraph split off before a table header gets its source\n  lines, and the table starts at its header line.\n\ndiff -ru a/extensions/autolink.c b/extensions/autolink.c\n--- a/extensions/autolink.c\t2026-12-30 14:26:11.870912571 +0000\n+++ b/extensions/autolink.c\t2026-12-30 14:26:11.874415297 +0000\n@@ -312,7 +312,8 @@\n     return true;\n   }\n \n-  char prev_char = data[-((ptrdiff_t)rewind) - len - 1];\n+  /* gedit-obsidianite: keep the whole offset signed (UBSan pointer-overflow). */\n+  char prev_char = data[-(ptrdiff_t)(rewind + len + 1)];\n \n   // Make sure the character before the protocol is non-alphanumeric\n   return !cmark_isalnum(prev_char);\ndiff -ru a/extensions/table.c b/extensions/table.c\n--- a/extensions/table.c\t2026-12-30 14:26:11.870992096 +0000\n+++ b/extensions/table.c\t2026-12-30 14:26:11.874359711 +0000\n@@ -287,6 +287,8 @@\n   cmark_node *paragraph;\n   cmark_strbuf *paragraph_content;\n \n+  int i, lines = 0, last_start = 0;\n+\n   paragraph = cmark_node_new_with_mem(CMARK_NODE_PARAGRAPH, parser->mem);\n \n   paragraph_content = unescape_pipes(parser->mem, parent_string, paragraph_offset);\n@@ -295,9 +297,29 @@\n   cmark_strbuf_free(paragraph_content);\n   parser->mem->free(paragraph_content);\n \n+  /* ledit: give the paragraph the source lines before the table's header\n+   * (it had none, so editors lost its formatting) and let the table start\n+   * at its header line (it started at the paragraph's first line). */\n+  for (i = 0; i < paragraph_offset; i++) {\n+    if (parent_string[i] == '\\n') {\n+      lines++;\n+      if (i + 1 < paragraph_offset)\n+        last_start = i + 1;\n+    }\n+  }\n+  if (lines > 0) {\n+    paragraph->start_line = parent_container->start_line;\n+    paragraph->start_column = parent_container->start_column;\n+    paragraph->end_line = parent_container->start_line + lines - 1;\n+    paragraph->end_column = (lines == 1 ? parent_container->start_column : 1) +\n+                            (paragraph_offset - 1 - last_start) - 1;\n+  }\n+\n   if (!cmark_node_insert_before(parent_container, paragraph)) {\n     parser->mem->free(paragraph);\n+    return;\n   }\n+  parent_container->start_line += lines;\n }\n \n static cmark_node *try_opening_table_header(cmark_syntax_extension *self,\n",
         "contentType": "text/x-diff"
        }
       },
@@ -583,6 +583,14 @@
    "version": "1.6.43-5ubuntu0.7"
   },
   {
+   "bom-ref": "deb:libsecret-1-0@0.21.4-1build3",
+   "name": "libsecret-1-0",
+   "purl": "pkg:deb/ubuntu/libsecret-1-0@0.21.4-1build3?arch=amd64&distro=ubuntu-24.04",
+   "scope": "required",
+   "type": "library",
+   "version": "0.21.4-1build3"
+  },
+  {
    "bom-ref": "deb:libselinux1@3.5-2ubuntu2.1",
    "name": "libselinux1",
    "purl": "pkg:deb/ubuntu/libselinux1@3.5-2ubuntu2.1?arch=amd64&distro=ubuntu-24.04",
@@ -791,8 +799,74 @@
    "version": ""
   },
   {
+   "bom-ref": "font:FiraCode-VariableFont_wght.ttf",
+   "description": "Bundled font (Fira Code), data/fonts/FiraCode-VariableFont_wght.ttf",
+   "group": "Fira Code",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "9335b082b3c7850d98a64b584f3417f65355f3471278bb5eeb8c6c0e8657aeeb"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "OFL-1.1"
+     }
+    }
+   ],
+   "name": "FiraCode-VariableFont_wght.ttf",
+   "scope": "required",
+   "type": "file",
+   "version": "5.002"
+  },
+  {
+   "bom-ref": "font:JetBrainsMono-Italic-VariableFont_wght.ttf",
+   "description": "Bundled font (JetBrains Mono), data/fonts/JetBrainsMono-Italic-VariableFont_wght.ttf",
+   "group": "JetBrains Mono",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "85ae2a5cd3f56baf1ce1c21a851322c58e3d8fbe8e8ad4a4d090a820dd7fe558"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "OFL-1.1"
+     }
+    }
+   ],
+   "name": "JetBrainsMono-Italic-VariableFont_wght.ttf",
+   "scope": "required",
+   "type": "file",
+   "version": "2.211"
+  },
+  {
+   "bom-ref": "font:JetBrainsMono-VariableFont_wght.ttf",
+   "description": "Bundled font (JetBrains Mono), data/fonts/JetBrainsMono-VariableFont_wght.ttf",
+   "group": "JetBrains Mono",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "OFL-1.1"
+     }
+    }
+   ],
+   "name": "JetBrainsMono-VariableFont_wght.ttf",
+   "scope": "required",
+   "type": "file",
+   "version": "2.211"
+  },
+  {
    "bom-ref": "font:KaTeX_AMS-Regular.ttf",
-   "description": "Bundled font of the Markdown preview (KaTeX), data/fonts/KaTeX_AMS-Regular.ttf",
+   "description": "Bundled font (KaTeX), data/fonts/KaTeX_AMS-Regular.ttf",
    "group": "KaTeX",
    "hashes": [
     {
@@ -814,7 +888,7 @@
   },
   {
    "bom-ref": "font:KaTeX_Caligraphic-Bold.ttf",
-   "description": "Bundled font of the Markdown preview (KaTeX), data/fonts/KaTeX_Caligraphic-Bold.ttf",
+   "description": "Bundled font (KaTeX), data/fonts/KaTeX_Caligraphic-Bold.ttf",
    "group": "KaTeX",
    "hashes": [
     {
@@ -836,7 +910,7 @@
   },
   {
    "bom-ref": "font:KaTeX_Caligraphic-Regular.ttf",
-   "description": "Bundled font of the Markdown preview (KaTeX), data/fonts/KaTeX_Caligraphic-Regular.ttf",
+   "description": "Bundled font (KaTeX), data/fonts/KaTeX_Caligraphic-Regular.ttf",
    "group": "KaTeX",
    "hashes": [
     {
@@ -858,7 +932,7 @@
   },
   {
    "bom-ref": "font:KaTeX_Fraktur-Bold.ttf",
-   "description": "Bundled font of the Markdown preview (KaTeX), data/fonts/KaTeX_Fraktur-Bold.ttf",
+   "description": "Bundled font (KaTeX), data/fonts/KaTeX_Fraktur-Bold.ttf",
    "group": "KaTeX",
    "hashes": [
     {
@@ -880,7 +954,7 @@
   },
   {
    "bom-ref": "font:KaTeX_Fraktur-Regular.ttf",
-   "description": "Bundled font of the Markdown preview (KaTeX), data/fonts/KaTeX_Fraktur-Regular.ttf",
+   "description": "Bundled font (KaTeX), data/fonts/KaTeX_Fraktur-Regular.ttf",
    "group": "KaTeX",
    "hashes": [
     {
@@ -902,7 +976,7 @@
   },
   {
    "bom-ref": "font:KaTeX_Main-Bold.ttf",
-   "description": "Bundled font of the Markdown preview (KaTeX), data/fonts/KaTeX_Main-Bold.ttf",
+   "description": "Bundled font (KaTeX), data/fonts/KaTeX_Main-Bold.ttf",
    "group": "KaTeX",
    "hashes": [
     {
@@ -924,7 +998,7 @@
   },
   {
    "bom-ref": "font:KaTeX_Main-BoldItalic.ttf",
-   "description": "Bundled font of the Markdown preview (KaTeX), data/fonts/KaTeX_Main-BoldItalic.ttf",
+   "description": "Bundled font (KaTeX), data/fonts/KaTeX_Main-BoldItalic.ttf",
    "group": "KaTeX",
    "hashes": [
     {
@@ -946,7 +1020,7 @@
   },
   {
    "bom-ref": "font:KaTeX_Main-Italic.ttf",
-   "description": "Bundled font of the Markdown preview (KaTeX), data/fonts/KaTeX_Main-Italic.ttf",
+   "description": "Bundled font (KaTeX), data/fonts/KaTeX_Main-Italic.ttf",
    "group": "KaTeX",
    "hashes": [
     {
@@ -968,7 +1042,7 @@
   },
   {
    "bom-ref": "font:KaTeX_Main-Regular.ttf",
-   "description": "Bundled font of the Markdown preview (KaTeX), data/fonts/KaTeX_Main-Regular.ttf",
+   "description": "Bundled font (KaTeX), data/fonts/KaTeX_Main-Regular.ttf",
    "group": "KaTeX",
    "hashes": [
     {
@@ -990,7 +1064,7 @@
   },
   {
    "bom-ref": "font:KaTeX_Math-BoldItalic.ttf",
-   "description": "Bundled font of the Markdown preview (KaTeX), data/fonts/KaTeX_Math-BoldItalic.ttf",
+   "description": "Bundled font (KaTeX), data/fonts/KaTeX_Math-BoldItalic.ttf",
    "group": "KaTeX",
    "hashes": [
     {
@@ -1012,7 +1086,7 @@
   },
   {
    "bom-ref": "font:KaTeX_Math-Italic.ttf",
-   "description": "Bundled font of the Markdown preview (KaTeX), data/fonts/KaTeX_Math-Italic.ttf",
+   "description": "Bundled font (KaTeX), data/fonts/KaTeX_Math-Italic.ttf",
    "group": "KaTeX",
    "hashes": [
     {
@@ -1034,7 +1108,7 @@
   },
   {
    "bom-ref": "font:KaTeX_SansSerif-Bold.ttf",
-   "description": "Bundled font of the Markdown preview (KaTeX), data/fonts/KaTeX_SansSerif-Bold.ttf",
+   "description": "Bundled font (KaTeX), data/fonts/KaTeX_SansSerif-Bold.ttf",
    "group": "KaTeX",
    "hashes": [
     {
@@ -1056,7 +1130,7 @@
   },
   {
    "bom-ref": "font:KaTeX_SansSerif-Italic.ttf",
-   "description": "Bundled font of the Markdown preview (KaTeX), data/fonts/KaTeX_SansSerif-Italic.ttf",
+   "description": "Bundled font (KaTeX), data/fonts/KaTeX_SansSerif-Italic.ttf",
    "group": "KaTeX",
    "hashes": [
     {
@@ -1078,7 +1152,7 @@
   },
   {
    "bom-ref": "font:KaTeX_SansSerif-Regular.ttf",
-   "description": "Bundled font of the Markdown preview (KaTeX), data/fonts/KaTeX_SansSerif-Regular.ttf",
+   "description": "Bundled font (KaTeX), data/fonts/KaTeX_SansSerif-Regular.ttf",
    "group": "KaTeX",
    "hashes": [
     {
@@ -1100,7 +1174,7 @@
   },
   {
    "bom-ref": "font:KaTeX_Script-Regular.ttf",
-   "description": "Bundled font of the Markdown preview (KaTeX), data/fonts/KaTeX_Script-Regular.ttf",
+   "description": "Bundled font (KaTeX), data/fonts/KaTeX_Script-Regular.ttf",
    "group": "KaTeX",
    "hashes": [
     {
@@ -1122,7 +1196,7 @@
   },
   {
    "bom-ref": "font:KaTeX_Size1-Regular.ttf",
-   "description": "Bundled font of the Markdown preview (KaTeX), data/fonts/KaTeX_Size1-Regular.ttf",
+   "description": "Bundled font (KaTeX), data/fonts/KaTeX_Size1-Regular.ttf",
    "group": "KaTeX",
    "hashes": [
     {
@@ -1144,7 +1218,7 @@
   },
   {
    "bom-ref": "font:KaTeX_Size2-Regular.ttf",
-   "description": "Bundled font of the Markdown preview (KaTeX), data/fonts/KaTeX_Size2-Regular.ttf",
+   "description": "Bundled font (KaTeX), data/fonts/KaTeX_Size2-Regular.ttf",
    "group": "KaTeX",
    "hashes": [
     {
@@ -1166,7 +1240,7 @@
   },
   {
    "bom-ref": "font:KaTeX_Size3-Regular.ttf",
-   "description": "Bundled font of the Markdown preview (KaTeX), data/fonts/KaTeX_Size3-Regular.ttf",
+   "description": "Bundled font (KaTeX), data/fonts/KaTeX_Size3-Regular.ttf",
    "group": "KaTeX",
    "hashes": [
     {
@@ -1188,7 +1262,7 @@
   },
   {
    "bom-ref": "font:KaTeX_Size4-Regular.ttf",
-   "description": "Bundled font of the Markdown preview (KaTeX), data/fonts/KaTeX_Size4-Regular.ttf",
+   "description": "Bundled font (KaTeX), data/fonts/KaTeX_Size4-Regular.ttf",
    "group": "KaTeX",
    "hashes": [
     {
@@ -1210,7 +1284,7 @@
   },
   {
    "bom-ref": "font:KaTeX_Typewriter-Regular.ttf",
-   "description": "Bundled font of the Markdown preview (KaTeX), data/fonts/KaTeX_Typewriter-Regular.ttf",
+   "description": "Bundled font (KaTeX), data/fonts/KaTeX_Typewriter-Regular.ttf",
    "group": "KaTeX",
    "hashes": [
     {
@@ -1231,8 +1305,96 @@
    "version": "1.000"
   },
   {
+   "bom-ref": "font:Lexend-VariableFont_wght.ttf",
+   "description": "Bundled font (Lexend), data/fonts/Lexend-VariableFont_wght.ttf",
+   "group": "Lexend",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "3add53e641fbc81da64da4bb254285e2831b52b029527bc0714e2b9610832ee6"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "OFL-1.1"
+     }
+    }
+   ],
+   "name": "Lexend-VariableFont_wght.ttf",
+   "scope": "required",
+   "type": "file",
+   "version": "1.007"
+  },
+  {
+   "bom-ref": "font:Roboto-Italic-VariableFont_wdth-wght.ttf",
+   "description": "Bundled font (Roboto), data/fonts/Roboto-Italic-VariableFont_wdth-wght.ttf",
+   "group": "Roboto",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "9725a847af6b460ffca162ae66d20dad48b01876137947180b42d7dcd7887182"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "OFL-1.1"
+     }
+    }
+   ],
+   "name": "Roboto-Italic-VariableFont_wdth-wght.ttf",
+   "scope": "required",
+   "type": "file",
+   "version": "3.015"
+  },
+  {
+   "bom-ref": "font:Roboto-VariableFont_wdth-wght.ttf",
+   "description": "Bundled font (Roboto), data/fonts/Roboto-VariableFont_wdth-wght.ttf",
+   "group": "Roboto",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d7598e12c5dbef095ff8272cfc55da0250bd07fbdecbac8a530b9b277872a134"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "OFL-1.1"
+     }
+    }
+   ],
+   "name": "Roboto-VariableFont_wdth-wght.ttf",
+   "scope": "required",
+   "type": "file",
+   "version": "3.015"
+  },
+  {
+   "bom-ref": "font:RobotoSlab-VariableFont_wght.ttf",
+   "description": "Bundled font (Roboto Slab), data/fonts/RobotoSlab-VariableFont_wght.ttf",
+   "group": "Roboto Slab",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "786ae192477447d33c6672c3055fba7cbfe45184c9a79e77a14f15716ca05b16"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "name": "RobotoSlab-VariableFont_wght.ttf",
+   "scope": "required",
+   "type": "file",
+   "version": "2.002"
+  },
+  {
    "bom-ref": "font:Rubik-Italic-VariableFont_wght.ttf",
-   "description": "Bundled font of the Markdown preview (Rubik), data/fonts/Rubik-Italic-VariableFont_wght.ttf",
+   "description": "Bundled font (Rubik), data/fonts/Rubik-Italic-VariableFont_wght.ttf",
    "group": "Rubik",
    "hashes": [
     {
@@ -1254,7 +1416,7 @@
   },
   {
    "bom-ref": "font:Rubik-VariableFont_wght.ttf",
-   "description": "Bundled font of the Markdown preview (Rubik), data/fonts/Rubik-VariableFont_wght.ttf",
+   "description": "Bundled font (Rubik), data/fonts/Rubik-VariableFont_wght.ttf",
    "group": "Rubik",
    "hashes": [
     {
@@ -1343,6 +1505,7 @@
     "deb:libpeas-1.0-0@1.36.0-3build4",
     "deb:libpixman-1-0@0.42.2-1build1",
     "deb:libpng16-16t64@1.6.43-5ubuntu0.7",
+    "deb:libsecret-1-0@0.21.4-1build3",
     "deb:libselinux1@3.5-2ubuntu2.1",
     "deb:libstdc++6@14.2.0-4ubuntu2~24.04.2",
     "deb:libsystemd0@255.4-1ubuntu8.19",
@@ -1369,6 +1532,9 @@
     "deb:libxrender1@1:0.9.10-1.1ubuntu0.1",
     "deb:libzstd1@1.5.5+dfsg2-2ubuntu0.1",
     "deb:local diversion from@",
+    "font:FiraCode-VariableFont_wght.ttf",
+    "font:JetBrainsMono-Italic-VariableFont_wght.ttf",
+    "font:JetBrainsMono-VariableFont_wght.ttf",
     "font:KaTeX_AMS-Regular.ttf",
     "font:KaTeX_Caligraphic-Bold.ttf",
     "font:KaTeX_Caligraphic-Regular.ttf",
@@ -1389,6 +1555,10 @@
     "font:KaTeX_Size3-Regular.ttf",
     "font:KaTeX_Size4-Regular.ttf",
     "font:KaTeX_Typewriter-Regular.ttf",
+    "font:Lexend-VariableFont_wght.ttf",
+    "font:Roboto-Italic-VariableFont_wdth-wght.ttf",
+    "font:Roboto-VariableFont_wdth-wght.ttf",
+    "font:RobotoSlab-VariableFont_wght.ttf",
     "font:Rubik-Italic-VariableFont_wght.ttf",
     "font:Rubik-VariableFont_wght.ttf",
     "lucide-static@1.91.0",
@@ -1401,12 +1571,12 @@
     "src:libgedit-tepl@6.15.0",
     "src:meson@1.12.1"
    ],
-   "ref": "ledit@1.6.0"
+   "ref": "ledit@1.7.0"
   }
  ],
  "metadata": {
   "component": {
-   "bom-ref": "ledit@1.6.0",
+   "bom-ref": "ledit@1.7.0",
    "description": "Unofficial fork of gedit 51.1",
    "licenses": [
     {
@@ -1417,9 +1587,9 @@
    ],
    "name": "ledit",
    "type": "application",
-   "version": "1.6.0"
+   "version": "1.7.0"
   },
-  "timestamp": "2026-12-28T00:00:00Z",
+  "timestamp": "2026-12-30T00:00:00Z",
   "tools": {
    "components": [
     {
@@ -1430,7 +1600,7 @@
    ]
   }
  },
- "serialNumber": "urn:uuid:2de42d8d-e3c1-533c-b126-72636eebd5ec",
+ "serialNumber": "urn:uuid:76ee838a-245b-5b6b-a62e-4b0646dcd273",
  "specVersion": "1.5",
  "version": 1
 }

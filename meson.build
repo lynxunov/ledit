@@ -1,6 +1,6 @@
 project(
   'ledit', 'c',
-  version: '1.6.0',
+  version: '1.7.0',
   meson_version: '>= 0.61',
   default_options: ['warning_level=2']
 )
@@ -107,6 +107,9 @@ if get_option('python_loader')
 endif
 
 handy_dep = dependency('libhandy-1', version: '>= 1.6')
+# 1.7.0: the session's unsaved texts, encrypted with a key in the keyring
+secret_dep = dependency('libsecret-1', version: '>= 0.20')
+gcrypt_dep = dependency('libgcrypt', version: '>= 1.8')
 
 # cmark-gfm: pinned (see deps.lock), static. Link order matters for the
 # static archives: extensions before core.

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ledit\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 23:42+0000\n"
+"POT-Creation-Date: 2026-12-30 15:24+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,9 +19,8 @@ msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
 #: data/org.example.GeditObsidianite.desktop.in:3
-#: data/org.example.GeditObsidianite.metainfo.xml.in:7 gedit/gedit-app.c:1351
-#: gedit/gedit-commands-help.c:76
-msgid "Obsidianite"
+#: data/org.example.GeditObsidianite.metainfo.xml.in:7
+msgid "ledit"
 msgstr ""
 
 #: data/org.example.GeditObsidianite.desktop.in:4 gedit/gedit-print-job.c:726
@@ -34,33 +33,26 @@ msgstr ""
 
 #. Translators: Do NOT translate or localize the semicolons. The list MUST also
 #. end with a semicolon. It contains search terms to find this application.
-#: data/org.example.GeditObsidianite.desktop.in:16
-msgid "Text;Editor;Plaintext;Write;Markdown;"
+#: data/org.example.GeditObsidianite.desktop.in:17
+msgid "Text;Editor;Plaintext;Write;Markdown;ledit;Obsidianite;"
 msgstr ""
 
-#: data/org.example.GeditObsidianite.desktop.in:20
+#: data/org.example.GeditObsidianite.desktop.in:21
 msgid "New Window"
 msgstr ""
 
-#: data/org.example.GeditObsidianite.desktop.in:24
+#: data/org.example.GeditObsidianite.desktop.in:25
 msgid "New Document"
 msgstr ""
 
 #: data/org.example.GeditObsidianite.gschema.xml.in:43
-msgid "Use Default Font"
+msgid "Use Default Font (before 1.7.0)"
 msgstr ""
 
 #: data/org.example.GeditObsidianite.gschema.xml.in:44
 msgid ""
-"Whether to use the system’s default fixed width font for editing text "
-"instead of a font specific to gedit. If this option is turned off, then the "
-"font named in the “Editor Font” option will be used instead of the system "
-"font."
-msgstr ""
-
-#. Translators: This is a GSettings default value. Do NOT change or localize the quotation marks!
-#: data/org.example.GeditObsidianite.gschema.xml.in:48
-msgid "'Monospace 12'"
+"Read only while “editor-font-source” (in the obsidianite schema) was never "
+"set: true then means the system’s monospace font."
 msgstr ""
 
 #: data/org.example.GeditObsidianite.gschema.xml.in:49
@@ -69,8 +61,8 @@ msgstr ""
 
 #: data/org.example.GeditObsidianite.gschema.xml.in:50
 msgid ""
-"A custom font that will be used for the editing area. This will only take "
-"effect if the “Use Default Font” option is turned off."
+"The font of the editing area when “editor-font-source” is “custom” (in the "
+"obsidianite schema). JetBrains Mono is installed with the application."
 msgstr ""
 
 #: data/org.example.GeditObsidianite.gschema.xml.in:54
@@ -484,53 +476,227 @@ msgid ""
 "Markdown preview."
 msgstr ""
 
-#: data/org.example.GeditObsidianite.gschema.xml.in:343
+#: data/org.example.GeditObsidianite.gschema.xml.in:348
+msgid "Variant of the Obsidianite theme"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:349
+msgid ""
+"“obsidianite”: the original colors; “midnight”: very dark; “oled”: true "
+"black (#000000) for OLED screens. Chosen with the style schemes "
+"“Obsidianite”, “Obsidianite Midnight” and “Obsidianite OLED Black”."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:353
 msgid "Remember recently used files"
 msgstr ""
 
-#: data/org.example.GeditObsidianite.gschema.xml.in:344
+#: data/org.example.GeditObsidianite.gschema.xml.in:354
 msgid ""
 "Whether opened and saved local files are added to the recently used list. "
 "Remote locations are never added."
 msgstr ""
 
-#: data/org.example.GeditObsidianite.gschema.xml.in:348
+#: data/org.example.GeditObsidianite.gschema.xml.in:358
+msgid "Restore the session"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:359
+msgid ""
+"At the next start, open the windows and tabs of the last session again, with "
+"their unsaved changes (stored encrypted, the key in the system keyring; "
+"without a keyring unsaved changes are not stored and closing asks as "
+"before). Turned off, everything stored of the session is deleted."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:363
+msgid "Detect the type of new documents"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:364
+msgid ""
+"While writing in a document without a file, set its type (Python, Markdown, "
+"JSON, …) when the text shows it clearly: after a paste, or a pause in "
+"typing. Never once a type was chosen for the document, or a modeline names "
+"one."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:368
+msgid "Type of new documents"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:369
+msgid ""
+"The language (GtkSourceView id, e.g. \"markdown\") new untitled documents "
+"start with. Empty: plain text. Opened and saved files take the type of their "
+"name and content."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:373
 msgid "Large document threshold (bytes)"
 msgstr ""
 
-#: data/org.example.GeditObsidianite.gschema.xml.in:349
+#: data/org.example.GeditObsidianite.gschema.xml.in:374
 msgid ""
 "Local files of at least this size open in the read-only large-document view. "
 "0 disables the size criterion."
 msgstr ""
 
-#: data/org.example.GeditObsidianite.gschema.xml.in:353
+#: data/org.example.GeditObsidianite.gschema.xml.in:378
 msgid "Large document threshold (lines)"
 msgstr ""
 
-#: data/org.example.GeditObsidianite.gschema.xml.in:354
+#: data/org.example.GeditObsidianite.gschema.xml.in:379
 msgid ""
 "Local files with at least this many lines open in the read-only large-"
 "document view. 0 disables the line criterion."
 msgstr ""
 
-#: data/org.example.GeditObsidianite.gschema.xml.in:358
+#: data/org.example.GeditObsidianite.gschema.xml.in:383
 msgid "Maximum size of a large document"
 msgstr ""
 
-#: data/org.example.GeditObsidianite.gschema.xml.in:359
+#: data/org.example.GeditObsidianite.gschema.xml.in:384
 msgid ""
 "Refuse to open larger files in the large-document view. 0 means no limit (a "
 "warning is shown above 4 GiB)."
 msgstr ""
 
-#: data/org.example.GeditObsidianite.gschema.xml.in:363
+#: data/org.example.GeditObsidianite.gschema.xml.in:388
 msgid "Markdown preview size limit"
 msgstr ""
 
-#: data/org.example.GeditObsidianite.gschema.xml.in:364
+#: data/org.example.GeditObsidianite.gschema.xml.in:389
 msgid ""
 "Documents larger than this many bytes are not rendered in the live preview."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:393
+msgid "Markdown source mode"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:394
+msgid ""
+"Show Markdown documents as plain source instead of the live preview, in "
+"which the formatting of all lines except the current and selected ones is "
+"rendered."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:398
+msgid "Use a font of its own for the Markdown preview (before 1.7.0)"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:399
+msgid ""
+"Read only while “markdown-font-source” was never set: false then means the "
+"editor font."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:403
+msgid "Markdown preview font"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:404
+msgid ""
+"The font of the rendered Markdown when “markdown-font-source” is “custom”, "
+"as a Pango font description (family and size). Lexend is installed with the "
+"application; Cyrillic and Greek come from a fallback font."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:414
+msgid "Where the editor font comes from"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:415
+msgid ""
+"“custom”: the editor schema’s “editor-font”; “system”: the desktop’s "
+"monospace font; “markdown” or “interface”: the same font as that option. A "
+"chain that comes back to itself uses the default font."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:425
+msgid "Where the Markdown preview font comes from"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:426
+msgid ""
+"“custom”: “markdown-font”; “system”: the desktop’s document font; “editor” "
+"or “interface”: the same font as that option. A chain that comes back to "
+"itself uses the default font."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:436
+msgid "Where the interface font comes from"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:437
+msgid ""
+"The font of menus, dialogs and tabs. “custom”: “interface-font”; “system”: "
+"the desktop’s interface font; “editor” or “markdown”: the same font as that "
+"option. A chain that comes back to itself uses the default font."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:441
+msgid "Interface font"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:442
+msgid ""
+"The font of menus, dialogs and tabs when “interface-font-source” is "
+"“custom”, as a Pango font description. Rubik is installed with the "
+"application."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:446
+msgid "Show the file name as title"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:447
+msgid ""
+"Whether the live preview shows the name of the file as a title above the "
+"first line, as Obsidian’s inline title."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:451
+msgid "Show local images"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:452
+msgid ""
+"Whether the live preview shows images that are local files, found as "
+"Obsidian finds them: next to the note, from the vault root, in the vault's "
+"attachment folder or by their name anywhere in the vault. An image that is "
+"not found keeps its Markdown source. Remote images are never downloaded."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:456
+msgid "High contrast"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:457
+msgid ""
+"Whether the Obsidianite theme uses brighter text, markup, line numbers and "
+"borders than Obsidian's colors."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:461
+msgid "Style scheme of the native light colors"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:462
+msgid ""
+"The color scheme for light themes that was chosen before the Obsidianite "
+"theme; restored when another scheme is chosen. Kept by the application."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:466
+msgid "Style scheme of the native dark colors"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:467
+msgid ""
+"The color scheme for dark themes that was chosen before the Obsidianite "
+"theme; restored when another scheme is chosen. Kept by the application."
 msgstr ""
 
 #: data/org.example.GeditObsidianite.metainfo.xml.in:8
@@ -555,58 +721,54 @@ msgstr ""
 msgid "The ledit contributors"
 msgstr ""
 
-#: data/org.example.GeditObsidianite.metainfo.xml.in:34
-msgid "First release, based on gedit 51.1."
-msgstr ""
-
-#: gedit/gedit-app.c:94
+#: gedit/gedit-app.c:99
 msgid "Show the application’s version"
 msgstr ""
 
-#: gedit/gedit-app.c:100
+#: gedit/gedit-app.c:105
 msgid "Display list of possible values for the encoding option"
 msgstr ""
 
-#: gedit/gedit-app.c:107
+#: gedit/gedit-app.c:112
 msgid ""
 "Set the character encoding to be used to open the files listed on the "
 "command line"
 msgstr ""
 
-#: gedit/gedit-app.c:108
+#: gedit/gedit-app.c:113
 msgid "ENCODING"
 msgstr ""
 
-#: gedit/gedit-app.c:114
-msgid "Create a new top-level window in an existing instance of gedit"
+#: gedit/gedit-app.c:119
+msgid "Create a new top-level window in an existing instance of ledit"
 msgstr ""
 
-#: gedit/gedit-app.c:121
-msgid "Create a new document in an existing instance of gedit"
+#: gedit/gedit-app.c:126
+msgid "Create a new document in an existing instance of ledit"
 msgstr ""
 
-#: gedit/gedit-app.c:128
+#: gedit/gedit-app.c:133
 msgid "Open files and block process until files are closed"
 msgstr ""
 
-#: gedit/gedit-app.c:135
-msgid "Run gedit in standalone mode"
+#: gedit/gedit-app.c:140
+msgid "Run ledit in standalone mode"
 msgstr ""
 
-#: gedit/gedit-app.c:142
+#: gedit/gedit-app.c:147
 msgid "[FILE…] [+LINE[:COLUMN]]"
 msgstr ""
 
-#: gedit/gedit-app.c:234
+#: gedit/gedit-app.c:239
 msgid "There was an error displaying the help."
 msgstr ""
 
-#: gedit/gedit-app.c:697
+#: gedit/gedit-app.c:720
 #, c-format
 msgid "Untitled Document %d"
 msgstr ""
 
-#: gedit/gedit-app.c:932
+#: gedit/gedit-app.c:963
 #, c-format
 msgid "%s: invalid encoding."
 msgstr ""
@@ -619,11 +781,12 @@ msgstr ""
 msgid "Close _without Saving"
 msgstr ""
 
-#: gedit/gedit-close-confirmation-dialog.c:277 gedit/gedit-commands-file.c:490
-#: gedit/gedit-commands-file.c:566 gedit/gedit-commands-file.c:792
-#: gedit/gedit-commands-file.c:1522 gedit/gedit-encodings-dialog.c:192
+#: gedit/gedit-close-confirmation-dialog.c:277 gedit/gedit-commands-file.c:492
+#: gedit/gedit-commands-file.c:568 gedit/gedit-commands-file.c:794
+#: gedit/gedit-commands-file.c:1547 gedit/gedit-encodings-dialog.c:192
 #: gedit/gedit-file-chooser-open-dialog.c:78 gedit/gedit-io-error-info-bar.c:95
-#: gedit/gedit-io-error-info-bar.c:294 gedit/gedit-preferences-dialog.c:528
+#: gedit/gedit-io-error-info-bar.c:294 gedit/gedit-preferences-dialog.c:110
+#: gedit/gedit-preferences-dialog.c:981
 #: plugins/filebrowser/gedit-file-browser-utils.c:211
 #: plugins/sort/resources/ui/gedit-sort-plugin.ui:143
 #: plugins/time/resources/ui/gedit-time-dialog.ui:150
@@ -635,8 +798,8 @@ msgstr ""
 msgid "_Save As…"
 msgstr ""
 
-#: gedit/gedit-close-confirmation-dialog.c:295 gedit/gedit-commands-file.c:791
-#: gedit/gedit-header-bar.c:187 gedit/resources/gtk/menus-common.ui:101
+#: gedit/gedit-close-confirmation-dialog.c:295 gedit/gedit-commands-file.c:793
+#: gedit/gedit-header-bar.c:194 gedit/resources/gtk/menus-common.ui:101
 msgid "_Save"
 msgstr ""
 
@@ -722,84 +885,84 @@ msgstr ""
 msgid "If you don’t save, all your changes will be permanently lost."
 msgstr ""
 
-#: gedit/gedit-commands-file.c:250
+#: gedit/gedit-commands-file.c:252
 #, c-format
 msgid "Loading file “%s”…"
 msgstr ""
 
-#: gedit/gedit-commands-file.c:260
+#: gedit/gedit-commands-file.c:262
 #, c-format
 msgid "Loading %d file…"
 msgid_plural "Loading %d files…"
 msgstr[0] ""
 msgstr[1] ""
 
-#: gedit/gedit-commands-file.c:481
+#: gedit/gedit-commands-file.c:483
 #, c-format
 msgid "The file “%s” is read-only."
 msgstr ""
 
-#: gedit/gedit-commands-file.c:486
+#: gedit/gedit-commands-file.c:488
 msgid "Do you want to try to replace it with the one you are saving?"
 msgstr ""
 
-#: gedit/gedit-commands-file.c:491
+#: gedit/gedit-commands-file.c:493
 #: gedit/resources/ui/gedit-replace-dialog.ui:55
 msgid "_Replace"
 msgstr ""
 
-#: gedit/gedit-commands-file.c:531
+#: gedit/gedit-commands-file.c:533
 msgid "Save the file using compression?"
 msgstr ""
 
-#: gedit/gedit-commands-file.c:535
+#: gedit/gedit-commands-file.c:537
 msgid "Save the file as plain text?"
 msgstr ""
 
-#: gedit/gedit-commands-file.c:548
+#: gedit/gedit-commands-file.c:550
 #, c-format
 msgid ""
 "The file “%s” was previously saved as plain text and will now be saved using "
 "compression."
 msgstr ""
 
-#: gedit/gedit-commands-file.c:552
+#: gedit/gedit-commands-file.c:554
 msgid "_Save Using Compression"
 msgstr ""
 
-#: gedit/gedit-commands-file.c:557
+#: gedit/gedit-commands-file.c:559
 #, c-format
 msgid ""
 "The file “%s” was previously saved using compression and will now be saved "
 "as plain text."
 msgstr ""
 
-#: gedit/gedit-commands-file.c:560
+#: gedit/gedit-commands-file.c:562
 msgid "_Save As Plain Text"
 msgstr ""
 
-#: gedit/gedit-commands-file.c:676 gedit/gedit-commands-file.c:971
+#: gedit/gedit-commands-file.c:678 gedit/gedit-commands-file.c:996
 #, c-format
 msgid "Saving file “%s”…"
 msgstr ""
 
 #. Translators: "Save As" is the title of the file chooser window.
-#: gedit/gedit-commands-file.c:789
+#: gedit/gedit-commands-file.c:791
 msgctxt "window title"
 msgid "Save As"
 msgstr ""
 
-#: gedit/gedit-commands-file.c:1383
+#: gedit/gedit-commands-file.c:1408
 #, c-format
 msgid "Reverting the document “%s”…"
 msgstr ""
 
-#: gedit/gedit-commands-file.c:1430
+#: gedit/gedit-commands-file.c:1455
 #, c-format
 msgid "Revert unsaved changes to document “%s”?"
 msgstr ""
 
-#: gedit/gedit-commands-file.c:1439
+#: gedit/gedit-commands-file.c:1464
 #, c-format
 msgid ""
 "Changes made to the document in the last %ld second will be permanently lost."
@@ -809,12 +972,12 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: gedit/gedit-commands-file.c:1448
+#: gedit/gedit-commands-file.c:1473
 msgid ""
 "Changes made to the document in the last minute will be permanently lost."
 msgstr ""
 
-#: gedit/gedit-commands-file.c:1454
+#: gedit/gedit-commands-file.c:1479
 #, c-format
 msgid ""
 "Changes made to the document in the last minute and %ld second will be "
@@ -825,7 +988,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: gedit/gedit-commands-file.c:1464
+#: gedit/gedit-commands-file.c:1489
 #, c-format
 msgid ""
 "Changes made to the document in the last %ld minute will be permanently lost."
@@ -835,11 +998,11 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: gedit/gedit-commands-file.c:1479
+#: gedit/gedit-commands-file.c:1504
 msgid "Changes made to the document in the last hour will be permanently lost."
 msgstr ""
 
-#: gedit/gedit-commands-file.c:1485
+#: gedit/gedit-commands-file.c:1510
 #, c-format
 msgid ""
 "Changes made to the document in the last hour and %d minute will be "
@@ -850,7 +1013,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: gedit/gedit-commands-file.c:1500
+#: gedit/gedit-commands-file.c:1525
 #, c-format
 msgid ""
 "Changes made to the document in the last %d hour will be permanently lost."
@@ -859,7 +1022,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: gedit/gedit-commands-file.c:1523
+#: gedit/gedit-commands-file.c:1548
 msgid "_Revert"
 msgstr ""
 
@@ -867,25 +1030,25 @@ msgstr ""
 #. * relative contribution (number of commits at the time of
 #. * writing).
 #.
-#: gedit/gedit-commands-help.c:44
+#: gedit/gedit-commands-help.c:45
 msgid "Main authors:"
 msgstr ""
 
-#: gedit/gedit-commands-help.c:51
+#: gedit/gedit-commands-help.c:52
 msgid "Many thanks also to:"
 msgstr ""
 
-#: gedit/gedit-commands-help.c:61
+#: gedit/gedit-commands-help.c:62
 msgid "and many other contributors."
 msgstr ""
 
-#: gedit/gedit-commands-help.c:77
+#: gedit/gedit-commands-help.c:78
 msgid ""
 "A general-purpose text editor. Unofficial fork of gedit 51.1, with no "
 "telemetry."
 msgstr ""
 
-#: gedit/gedit-commands-help.c:82
+#: gedit/gedit-commands-help.c:83
 msgid "translator-credits"
 msgstr ""
 
@@ -976,7 +1139,7 @@ msgctxt "window title"
 msgid "Open Files"
 msgstr ""
 
-#: gedit/gedit-file-chooser-open-dialog.c:79 gedit/gedit-header-bar.c:54
+#: gedit/gedit-file-chooser-open-dialog.c:79 gedit/gedit-header-bar.c:59
 #: gedit/resources/gtk/menus-common.ui:74
 #: gedit/resources/gtk/menus-common.ui:80
 #: plugins/filebrowser/resources/ui/gedit-file-browser-menus.ui:7
@@ -991,24 +1154,35 @@ msgstr ""
 msgid "All Text Files"
 msgstr ""
 
-#: gedit/gedit-header-bar.c:55
+#: gedit/gedit-header-bar.c:60
 msgid "Open a file"
 msgstr ""
 
-#: gedit/gedit-header-bar.c:93
+#: gedit/gedit-header-bar.c:98
 msgid "Open a recently used file"
 msgstr ""
 
-#: gedit/gedit-header-bar.c:139
+#. ledit: accessible name for the icon-only button (T-UX-1).
+#: gedit/gedit-header-bar.c:144 gedit/gedit-header-bar.c:146
 msgid "Create a new document"
 msgstr ""
 
-#: gedit/gedit-header-bar.c:152
+#: gedit/gedit-header-bar.c:159
 msgid "Leave Fullscreen"
 msgstr ""
 
-#: gedit/gedit-header-bar.c:188
+#: gedit/gedit-header-bar.c:195
 msgid "Save the current file"
+msgstr ""
+
+#. Translators: header-bar toggle of the Markdown source mode
+#: gedit/gedit-header-bar.c:210
+msgctxt "markdown"
+msgid "Source"
+msgstr ""
+
+#: gedit/gedit-header-bar.c:211
+msgid "Show the Markdown source instead of the live preview (Ctrl+Shift+M)"
 msgstr ""
 
 #: gedit/gedit-io-error-info-bar.c:91 gedit/gedit-io-error-info-bar.c:283
@@ -1183,78 +1357,248 @@ msgstr ""
 msgid "Could not save the file “%s”."
 msgstr ""
 
-#: gedit/gedit-preferences-dialog.c:98
-msgid "Use the _Obsidianite theme"
+#: gedit/gedit-preferences-dialog.c:103
+msgid "Forget everything ledit remembers?"
 msgstr ""
 
-#: gedit/gedit-preferences-dialog.c:100
-msgid "Dark theme for the window, the text and the Markdown preview."
+#: gedit/gedit-preferences-dialog.c:106
+msgid ""
+"The positions in documents, the recently used and closed files, and the "
+"stored unsaved changes of the session are deleted now. Open documents stay "
+"open; their unsaved changes are stored again at their next change. This "
+"cannot be undone."
 msgstr ""
 
-#: gedit/gedit-preferences-dialog.c:115
+#: gedit/gedit-preferences-dialog.c:111
+msgid "_Forget Everything"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:127
 msgid "Remember _recently used files (local files only)"
 msgstr ""
 
-#: gedit/gedit-preferences-dialog.c:173
+#: gedit/gedit-preferences-dialog.c:128
+msgid "Restore the _session: windows, tabs and unsaved changes"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:129
+msgid "_Forget Everything Now…"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:133
+msgid ""
+"Also the last 20 closed files for Reopen Closed Tab. Unsaved changes are "
+"stored encrypted; the key is kept in the system keyring. Without a keyring "
+"they are not stored, and closing asks as before. Turned off, everything "
+"stored of the session is deleted."
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:138
+msgid ""
+"Positions in documents, recently used and closed files, stored unsaved "
+"changes."
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:169
+msgid "= Editor font"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:171
+msgid "= Markdown font"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:175
+msgid "= Interface font"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:293
+msgid "_Editor font:"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:293
+msgid "_Markdown font:"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:293
+msgid "_Interface font:"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:296
+msgid ""
+"The font of the text you edit. Code in Markdown uses it too when it is "
+"monospaced."
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:297
+msgid "The font of the rendered Markdown. Its source keeps the editor font."
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:298
+msgid "The font of menus, dialogs and tabs."
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:309
+msgid "Own font"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:312
+msgid "System font"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:383
+msgid "Show the file name as _title"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:387
+msgid "Show _local images (remote images are never downloaded)"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:391
+msgid "_High contrast (Obsidianite: brighter text, markup and borders)"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:397
+msgid "Markdown Preview"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:450
 msgid "Insert _spaces instead of tabs"
 msgstr ""
 
-#: gedit/gedit-preferences-dialog.c:177
+#: gedit/gedit-preferences-dialog.c:454
 msgid "Automatic _indentation"
 msgstr ""
 
-#: gedit/gedit-preferences-dialog.c:179
+#: gedit/gedit-preferences-dialog.c:456
 msgid "Tab Stops"
 msgstr ""
 
-#: gedit/gedit-preferences-dialog.c:331
+#: gedit/gedit-preferences-dialog.c:487
+msgid "_Type of new documents:"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:493 gedit/gedit-window-status.c:166
+msgid "Plain Text"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:496
+msgid "Markdown"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:519
+msgid ""
+"Opened files take the type of their name and content. Change the type of one "
+"document with the language button in the status bar."
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:533
+msgid "_Detect the type while writing (documents without a file)"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:535
+msgid ""
+"After a paste or a short pause, the type is set when the text clearly shows "
+"it. Never once you chose a type for the document; Undo in the message counts "
+"as your choice."
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:542
+msgid "New Documents"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:577
+msgid "Open files of at least"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:579
+msgid "MiB _or"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:581
+msgid "lines in the fast read-only viewer"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:582
+msgid ""
+"It opens files of any size at once; select, copy, search and go to a line as "
+"usual. Editing needs “Open Editable Copy”. 0 turns a limit off."
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:598
+msgid "Large file size in MiB"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:599
+msgid "Large file line count"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:608
+msgid "Large Files"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:762
 #: gedit/resources/ui/gedit-print-preferences.ui:217
 msgid "Enable text _wrapping"
 msgstr ""
 
-#: gedit/gedit-preferences-dialog.c:333
+#: gedit/gedit-preferences-dialog.c:764
 #: gedit/resources/ui/gedit-print-preferences.ui:237
 msgid "Do not _split words over two lines"
 msgstr ""
 
-#: gedit/gedit-preferences-dialog.c:378
+#: gedit/gedit-preferences-dialog.c:809
 #: gedit/resources/ui/gedit-print-preferences.ui:197
 msgid "Text Wrapping"
 msgstr ""
 
-#: gedit/gedit-preferences-dialog.c:479
+#. ledit: Tepl's spin button has no accessible name (found
+#. * by the AT-SPI audit, tests/ux)
+#: gedit/gedit-preferences-dialog.c:864
+msgid "Right margin position"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:893
+#: gedit/resources/ui/gedit-print-preferences.ui:342
+msgid "Fonts"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:899
+msgid "Theme"
+msgstr ""
+
+#: gedit/gedit-preferences-dialog.c:932
 msgid "View"
 msgstr ""
 
-#: gedit/gedit-preferences-dialog.c:483
+#: gedit/gedit-preferences-dialog.c:936
 msgid "Editor"
 msgstr ""
 
-#: gedit/gedit-preferences-dialog.c:487
+#: gedit/gedit-preferences-dialog.c:940
 msgid "Font & Colors"
 msgstr ""
 
-#: gedit/gedit-preferences-dialog.c:491
+#: gedit/gedit-preferences-dialog.c:944
 msgid "Plugins"
 msgstr ""
 
-#: gedit/gedit-preferences-dialog.c:522
+#: gedit/gedit-preferences-dialog.c:975
 msgid "Do you really want to reset all preferences?"
 msgstr ""
 
-#: gedit/gedit-preferences-dialog.c:525
+#: gedit/gedit-preferences-dialog.c:978
 msgid "Note that plugins will not be affected."
 msgstr ""
 
-#: gedit/gedit-preferences-dialog.c:532
+#: gedit/gedit-preferences-dialog.c:985
 msgid "_Reset All"
 msgstr ""
 
-#: gedit/gedit-preferences-dialog.c:553
+#: gedit/gedit-preferences-dialog.c:1006
 msgid "_Reset All…"
 msgstr ""
 
-#: gedit/gedit-preferences-dialog.c:554
+#: gedit/gedit-preferences-dialog.c:1007
 msgid "Reset all preferences"
 msgstr ""
 
@@ -1325,34 +1669,40 @@ msgid "Encoding:"
 msgstr ""
 
 #. Translators: the %s is a path to a file.
-#: gedit/gedit-tab.c:721
+#: gedit/gedit-tab.c:727
 #, c-format
 msgid "Reverting %s"
 msgstr ""
 
 #. Translators: the %s is a path to a file.
-#: gedit/gedit-tab.c:727
+#: gedit/gedit-tab.c:733
 #, c-format
 msgid "Loading %s"
 msgstr ""
 
 #. Translators: the first %s is a file name (e.g. test.txt) the second one
 #. is a directory (e.g. ssh://master.gnome.org/home/users/paolo)
-#: gedit/gedit-tab.c:806
+#: gedit/gedit-tab.c:812
 #, c-format
 msgid "Saving %s to %s"
 msgstr ""
 
-#: gedit/gedit-tab.c:811
+#: gedit/gedit-tab.c:817
 #, c-format
 msgid "Saving %s"
 msgstr ""
 
-#: gedit/gedit-tab.c:1740
+#: gedit/gedit-tab.c:1753
 msgid "Remote locations are disabled in this build."
 msgstr ""
 
-#: gedit/gedit-tab.c:2942
+#. Translators: accessible name of the text area; %s is the document name.
+#: gedit/gedit-tab.c:2845
+#, c-format
+msgid "Text of %s"
+msgstr ""
+
+#: gedit/gedit-tab.c:3040
 msgid "The file is larger than the configured maximum size."
 msgstr ""
 
@@ -1411,131 +1761,306 @@ msgstr ""
 msgid "Line you want to move the cursor to"
 msgstr ""
 
-#: gedit/gedit-window-status.c:129
+#: gedit/gedit-window-status.c:131
 #, c-format
 msgid "Tab Width: %u"
 msgstr ""
 
-#: gedit/gedit-window-status.c:164
-msgid "Plain Text"
-msgstr ""
-
-#: gedit/gedit-window.c:1006
+#: gedit/gedit-window.c:1065
 msgid "There are unsaved documents"
 msgstr ""
 
-#: gedit/gedit-window.c:1788
+#: gedit/gedit-window.c:1838
 msgid "Documents"
 msgstr ""
 
-#: gedit/obsidianite/gedit-obs-large-view.c:144
+#. Translators: %s is a type of document, such as "Python 3" or "Markdown"
+#: gedit/obsidianite/gedit-obs-detect.c:126
+#, c-format
+msgid "Detected type: %s"
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-detect.c:129
+#: gedit/resources/gtk/menus-common.ui:154
+msgid "_Undo"
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-large-view.c:197
 msgid "very long lines: shown in fixed-width byte rows"
 msgstr ""
 
 #. Translators: %s is a number of lines.
-#: gedit/obsidianite/gedit-obs-large-view.c:151
+#: gedit/obsidianite/gedit-obs-large-view.c:204
 #, c-format
 msgid "%s lines"
 msgstr ""
 
-#: gedit/obsidianite/gedit-obs-large-view.c:158
+#: gedit/obsidianite/gedit-obs-large-view.c:211
 #, c-format
 msgid "indexing lines… %u%%"
 msgstr ""
 
-#: gedit/obsidianite/gedit-obs-large-view.c:161
+#. Translators: the first %s is a size, the second a number of lines, the
+#. * third an encoding.
+#: gedit/obsidianite/gedit-obs-large-view.c:216
 #, c-format
-msgid "Large file (%s, %s, %s). Shown read-only to stay fast."
+msgid "Large file (%s, %s, %s) in the fast read-only viewer"
 msgstr ""
 
-#: gedit/obsidianite/gedit-obs-large-view.c:313
+#: gedit/obsidianite/gedit-obs-large-view.c:368
 msgid " … [line truncated]"
 msgstr ""
 
-#: gedit/obsidianite/gedit-obs-large-view.c:708
+#. Translators: %s is a size, e.g. "1.2 MB".
+#: gedit/obsidianite/gedit-obs-large-view.c:1350
+#, c-format
+msgid "Copied %s"
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-large-view.c:1357
+msgid "Could not copy: not enough memory"
+msgstr ""
+
+#. Translators: both %s are sizes.
+#: gedit/obsidianite/gedit-obs-large-view.c:1379
+#, c-format
+msgid "Selection too large to copy (%s; at most %s)"
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-large-view.c:1398
+msgid "Copying…"
+msgstr ""
+
+#. Translators: position in a file shown in byte rows; %s are numbers.
+#: gedit/obsidianite/gedit-obs-large-view.c:1497
+#, c-format
+msgid "Row %s of %s"
+msgstr ""
+
+#. Translators: %s are line numbers.
+#: gedit/obsidianite/gedit-obs-large-view.c:1502
+#, c-format
+msgid "Line %s of %s"
+msgstr ""
+
+#. Translators: %s are line numbers; the total is an estimate.
+#: gedit/obsidianite/gedit-obs-large-view.c:1507
+#, c-format
+msgid "Line %s of ~%s"
+msgstr ""
+
+#. Translators: %s is a size, e.g. "4.1 kB".
+#: gedit/obsidianite/gedit-obs-large-view.c:1515
+#, c-format
+msgid "%s · %s selected"
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2174
+#: gedit/resources/gtk/menus-common.ui:171
+msgid "_Copy"
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2175
+#: gedit/resources/gtk/menus-common.ui:197
+msgid "Select _All"
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2177
+msgid "Find _Selection"
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2178
+#: gedit/resources/gtk/menus-common.ui:290
+#: gedit/resources/gtk/menus-traditional.ui:50 gedit/resources/gtk/menus.ui:54
+msgid "_Find…"
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2179
+#: gedit/resources/gtk/menus-common.ui:324
+msgid "Go to _Line…"
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2181
+#: gedit/obsidianite/gedit-obs-large-view.c:2749
+msgid "Open _Editable Copy"
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2344
 msgid "Found (still indexing lines)"
 msgstr ""
 
-#. Translators: %s is a byte offset in the file.
-#: gedit/obsidianite/gedit-obs-large-view.c:738
+#. Translators: %s is a line number.
+#: gedit/obsidianite/gedit-obs-large-view.c:2406
 #, c-format
-msgid "Found at byte %s (wrapped)"
+msgid "Found on line %s (wrapped around)"
 msgstr ""
 
-#: gedit/obsidianite/gedit-obs-large-view.c:738
+#: gedit/obsidianite/gedit-obs-large-view.c:2406
+#, c-format
+msgid "Found on line %s"
+msgstr ""
+
+#. Translators: %s is a byte offset in the file.
+#: gedit/obsidianite/gedit-obs-large-view.c:2412
+#, c-format
+msgid "Found at byte %s (wrapped around)"
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2412
 #, c-format
 msgid "Found at byte %s"
 msgstr ""
 
-#: gedit/obsidianite/gedit-obs-large-view.c:751
-msgid "Not found"
+#: gedit/obsidianite/gedit-obs-large-view.c:2429
+msgid "No match"
 msgstr ""
 
-#: gedit/obsidianite/gedit-obs-large-view.c:810
+#: gedit/obsidianite/gedit-obs-large-view.c:2488
 msgid "Searching…"
 msgstr ""
 
-#: gedit/obsidianite/gedit-obs-large-view.c:896
+#: gedit/obsidianite/gedit-obs-large-view.c:2574
 msgid "No such line (yet)"
 msgstr ""
 
-#: gedit/obsidianite/gedit-obs-large-view.c:1041
-msgid "Open _Editable Copy"
-msgstr ""
-
-#: gedit/obsidianite/gedit-obs-large-view.c:1057
+#: gedit/obsidianite/gedit-obs-large-view.c:2768
 msgid "Large file content"
 msgstr ""
 
-#: gedit/obsidianite/gedit-obs-large-view.c:1066
+#: gedit/obsidianite/gedit-obs-large-view.c:2784
 msgid "Scroll position"
 msgstr ""
 
-#: gedit/obsidianite/gedit-obs-large-view.c:1075
-msgid "Find"
+#: gedit/obsidianite/gedit-obs-large-view.c:2787
+msgid "Horizontal scroll position"
 msgstr ""
 
-#: gedit/obsidianite/gedit-obs-large-view.c:1076
+#: gedit/obsidianite/gedit-obs-large-view.c:2797
+msgid "Find (Ctrl+F)"
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2799
 msgid "Find text"
 msgstr ""
 
-#: gedit/obsidianite/gedit-obs-large-view.c:1079
-#: gedit/obsidianite/gedit-obs-large-view.c:1081
+#: gedit/obsidianite/gedit-obs-large-view.c:2802
+#: gedit/obsidianite/gedit-obs-large-view.c:2804
 msgid "Find previous"
 msgstr ""
 
-#: gedit/obsidianite/gedit-obs-large-view.c:1080
-#: gedit/obsidianite/gedit-obs-large-view.c:1082
+#: gedit/obsidianite/gedit-obs-large-view.c:2803
+#: gedit/obsidianite/gedit-obs-large-view.c:2805
 msgid "Find next"
 msgstr ""
 
-#: gedit/obsidianite/gedit-obs-large-view.c:1083
+#: gedit/obsidianite/gedit-obs-large-view.c:2806
 #: gedit/resources/ui/gedit-replace-dialog.ui:138
 msgid "_Match case"
 msgstr ""
 
-#: gedit/obsidianite/gedit-obs-large-view.c:1086
+#: gedit/obsidianite/gedit-obs-large-view.c:2810
 msgid "_Line:"
 msgstr ""
 
-#: gedit/obsidianite/gedit-obs-large-view.c:1091
+#: gedit/obsidianite/gedit-obs-large-view.c:2813
+msgid "Ctrl+I"
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2816
 msgid "Go to line"
 msgstr ""
 
-#: gedit/obsidianite/gedit-obs-md-preview.c:375
-msgid "[remote image blocked] "
+#: gedit/obsidianite/gedit-obs-large-view.c:2817
+msgid "Go to line (Ctrl+I)"
 msgstr ""
 
-#: gedit/obsidianite/gedit-obs-md-preview.c:380
-msgid "[image] "
+#: gedit/obsidianite/gedit-obs-large-view.c:2818
+msgid ""
+"Find text: Enter for the next match, Shift+Enter or Ctrl+Shift+G for the "
+"previous one"
 msgstr ""
 
-#: gedit/obsidianite/gedit-obs-md-preview.c:465
-msgid "This document is too large for the live preview."
+#. Translators: heading of the frontmatter panel of the Markdown preview (as in Obsidian)
+#: gedit/obsidianite/gedit-obs-md-live.c:2297
+msgid "Properties"
 msgstr ""
 
-#: gedit/obsidianite/gedit-obs-md-preview.c:875
-msgid "Markdown preview"
+#: gedit/obsidianite/gedit-obs-md-live.c:8440
+msgid "Ctrl+click to open"
+msgstr ""
+
+#. Translators: tooltip of a refused link in the Markdown live preview
+#: gedit/obsidianite/gedit-obs-md-live.c:8446
+msgid "This link is blocked"
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-session.c:295
+msgid "ledit: key of the unsaved texts of the session"
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-session.c:965
+#, c-format
+msgid "“%s” changed on disk after your unsaved changes were stored."
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-session.c:969
+msgid ""
+"The tab shows the file as it is on disk now. Your changes stay stored until "
+"you choose."
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-session.c:971
+msgid "_Keep My Changes"
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-session.c:972
+msgid "Disk Version, My Changes in a _New Tab"
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-session.c:1209
+msgid "A file of your unsaved changes no longer exists."
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-session.c:1210
+msgid "Its changes were restored; saving creates the file again."
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-session.c:1332
+msgid "The unsaved changes of the last session could not be restored."
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-session.c:1333
+msgid "Some unsaved changes of the last session could not be read."
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-session.c:1334
+msgid ""
+"The keyring with their key is not available. They stay stored, and ledit "
+"tries again the next time; this session is not stored."
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-theme-picker.c:31
+msgid "Obsidianite"
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-theme-picker.c:32
+msgid "Midnight"
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-theme-picker.c:33
+msgid "OLED Black"
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-theme-picker.c:34
+msgid "Follow System"
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-theme-picker.c:35
+msgid "Light"
+msgstr ""
+
+#: gedit/obsidianite/gedit-obs-theme-picker.c:36
+msgid "Dark"
 msgstr ""
 
 #: gedit/resources/gtk/help-overlay.ui:14
@@ -1620,7 +2145,7 @@ msgstr ""
 
 #: gedit/resources/gtk/help-overlay.ui:123
 msgctxt "shortcut window"
-msgid "Toggle the Markdown preview"
+msgid "Toggle the Markdown source mode"
 msgstr ""
 
 #: gedit/resources/gtk/help-overlay.ui:130
@@ -1907,7 +2432,7 @@ msgstr ""
 
 #: gedit/resources/gtk/menus-common.ui:27
 #: gedit/resources/gtk/menus-common.ui:137
-#: gedit/resources/gtk/menus-traditional.ui:139
+#: gedit/resources/gtk/menus-traditional.ui:177
 #: gedit/resources/ui/gedit-replace-dialog.ui:23
 #: plugins/time/resources/ui/gedit-time-setup-dialog.ui:21
 msgid "_Close"
@@ -1953,16 +2478,12 @@ msgid "_Print…"
 msgstr ""
 
 #: gedit/resources/gtk/menus-common.ui:142
-#: gedit/resources/gtk/menus-traditional.ui:143
+#: gedit/resources/gtk/menus-traditional.ui:181
 msgid "_Quit"
 msgstr ""
 
 #: gedit/resources/gtk/menus-common.ui:150
 msgid "_Edit"
-msgstr ""
-
-#: gedit/resources/gtk/menus-common.ui:154
-msgid "_Undo"
 msgstr ""
 
 #: gedit/resources/gtk/menus-common.ui:159
@@ -1971,10 +2492,6 @@ msgstr ""
 
 #: gedit/resources/gtk/menus-common.ui:166
 msgid "C_ut"
-msgstr ""
-
-#: gedit/resources/gtk/menus-common.ui:171
-msgid "_Copy"
 msgstr ""
 
 #: gedit/resources/gtk/menus-common.ui:176
@@ -1992,13 +2509,9 @@ msgstr ""
 msgid "Overwrite _Mode"
 msgstr ""
 
-#: gedit/resources/gtk/menus-common.ui:197
-msgid "Select _All"
-msgstr ""
-
 #: gedit/resources/gtk/menus-common.ui:204
-#: gedit/resources/gtk/menus-traditional.ui:113
-#: gedit/resources/gtk/menus.ui:117
+#: gedit/resources/gtk/menus-traditional.ui:151
+#: gedit/resources/gtk/menus.ui:155
 msgid "_Preferences"
 msgstr ""
 
@@ -2019,104 +2532,141 @@ msgstr ""
 
 #: gedit/resources/gtk/menus-common.ui:226
 #: gedit/resources/gtk/menus-traditional.ui:81 gedit/resources/gtk/menus.ui:85
-msgid "_Markdown Preview"
+msgid "Markdown _Source Mode"
+msgstr ""
+
+#: gedit/resources/gtk/menus-common.ui:231
+#: gedit/resources/gtk/menus-traditional.ui:86 gedit/resources/gtk/menus.ui:90
+msgid "_Theme"
 msgstr ""
 
 #: gedit/resources/gtk/menus-common.ui:234
+#: gedit/resources/gtk/menus-traditional.ui:89 gedit/resources/gtk/menus.ui:93
+msgid "_ledit"
+msgstr ""
+
+#: gedit/resources/gtk/menus-common.ui:239
+#: gedit/resources/gtk/menus-traditional.ui:94 gedit/resources/gtk/menus.ui:98
+msgid "ledit _Midnight (very dark)"
+msgstr ""
+
+#: gedit/resources/gtk/menus-common.ui:244
+#: gedit/resources/gtk/menus-traditional.ui:99 gedit/resources/gtk/menus.ui:103
+msgid "ledit _OLED Black"
+msgstr ""
+
+#: gedit/resources/gtk/menus-common.ui:250
+#: gedit/resources/gtk/menus-traditional.ui:105
+#: gedit/resources/gtk/menus.ui:109
+msgid "Native Colors"
+msgstr ""
+
+#: gedit/resources/gtk/menus-common.ui:252
+#: gedit/resources/gtk/menus-traditional.ui:107
+#: gedit/resources/gtk/menus.ui:111
+msgid "Follow _System"
+msgstr ""
+
+#: gedit/resources/gtk/menus-common.ui:257
+#: gedit/resources/gtk/menus-traditional.ui:112
+#: gedit/resources/gtk/menus.ui:116
+msgid "_Light"
+msgstr ""
+
+#: gedit/resources/gtk/menus-common.ui:262
+#: gedit/resources/gtk/menus-traditional.ui:117
+#: gedit/resources/gtk/menus.ui:121
+msgid "_Dark"
+msgstr ""
+
+#: gedit/resources/gtk/menus-common.ui:272
 #: gedit/resources/gtk/menus-traditional.ui:19 gedit/resources/gtk/menus.ui:19
 msgid "_Fullscreen"
 msgstr ""
 
-#: gedit/resources/gtk/menus-common.ui:242
-#: gedit/resources/gtk/menus-traditional.ui:92 gedit/resources/gtk/menus.ui:96
+#: gedit/resources/gtk/menus-common.ui:280
+#: gedit/resources/gtk/menus-traditional.ui:130
+#: gedit/resources/gtk/menus.ui:134
 msgid "_Highlight Mode…"
 msgstr ""
 
-#: gedit/resources/gtk/menus-common.ui:248
+#: gedit/resources/gtk/menus-common.ui:286
 msgid "_Search"
 msgstr ""
 
-#: gedit/resources/gtk/menus-common.ui:252
-#: gedit/resources/gtk/menus-traditional.ui:50 gedit/resources/gtk/menus.ui:54
-msgid "_Find…"
-msgstr ""
-
-#: gedit/resources/gtk/menus-common.ui:257
+#: gedit/resources/gtk/menus-common.ui:295
 msgid "Find Ne_xt"
 msgstr ""
 
-#: gedit/resources/gtk/menus-common.ui:262
+#: gedit/resources/gtk/menus-common.ui:300
 msgid "Find Pre_vious"
 msgstr ""
 
-#: gedit/resources/gtk/menus-common.ui:270
+#: gedit/resources/gtk/menus-common.ui:308
 msgid "Find and _Replace…"
 msgstr ""
 
-#: gedit/resources/gtk/menus-common.ui:278
+#: gedit/resources/gtk/menus-common.ui:316
 #: gedit/resources/gtk/menus-traditional.ui:58 gedit/resources/gtk/menus.ui:62
 msgid "_Clear Highlight"
 msgstr ""
 
-#: gedit/resources/gtk/menus-common.ui:286
-msgid "Go to _Line…"
-msgstr ""
-
-#: gedit/resources/gtk/menus-common.ui:293
-#: gedit/resources/gtk/menus-traditional.ui:98 gedit/resources/gtk/menus.ui:102
+#: gedit/resources/gtk/menus-common.ui:331
+#: gedit/resources/gtk/menus-traditional.ui:136
+#: gedit/resources/gtk/menus.ui:140
 msgid "_Tools"
 msgstr ""
 
-#: gedit/resources/gtk/menus-common.ui:308
+#: gedit/resources/gtk/menus-common.ui:346
 msgid "_Documents"
 msgstr ""
 
-#: gedit/resources/gtk/menus-common.ui:312
+#: gedit/resources/gtk/menus-common.ui:350
 msgid "_Save All"
 msgstr ""
 
-#: gedit/resources/gtk/menus-common.ui:317
-#: gedit/resources/gtk/menus-traditional.ui:135
+#: gedit/resources/gtk/menus-common.ui:355
+#: gedit/resources/gtk/menus-traditional.ui:173
 msgid "_Close All"
 msgstr ""
 
-#: gedit/resources/gtk/menus-common.ui:325
+#: gedit/resources/gtk/menus-common.ui:363
 msgid "_New Tab Group"
 msgstr ""
 
-#: gedit/resources/gtk/menus-common.ui:330
+#: gedit/resources/gtk/menus-common.ui:368
 msgid "P_revious Tab Group"
 msgstr ""
 
-#: gedit/resources/gtk/menus-common.ui:335
+#: gedit/resources/gtk/menus-common.ui:373
 msgid "Nex_t Tab Group"
 msgstr ""
 
-#: gedit/resources/gtk/menus-common.ui:343
+#: gedit/resources/gtk/menus-common.ui:381
 msgid "_Previous Document"
 msgstr ""
 
-#: gedit/resources/gtk/menus-common.ui:348
+#: gedit/resources/gtk/menus-common.ui:386
 msgid "N_ext Document"
 msgstr ""
 
-#: gedit/resources/gtk/menus-common.ui:356
+#: gedit/resources/gtk/menus-common.ui:394
 msgid "_Move To New Window"
 msgstr ""
 
-#: gedit/resources/gtk/menus-common.ui:362
-#: gedit/resources/gtk/menus-common.ui:366
-#: gedit/resources/gtk/menus-traditional.ui:124
-#: gedit/resources/gtk/menus.ui:128
+#: gedit/resources/gtk/menus-common.ui:400
+#: gedit/resources/gtk/menus-common.ui:404
+#: gedit/resources/gtk/menus-traditional.ui:162
+#: gedit/resources/gtk/menus.ui:166
 #: plugins/spell/gedit-spell-window-activatable.c:180
 #: plugins/time/resources/ui/gedit-time-dialog.ui:133
 msgid "_Help"
 msgstr ""
 
-#: gedit/resources/gtk/menus-common.ui:373
-#: gedit/resources/gtk/menus-traditional.ui:128
-#: gedit/resources/gtk/menus.ui:132
-msgid "_About gedit"
+#: gedit/resources/gtk/menus-common.ui:411
+#: gedit/resources/gtk/menus-traditional.ui:166
+#: gedit/resources/gtk/menus.ui:170
+msgid "_About ledit"
 msgstr ""
 
 #: gedit/resources/gtk/menus-traditional.ui:37 gedit/resources/gtk/menus.ui:41
@@ -2131,8 +2681,8 @@ msgstr ""
 msgid "_Go to Line…"
 msgstr ""
 
-#: gedit/resources/gtk/menus-traditional.ui:120
-#: gedit/resources/gtk/menus.ui:124
+#: gedit/resources/gtk/menus-traditional.ui:158
+#: gedit/resources/gtk/menus.ui:162
 msgid "_Keyboard Shortcuts"
 msgstr ""
 
@@ -2198,10 +2748,6 @@ msgstr ""
 
 #: gedit/resources/ui/gedit-print-preferences.ui:296
 msgid "Print page _headers"
-msgstr ""
-
-#: gedit/resources/ui/gedit-print-preferences.ui:342
-msgid "Fonts"
 msgstr ""
 
 #: gedit/resources/ui/gedit-print-preferences.ui:371

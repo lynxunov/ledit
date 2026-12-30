@@ -59,6 +59,7 @@ GeditViewFrame * _gedit_tab_get_view_frame		(GeditTab *tab);
 /* ledit */
 gboolean	 _gedit_tab_is_large			(GeditTab *tab);
 GtkWidget *	 _gedit_tab_get_large_view		(GeditTab *tab);
+GtkWidget *	 _gedit_tab_get_info_bar		(GeditTab *tab);
 gboolean	 _gedit_tab_is_markdown		(GeditTab *tab);
 struct _GeditObsMdLive *_gedit_tab_get_markdown_live	(GeditTab *tab);
 void		 _gedit_tab_set_force_standard_tier	(GeditTab *tab,

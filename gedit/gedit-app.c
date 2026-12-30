@@ -29,6 +29,9 @@
 
 #include <glib/gi18n.h>
 #include "obsidianite/gedit-obs-privacy.h"
+#include "obsidianite/gedit-obs-fonts.h"
+#include "obsidianite/gedit-obs-detect.h"
+#include "obsidianite/gedit-obs-session.h"
 #include "obsidianite/gedit-obs-theme.h"
 #include "obsidianite/gedit-obs-launcher-icon.h"
 #include <libpeas/peas-extension-set.h>
@@ -319,10 +322,16 @@ open_files (GApplication            *application,
 	GeditWindow *window = NULL;
 	GeditTab *tab;
 	gboolean doc_created = FALSE;
+	GeditWindow *restored;
+
+	/* ledit 1.7.0: the first window of this run: the last session's
+	 * windows and tabs first; files given on the command line open in
+	 * addition, in the window used last (or a new one with --new-window) */
+	restored = gedit_obs_session_restore (GEDIT_APP (application));
 
 	if (!new_window)
 	{
-		window = get_active_window (GTK_APPLICATION (application));
+		window = restored != NULL ? restored : get_active_window (GTK_APPLICATION (application));
 	}
 
 	if (window == NULL)
@@ -374,7 +383,7 @@ open_files (GApplication            *application,
 		g_slist_free (loaded);
 	}
 
-	if (!doc_created || new_document)
+	if ((!doc_created && !(restored != NULL && window == restored)) || new_document)
 	{
 		gedit_debug_message (DEBUG_APP, "Create tab");
 		tab = gedit_window_create_tab (window, TRUE);
@@ -684,8 +693,11 @@ init_tepl_settings (void)
 	 * set up below (D-PERF-3). */
 	gtk_settings = _gedit_obs_theme_begin_style_setup ();
 
+	/* ledit: the editor font as the font options resolve it (it may
+	 * follow the Markdown or the interface font, D-FONT-2); this also
+	 * applies the interface font. */
 	tepl_settings_provide_font_settings (tepl_settings,
-					     editor_settings,
+					     gedit_obs_fonts_get_editor_font_settings (),
 					     GEDIT_SETTINGS_USE_DEFAULT_FONT,
 					     GEDIT_SETTINGS_EDITOR_FONT);
 
@@ -751,6 +763,12 @@ gedit_app_startup (GApplication *application)
 	GeditAppPrivate *priv = gedit_app_get_instance_private (GEDIT_APP (application));
 
 	G_APPLICATION_CLASS (gedit_app_parent_class)->startup (application);
+
+	/* ledit 1.7.0: TypeScript for the documents too (the type detection
+	 * names it), before any language is loaded */
+	gedit_obs_detect_init_languages ();
+	/* ledit 1.7.0: the session (D-SES-1) */
+	gedit_obs_session_start (GEDIT_APP (application));
 
 	/* Setup debugging */
 	gedit_debug_init ();

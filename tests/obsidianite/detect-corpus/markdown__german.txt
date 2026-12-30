@@ -1,0 +1,7 @@
+# Einkaufsliste
+
+- Milch
+- Brot
+- Käse
+
+**Wichtig:** bis Freitag!

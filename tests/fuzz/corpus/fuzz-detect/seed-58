@@ -1,0 +1,4 @@
+def foo():
+    pass
+function bar() { console.log(1) }
+fn baz() { let mut x = 1; }

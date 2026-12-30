@@ -88,6 +88,8 @@ need_pc libxml-2.0 libxml2-dev
 need_pc icu-uc libicu-dev
 need_pc 'gsettings-desktop-schemas >= 42' gsettings-desktop-schemas-dev
 need_pc 'libhandy-1 >= 1.6' libhandy-1-dev
+need_pc 'libsecret-1 >= 0.20' libsecret-1-dev
+need_pc 'libgcrypt >= 1.8' libgcrypt20-dev
 need_pc fontconfig libfontconfig-dev
 if [ "$OBS_BUILD_GLIB" = yes ]; then
 	need_pc libffi libffi-dev
@@ -133,7 +135,8 @@ export PATH="$PREFIX/bin:$PATH"
 
 unpack() { # tarball [patch] → fresh source dir
 	local t=$1 p=${2:-}
-	local d=deps/build/src-$(basename "$t" | sed -e 's/\.orig\.tar\..*//' -e 's/\.tar\..*//')
+	local d
+	d=deps/build/src-$(basename "$t" | sed -e 's/\.orig\.tar\..*//' -e 's/\.tar\..*//')
 	rm -rf "$d"; mkdir -p "$d"; tar -C "$d" --strip-components=1 -xf "$t"
 	if [ -n "$p" ]; then (cd "$d" && patch -p1 < "$ROOT/$p" > /dev/null); fi
 	echo "$d"

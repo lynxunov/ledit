@@ -1,0 +1,9 @@
+require 'json'
+
+class Dog < Animal
+  attr_accessor :name
+
+  def bark
+    puts "Woof from #{@name}"
+  end
+end

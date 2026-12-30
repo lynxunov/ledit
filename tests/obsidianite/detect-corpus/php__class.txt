@@ -1,0 +1,8 @@
+class Cart {
+    private $items = [];
+    public function add($item) {
+        $this->items[] = $item;
+        $count = count($this->items);
+        return $count;
+    }
+}

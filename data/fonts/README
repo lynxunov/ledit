@@ -1,12 +1,31 @@
-Fonts of the Markdown live preview of ledit.
+Fonts bundled with ledit.
 
-They are loaded by the application only (FcConfigAppFontAddDir when the
-first Markdown document is shown), never installed for the whole system, and
-never downloaded.
+They are loaded by the application only (FcConfigAppFontAddDir at start-up),
+never installed for the whole system, and never downloaded.
 
-- Rubik (variable, upright and italic): the font of the Obsidianite theme.
-  SIL Open Font License 1.1, see OFL-Rubik.txt.
+- JetBrains Mono (variable, upright and italic): the default editor font
+  (1.7.0). SIL Open Font License 1.1, see OFL-JetBrainsMono.txt.
+- Lexend (variable): the default Markdown font (1.7.0); no Cyrillic or Greek
+  (the system's fallback fonts draw those). SIL OFL 1.1, see OFL-Lexend.txt.
+- Fira Code (variable, no italics): SIL OFL 1.1, see OFL-FiraCode.txt.
+- Roboto (variable width and weight, upright and italic): SIL OFL 1.1, see
+  OFL-Roboto.txt.
+- Roboto Slab (variable, no italics): Apache License 2.0, see
+  LICENSE-RobotoSlab-Apache-2.0.txt.
+- Rubik (variable, upright and italic): the default interface font and the
+  font of the Obsidianite theme. SIL OFL 1.1, see OFL-Rubik.txt.
 - KaTeX_*: the fonts of KaTeX, used to typeset LaTeX formulas.
-  SIL Open Font License 1.1, see OFL-KaTeX.txt.
+  SIL OFL 1.1, see OFL-KaTeX.txt.
 
-Unmodified copies of the upstream TTF files.
+Unmodified copies of the upstream TTF files. JetBrains Mono, Lexend, Fira
+Code, Roboto and Roboto Slab come from https://github.com/google/fonts (branch
+main, fetched 2026-12-30; ofl/jetbrainsmono, ofl/lexend, ofl/firacode,
+ofl/roboto, apache/robotoslab), renamed without brackets and commas:
+
+  48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda  JetBrainsMono-VariableFont_wght.ttf
+  85ae2a5cd3f56baf1ce1c21a851322c58e3d8fbe8e8ad4a4d090a820dd7fe558  JetBrainsMono-Italic-VariableFont_wght.ttf
+  3add53e641fbc81da64da4bb254285e2831b52b029527bc0714e2b9610832ee6  Lexend-VariableFont_wght.ttf
+  9335b082b3c7850d98a64b584f3417f65355f3471278bb5eeb8c6c0e8657aeeb  FiraCode-VariableFont_wght.ttf
+  d7598e12c5dbef095ff8272cfc55da0250bd07fbdecbac8a530b9b277872a134  Roboto-VariableFont_wdth-wght.ttf
+  9725a847af6b460ffca162ae66d20dad48b01876137947180b42d7dcd7887182  Roboto-Italic-VariableFont_wdth-wght.ttf
+  786ae192477447d33c6672c3055fba7cbfe45184c9a79e77a14f15716ca05b16  RobotoSlab-VariableFont_wght.ttf

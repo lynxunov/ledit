@@ -43,8 +43,11 @@ gedit/gedit-window-status.c
 gedit/gedit-window-titles.c
 gedit/gedit-window.c
 gedit/gedit.c
+gedit/obsidianite/gedit-obs-detect.c
 gedit/obsidianite/gedit-obs-large-view.c
 gedit/obsidianite/gedit-obs-md-live.c
+gedit/obsidianite/gedit-obs-session.c
+gedit/obsidianite/gedit-obs-theme-picker.c
 gedit/resources/gtk/help-overlay.ui
 gedit/resources/gtk/menus-common.ui
 gedit/resources/gtk/menus-traditional.ui

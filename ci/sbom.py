@@ -115,7 +115,11 @@ def font_revision(path):
     return 'unknown'
 
 def bundled_fonts(src):
-    """The fonts installed with the application (data/fonts, SIL OFL 1.1)."""
+    """The fonts installed with the application (data/fonts; SIL OFL 1.1,
+    Roboto Slab Apache-2.0)."""
+    families = [('JetBrainsMono', 'JetBrains Mono', 'OFL-1.1'), ('Lexend', 'Lexend', 'OFL-1.1'),
+                ('FiraCode', 'Fira Code', 'OFL-1.1'), ('RobotoSlab', 'Roboto Slab', 'Apache-2.0'),
+                ('Roboto', 'Roboto', 'OFL-1.1'), ('Rubik', 'Rubik', 'OFL-1.1'), ('KaTeX', 'KaTeX', 'OFL-1.1')]
     comps = []
     d = os.path.join(src, 'data', 'fonts')
     for name in sorted(os.listdir(d)):
@@ -124,7 +128,7 @@ def bundled_fonts(src):
         path = os.path.join(d, name)
         with open(path, 'rb') as f:
             digest = hashlib.sha256(f.read()).hexdigest()
-        family = 'Rubik' if name.startswith('Rubik') else 'KaTeX'
+        family, lic = next((f, l) for p, f, l in families if name.startswith(p))
         comps.append({
             'type': 'file',
             'bom-ref': 'font:' + name,
@@ -132,9 +136,9 @@ def bundled_fonts(src):
             'group': family,
             'version': font_revision(path),
             'hashes': [{'alg': 'SHA-256', 'content': digest}],
-            'licenses': [{'license': {'id': 'OFL-1.1'}}],
+            'licenses': [{'license': {'id': lic}}],
             'scope': 'required',
-            'description': 'Bundled font of the Markdown preview (%s), data/fonts/%s' % (family, name),
+            'description': 'Bundled font (%s), data/fonts/%s' % (family, name),
         })
     return comps
 
@@ -171,15 +175,15 @@ def main():
             'tools': {'components': [{'type': 'application', 'name': 'ci/sbom.py', 'version': '1.0.0'}]},
             'component': {
                 'type': 'application',
-                'bom-ref': 'ledit@1.6.0',
+                'bom-ref': 'ledit@1.7.0',
                 'name': 'ledit',
-                'version': '1.6.0',
+                'version': '1.7.0',
                 'licenses': [{'license': {'id': 'GPL-2.0-or-later'}}],
                 'description': 'Unofficial fork of gedit 51.1',
             },
         },
         'components': components,
-        'dependencies': [{'ref': 'ledit@1.6.0', 'dependsOn': sorted(c['bom-ref'] for c in components)}],
+        'dependencies': [{'ref': 'ledit@1.7.0', 'dependsOn': sorted(c['bom-ref'] for c in components)}],
     }
     body = json.dumps(bom, sort_keys=True, indent=1)
     bom['serialNumber'] = 'urn:uuid:' + str(uuid.uuid5(uuid.NAMESPACE_URL, hashlib.sha256(body.encode()).hexdigest()))

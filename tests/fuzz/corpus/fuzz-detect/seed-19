@@ -1,0 +1,8 @@
+public class Dog extends Animal {
+    @Override
+    public String sound() {
+        return "woof";
+    }
+    private int legs = 4;
+}
+System.out.println(new Dog().sound());

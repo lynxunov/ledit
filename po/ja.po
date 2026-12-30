@@ -21,8 +21,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gedit master\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gedit/issues/\n"
-"POT-Creation-Date: 2025-05-14 03:26+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 15:24+0000\n"
 "PO-Revision-Date: 2025-05-13 21:43+0900\n"
 "Last-Translator: Kusano Takayuki <https://bsky.app/profile/tkusano.jp>\n"
 "Language-Team: Japanese <https://l10n.gnome.org/teams/ja/>\n"
@@ -32,134 +32,121 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: data/org.gnome.gedit.desktop.in:3 data/org.gnome.gedit.metainfo.xml.in:7
-msgid "gedit"
-msgstr "gedit"
+#: data/org.example.GeditObsidianite.desktop.in:3
+#: data/org.example.GeditObsidianite.metainfo.xml.in:7
+msgid "ledit"
+msgstr ""
 
-#: data/org.gnome.gedit.desktop.in:4
+#: data/org.example.GeditObsidianite.desktop.in:4 gedit/gedit-print-job.c:726
+msgid "Text Editor"
+msgstr "テキストエディター"
+
+#: data/org.example.GeditObsidianite.desktop.in:5
 msgid "Edit text files"
 msgstr "テキストファイルを編集します"
 
 #. Translators: Do NOT translate or localize the semicolons. The list MUST also
 #. end with a semicolon. It contains search terms to find this application.
-#: data/org.gnome.gedit.desktop.in:15
-msgid "Text;Editor;Plaintext;Write;gedit;"
+#: data/org.example.GeditObsidianite.desktop.in:17
+msgid "Text;Editor;Plaintext;Write;Markdown;ledit;Obsidianite;"
 msgstr ""
-"Text;Editor;Plaintext;Write;gedit;テキスト;エディター;プレーンテキスト;書く;"
 
-#: data/org.gnome.gedit.desktop.in:19
+#: data/org.example.GeditObsidianite.desktop.in:21
 msgid "New Window"
 msgstr "新しいウィンドウ"
 
-#: data/org.gnome.gedit.desktop.in:23
+#: data/org.example.GeditObsidianite.desktop.in:25
 msgid "New Document"
 msgstr "新しいドキュメント"
 
-#: data/org.gnome.gedit.gschema.xml.in:37
-msgid "Use Default Font"
-msgstr "デフォルトのフォントを使用する"
-
-#: data/org.gnome.gedit.gschema.xml.in:38
-msgid ""
-"Whether to use the system’s default fixed width font for editing text "
-"instead of a font specific to gedit. If this option is turned off, then the "
-"font named in the “Editor Font” option will be used instead of the system "
-"font."
+#: data/org.example.GeditObsidianite.gschema.xml.in:43
+msgid "Use Default Font (before 1.7.0)"
 msgstr ""
-"gedit で指定したフォントの代わりにシステムのデフォルトフォントを編集で使用す"
-"るかどうかを指定します。このオプションを無効にした場合は、システムフォントで"
-"はなく“エディターのフォント”オプションで指定したフォントが使用されます。"
 
-#. Translators: This is a GSettings default value. Do NOT change or localize the quotation marks!
-#: data/org.gnome.gedit.gschema.xml.in:42
-msgid "'Monospace 12'"
-msgstr "'Monospace 12'"
+#: data/org.example.GeditObsidianite.gschema.xml.in:44
+msgid ""
+"Read only while “editor-font-source” (in the obsidianite schema) was never "
+"set: true then means the system’s monospace font."
+msgstr ""
 
-#: data/org.gnome.gedit.gschema.xml.in:43
+#: data/org.example.GeditObsidianite.gschema.xml.in:49
 msgid "Editor Font"
 msgstr "エディターのフォント"
 
-#: data/org.gnome.gedit.gschema.xml.in:44
+#: data/org.example.GeditObsidianite.gschema.xml.in:50
 msgid ""
-"A custom font that will be used for the editing area. This will only take "
-"effect if the “Use Default Font” option is turned off."
+"The font of the editing area when “editor-font-source” is “custom” (in the "
+"obsidianite schema). JetBrains Mono is installed with the application."
 msgstr ""
-"編集領域で使用するカスタムフォントを指定します。これは“デフォルトのフォントを"
-"使用する”オプションを無効にしている場合にのみ効果があります。"
 
-#: data/org.gnome.gedit.gschema.xml.in:48
+#: data/org.example.GeditObsidianite.gschema.xml.in:54
 msgid "Style Scheme for Light Theme Variant"
 msgstr "明るいテーマ系のスタイルスキーム"
 
-#: data/org.gnome.gedit.gschema.xml.in:49
+#: data/org.example.GeditObsidianite.gschema.xml.in:55
 msgid ""
 "The ID of a libgedit-gtksourceview style scheme used to color the main text "
 "area when the application has a light theme applied."
 msgstr ""
-"アプリケーションに明るいテーマを適用した時にメインテキストのエリアに色を付け"
-"るために使用する libgedit-gtksourceview スタイルスキームの ID です。"
+"アプリケーションに明るいテーマを適用した時にメインテキストのエリアに色を付けるために使用する libgedit-gtksourceview "
+"スタイルスキームの ID です。"
 
-#: data/org.gnome.gedit.gschema.xml.in:53
+#: data/org.example.GeditObsidianite.gschema.xml.in:59
 msgid "Style Scheme for Dark Theme Variant"
 msgstr "暗いテーマ系のスタイルスキーム"
 
-#: data/org.gnome.gedit.gschema.xml.in:54
+#: data/org.example.GeditObsidianite.gschema.xml.in:60
 msgid ""
 "The ID of a libgedit-gtksourceview style scheme used to color the main text "
 "area when the application has a dark theme applied."
 msgstr ""
-"アプリケーションに暗いテーマを適用した時にメインテキストのエリアに色を付ける"
-"ために使用する libgedit-gtksourceview スタイルスキームの ID です。"
+"アプリケーションに暗いテーマを適用した時にメインテキストのエリアに色を付けるために使用する libgedit-gtksourceview "
+"スタイルスキームの ID です。"
 
-#: data/org.gnome.gedit.gschema.xml.in:58
+#: data/org.example.GeditObsidianite.gschema.xml.in:64
 msgid "Create Backup Copies"
 msgstr "パックアップコピーを作成する"
 
-#: data/org.gnome.gedit.gschema.xml.in:59
+#: data/org.example.GeditObsidianite.gschema.xml.in:65
 msgid "Whether gedit should create backup copies for the files it saves."
 msgstr "ファイルを保存する時にバックアップコピーを作成するかどうか指定します。"
 
-#: data/org.gnome.gedit.gschema.xml.in:63
+#: data/org.example.GeditObsidianite.gschema.xml.in:69
 msgid "Autosave"
 msgstr "自動保存"
 
-#: data/org.gnome.gedit.gschema.xml.in:64
+#: data/org.example.GeditObsidianite.gschema.xml.in:70
 msgid ""
-"Whether gedit should automatically save modified files after a time "
-"interval. You can set the time interval with the “Autosave Interval” option."
-msgstr ""
-"指定時間後に変更されたファイルを gedit が自動的に保存するかどうかを指定しま"
-"す。“自動保存の間隔”オプションで時間を設定できます。"
+"Whether gedit should automatically save modified files after a time interval."
+" You can set the time interval with the “Autosave Interval” option."
+msgstr "指定時間後に変更されたファイルを gedit が自動的に保存するかどうかを指定します。“自動保存の間隔”オプションで時間を設定できます。"
 
-#: data/org.gnome.gedit.gschema.xml.in:69
+#: data/org.example.GeditObsidianite.gschema.xml.in:75
 msgid "Autosave Interval"
 msgstr "自動保存の間隔"
 
-#: data/org.gnome.gedit.gschema.xml.in:70
+#: data/org.example.GeditObsidianite.gschema.xml.in:76
 msgid ""
 "Number of minutes after which gedit will automatically save modified files. "
 "This will only take effect if the “Autosave” option is turned on."
 msgstr ""
-"変更したファイルを gedit が自動的に保存するまでの時間 (分単位) です。これは "
-"“自動保存”オプションが有効の場合のみ効果があります。"
+"変更したファイルを gedit が自動的に保存するまでの時間 (分単位) です。これは “自動保存”オプションが有効の場合のみ効果があります。"
 
-#: data/org.gnome.gedit.gschema.xml.in:74
+#: data/org.example.GeditObsidianite.gschema.xml.in:80
 msgid "Maximum Number of Undo Actions"
 msgstr "“元に戻す”の最大回数"
 
-#: data/org.gnome.gedit.gschema.xml.in:75
+#: data/org.example.GeditObsidianite.gschema.xml.in:81
 msgid ""
 "Maximum number of actions that gedit will be able to undo or redo. Use “-1” "
 "for unlimited number of actions."
-msgstr ""
-"gedit で“元に戻す”または“やり直す”ことができる動作の回数を最大値で指定します "
-"(無制限にする場合は“-1”)。"
+msgstr "gedit で“元に戻す”または“やり直す”ことができる動作の回数を最大値で指定します (無制限にする場合は“-1”)。"
 
-#: data/org.gnome.gedit.gschema.xml.in:84
+#: data/org.example.GeditObsidianite.gschema.xml.in:90
 msgid "Line Wrapping Mode"
 msgstr "行折り返しモード"
 
-#: data/org.gnome.gedit.gschema.xml.in:85
+#: data/org.example.GeditObsidianite.gschema.xml.in:91
 msgid ""
 "Specifies how to wrap long lines in the editing area. Use “none” for no "
 "wrapping, “word” for wrapping at word boundaries, and “char” for wrapping at "
@@ -167,15 +154,13 @@ msgid ""
 "make sure they appear exactly as mentioned here."
 msgstr ""
 "編集領域内の長い行をどのように折り返すかを指定します。折り返さない場合は "
-"“none”、単語の境界で折り返す場合は“word”、そして文字の境界で折り返す場合"
-"は“char”を指定します。値は大文字小文字を区別することに注意してください。そし"
-"てここで記述したとおりに表示されるか確認してください。"
+"“none”、単語の境界で折り返す場合は“word”、そして文字の境界で折り返す場合は“char”を指定します。値は大文字小文字を区別することに注意してください。そしてここで記述したとおりに表示されるか確認してください。"
 
-#: data/org.gnome.gedit.gschema.xml.in:93
+#: data/org.example.GeditObsidianite.gschema.xml.in:99
 msgid "Last split mode choice for line wrapping mode"
 msgstr "行折り返しモードの直前の設定値"
 
-#: data/org.gnome.gedit.gschema.xml.in:94
+#: data/org.example.GeditObsidianite.gschema.xml.in:100
 msgid ""
 "Specifies the last split mode used with line wrapping mode, so that when "
 "wrapping mode is off we still remember the split mode choice. Use “word” for "
@@ -183,80 +168,79 @@ msgid ""
 "boundaries."
 msgstr ""
 "行折り返しモードに設定した直前の分割モードを指定します。折り返しモードが OFF "
-"になった場合でも分割モードを記憶しておくために使用します。単語の境界で折り返"
-"す場合は“word”、そして文字の境界で折り返す場合は“char”を指定します。"
+"になった場合でも分割モードを記憶しておくために使用します。単語の境界で折り返す場合は“word”、そして文字の境界で折り返す場合は“char”を指定します。"
 
-#: data/org.gnome.gedit.gschema.xml.in:99
+#: data/org.example.GeditObsidianite.gschema.xml.in:105
 msgid "Tab Size"
 msgstr "タブのサイズ"
 
-#: data/org.gnome.gedit.gschema.xml.in:100
+#: data/org.example.GeditObsidianite.gschema.xml.in:106
 msgid ""
 "Specifies the number of spaces that should be displayed instead of Tab "
 "characters."
 msgstr "タブ文字の代わりに表示されるスペースの数を指定します。"
 
-#: data/org.gnome.gedit.gschema.xml.in:104
+#: data/org.example.GeditObsidianite.gschema.xml.in:110
 msgid "Insert spaces"
 msgstr "空白の挿入"
 
-#: data/org.gnome.gedit.gschema.xml.in:105
+#: data/org.example.GeditObsidianite.gschema.xml.in:111
 msgid "Whether gedit should insert spaces instead of tabs."
 msgstr "タブ文字の代わりに空白文字を使用するかどうかを指定します。"
 
-#: data/org.gnome.gedit.gschema.xml.in:109
+#: data/org.example.GeditObsidianite.gschema.xml.in:115
 msgid "Automatic indent"
 msgstr "自動インデント"
 
-#: data/org.gnome.gedit.gschema.xml.in:110
+#: data/org.example.GeditObsidianite.gschema.xml.in:116
 msgid "Whether gedit should enable automatic indentation."
 msgstr "自動的にインデントするかどうかを指定します。"
 
-#: data/org.gnome.gedit.gschema.xml.in:114
+#: data/org.example.GeditObsidianite.gschema.xml.in:120
 msgid "Display Line Numbers"
 msgstr "行番号の表示"
 
-#: data/org.gnome.gedit.gschema.xml.in:115
+#: data/org.example.GeditObsidianite.gschema.xml.in:121
 msgid "Whether gedit should display line numbers in the editing area."
 msgstr "編集領域に行番号を表示するかどうかを指定します。"
 
-#: data/org.gnome.gedit.gschema.xml.in:119
+#: data/org.example.GeditObsidianite.gschema.xml.in:125
 msgid "Highlight Current Line"
 msgstr "現在の行の強調表示"
 
-#: data/org.gnome.gedit.gschema.xml.in:120
+#: data/org.example.GeditObsidianite.gschema.xml.in:126
 msgid "Whether gedit should highlight the current line."
 msgstr "カーソル行を強調表示するかどうかを指定します。"
 
-#: data/org.gnome.gedit.gschema.xml.in:124
+#: data/org.example.GeditObsidianite.gschema.xml.in:130
 msgid "Highlight Matching Brackets"
 msgstr "対応するカッコの強調表示"
 
-#: data/org.gnome.gedit.gschema.xml.in:125
+#: data/org.example.GeditObsidianite.gschema.xml.in:131
 msgid "Whether gedit should highlight matching brackets."
 msgstr "gedit で対応するカッコを強調表示するかどうかを指定します。"
 
-#: data/org.gnome.gedit.gschema.xml.in:129
+#: data/org.example.GeditObsidianite.gschema.xml.in:135
 msgid "Display Right Margin"
 msgstr "右マージンを表示"
 
-#: data/org.gnome.gedit.gschema.xml.in:130
+#: data/org.example.GeditObsidianite.gschema.xml.in:136
 msgid "Whether gedit should display the right margin in the editing area."
 msgstr "編集領域に右マージンを表示するかどうかを指定します。"
 
-#: data/org.gnome.gedit.gschema.xml.in:134
+#: data/org.example.GeditObsidianite.gschema.xml.in:140
 msgid "Right Margin Position"
 msgstr "右マージンの位置"
 
-#: data/org.gnome.gedit.gschema.xml.in:135
+#: data/org.example.GeditObsidianite.gschema.xml.in:141
 msgid "Specifies the position of the right margin."
 msgstr "右マージンの位置を指定します。"
 
-#: data/org.gnome.gedit.gschema.xml.in:145
+#: data/org.example.GeditObsidianite.gschema.xml.in:151
 msgid "Smart Home End"
 msgstr "スマート [Home]/[End]"
 
-#: data/org.gnome.gedit.gschema.xml.in:146
+#: data/org.example.GeditObsidianite.gschema.xml.in:152
 msgid ""
 "Specifies how the cursor moves when the HOME and END keys are pressed. Use "
 "“disabled” to always move at the start/end of the line, “after” to move to "
@@ -266,333 +250,557 @@ msgid ""
 "start/end of the line and “always” to always move to the start/end of the "
 "text instead of the start/end of the line."
 msgstr ""
-"[Home]/[End] キーを押下した時のカーソルの動きを指定します。“disabled”を指定す"
-"ると常に行の先頭/末尾にカーソルを移動し、“after”を指定するとキーを初めて押下"
-"した時は行の先頭/末尾に移動し二回目に押下したらホワイトスペースを除く文字列の"
-"先頭/終端にカーソルを移動し、“before”を指定すると行の先頭/末尾に移動する前に"
-"一旦文字列の先頭/終端にカーソルを移動し、“always”を指定すると行の先頭/末尾で"
-"はなく常に文字列の先頭/終端にカーソルを移動します。"
+"[Home]/[End] "
+"キーを押下した時のカーソルの動きを指定します。“disabled”を指定すると常に行の先頭/末尾にカーソルを移動し、“after”を指定するとキーを初めて押下した時は行の先頭/末尾に移動し二回目に押下したらホワイトスペースを除く文字列の先頭/終端にカーソルを移動し、“before”を指定すると行の先頭/末尾に移動する前に一旦文字列の先頭/終端にカーソルを移動し、“always”を指定すると行の先頭/末尾ではなく常に文字列の先頭/終端にカーソルを移動します。"
 
-#: data/org.gnome.gedit.gschema.xml.in:150
+#: data/org.example.GeditObsidianite.gschema.xml.in:156
 msgid "Restore Previous Cursor Position"
 msgstr "以前あったカーソル位置に戻す"
 
-#: data/org.gnome.gedit.gschema.xml.in:151
+#: data/org.example.GeditObsidianite.gschema.xml.in:157
 msgid ""
 "Whether gedit should restore the previous cursor position when a file is "
 "loaded."
-msgstr ""
-"ファイルを読み込んだ時に記憶していたカーソル位置に戻すかどうか指定します。"
+msgstr "ファイルを読み込んだ時に記憶していたカーソル位置に戻すかどうか指定します。"
 
-#: data/org.gnome.gedit.gschema.xml.in:155
+#: data/org.example.GeditObsidianite.gschema.xml.in:161
 msgid "Enable Syntax Highlighting"
 msgstr "シンタックスハイライトを有効にする"
 
-#: data/org.gnome.gedit.gschema.xml.in:156
+#: data/org.example.GeditObsidianite.gschema.xml.in:162
 msgid "Whether gedit should enable syntax highlighting."
 msgstr "シンタックスハイライトを有効にするかどうかを指定します。"
 
-#: data/org.gnome.gedit.gschema.xml.in:160
+#: data/org.example.GeditObsidianite.gschema.xml.in:166
 msgid "Enable Search Highlighting"
 msgstr "検索結果の強調表示を有効にする"
 
-#: data/org.gnome.gedit.gschema.xml.in:161
+#: data/org.example.GeditObsidianite.gschema.xml.in:167
 msgid ""
 "Whether gedit should highlight all the occurrences of the searched text."
 msgstr "検索する時に一致した文字列をすべて強調表示するかどうかを指定します。"
 
-#: data/org.gnome.gedit.gschema.xml.in:165
+#: data/org.example.GeditObsidianite.gschema.xml.in:171
 msgid "Ensure Trailing Newline"
 msgstr "最後は必ず改行"
 
-#: data/org.gnome.gedit.gschema.xml.in:166
+#: data/org.example.GeditObsidianite.gschema.xml.in:172
 msgid ""
 "Whether gedit will ensure that documents always end with a trailing newline."
 msgstr "ドキュメントの最後は必ず改行になるようにするかどうか。"
 
-#: data/org.gnome.gedit.gschema.xml.in:172
+#: data/org.example.GeditObsidianite.gschema.xml.in:176
+msgid "Maximum File Size"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:177
+msgid "The limit on the number of bytes to read when loading a document."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:183
 msgid "Notebook Show Tabs Mode"
 msgstr "ノートブックをタブモードで表示"
 
-#: data/org.gnome.gedit.gschema.xml.in:173
+#: data/org.example.GeditObsidianite.gschema.xml.in:184
 msgid ""
-"Specifies when to show the notebook tabs. Use “never” to never show the "
-"tabs, “always” to always show the tabs, and “auto” to show the tabs only "
-"when there is more than one tab. Note that the values are case-sensitive, so "
-"make sure they appear exactly as mentioned here."
+"Specifies when to show the notebook tabs. Use “never” to never show the tabs,"
+" “always” to always show the tabs, and “auto” to show the tabs only when "
+"there is more than one tab. Note that the values are case-sensitive, so make "
+"sure they appear exactly as mentioned here."
 msgstr ""
-"タブ形式表示を制御するために指定します。タブを一切表示しない場合は“never”、常"
-"に表示する場合は“always”、2 つ以上タブが必要になるときのみ表示する場合"
-"は“auto”を使用します。値は大文字小文字を区別することに注意してください。そし"
-"てここで記述したとおりに表示されるか確認してください。"
+"タブ形式表示を制御するために指定します。タブを一切表示しない場合は“never”、常に表示する場合は“always”、2 "
+"つ以上タブが必要になるときのみ表示する場合は“auto”を使用します。値は大文字小文字を区別することに注意してください。そしてここで記述したとおりに表示されるか確認してください。"
 
-#: data/org.gnome.gedit.gschema.xml.in:177
+#: data/org.example.GeditObsidianite.gschema.xml.in:188
 msgid "Status Bar is Visible"
 msgstr "ステータスバーの表示"
 
-#: data/org.gnome.gedit.gschema.xml.in:178
+#: data/org.example.GeditObsidianite.gschema.xml.in:189
 msgid ""
 "Whether the status bar at the bottom of editing windows should be visible."
 msgstr "編集ウィンドウの下側にステータスバーを表示するかどうかを指定します。"
 
-#: data/org.gnome.gedit.gschema.xml.in:182
+#: data/org.example.GeditObsidianite.gschema.xml.in:193
 msgid "Side panel is Visible"
 msgstr "サイドパネルを表示します。"
 
-#: data/org.gnome.gedit.gschema.xml.in:183
+#: data/org.example.GeditObsidianite.gschema.xml.in:194
 msgid ""
 "Whether the side panel at the left of editing windows should be visible."
 msgstr "編集ウィンドウの左側にサイドパネルを表示するかどうかです。"
 
-#: data/org.gnome.gedit.gschema.xml.in:190
+#: data/org.example.GeditObsidianite.gschema.xml.in:201
 msgid "Which theme variant to use"
 msgstr "どのテーマ系を使用するか"
 
-#: data/org.gnome.gedit.gschema.xml.in:196
+#: data/org.example.GeditObsidianite.gschema.xml.in:207
 msgid "Print Syntax Highlighting"
 msgstr "シンタックスハイライトの印刷"
 
-#: data/org.gnome.gedit.gschema.xml.in:197
+#: data/org.example.GeditObsidianite.gschema.xml.in:208
 msgid "Whether gedit should print syntax highlighting when printing documents."
-msgstr ""
-"ドキュメントを印刷する際にシンタックスハイライトも印刷するかどうかを指定しま"
-"す。"
+msgstr "ドキュメントを印刷する際にシンタックスハイライトも印刷するかどうかを指定します。"
 
-#: data/org.gnome.gedit.gschema.xml.in:201
+#: data/org.example.GeditObsidianite.gschema.xml.in:212
 msgid "Print Header"
 msgstr "ヘッダーの印刷"
 
-#: data/org.gnome.gedit.gschema.xml.in:202
+#: data/org.example.GeditObsidianite.gschema.xml.in:213
 msgid "Whether gedit should include a document header when printing documents."
 msgstr "ドキュメントを印刷する際にヘッダーを含めるかどうかを指定します。"
 
-#: data/org.gnome.gedit.gschema.xml.in:211
+#: data/org.example.GeditObsidianite.gschema.xml.in:222
 msgid "Printing Line Wrapping Mode"
 msgstr "印刷時の行の折り返しモード"
 
-#: data/org.gnome.gedit.gschema.xml.in:212
+#: data/org.example.GeditObsidianite.gschema.xml.in:223
 msgid ""
 "Specifies how to wrap long lines for printing. Use “none” for no wrapping, "
-"“word” for wrapping at word boundaries, and “char” for wrapping at "
-"individual character boundaries. Note that the values are case-sensitive, so "
-"make sure they appear exactly as mentioned here."
+"“word” for wrapping at word boundaries, and “char” for wrapping at individual"
+" character boundaries. Note that the values are case-sensitive, so make sure "
+"they appear exactly as mentioned here."
 msgstr ""
 "印刷する際に長い行をどのように折り返すかを指定します。折り返さない場合は "
-"“none”、単語の境界で折り返す場合は“word”、そして文字の境界で折り返す場合"
-"は“char”を使用します。値は大文字小文字を区別することに注意してください。そし"
-"てここで記述したとおりに印刷されるか確認してください。"
+"“none”、単語の境界で折り返す場合は“word”、そして文字の境界で折り返す場合は“char”を使用します。値は大文字小文字を区別することに注意してください。そしてここで記述したとおりに印刷されるか確認してください。"
 
-#: data/org.gnome.gedit.gschema.xml.in:216
+#: data/org.example.GeditObsidianite.gschema.xml.in:227
 msgid "Print Line Numbers"
 msgstr "行番号の印刷"
 
-#: data/org.gnome.gedit.gschema.xml.in:217
+#: data/org.example.GeditObsidianite.gschema.xml.in:228
 msgid ""
 "If this value is 0, then no line numbers will be inserted when printing a "
 "document. Otherwise, gedit will print line numbers every such number of "
 "lines."
-msgstr ""
-"この値が 0 の場合はドキュメントを印刷する時に行番号を挿入しません。それ以外の"
-"場合は gedit は行番号を印刷します。"
+msgstr "この値が 0 の場合はドキュメントを印刷する時に行番号を挿入しません。それ以外の場合は gedit は行番号を印刷します。"
 
-#. Translators: This is a GSettings default value. Do NOT change or localize the quotation marks!
-#: data/org.gnome.gedit.gschema.xml.in:221
+#. Translators: This is a GSettings default value. Do NOT change or localize
+#. the quotation marks!
+#: data/org.example.GeditObsidianite.gschema.xml.in:232
 msgid "'Monospace 9'"
 msgstr "'Monospace 9'"
 
-#: data/org.gnome.gedit.gschema.xml.in:222
+#: data/org.example.GeditObsidianite.gschema.xml.in:233
 msgid "Body Font for Printing"
 msgstr "印刷時の本文に使用するフォント"
 
-#: data/org.gnome.gedit.gschema.xml.in:223
+#: data/org.example.GeditObsidianite.gschema.xml.in:234
 msgid ""
 "Specifies the font to use for a document’s body when printing documents."
 msgstr "ドキュメントを印刷する際の本文に使用するフォントを指定します。"
 
-#. Translators: This is a GSettings default value. Do NOT change or localize the quotation marks!
-#: data/org.gnome.gedit.gschema.xml.in:227
+#. Translators: This is a GSettings default value. Do NOT change or localize
+#. the quotation marks!
+#: data/org.example.GeditObsidianite.gschema.xml.in:238
 msgid "'Sans 11'"
 msgstr "'Sans 11'"
 
-#: data/org.gnome.gedit.gschema.xml.in:228
+#: data/org.example.GeditObsidianite.gschema.xml.in:239
 msgid "Header Font for Printing"
 msgstr "印刷時のヘッダーに使用するフォント"
 
-#: data/org.gnome.gedit.gschema.xml.in:229
+#: data/org.example.GeditObsidianite.gschema.xml.in:240
 msgid ""
 "Specifies the font to use for page headers when printing a document. This "
 "will only take effect if the “Print Header” option is turned on."
-msgstr ""
-"ドキュメントを印刷する際のページヘッダーに使用するフォントを指定します。これ"
-"は“ヘッダーの印刷”オプションが有効の場合のみ効果があります。"
+msgstr "ドキュメントを印刷する際のページヘッダーに使用するフォントを指定します。これは“ヘッダーの印刷”オプションが有効の場合のみ効果があります。"
 
-#. Translators: This is a GSettings default value. Do NOT change or localize the quotation marks!
-#: data/org.gnome.gedit.gschema.xml.in:233
+#. Translators: This is a GSettings default value. Do NOT change or localize
+#. the quotation marks!
+#: data/org.example.GeditObsidianite.gschema.xml.in:244
 msgid "'Sans 8'"
 msgstr "'Sans 8'"
 
-#: data/org.gnome.gedit.gschema.xml.in:234
+#: data/org.example.GeditObsidianite.gschema.xml.in:245
 msgid "Line Number Font for Printing"
 msgstr "印刷時の行番号に使用するフォント"
 
-#: data/org.gnome.gedit.gschema.xml.in:235
+#: data/org.example.GeditObsidianite.gschema.xml.in:246
 msgid ""
-"Specifies the font to use for line numbers when printing. This will only "
-"take effect if the “Print Line Numbers” option is non-zero."
-msgstr ""
-"印刷する際の行番号に使用するフォントを指定します。これは“行番号の印刷”オプ"
-"ションが 0 以外の場合のみ効果があります。"
+"Specifies the font to use for line numbers when printing. This will only take"
+" effect if the “Print Line Numbers” option is non-zero."
+msgstr "印刷する際の行番号に使用するフォントを指定します。これは“行番号の印刷”オプションが 0 以外の場合のみ効果があります。"
 
-#: data/org.gnome.gedit.gschema.xml.in:239
+#: data/org.example.GeditObsidianite.gschema.xml.in:250
 msgid "Margin Left"
 msgstr "左マージン"
 
-#: data/org.gnome.gedit.gschema.xml.in:240
+#: data/org.example.GeditObsidianite.gschema.xml.in:251
 msgid "The left margin, in millimeters."
 msgstr "左マージン (ミリメートル単位)。"
 
-#: data/org.gnome.gedit.gschema.xml.in:244
+#: data/org.example.GeditObsidianite.gschema.xml.in:255
 msgid "Margin Top"
 msgstr "上マージン"
 
-#: data/org.gnome.gedit.gschema.xml.in:245
+#: data/org.example.GeditObsidianite.gschema.xml.in:256
 msgid "The top margin, in millimeters."
 msgstr "上マージン (ミリメートル単位)。"
 
-#: data/org.gnome.gedit.gschema.xml.in:249
+#: data/org.example.GeditObsidianite.gschema.xml.in:260
 msgid "Margin Right"
 msgstr "右マージン"
 
-#: data/org.gnome.gedit.gschema.xml.in:250
+#: data/org.example.GeditObsidianite.gschema.xml.in:261
 msgid "The right margin, in millimeters."
 msgstr "右マージン (ミリメートル単位)。"
 
-#: data/org.gnome.gedit.gschema.xml.in:254
+#: data/org.example.GeditObsidianite.gschema.xml.in:265
 msgid "Margin Bottom"
 msgstr "下マージン"
 
-#: data/org.gnome.gedit.gschema.xml.in:255
+#: data/org.example.GeditObsidianite.gschema.xml.in:266
 msgid "The bottom margin, in millimeters."
 msgstr "下マージン (ミリメートル単位)。"
 
-#: data/org.gnome.gedit.gschema.xml.in:261
+#: data/org.example.GeditObsidianite.gschema.xml.in:272
 msgid "Candidate Encodings"
 msgstr "文字エンコーディング"
 
-#: data/org.gnome.gedit.gschema.xml.in:262
+#: data/org.example.GeditObsidianite.gschema.xml.in:273
 msgid ""
-"List of candidate encodings shown in the Character Encoding menu in the open/"
-"save file chooser. “CURRENT” represents the current locale encoding. Only "
-"recognized encodings are used. The default value is the empty list, in which "
-"case gedit will choose good defaults depending on the country and language."
+"List of candidate encodings shown in the Character Encoding menu in the "
+"open/save file chooser. “CURRENT” represents the current locale encoding. "
+"Only recognized encodings are used. The default value is the empty list, in "
+"which case gedit will choose good defaults depending on the country and "
+"language."
 msgstr ""
-"開く/保存のファイル選択ダイアログの文字エンコーディングメニューに表示されるエ"
-"ンコーディング候補のリストです。“CURRENT”は、現在使用しているロケールを表しま"
-"す。認識可能なエンコーディングのみ有効です。デフォルト値は空のリストです。こ"
-"の場合、gedit は、国や地域、言語に応じた最適なエンコーディング一覧を選択しま"
-"す。"
+"開く/保存のファイル選択ダイアログの文字エンコーディングメニューに表示されるエンコーディング候補のリストです。“CURRENT”は、現在使用しているロケールを表します。認識可能なエンコーディングのみ有効です。デフォルト値は空のリストです。この場合、gedit"
+" は、国や地域、言語に応じた最適なエンコーディング一覧を選択します。"
 
-#: data/org.gnome.gedit.gschema.xml.in:275
+#: data/org.example.GeditObsidianite.gschema.xml.in:286
 msgid "Maximized"
 msgstr "最大化"
 
-#: data/org.gnome.gedit.gschema.xml.in:276
+#: data/org.example.GeditObsidianite.gschema.xml.in:287
 msgid "Whether the main window should start maximized."
 msgstr "メインウインドウを最大化して開始するかどうかを指定。"
 
-#: data/org.gnome.gedit.gschema.xml.in:280
+#: data/org.example.GeditObsidianite.gschema.xml.in:291
 msgid "Width"
 msgstr "幅"
 
-#: data/org.gnome.gedit.gschema.xml.in:281
+#: data/org.example.GeditObsidianite.gschema.xml.in:292
 msgid "The width of the main window."
 msgstr "メインウインドウの幅。"
 
-#: data/org.gnome.gedit.gschema.xml.in:285
+#: data/org.example.GeditObsidianite.gschema.xml.in:296
 msgid "Height"
 msgstr "高さ"
 
-#: data/org.gnome.gedit.gschema.xml.in:286
+#: data/org.example.GeditObsidianite.gschema.xml.in:297
 msgid "The height of the main window."
 msgstr "メインウインドウの高さ。"
 
-#: data/org.gnome.gedit.gschema.xml.in:320
+#: data/org.example.GeditObsidianite.gschema.xml.in:331
 msgid "Active plugins"
 msgstr "利用可能なプラグイン"
 
-#: data/org.gnome.gedit.gschema.xml.in:321
+#: data/org.example.GeditObsidianite.gschema.xml.in:332
 msgid "List of active plugins."
 msgstr "利用可能なプラグインの一覧です。"
 
-#: data/org.gnome.gedit.metainfo.xml.in:8
-msgid "Text editor"
-msgstr "テキストエディター"
-
-#: data/org.gnome.gedit.metainfo.xml.in:10
-msgid ""
-"gedit is an easy-to-use and general-purpose text editor. Its development "
-"started in 1998, at the beginnings of the GNOME project, with a good "
-"integration with that desktop environment."
+#: data/org.example.GeditObsidianite.gschema.xml.in:338
+msgid "Interface theme"
 msgstr ""
-"gedit は簡単に使えるな汎用テキストエディターです。1998年からGNOMEプロジェクト"
-"の開始と共にデスクトップ環境に適した開発が行われています。"
 
-#: data/org.gnome.gedit.metainfo.xml.in:15
+#: data/org.example.GeditObsidianite.gschema.xml.in:339
 msgid ""
-"You can use it to write simple notes and documents, or you can enable more "
-"advanced features that are useful for software development."
+"“system” uses the system theme and the configured style scheme. “obsidianite”"
+" applies the Obsidianite theme to the window, the text and the Markdown "
+"preview."
 msgstr ""
-"簡単なメモとドキュメントの作成に使用できます。ソフトウェア開発に便利な機能も"
-"有効化出来ます。"
 
-#: gedit/gedit-app.c:92
+#: data/org.example.GeditObsidianite.gschema.xml.in:348
+msgid "Variant of the Obsidianite theme"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:349
+msgid ""
+"“obsidianite”: the original colors; “midnight”: very dark; “oled”: true black"
+" (#000000) for OLED screens. Chosen with the style schemes “Obsidianite”, "
+"“Obsidianite Midnight” and “Obsidianite OLED Black”."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:353
+msgid "Remember recently used files"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:354
+msgid ""
+"Whether opened and saved local files are added to the recently used list. "
+"Remote locations are never added."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:358
+msgid "Restore the session"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:359
+msgid ""
+"At the next start, open the windows and tabs of the last session again, with "
+"their unsaved changes (stored encrypted, the key in the system keyring; "
+"without a keyring unsaved changes are not stored and closing asks as before)."
+" Turned off, everything stored of the session is deleted."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:363
+msgid "Detect the type of new documents"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:364
+msgid ""
+"While writing in a document without a file, set its type (Python, Markdown, "
+"JSON, …) when the text shows it clearly: after a paste, or a pause in typing."
+" Never once a type was chosen for the document, or a modeline names one."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:368
+msgid "Type of new documents"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:369
+msgid ""
+"The language (GtkSourceView id, e.g. \"markdown\") new untitled documents "
+"start with. Empty: plain text. Opened and saved files take the type of their "
+"name and content."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:373
+msgid "Large document threshold (bytes)"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:374
+msgid ""
+"Local files of at least this size open in the read-only large-document view. "
+"0 disables the size criterion."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:378
+msgid "Large document threshold (lines)"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:379
+msgid ""
+"Local files with at least this many lines open in the read-only large-"
+"document view. 0 disables the line criterion."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:383
+msgid "Maximum size of a large document"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:384
+msgid ""
+"Refuse to open larger files in the large-document view. 0 means no limit (a "
+"warning is shown above 4 GiB)."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:388
+msgid "Markdown preview size limit"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:389
+msgid ""
+"Documents larger than this many bytes are not rendered in the live preview."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:393
+msgid "Markdown source mode"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:394
+msgid ""
+"Show Markdown documents as plain source instead of the live preview, in which"
+" the formatting of all lines except the current and selected ones is "
+"rendered."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:398
+msgid "Use a font of its own for the Markdown preview (before 1.7.0)"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:399
+msgid ""
+"Read only while “markdown-font-source” was never set: false then means the "
+"editor font."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:403
+msgid "Markdown preview font"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:404
+msgid ""
+"The font of the rendered Markdown when “markdown-font-source” is “custom”, as"
+" a Pango font description (family and size). Lexend is installed with the "
+"application; Cyrillic and Greek come from a fallback font."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:414
+msgid "Where the editor font comes from"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:415
+msgid ""
+"“custom”: the editor schema’s “editor-font”; “system”: the desktop’s "
+"monospace font; “markdown” or “interface”: the same font as that option. A "
+"chain that comes back to itself uses the default font."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:425
+msgid "Where the Markdown preview font comes from"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:426
+msgid ""
+"“custom”: “markdown-font”; “system”: the desktop’s document font; “editor” or"
+" “interface”: the same font as that option. A chain that comes back to itself"
+" uses the default font."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:436
+msgid "Where the interface font comes from"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:437
+msgid ""
+"The font of menus, dialogs and tabs. “custom”: “interface-font”; “system”: "
+"the desktop’s interface font; “editor” or “markdown”: the same font as that "
+"option. A chain that comes back to itself uses the default font."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:441
+msgid "Interface font"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:442
+msgid ""
+"The font of menus, dialogs and tabs when “interface-font-source” is “custom”,"
+" as a Pango font description. Rubik is installed with the application."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:446
+msgid "Show the file name as title"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:447
+msgid ""
+"Whether the live preview shows the name of the file as a title above the "
+"first line, as Obsidian’s inline title."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:451
+msgid "Show local images"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:452
+msgid ""
+"Whether the live preview shows images that are local files, found as Obsidian"
+" finds them: next to the note, from the vault root, in the vault's attachment"
+" folder or by their name anywhere in the vault. An image that is not found "
+"keeps its Markdown source. Remote images are never downloaded."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:456
+msgid "High contrast"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:457
+msgid ""
+"Whether the Obsidianite theme uses brighter text, markup, line numbers and "
+"borders than Obsidian's colors."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:461
+msgid "Style scheme of the native light colors"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:462
+msgid ""
+"The color scheme for light themes that was chosen before the Obsidianite "
+"theme; restored when another scheme is chosen. Kept by the application."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:466
+msgid "Style scheme of the native dark colors"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.gschema.xml.in:467
+msgid ""
+"The color scheme for dark themes that was chosen before the Obsidianite "
+"theme; restored when another scheme is chosen. Kept by the application."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.metainfo.xml.in:8
+msgid "Private, general-purpose text editor"
+msgstr ""
+
+#: data/org.example.GeditObsidianite.metainfo.xml.in:10
+msgid ""
+"An unofficial fork of the gedit 51.1 text editor. It keeps the upstream "
+"features and adds a Markdown live preview, a read-only mode for very large "
+"files, and an optional dark theme."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.metainfo.xml.in:15
+msgid ""
+"It contains no telemetry, no update checks, no crash upload and no analytics."
+" It only accesses the network when you open a remote location yourself."
+msgstr ""
+
+#: data/org.example.GeditObsidianite.metainfo.xml.in:23
+msgid "The ledit contributors"
+msgstr ""
+
+#: gedit/gedit-app.c:99
 msgid "Show the application’s version"
 msgstr "アプリケーションのバージョンを表示する"
 
-#: gedit/gedit-app.c:98
+#: gedit/gedit-app.c:105
 msgid "Display list of possible values for the encoding option"
 msgstr "利用可能なエンコーディングオプションの値一覧を表示する"
 
-#: gedit/gedit-app.c:105
+#: gedit/gedit-app.c:112
 msgid ""
-"Set the character encoding to be used to open the files listed on the "
-"command line"
+"Set the character encoding to be used to open the files listed on the command"
+" line"
 msgstr "開くファイルで使用する文字エンコーディングを設定する"
 
-#: gedit/gedit-app.c:106
+#: gedit/gedit-app.c:113
 msgid "ENCODING"
 msgstr "ENCODING"
 
-#: gedit/gedit-app.c:112
-msgid "Create a new top-level window in an existing instance of gedit"
-msgstr "すでに実行中の gedit で新しいトップレベルウィンドウを作成する"
-
 #: gedit/gedit-app.c:119
-msgid "Create a new document in an existing instance of gedit"
-msgstr "すでに実行中の gedit に新しいドキュメントを作成する"
+msgid "Create a new top-level window in an existing instance of ledit"
+msgstr "起動中の ledit に新しいウィンドウを作成する"
 
 #: gedit/gedit-app.c:126
+msgid "Create a new document in an existing instance of ledit"
+msgstr "起動中の ledit に新しいドキュメントを作成する"
+
+#: gedit/gedit-app.c:133
 msgid "Open files and block process until files are closed"
 msgstr "ファイルを開き、閉じるまでブロックする処理を行う"
 
-#: gedit/gedit-app.c:133
-msgid "Run gedit in standalone mode"
-msgstr "gedit をスタンドアローンモードで実行する"
-
 #: gedit/gedit-app.c:140
+msgid "Run ledit in standalone mode"
+msgstr "ledit をスタンドアロンモードで実行する"
+
+#: gedit/gedit-app.c:147
 msgid "[FILE…] [+LINE[:COLUMN]]"
 msgstr "[FILE…] [+LINE[:COLUMN]]"
 
-#: gedit/gedit-app.c:223
+#: gedit/gedit-app.c:239
 msgid "There was an error displaying the help."
 msgstr "ヘルプを表示するときにエラーが発生しました。"
 
-#: gedit/gedit-app.c:686
+#: gedit/gedit-app.c:720
 #, c-format
 msgid "Untitled Document %d"
 msgstr "無題のドキュメント %d"
 
-#: gedit/gedit-app.c:880
+#: gedit/gedit-app.c:963
 #, c-format
 msgid "%s: invalid encoding."
 msgstr "%s: 指定したエンコーディングは不正です。"
@@ -605,11 +813,12 @@ msgstr "パネルを隠す"
 msgid "Close _without Saving"
 msgstr "保存せずに閉じる(_W)"
 
-#: gedit/gedit-close-confirmation-dialog.c:277 gedit/gedit-commands-file.c:485
-#: gedit/gedit-commands-file.c:561 gedit/gedit-commands-file.c:785
-#: gedit/gedit-commands-file.c:1510 gedit/gedit-encodings-dialog.c:192
+#: gedit/gedit-close-confirmation-dialog.c:277 gedit/gedit-commands-file.c:492
+#: gedit/gedit-commands-file.c:568 gedit/gedit-commands-file.c:794
+#: gedit/gedit-commands-file.c:1547 gedit/gedit-encodings-dialog.c:192
 #: gedit/gedit-file-chooser-open-dialog.c:78 gedit/gedit-io-error-info-bar.c:95
-#: gedit/gedit-io-error-info-bar.c:294 gedit/gedit-preferences-dialog.c:468
+#: gedit/gedit-io-error-info-bar.c:294 gedit/gedit-preferences-dialog.c:110
+#: gedit/gedit-preferences-dialog.c:981
 #: plugins/filebrowser/gedit-file-browser-utils.c:211
 #: plugins/sort/resources/ui/gedit-sort-plugin.ui:143
 #: plugins/time/resources/ui/gedit-time-dialog.ui:150
@@ -621,8 +830,8 @@ msgstr "キャンセル(_C)"
 msgid "_Save As…"
 msgstr "名前を付けて保存(_S)…"
 
-#: gedit/gedit-close-confirmation-dialog.c:295 gedit/gedit-commands-file.c:784
-#: gedit/gedit-header-bar.c:187 gedit/resources/gtk/menus-common.ui:101
+#: gedit/gedit-close-confirmation-dialog.c:295 gedit/gedit-commands-file.c:793
+#: gedit/gedit-header-bar.c:194 gedit/resources/gtk/menus-common.ui:101
 msgid "_Save"
 msgstr "保存(_S)"
 
@@ -691,8 +900,7 @@ msgstr "ドキュメント“%s”の変更内容を閉じる前に保存しま�
 msgid "There is %d document with unsaved changes. Save changes before closing?"
 msgid_plural ""
 "There are %d documents with unsaved changes. Save changes before closing?"
-msgstr[0] ""
-"まだ保存していないドキュメントが %d 個あります。閉じる前に保存しますか?"
+msgstr[0] "まだ保存していないドキュメントが %d 個あります。閉じる前に保存しますか?"
 
 #: gedit/gedit-close-confirmation-dialog.c:490
 msgid "S_elect the documents you want to save:"
@@ -703,86 +911,83 @@ msgstr "保存するドキュメントを選択してください(_E):"
 msgid "If you don’t save, all your changes will be permanently lost."
 msgstr "保存しないと変更内容が完全に失われます。"
 
-#: gedit/gedit-commands-file.c:251
+#: gedit/gedit-commands-file.c:252
 #, c-format
 msgid "Loading file “%s”…"
 msgstr "ファイル“%s”を読み込み中…"
 
-#: gedit/gedit-commands-file.c:259
+#: gedit/gedit-commands-file.c:262
 #, c-format
 msgid "Loading %d file…"
 msgid_plural "Loading %d files…"
 msgstr[0] "%d 個のファイルを読み込み中…"
 
-#: gedit/gedit-commands-file.c:476
+#: gedit/gedit-commands-file.c:483
 #, c-format
 msgid "The file “%s” is read-only."
 msgstr "ファイル“%s”は読み取り専用です。"
 
-#: gedit/gedit-commands-file.c:481
+#: gedit/gedit-commands-file.c:488
 msgid "Do you want to try to replace it with the one you are saving?"
 msgstr "このファイルで上書きしてみますか?"
 
-#: gedit/gedit-commands-file.c:486
+#: gedit/gedit-commands-file.c:493
 #: gedit/resources/ui/gedit-replace-dialog.ui:55
 msgid "_Replace"
 msgstr "置換(_R)"
 
-#: gedit/gedit-commands-file.c:526
+#: gedit/gedit-commands-file.c:533
 msgid "Save the file using compression?"
 msgstr "ファイルを保存するときに圧縮をかけますか?"
 
-#: gedit/gedit-commands-file.c:530
+#: gedit/gedit-commands-file.c:537
 msgid "Save the file as plain text?"
 msgstr "ファイルをプレーンテキストで保存しますか?"
 
-#: gedit/gedit-commands-file.c:543
+#: gedit/gedit-commands-file.c:550
 #, c-format
 msgid ""
 "The file “%s” was previously saved as plain text and will now be saved using "
 "compression."
-msgstr ""
-"ファイル“%s”は以前はプレーンテキストで保存されていましたが、今回は圧縮をかけ"
-"て保存しました。"
+msgstr "ファイル“%s”は以前はプレーンテキストで保存されていましたが、今回は圧縮をかけて保存しました。"
 
-#: gedit/gedit-commands-file.c:547
+#: gedit/gedit-commands-file.c:554
 msgid "_Save Using Compression"
 msgstr "圧縮をかけて保存(_S)"
 
-#: gedit/gedit-commands-file.c:552
+#: gedit/gedit-commands-file.c:559
 #, c-format
 msgid ""
-"The file “%s” was previously saved using compression and will now be saved "
-"as plain text."
-msgstr ""
-"ファイル“%s”は圧縮されていますが、プレーンテキストとして保存し直します。"
+"The file “%s” was previously saved using compression and will now be saved as"
+" plain text."
+msgstr "ファイル“%s”は圧縮されていますが、プレーンテキストとして保存し直します。"
 
-#: gedit/gedit-commands-file.c:555
+#: gedit/gedit-commands-file.c:562
 msgid "_Save As Plain Text"
 msgstr "プレーンテキストで保存(_S)"
 
-#: gedit/gedit-commands-file.c:671 gedit/gedit-commands-file.c:960
+#: gedit/gedit-commands-file.c:678 gedit/gedit-commands-file.c:996
 #, c-format
 msgid "Saving file “%s”…"
 msgstr "ファイル“%s”を保存中…"
 
 #. Translators: "Save As" is the title of the file chooser window.
-#: gedit/gedit-commands-file.c:782
+#: gedit/gedit-commands-file.c:791
 msgctxt "window title"
 msgid "Save As"
 msgstr "名前を付けて保存"
 
-#: gedit/gedit-commands-file.c:1371
+#: gedit/gedit-commands-file.c:1408
 #, c-format
 msgid "Reverting the document “%s”…"
 msgstr "ドキュメント“%s”を戻しています…"
 
-#: gedit/gedit-commands-file.c:1418
+#: gedit/gedit-commands-file.c:1455
 #, c-format
 msgid "Revert unsaved changes to document “%s”?"
 msgstr "変更部分を保存しないで、元のドキュメント“%s”に戻しますか?"
 
-#: gedit/gedit-commands-file.c:1427
+#: gedit/gedit-commands-file.c:1464
 #, c-format
 msgid ""
 "Changes made to the document in the last %ld second will be permanently lost."
@@ -791,12 +996,12 @@ msgid_plural ""
 "lost."
 msgstr[0] "%ld 秒前に編集したドキュメントへの変更内容が完全に失われます。"
 
-#: gedit/gedit-commands-file.c:1436
+#: gedit/gedit-commands-file.c:1473
 msgid ""
 "Changes made to the document in the last minute will be permanently lost."
 msgstr "1 分前に編集したドキュメントへの変更内容が完全に失われます。"
 
-#: gedit/gedit-commands-file.c:1442
+#: gedit/gedit-commands-file.c:1479
 #, c-format
 msgid ""
 "Changes made to the document in the last minute and %ld second will be "
@@ -806,7 +1011,7 @@ msgid_plural ""
 "permanently lost."
 msgstr[0] "1 分 %ld 秒前に編集したドキュメントへの変更内容が完全に失われます。"
 
-#: gedit/gedit-commands-file.c:1452
+#: gedit/gedit-commands-file.c:1489
 #, c-format
 msgid ""
 "Changes made to the document in the last %ld minute will be permanently lost."
@@ -815,11 +1020,11 @@ msgid_plural ""
 "lost."
 msgstr[0] "%ld 分前に編集したドキュメントへの変更内容が完全に失われます。"
 
-#: gedit/gedit-commands-file.c:1467
+#: gedit/gedit-commands-file.c:1504
 msgid "Changes made to the document in the last hour will be permanently lost."
 msgstr "1 時間前に編集したドキュメントへの変更内容が完全に失われます。"
 
-#: gedit/gedit-commands-file.c:1473
+#: gedit/gedit-commands-file.c:1510
 #, c-format
 msgid ""
 "Changes made to the document in the last hour and %d minute will be "
@@ -827,10 +1032,9 @@ msgid ""
 msgid_plural ""
 "Changes made to the document in the last hour and %d minutes will be "
 "permanently lost."
-msgstr[0] ""
-"1 時間 %d 分前に編集したドキュメントへの変更内容が完全に失われます。"
+msgstr[0] "1 時間 %d 分前に編集したドキュメントへの変更内容が完全に失われます。"
 
-#: gedit/gedit-commands-file.c:1488
+#: gedit/gedit-commands-file.c:1525
 #, c-format
 msgid ""
 "Changes made to the document in the last %d hour will be permanently lost."
@@ -838,31 +1042,32 @@ msgid_plural ""
 "Changes made to the document in the last %d hours will be permanently lost."
 msgstr[0] "%d 時間前に編集したドキュメントへの変更内容が完全に失われます。"
 
-#: gedit/gedit-commands-file.c:1511
+#: gedit/gedit-commands-file.c:1548
 msgid "_Revert"
 msgstr "戻す(_R)"
 
 #. Main authors: the top 5 (to not have a too long list), by
 #. * relative contribution (number of commits at the time of
 #. * writing).
-#.
-#: gedit/gedit-commands-help.c:44
+#: gedit/gedit-commands-help.c:45
 msgid "Main authors:"
 msgstr "主要な作者:"
 
-#: gedit/gedit-commands-help.c:51
+#: gedit/gedit-commands-help.c:52
 msgid "Many thanks also to:"
 msgstr "また、次の方々にも感謝します:"
 
-#: gedit/gedit-commands-help.c:61
+#: gedit/gedit-commands-help.c:62
 msgid "and many other contributors."
 msgstr "そして多くの他の貢献者に感謝。"
 
-#: gedit/gedit-commands-help.c:76
-msgid "gedit is an easy-to-use and general-purpose text editor"
-msgstr "gedit は簡単に使える汎用のテキストエディタ―です"
+#: gedit/gedit-commands-help.c:78
+msgid ""
+"A general-purpose text editor. Unofficial fork of gedit 51.1, with no "
+"telemetry."
+msgstr "汎用テキストエディター。gedit 51.1 の非公式フォークで、テレメトリはありません。"
 
-#: gedit/gedit-commands-help.c:81
+#: gedit/gedit-commands-help.c:83
 msgid "translator-credits"
 msgstr ""
 "相花 毅 <takeshi.aihana@gmail.com>\n"
@@ -884,20 +1089,19 @@ msgstr ""
 "Yuusuke Tahara <tahara@gnome.gr.jp>\n"
 "Vyasdev <vyasdev217@gmail.com>"
 
-#: gedit/gedit-commands-search.c:106
+#: gedit/gedit-commands-search.c:107
 #, c-format
 msgid "Found and replaced %d occurrence"
 msgid_plural "Found and replaced %d occurrences"
 msgstr[0] "%d ヶ所で検索と置換を行いました"
 
-#: gedit/gedit-commands-search.c:114
+#: gedit/gedit-commands-search.c:117
 msgid "Found and replaced one occurrence"
 msgstr "1 ヶ所で検索と置換を行いました"
 
-#. Translators: %s is replaced by the text entered
-#. * by the user in the search box.
-#.
-#: gedit/gedit-commands-search.c:141
+#. Translators: %s is replaced by the text entered by the user in the
+#. * search entry.
+#: gedit/gedit-commands-search.c:142
 #, c-format
 msgid "“%s” not found"
 msgstr "“%s”は見つかりませんでした"
@@ -911,7 +1115,7 @@ msgstr "新しいタブグループ %i"
 msgid "Read-Only"
 msgstr "読み取り専用"
 
-#: gedit/gedit-encoding-items.c:92
+#: gedit/gedit-encoding-items.c:89
 #, c-format
 msgid "Current Locale (%s)"
 msgstr "現在のロケール (%s)"
@@ -934,33 +1138,25 @@ msgid "Do you really want to reset the character encodings’ preferences?"
 msgstr "本当に文字エンコーディング設定をリセットしますか?"
 
 #. Reset button
-#: gedit/gedit-encodings-dialog.c:193 gedit/gedit-encodings-dialog.c:818
+#: gedit/gedit-encodings-dialog.c:193 gedit/gedit-encodings-dialog.c:812
 msgid "_Reset"
 msgstr "リセット(_R)"
 
-#: gedit/gedit-encodings-dialog.c:729
+#: gedit/gedit-encodings-dialog.c:723
 msgid "Add"
 msgstr "追加"
 
-#: gedit/gedit-encodings-dialog.c:772
+#: gedit/gedit-encodings-dialog.c:766
 msgid "Remove"
 msgstr "削除"
 
-#: gedit/gedit-encodings-dialog.c:783
+#: gedit/gedit-encodings-dialog.c:777
 msgid "Move to a higher priority"
 msgstr "優先度を上げる"
 
-#: gedit/gedit-encodings-dialog.c:794
+#: gedit/gedit-encodings-dialog.c:788
 msgid "Move to a lower priority"
 msgstr "優先度を下げる"
-
-#: gedit/gedit-file-chooser.c:41
-msgid "All Files"
-msgstr "すべてのファイル"
-
-#: gedit/gedit-file-chooser.c:42
-msgid "All Text Files"
-msgstr "すべてのテキストファイル"
 
 #: gedit/gedit-file-chooser-dialog-gtk.c:262
 #: gedit/gedit-file-chooser-open-dialog.c:43
@@ -978,32 +1174,51 @@ msgctxt "window title"
 msgid "Open Files"
 msgstr "ファイルを開く"
 
-#: gedit/gedit-file-chooser-open-dialog.c:79 gedit/gedit-header-bar.c:54
+#: gedit/gedit-file-chooser-open-dialog.c:79 gedit/gedit-header-bar.c:59
 #: gedit/resources/gtk/menus-common.ui:74
 #: gedit/resources/gtk/menus-common.ui:80
 #: plugins/filebrowser/resources/ui/gedit-file-browser-menus.ui:7
 msgid "_Open"
 msgstr "開く(_O)"
 
-#: gedit/gedit-header-bar.c:55
+#: gedit/gedit-file-chooser.c:41
+msgid "All Files"
+msgstr "すべてのファイル"
+
+#: gedit/gedit-file-chooser.c:42
+msgid "All Text Files"
+msgstr "すべてのテキストファイル"
+
+#: gedit/gedit-header-bar.c:60
 msgid "Open a file"
 msgstr "ファイルを開きます"
 
-#: gedit/gedit-header-bar.c:93
+#: gedit/gedit-header-bar.c:98
 msgid "Open a recently used file"
 msgstr "最近使用したファイルを開きます"
 
-#: gedit/gedit-header-bar.c:139
+#. ledit: accessible name for the icon-only button (T-UX-1).
+#: gedit/gedit-header-bar.c:144 gedit/gedit-header-bar.c:146
 msgid "Create a new document"
 msgstr "新しいドキュメントを作成します"
 
-#: gedit/gedit-header-bar.c:152
+#: gedit/gedit-header-bar.c:159
 msgid "Leave Fullscreen"
 msgstr "フルスクリーンを解除します"
 
-#: gedit/gedit-header-bar.c:188
+#: gedit/gedit-header-bar.c:195
 msgid "Save the current file"
 msgstr "このファイルを保存します"
+
+#. Translators: header-bar toggle of the Markdown source mode
+#: gedit/gedit-header-bar.c:210
+msgctxt "markdown"
+msgid "Source"
+msgstr "ソース"
+
+#: gedit/gedit-header-bar.c:211
+msgid "Show the Markdown source instead of the live preview (Ctrl+Shift+M)"
+msgstr "ライブプレビューの代わりに Markdown のソースを表示 (Ctrl+Shift+M)"
 
 #: gedit/gedit-io-error-info-bar.c:91 gedit/gedit-io-error-info-bar.c:283
 msgid "_Retry"
@@ -1015,7 +1230,6 @@ msgstr "ファイルが見つかりませんでした。"
 
 #. How to reproduce this case: from the command line,
 #. * try to open a URI such as: foo://example.net/file
-#.
 #. Translators: %s is a URI scheme (like for example http:, ftp:, etc.)
 #: gedit/gedit-io-error-info-bar.c:134
 #, c-format
@@ -1065,8 +1279,7 @@ msgstr "強制的に編集する(_W)"
 msgid ""
 "The number of followed links is limited and the actual file could not be "
 "found within this limit."
-msgstr ""
-"リンクの数が制限され、この制限内に実際のファイルが見つかりませんでした。"
+msgstr "リンクの数が制限され、この制限内に実際のファイルが見つかりませんでした。"
 
 #: gedit/gedit-io-error-info-bar.c:332
 msgid "You do not have the permissions necessary to open the file."
@@ -1091,11 +1304,9 @@ msgstr "ファイル“%s”を開くときにエラーが発生しました。"
 
 #: gedit/gedit-io-error-info-bar.c:347
 msgid ""
-"The file you opened has some invalid characters. If you continue editing "
-"this file you could corrupt this document."
-msgstr ""
-"開いたファイルに不正な文字が含まれています。このファイルを編集し続けると、こ"
-"の文書が壊れてしまうかもしれません。"
+"The file you opened has some invalid characters. If you continue editing this"
+" file you could corrupt this document."
+msgstr "開いたファイルに不正な文字が含まれています。このファイルを編集し続けると、この文書が壊れてしまうかもしれません。"
 
 #: gedit/gedit-io-error-info-bar.c:350
 msgid "You can also choose another character encoding and try again."
@@ -1122,140 +1333,312 @@ msgstr "ファイル“%s”を文字エンコーディング“%s”で保存�
 
 #: gedit/gedit-io-error-info-bar.c:416
 msgid ""
-"The document contains one or more characters that cannot be encoded using "
-"the specified character encoding."
-msgstr ""
-"そのドキュメントには、指定した文字エンコーディングで表せない文字が一つ以上含"
-"まれています。"
+"The document contains one or more characters that cannot be encoded using the"
+" specified character encoding."
+msgstr "そのドキュメントには、指定した文字エンコーディングで表せない文字が一つ以上含まれています。"
 
 #. Translators: %s is a URI scheme (like for example http:, ftp:, etc.)
-#: gedit/gedit-io-error-info-bar.c:470
+#: gedit/gedit-io-error-info-bar.c:471
 #, c-format
 msgid ""
 "Cannot handle “%s:” locations in write mode. Please check that you typed the "
 "location correctly and try again."
-msgstr ""
-"場所“%s:”へ書き込めません。入力した場所が正しいことを確認して再試行してくださ"
-"い。"
+msgstr "場所“%s:”へ書き込めません。入力した場所が正しいことを確認して再試行してください。"
 
-#: gedit/gedit-io-error-info-bar.c:477
+#: gedit/gedit-io-error-info-bar.c:478
 msgid ""
 "Cannot handle this location in write mode. Please check that you typed the "
 "location correctly and try again."
-msgstr ""
-"この場所へ書き込めません。入力した場所が正しいことを確認して再試行してくださ"
-"い。"
+msgstr "この場所へ書き込めません。入力した場所が正しいことを確認して再試行してください。"
 
-#: gedit/gedit-io-error-info-bar.c:486
+#: gedit/gedit-io-error-info-bar.c:487
 #, c-format
 msgid ""
 "“%s” is not a valid location. Please check that you typed the location "
 "correctly and try again."
-msgstr ""
-"場所“%s”が間違っています。入力した場所が正しいことを確認して再試行してくださ"
-"い。"
+msgstr "場所“%s”が間違っています。入力した場所が正しいことを確認して再試行してください。"
 
-#: gedit/gedit-io-error-info-bar.c:493
+#: gedit/gedit-io-error-info-bar.c:494
 msgid ""
-"You do not have the permissions necessary to save the file. Please check "
-"that you typed the location correctly and try again."
-msgstr ""
-"そのファイルを保存するために必要な権限がありません。入力した場所が正しいか確"
-"認して再試行してください。"
+"You do not have the permissions necessary to save the file. Please check that"
+" you typed the location correctly and try again."
+msgstr "そのファイルを保存するために必要な権限がありません。入力した場所が正しいか確認して再試行してください。"
 
-#: gedit/gedit-io-error-info-bar.c:499
+#: gedit/gedit-io-error-info-bar.c:500
 msgid ""
 "There is not enough disk space to save the file. Please free some disk space "
 "and try again."
-msgstr ""
-"そのファイルを保存するのに十分な空き容量がありません。空き容量を増やしてから"
-"再試行してください。"
+msgstr "そのファイルを保存するのに十分な空き容量がありません。空き容量を増やしてから再試行してください。"
 
-#: gedit/gedit-io-error-info-bar.c:504
+#: gedit/gedit-io-error-info-bar.c:505
 msgid ""
 "You are trying to save the file on a read-only disk. Please check that you "
 "typed the location correctly and try again."
-msgstr ""
-"読み取り専用のディスクにファイルを保存しようとしています。入力した場所が正し"
-"いか確認して再試行してください。"
+msgstr "読み取り専用のディスクにファイルを保存しようとしています。入力した場所が正しいか確認して再試行してください。"
 
-#: gedit/gedit-io-error-info-bar.c:510
+#: gedit/gedit-io-error-info-bar.c:511
 msgid "A file with the same name already exists. Please use a different name."
 msgstr "同名のファイルが存在します。別の名前にしてください。"
 
-#: gedit/gedit-io-error-info-bar.c:515
+#: gedit/gedit-io-error-info-bar.c:516
 msgid ""
 "The disk where you are trying to save the file has a limitation on length of "
 "the file names. Please use a shorter name."
-msgstr ""
-"保存先のディスクには指定できるファイル名の長さに制限があります。もっと短い"
-"ファイル名にしてください。"
+msgstr "保存先のディスクには指定できるファイル名の長さに制限があります。もっと短いファイル名にしてください。"
 
-#: gedit/gedit-io-error-info-bar.c:530
+#: gedit/gedit-io-error-info-bar.c:531
 #, c-format
 msgid "Could not save the file “%s”."
 msgstr "ファイル“%s”を保存できませんでした。"
 
-#: gedit/gedit-preferences-dialog.c:117
+#: gedit/gedit-preferences-dialog.c:103
+msgid "Forget everything ledit remembers?"
+msgstr "ledit が記憶しているものをすべて消去しますか？"
+
+#: gedit/gedit-preferences-dialog.c:106
+msgid ""
+"The positions in documents, the recently used and closed files, and the "
+"stored unsaved changes of the session are deleted now. Open documents stay "
+"open; their unsaved changes are stored again at their next change. This "
+"cannot be undone."
+msgstr ""
+"ドキュメント内の位置、最近使用したファイルと閉じたファイル、セッションに保存された未保存の変更を今すぐ削除します。開いているドキュメントは開いたままで、未保存の変更は次の変更時に再び保存されます。この操作は元に戻せません。"
+
+#: gedit/gedit-preferences-dialog.c:111
+msgid "_Forget Everything"
+msgstr "すべて消去(_F)"
+
+#: gedit/gedit-preferences-dialog.c:127
+msgid "Remember _recently used files (local files only)"
+msgstr "最近使用したファイルを記憶する(_R) (ローカルファイルのみ)"
+
+#: gedit/gedit-preferences-dialog.c:128
+msgid "Restore the _session: windows, tabs and unsaved changes"
+msgstr "セッションを復元する(_S): ウィンドウ、タブ、未保存の変更"
+
+#: gedit/gedit-preferences-dialog.c:129
+msgid "_Forget Everything Now…"
+msgstr "今すぐすべて消去(_F)…"
+
+#: gedit/gedit-preferences-dialog.c:133
+msgid ""
+"Also the last 20 closed files for Reopen Closed Tab. Unsaved changes are "
+"stored encrypted; the key is kept in the system keyring. Without a keyring "
+"they are not stored, and closing asks as before. Turned off, everything "
+"stored of the session is deleted."
+msgstr ""
+"「閉じたタブを再度開く」用の最近閉じた 20 "
+"ファイルも含みます。未保存の変更は暗号化して保存され、鍵はシステムのキーリングに保管されます。キーリングがない場合は保存されず、閉じるときは従来どおり確認します。オフにすると、保存されたセッションのすべてが削除されます。"
+
+#: gedit/gedit-preferences-dialog.c:138
+msgid ""
+"Positions in documents, recently used and closed files, stored unsaved "
+"changes."
+msgstr "ドキュメント内の位置、最近使用したファイルと閉じたファイル、保存された未保存の変更。"
+
+#: gedit/gedit-preferences-dialog.c:169
+msgid "= Editor font"
+msgstr "= エディターのフォント"
+
+#: gedit/gedit-preferences-dialog.c:171
+msgid "= Markdown font"
+msgstr "= Markdown のフォント"
+
+#: gedit/gedit-preferences-dialog.c:175
+msgid "= Interface font"
+msgstr "= インターフェースのフォント"
+
+#: gedit/gedit-preferences-dialog.c:293
+msgid "_Editor font:"
+msgstr "エディターのフォント(_E):"
+
+#: gedit/gedit-preferences-dialog.c:293
+msgid "_Markdown font:"
+msgstr "Markdown のフォント(_M):"
+
+#: gedit/gedit-preferences-dialog.c:293
+msgid "_Interface font:"
+msgstr "インターフェースのフォント(_I):"
+
+#: gedit/gedit-preferences-dialog.c:296
+msgid ""
+"The font of the text you edit. Code in Markdown uses it too when it is "
+"monospaced."
+msgstr "編集するテキストのフォントです。等幅フォントの場合は Markdown 内のコードにも使われます。"
+
+#: gedit/gedit-preferences-dialog.c:297
+msgid "The font of the rendered Markdown. Its source keeps the editor font."
+msgstr "表示される Markdown のフォントです。ソースはエディターのフォントのままです。"
+
+#: gedit/gedit-preferences-dialog.c:298
+msgid "The font of menus, dialogs and tabs."
+msgstr "メニュー、ダイアログ、タブのフォントです。"
+
+#: gedit/gedit-preferences-dialog.c:309
+msgid "Own font"
+msgstr "独自のフォント"
+
+#: gedit/gedit-preferences-dialog.c:312
+msgid "System font"
+msgstr "システムのフォント"
+
+#: gedit/gedit-preferences-dialog.c:383
+msgid "Show the file name as _title"
+msgstr "ファイル名をタイトルとして表示する(_T)"
+
+#: gedit/gedit-preferences-dialog.c:387
+msgid "Show _local images (remote images are never downloaded)"
+msgstr "ローカルの画像を表示する(_L) (リモートの画像はダウンロードしません)"
+
+#: gedit/gedit-preferences-dialog.c:391
+msgid "_High contrast (Obsidianite: brighter text, markup and borders)"
+msgstr "ハイコントラスト(_H) (Obsidianite: テキスト、マークアップ、枠線を明るく)"
+
+#: gedit/gedit-preferences-dialog.c:397
+msgid "Markdown Preview"
+msgstr "Markdown プレビュー"
+
+#: gedit/gedit-preferences-dialog.c:450
 msgid "Insert _spaces instead of tabs"
 msgstr "タブの代わりにスペースを挿入する(_S)"
 
-#: gedit/gedit-preferences-dialog.c:121
+#: gedit/gedit-preferences-dialog.c:454
 msgid "Automatic _indentation"
 msgstr "自動インデント(_I)"
 
-#: gedit/gedit-preferences-dialog.c:123
+#: gedit/gedit-preferences-dialog.c:456
 msgid "Tab Stops"
 msgstr "タブ文字"
 
-#: gedit/gedit-preferences-dialog.c:275
+#: gedit/gedit-preferences-dialog.c:487
+msgid "_Type of new documents:"
+msgstr "新しいドキュメントの種類(_T):"
+
+#: gedit/gedit-preferences-dialog.c:493 gedit/gedit-window-status.c:166
+msgid "Plain Text"
+msgstr "なし"
+
+#: gedit/gedit-preferences-dialog.c:496
+msgid "Markdown"
+msgstr "Markdown"
+
+#: gedit/gedit-preferences-dialog.c:519
+msgid ""
+"Opened files take the type of their name and content. Change the type of one "
+"document with the language button in the status bar."
+msgstr "開いたファイルは名前と内容から種類が決まります。個々のドキュメントの種類はステータスバーの言語ボタンで変更できます。"
+
+#: gedit/gedit-preferences-dialog.c:533
+msgid "_Detect the type while writing (documents without a file)"
+msgstr "入力中に種類を検出する(_D) (ファイルのないドキュメント)"
+
+#: gedit/gedit-preferences-dialog.c:535
+msgid ""
+"After a paste or a short pause, the type is set when the text clearly shows "
+"it. Never once you chose a type for the document; Undo in the message counts "
+"as your choice."
+msgstr ""
+"貼り付けや短い入力の中断の後、テキストから種類が明らかな場合に設定します。ドキュメントの種類を選んだ後は行いません。メッセージの「元に戻す」も選択とみなします。"
+
+#: gedit/gedit-preferences-dialog.c:542
+msgid "New Documents"
+msgstr "新しいドキュメント"
+
+#: gedit/gedit-preferences-dialog.c:577
+msgid "Open files of at least"
+msgstr "次の大きさ以上のファイルを開く:"
+
+#: gedit/gedit-preferences-dialog.c:579
+msgid "MiB _or"
+msgstr "MiB または(_O)"
+
+#: gedit/gedit-preferences-dialog.c:581
+msgid "lines in the fast read-only viewer"
+msgstr "行以上で高速な読み取り専用ビューアーを使う"
+
+#: gedit/gedit-preferences-dialog.c:582
+msgid ""
+"It opens files of any size at once; select, copy, search and go to a line as "
+"usual. Editing needs “Open Editable Copy”. 0 turns a limit off."
+msgstr ""
+"どんな大きさのファイルもすぐに開きます。選択、コピー、検索、行へ移動はいつもどおり使えます。編集には「編集可能なコピーを開く」を使います。0 "
+"で制限をオフにします。"
+
+#: gedit/gedit-preferences-dialog.c:598
+msgid "Large file size in MiB"
+msgstr "大きなファイルのサイズ (MiB)"
+
+#: gedit/gedit-preferences-dialog.c:599
+msgid "Large file line count"
+msgstr "大きなファイルの行数"
+
+#: gedit/gedit-preferences-dialog.c:608
+msgid "Large Files"
+msgstr "大きなファイル"
+
+#: gedit/gedit-preferences-dialog.c:762
 #: gedit/resources/ui/gedit-print-preferences.ui:217
 msgid "Enable text _wrapping"
 msgstr "テキストの折り返しを有効にする(_W)"
 
-#: gedit/gedit-preferences-dialog.c:277
+#: gedit/gedit-preferences-dialog.c:764
 #: gedit/resources/ui/gedit-print-preferences.ui:237
 msgid "Do not _split words over two lines"
 msgstr "単語を二行以上に分割しない(_S)"
 
-#: gedit/gedit-preferences-dialog.c:322
+#: gedit/gedit-preferences-dialog.c:809
 #: gedit/resources/ui/gedit-print-preferences.ui:197
 msgid "Text Wrapping"
 msgstr "テキストの折り返し"
 
-#: gedit/gedit-preferences-dialog.c:419
+#. ledit: Tepl's spin button has no accessible name (found
+#. * by the AT-SPI audit, tests/ux)
+#: gedit/gedit-preferences-dialog.c:864
+msgid "Right margin position"
+msgstr "右マージンの位置"
+
+#: gedit/gedit-preferences-dialog.c:893
+#: gedit/resources/ui/gedit-print-preferences.ui:342
+msgid "Fonts"
+msgstr "フォント"
+
+#: gedit/gedit-preferences-dialog.c:899
+msgid "Theme"
+msgstr "テーマ"
+
+#: gedit/gedit-preferences-dialog.c:932
 msgid "View"
 msgstr "表示"
 
-#: gedit/gedit-preferences-dialog.c:423
+#: gedit/gedit-preferences-dialog.c:936
 msgid "Editor"
 msgstr "エディター"
 
-#: gedit/gedit-preferences-dialog.c:427
+#: gedit/gedit-preferences-dialog.c:940
 msgid "Font & Colors"
 msgstr "フォントと色"
 
-#: gedit/gedit-preferences-dialog.c:431
+#: gedit/gedit-preferences-dialog.c:944
 msgid "Plugins"
 msgstr "プラグイン"
 
-#: gedit/gedit-preferences-dialog.c:462
+#: gedit/gedit-preferences-dialog.c:975
 msgid "Do you really want to reset all preferences?"
 msgstr "本当にすべての設定をリセットしますか?"
 
-#: gedit/gedit-preferences-dialog.c:465
+#: gedit/gedit-preferences-dialog.c:978
 msgid "Note that plugins will not be affected."
 msgstr "プラグインには影響の無いことに注意してください。"
 
-#: gedit/gedit-preferences-dialog.c:472
+#: gedit/gedit-preferences-dialog.c:985
 msgid "_Reset All"
 msgstr "すべてリセット(_R)"
 
-#: gedit/gedit-preferences-dialog.c:493
+#: gedit/gedit-preferences-dialog.c:1006
 msgid "_Reset All…"
 msgstr "すべてリセット(_R)…"
 
-#: gedit/gedit-preferences-dialog.c:494
+#: gedit/gedit-preferences-dialog.c:1007
 msgid "Reset all preferences"
 msgstr "すべての設定をリセット"
 
@@ -1270,7 +1653,6 @@ msgstr "ファイル: %s"
 
 #. Translators: %N is the current page number, %Q is the total
 #. * number of pages (ex. Page 2 of 10)
-#.
 #: gedit/gedit-print-job.c:544
 msgid "Page %N of %Q"
 msgstr "ページ %N / %Q"
@@ -1279,10 +1661,6 @@ msgstr "ページ %N / %Q"
 #, c-format
 msgid "Rendering page %d of %d…"
 msgstr "%d / %d ページを描画中…"
-
-#: gedit/gedit-print-job.c:726
-msgid "Text Editor"
-msgstr "テキストエディター"
 
 #: gedit/gedit-print-preview.c:651
 #, c-format
@@ -1298,83 +1676,96 @@ msgstr "なし"
 msgid "Find and Replace"
 msgstr "検索と置換"
 
+#: gedit/gedit-tab-label.c:303
+msgid "Close Document"
+msgstr "このドキュメントを閉じます"
+
+#: gedit/gedit-tab-utils.c:27
+#, c-format
+msgid "Error opening file %s"
+msgstr "ファイル %s を開くときにエラーが発生しました"
+
+#: gedit/gedit-tab-utils.c:31
+#, c-format
+msgid "Error reverting file %s"
+msgstr "ファイル %s に戻すときにエラーが発生しました"
+
+#: gedit/gedit-tab-utils.c:35
+#, c-format
+msgid "Error saving file %s"
+msgstr "ファイル %s の保存中にエラーが発生しました"
+
+#: gedit/gedit-tab-utils.c:85
+msgid "Name:"
+msgstr "名前:"
+
+#: gedit/gedit-tab-utils.c:86
+msgid "MIME Type:"
+msgstr "MIME 型:"
+
+#: gedit/gedit-tab-utils.c:87
+msgid "Encoding:"
+msgstr "エンコーディング:"
+
 #. Translators: the %s is a path to a file.
-#: gedit/gedit-tab.c:765
+#: gedit/gedit-tab.c:727
 #, c-format
 msgid "Reverting %s"
 msgstr "%s に戻しています"
 
 #. Translators: the %s is a path to a file.
-#: gedit/gedit-tab.c:771
+#: gedit/gedit-tab.c:733
 #, c-format
 msgid "Loading %s"
 msgstr "%s を読み込み中"
 
 #. Translators: the first %s is a file name (e.g. test.txt) the second one
 #. is a directory (e.g. ssh://master.gnome.org/home/users/paolo)
-#: gedit/gedit-tab.c:850
+#: gedit/gedit-tab.c:812
 #, c-format
 msgid "Saving %s to %s"
 msgstr "%s を %s に保存中"
 
-#: gedit/gedit-tab.c:855
+#: gedit/gedit-tab.c:817
 #, c-format
 msgid "Saving %s"
 msgstr "%s を保存中"
 
-#: gedit/gedit-tab.c:1375
+#: gedit/gedit-tab.c:1753
+msgid "Remote locations are disabled in this build."
+msgstr "このビルドではリモートの場所は無効です。"
+
+#. Translators: accessible name of the text area; %s is the document name.
+#: gedit/gedit-tab.c:2845
 #, c-format
-msgid "Error opening file %s"
-msgstr "ファイル %s を開くときにエラーが発生しました"
+msgid "Text of %s"
+msgstr "%s のテキスト"
 
-#: gedit/gedit-tab.c:1379
-#, c-format
-msgid "Error reverting file %s"
-msgstr "ファイル %s に戻すときにエラーが発生しました"
-
-#: gedit/gedit-tab.c:1383
-#, c-format
-msgid "Error saving file %s"
-msgstr "ファイル %s の保存中にエラーが発生しました"
-
-#: gedit/gedit-tab.c:1414
-msgid "Name:"
-msgstr "名前:"
-
-#: gedit/gedit-tab.c:1415
-msgid "MIME Type:"
-msgstr "MIME 型:"
-
-#: gedit/gedit-tab.c:1416
-msgid "Encoding:"
-msgstr "エンコーディング:"
-
-#: gedit/gedit-tab-label.c:302
-msgid "Close Document"
-msgstr "このドキュメントを閉じます"
+#: gedit/gedit-tab.c:3040
+msgid "The file is larger than the configured maximum size."
+msgstr "ファイルが設定された最大サイズを超えています。"
 
 #. Translators: '/ on <remote-share>'
-#: gedit/gedit-utils.c:361
+#: gedit/gedit-utils.c:362
 #, c-format
 msgid "/ on %s"
 msgstr "%s の / (ルート)"
 
-#: gedit/gedit-utils.c:506
+#: gedit/gedit-utils.c:508
 msgid "Unix/Linux"
 msgstr "Unix/Linux"
 
-#: gedit/gedit-utils.c:508
+#: gedit/gedit-utils.c:510
 msgid "Mac OS Classic"
 msgstr "Mac OS Classic"
 
-#: gedit/gedit-utils.c:510
+#: gedit/gedit-utils.c:512
 msgid "Windows"
 msgstr "Windows"
 
 #. Translators: the first %d is the position of the current search
 #. * occurrence, and the second %d is the total number of search
 #. * occurrences.
-#.
 #: gedit/gedit-view-frame.c:658
 #, c-format
 msgid "%d of %d"
@@ -1408,22 +1799,308 @@ msgstr "検索する文字列"
 msgid "Line you want to move the cursor to"
 msgstr "カーソルを移動する行を入力してください"
 
-#: gedit/gedit-window.c:926
+#: gedit/gedit-window-status.c:131
 #, c-format
 msgid "Tab Width: %u"
 msgstr "タブ幅: %u"
 
-#: gedit/gedit-window.c:944
-msgid "Plain Text"
-msgstr "なし"
-
-#: gedit/gedit-window.c:1163
+#: gedit/gedit-window.c:1065
 msgid "There are unsaved documents"
 msgstr "保存していないドキュメントがあります"
 
-#: gedit/gedit-window.c:1963
+#: gedit/gedit-window.c:1838
 msgid "Documents"
 msgstr "ドキュメントの一覧"
+
+#. Translators: %s is a type of document, such as "Python 3" or "Markdown"
+#: gedit/obsidianite/gedit-obs-detect.c:126
+#, c-format
+msgid "Detected type: %s"
+msgstr "検出された種類: %s"
+
+#: gedit/obsidianite/gedit-obs-detect.c:129
+#: gedit/resources/gtk/menus-common.ui:154
+msgid "_Undo"
+msgstr "元に戻す(_U)"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:197
+msgid "very long lines: shown in fixed-width byte rows"
+msgstr "非常に長い行: 固定幅のバイト行で表示"
+
+#. Translators: %s is a number of lines.
+#: gedit/obsidianite/gedit-obs-large-view.c:204
+#, c-format
+msgid "%s lines"
+msgstr "%s 行"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:211
+#, c-format
+msgid "indexing lines… %u%%"
+msgstr "行をインデックス中… %u%%"
+
+#. Translators: the first %s is a size, the second a number of lines, the
+#. * third an encoding.
+#: gedit/obsidianite/gedit-obs-large-view.c:216
+#, c-format
+msgid "Large file (%s, %s, %s) in the fast read-only viewer"
+msgstr "高速な読み取り専用ビューアーで開いた大きなファイル (%s、%s、%s)"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:368
+msgid " … [line truncated]"
+msgstr " … [行を切り詰めました]"
+
+#. Translators: %s is a size, e.g. "1.2 MB".
+#: gedit/obsidianite/gedit-obs-large-view.c:1350
+#, c-format
+msgid "Copied %s"
+msgstr "%s をコピーしました"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:1357
+msgid "Could not copy: not enough memory"
+msgstr "コピーできません: メモリが不足しています"
+
+#. Translators: both %s are sizes.
+#: gedit/obsidianite/gedit-obs-large-view.c:1379
+#, c-format
+msgid "Selection too large to copy (%s; at most %s)"
+msgstr "選択範囲が大きすぎてコピーできません (%s、最大 %s)"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:1398
+msgid "Copying…"
+msgstr "コピー中…"
+
+#. Translators: position in a file shown in byte rows; %s are numbers.
+#: gedit/obsidianite/gedit-obs-large-view.c:1497
+#, c-format
+msgid "Row %s of %s"
+msgstr "%s / %s 行目 (バイト行)"
+
+#. Translators: %s are line numbers.
+#: gedit/obsidianite/gedit-obs-large-view.c:1502
+#, c-format
+msgid "Line %s of %s"
+msgstr "%s / %s 行目"
+
+#. Translators: %s are line numbers; the total is an estimate.
+#: gedit/obsidianite/gedit-obs-large-view.c:1507
+#, c-format
+msgid "Line %s of ~%s"
+msgstr "%s / 約 %s 行目"
+
+#. Translators: %s is a size, e.g. "4.1 kB".
+#: gedit/obsidianite/gedit-obs-large-view.c:1515
+#, c-format
+msgid "%s · %s selected"
+msgstr "%s · %s を選択"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2174
+#: gedit/resources/gtk/menus-common.ui:171
+msgid "_Copy"
+msgstr "コピー(_C)"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2175
+#: gedit/resources/gtk/menus-common.ui:197
+msgid "Select _All"
+msgstr "すべて選択(_A)"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2177
+msgid "Find _Selection"
+msgstr "選択範囲を検索(_S)"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2178
+#: gedit/resources/gtk/menus-common.ui:290
+#: gedit/resources/gtk/menus-traditional.ui:50 gedit/resources/gtk/menus.ui:54
+msgid "_Find…"
+msgstr "検索(_F)…"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2179
+#: gedit/resources/gtk/menus-common.ui:324
+msgid "Go to _Line…"
+msgstr "指定行へ移動(_L)…"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2181
+#: gedit/obsidianite/gedit-obs-large-view.c:2749
+msgid "Open _Editable Copy"
+msgstr "編集可能なコピーを開く(_E)"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2344
+msgid "Found (still indexing lines)"
+msgstr "見つかりました (行をインデックス中)"
+
+#. Translators: %s is a line number.
+#: gedit/obsidianite/gedit-obs-large-view.c:2406
+#, c-format
+msgid "Found on line %s (wrapped around)"
+msgstr "%s 行目で見つかりました (先頭から再検索)"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2406
+#, c-format
+msgid "Found on line %s"
+msgstr "%s 行目で見つかりました"
+
+#. Translators: %s is a byte offset in the file.
+#: gedit/obsidianite/gedit-obs-large-view.c:2412
+#, c-format
+msgid "Found at byte %s (wrapped around)"
+msgstr "%s バイト目で見つかりました (先頭から再検索)"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2412
+#, c-format
+msgid "Found at byte %s"
+msgstr "%s バイト目で見つかりました"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2429
+msgid "No match"
+msgstr "一致なし"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2488
+msgid "Searching…"
+msgstr "検索中…"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2574
+msgid "No such line (yet)"
+msgstr "その行は (まだ) ありません"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2768
+msgid "Large file content"
+msgstr "大きなファイルの内容"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2784
+msgid "Scroll position"
+msgstr "スクロール位置"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2787
+msgid "Horizontal scroll position"
+msgstr "水平スクロール位置"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2797
+msgid "Find (Ctrl+F)"
+msgstr "検索 (Ctrl+F)"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2799
+msgid "Find text"
+msgstr "テキストを検索"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2802
+#: gedit/obsidianite/gedit-obs-large-view.c:2804
+msgid "Find previous"
+msgstr "前を検索"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2803
+#: gedit/obsidianite/gedit-obs-large-view.c:2805
+msgid "Find next"
+msgstr "次を検索"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2806
+#: gedit/resources/ui/gedit-replace-dialog.ui:138
+msgid "_Match case"
+msgstr "大/小文字を区別する(_M)"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2810
+msgid "_Line:"
+msgstr "行(_L):"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2813
+msgid "Ctrl+I"
+msgstr "Ctrl+I"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2816
+msgid "Go to line"
+msgstr "行へ移動"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2817
+msgid "Go to line (Ctrl+I)"
+msgstr "行へ移動 (Ctrl+I)"
+
+#: gedit/obsidianite/gedit-obs-large-view.c:2818
+msgid ""
+"Find text: Enter for the next match, Shift+Enter or Ctrl+Shift+G for the "
+"previous one"
+msgstr "テキストを検索: Enter で次の一致、Shift+Enter または Ctrl+Shift+G で前の一致"
+
+#. Translators: heading of the frontmatter panel of the Markdown preview (as in
+#. Obsidian)
+#: gedit/obsidianite/gedit-obs-md-live.c:2297
+msgid "Properties"
+msgstr "プロパティ"
+
+#: gedit/obsidianite/gedit-obs-md-live.c:8440
+msgid "Ctrl+click to open"
+msgstr "Ctrl+クリックで開く"
+
+#. Translators: tooltip of a refused link in the Markdown live preview
+#: gedit/obsidianite/gedit-obs-md-live.c:8446
+msgid "This link is blocked"
+msgstr "このリンクはブロックされています"
+
+#: gedit/obsidianite/gedit-obs-session.c:295
+msgid "ledit: key of the unsaved texts of the session"
+msgstr "ledit: セッションの未保存テキストの鍵"
+
+#: gedit/obsidianite/gedit-obs-session.c:965
+#, c-format
+msgid "“%s” changed on disk after your unsaved changes were stored."
+msgstr "未保存の変更を保存した後に「%s」がディスク上で変更されました。"
+
+#: gedit/obsidianite/gedit-obs-session.c:969
+msgid ""
+"The tab shows the file as it is on disk now. Your changes stay stored until "
+"you choose."
+msgstr "タブには現在ディスク上にあるファイルが表示されています。選ぶまで変更は保存されたままです。"
+
+#: gedit/obsidianite/gedit-obs-session.c:971
+msgid "_Keep My Changes"
+msgstr "自分の変更を残す(_K)"
+
+#: gedit/obsidianite/gedit-obs-session.c:972
+msgid "Disk Version, My Changes in a _New Tab"
+msgstr "ディスクの版、自分の変更は新しいタブへ(_N)"
+
+#: gedit/obsidianite/gedit-obs-session.c:1209
+msgid "A file of your unsaved changes no longer exists."
+msgstr "未保存の変更のファイルがもう存在しません。"
+
+#: gedit/obsidianite/gedit-obs-session.c:1210
+msgid "Its changes were restored; saving creates the file again."
+msgstr "変更は復元されました。保存するとファイルが再作成されます。"
+
+#: gedit/obsidianite/gedit-obs-session.c:1332
+msgid "The unsaved changes of the last session could not be restored."
+msgstr "前回のセッションの未保存の変更を復元できませんでした。"
+
+#: gedit/obsidianite/gedit-obs-session.c:1333
+msgid "Some unsaved changes of the last session could not be read."
+msgstr "前回のセッションの未保存の変更の一部を読み込めませんでした。"
+
+#: gedit/obsidianite/gedit-obs-session.c:1334
+msgid ""
+"The keyring with their key is not available. They stay stored, and ledit "
+"tries again the next time; this session is not stored."
+msgstr "鍵を保管するキーリングが利用できません。変更は保存されたままで、ledit は次回再試行します。このセッションは保存されません。"
+
+#: gedit/obsidianite/gedit-obs-theme-picker.c:31
+msgid "Obsidianite"
+msgstr "Obsidianite"
+
+#: gedit/obsidianite/gedit-obs-theme-picker.c:32
+msgid "Midnight"
+msgstr "ミッドナイト"
+
+#: gedit/obsidianite/gedit-obs-theme-picker.c:33
+msgid "OLED Black"
+msgstr "OLED ブラック"
+
+#: gedit/obsidianite/gedit-obs-theme-picker.c:34
+msgid "Follow System"
+msgstr "システムに従う"
+
+#: gedit/obsidianite/gedit-obs-theme-picker.c:35
+msgid "Light"
+msgstr "ライト"
+
+#: gedit/obsidianite/gedit-obs-theme-picker.c:36
+msgid "Dark"
+msgstr "ダーク"
 
 #: gedit/resources/gtk/help-overlay.ui:14
 msgctxt "shortcut window"
@@ -1507,266 +2184,271 @@ msgstr "サイドパネルを表示"
 
 #: gedit/resources/gtk/help-overlay.ui:123
 msgctxt "shortcut window"
+msgid "Toggle the Markdown source mode"
+msgstr "Markdown のソースモードを切り替える"
+
+#: gedit/resources/gtk/help-overlay.ui:130
+msgctxt "shortcut window"
 msgid "Show bottom panel"
 msgstr "ボトムパネルを表示"
 
-#: gedit/resources/gtk/help-overlay.ui:130
+#: gedit/resources/gtk/help-overlay.ui:137
 msgctxt "shortcut window"
 msgid "Fullscreen on / off"
 msgstr "フルスクリーン表示を切り替え"
 
-#: gedit/resources/gtk/help-overlay.ui:137
+#: gedit/resources/gtk/help-overlay.ui:144
 msgctxt "shortcut window"
 msgid "Quit the application"
 msgstr "アプリケーションを終了"
 
-#: gedit/resources/gtk/help-overlay.ui:145
-#: gedit/resources/gtk/help-overlay.ui:171
+#: gedit/resources/gtk/help-overlay.ui:152
+#: gedit/resources/gtk/help-overlay.ui:178
 msgctxt "shortcut window"
 msgid "Find and Replace"
 msgstr "検索と置換"
 
-#: gedit/resources/gtk/help-overlay.ui:150
+#: gedit/resources/gtk/help-overlay.ui:157
 msgctxt "shortcut window"
 msgid "Find"
 msgstr "検索"
 
-#: gedit/resources/gtk/help-overlay.ui:157
+#: gedit/resources/gtk/help-overlay.ui:164
 msgctxt "shortcut window"
 msgid "Find the next match"
 msgstr "次の一致語句を探す"
 
-#: gedit/resources/gtk/help-overlay.ui:164
+#: gedit/resources/gtk/help-overlay.ui:171
 msgctxt "shortcut window"
 msgid "Find the previous match"
 msgstr "前の一致語句を探す"
 
-#: gedit/resources/gtk/help-overlay.ui:178
+#: gedit/resources/gtk/help-overlay.ui:185
 msgctxt "shortcut window"
 msgid "Clear highlight"
 msgstr "強調表示をクリア"
 
-#: gedit/resources/gtk/help-overlay.ui:186
+#: gedit/resources/gtk/help-overlay.ui:193
 msgctxt "shortcut window"
 msgid "Undo and Redo"
 msgstr "元に戻す / やり直す"
 
-#: gedit/resources/gtk/help-overlay.ui:191
+#: gedit/resources/gtk/help-overlay.ui:198
 msgctxt "shortcut window"
 msgid "Undo previous command"
 msgstr "直前の操作を取り消す"
 
-#: gedit/resources/gtk/help-overlay.ui:198
+#: gedit/resources/gtk/help-overlay.ui:205
 msgctxt "shortcut window"
 msgid "Redo previous command"
 msgstr "直前に取り消した操作をやり直す"
 
-#: gedit/resources/gtk/help-overlay.ui:206
+#: gedit/resources/gtk/help-overlay.ui:213
 msgctxt "shortcut window"
 msgid "Selection"
 msgstr "選択"
 
-#: gedit/resources/gtk/help-overlay.ui:211
+#: gedit/resources/gtk/help-overlay.ui:218
 msgctxt "shortcut window"
 msgid "Select all text"
 msgstr "すべてのテキストを選択"
 
-#: gedit/resources/gtk/help-overlay.ui:218
+#: gedit/resources/gtk/help-overlay.ui:225
 msgctxt "shortcut window"
 msgid "Unselect all text"
 msgstr "すべてのテキストの選択を解除"
 
-#: gedit/resources/gtk/help-overlay.ui:226
+#: gedit/resources/gtk/help-overlay.ui:233
 msgctxt "shortcut window"
 msgid "Copy and Paste"
 msgstr "コピー / 貼り付け"
 
-#: gedit/resources/gtk/help-overlay.ui:231
+#: gedit/resources/gtk/help-overlay.ui:238
 msgctxt "shortcut window"
 msgid "Copy selected text to clipboard"
 msgstr "選択テキストをクリップボードにコピー"
 
-#: gedit/resources/gtk/help-overlay.ui:238
+#: gedit/resources/gtk/help-overlay.ui:245
 msgctxt "shortcut window"
 msgid "Cut selected text to clipboard"
 msgstr "選択テキストをクリップボードに切り取り"
 
-#: gedit/resources/gtk/help-overlay.ui:245
+#: gedit/resources/gtk/help-overlay.ui:252
 msgctxt "shortcut window"
 msgid "Paste text from clipboard"
 msgstr "テキストをクリップボードから貼り付け"
 
-#: gedit/resources/gtk/help-overlay.ui:253
+#: gedit/resources/gtk/help-overlay.ui:260
 msgctxt "shortcut window"
 msgid "Navigation"
 msgstr "ナビゲーション"
 
-#: gedit/resources/gtk/help-overlay.ui:258
+#: gedit/resources/gtk/help-overlay.ui:265
 msgctxt "shortcut window"
 msgid "Go to line"
 msgstr "指定行へ移動"
 
-#: gedit/resources/gtk/help-overlay.ui:265
+#: gedit/resources/gtk/help-overlay.ui:272
 msgctxt "shortcut window"
 msgid "Move to the beginning of the current line"
 msgstr "現在の行の先頭へ移動"
 
-#: gedit/resources/gtk/help-overlay.ui:272
+#: gedit/resources/gtk/help-overlay.ui:279
 msgctxt "shortcut window"
 msgid "Move to the end of the current line"
 msgstr "現在の行の末尾へ移動"
 
-#: gedit/resources/gtk/help-overlay.ui:279
+#: gedit/resources/gtk/help-overlay.ui:286
 msgctxt "shortcut window"
 msgid "Move to the beginning of the document"
 msgstr "ドキュメントの先頭へ移動"
 
-#: gedit/resources/gtk/help-overlay.ui:286
+#: gedit/resources/gtk/help-overlay.ui:293
 msgctxt "shortcut window"
 msgid "Move to the end of the document"
 msgstr "ドキュメントの末尾へ移動"
 
-#: gedit/resources/gtk/help-overlay.ui:293
+#: gedit/resources/gtk/help-overlay.ui:300
 msgctxt "shortcut window"
 msgid "Move viewport up within the file"
 msgstr "上へ移動 (カーソル位置はそのまま)"
 
-#: gedit/resources/gtk/help-overlay.ui:300
+#: gedit/resources/gtk/help-overlay.ui:307
 msgctxt "shortcut window"
 msgid "Move viewport down within the file"
 msgstr "下へ移動 (カーソル位置はそのまま)"
 
-#: gedit/resources/gtk/help-overlay.ui:307
+#: gedit/resources/gtk/help-overlay.ui:314
 msgctxt "shortcut window"
 msgid "Move viewport to end of file"
 msgstr "末尾へ移動 (カーソル位置はそのまま)"
 
-#: gedit/resources/gtk/help-overlay.ui:314
+#: gedit/resources/gtk/help-overlay.ui:321
 msgctxt "shortcut window"
 msgid "Move viewport to beginning of file"
 msgstr "先頭へ移動 (カーソル位置はそのまま)"
 
-#: gedit/resources/gtk/help-overlay.ui:321
+#: gedit/resources/gtk/help-overlay.ui:328
 msgctxt "shortcut window"
 msgid "Move to matching bracket"
 msgstr "対応するカッコへ移動"
 
-#: gedit/resources/gtk/help-overlay.ui:328
+#: gedit/resources/gtk/help-overlay.ui:335
 msgctxt "shortcut window"
 msgid "Go to previous tab group"
 msgstr "前のタブグループへ移動"
 
-#: gedit/resources/gtk/help-overlay.ui:335
+#: gedit/resources/gtk/help-overlay.ui:342
 msgctxt "shortcut window"
 msgid "Go to next tab group"
 msgstr "次のタブグループへ移動"
 
-#: gedit/resources/gtk/help-overlay.ui:343
+#: gedit/resources/gtk/help-overlay.ui:350
 msgctxt "shortcut window"
 msgid "Editing"
 msgstr "編集"
 
-#: gedit/resources/gtk/help-overlay.ui:348
+#: gedit/resources/gtk/help-overlay.ui:355
 msgctxt "shortcut window"
 msgid "Toggle insert / overwrite"
 msgstr "挿入/上書きモードを切り替え"
 
-#: gedit/resources/gtk/help-overlay.ui:355
+#: gedit/resources/gtk/help-overlay.ui:362
 msgctxt "shortcut window"
 msgid "Toggle cursor visibility"
 msgstr "カーソルの表示/非表示を切り替え"
 
-#: gedit/resources/gtk/help-overlay.ui:362
+#: gedit/resources/gtk/help-overlay.ui:369
 msgctxt "shortcut window"
 msgid "Delete current line"
 msgstr "現在行を削除"
 
-#: gedit/resources/gtk/help-overlay.ui:369
+#: gedit/resources/gtk/help-overlay.ui:376
 msgctxt "shortcut window"
 msgid "Move current line up"
 msgstr "現在行を上へ移動"
 
-#: gedit/resources/gtk/help-overlay.ui:376
+#: gedit/resources/gtk/help-overlay.ui:383
 msgctxt "shortcut window"
 msgid "Move current line down"
 msgstr "現在行を下へ移動"
 
-#: gedit/resources/gtk/help-overlay.ui:383
+#: gedit/resources/gtk/help-overlay.ui:390
 msgctxt "shortcut window"
 msgid "Move current word left"
 msgstr "現在の単語を左へ移動"
 
-#: gedit/resources/gtk/help-overlay.ui:390
+#: gedit/resources/gtk/help-overlay.ui:397
 msgctxt "shortcut window"
 msgid "Move current word right"
 msgstr "現在の単語を右へ移動"
 
-#: gedit/resources/gtk/help-overlay.ui:397
+#: gedit/resources/gtk/help-overlay.ui:404
 msgctxt "shortcut window"
 msgid "Convert to uppercase"
 msgstr "大文字に変換"
 
-#: gedit/resources/gtk/help-overlay.ui:404
+#: gedit/resources/gtk/help-overlay.ui:411
 msgctxt "shortcut window"
 msgid "Convert to lowercase"
 msgstr "小文字に変換"
 
-#: gedit/resources/gtk/help-overlay.ui:411
+#: gedit/resources/gtk/help-overlay.ui:418
 msgctxt "shortcut window"
 msgid "Invert case"
 msgstr "大/小文字を変換"
 
-#: gedit/resources/gtk/help-overlay.ui:418
+#: gedit/resources/gtk/help-overlay.ui:425
 msgctxt "shortcut window"
 msgid "Increment number at cursor"
 msgstr "カーソル位置の数字を増やす"
 
-#: gedit/resources/gtk/help-overlay.ui:425
+#: gedit/resources/gtk/help-overlay.ui:432
 msgctxt "shortcut window"
 msgid "Decrement number at cursor"
 msgstr "カーソル位置の数字を減らす"
 
-#: gedit/resources/gtk/help-overlay.ui:433
+#: gedit/resources/gtk/help-overlay.ui:440
 msgctxt "shortcut window"
 msgid "Tools"
 msgstr "ツール"
 
-#: gedit/resources/gtk/help-overlay.ui:438
+#: gedit/resources/gtk/help-overlay.ui:445
 msgctxt "shortcut window"
 msgid "Check spelling"
 msgstr "スペルチェック"
 
-#: gedit/resources/gtk/help-overlay.ui:445
+#: gedit/resources/gtk/help-overlay.ui:452
 msgctxt "shortcut window"
 msgid "Print the document"
 msgstr "ドキュメントを印刷"
 
-#: gedit/resources/gtk/help-overlay.ui:452
+#: gedit/resources/gtk/help-overlay.ui:459
 msgctxt "shortcut window"
 msgid "Show completion window"
 msgstr "補完ウィンドウを表示"
 
-#: gedit/resources/gtk/help-overlay.ui:460
+#: gedit/resources/gtk/help-overlay.ui:467
 msgctxt "shortcut window"
 msgid "General"
 msgstr "全般"
 
-#: gedit/resources/gtk/help-overlay.ui:465
+#: gedit/resources/gtk/help-overlay.ui:472
 msgctxt "shortcut window"
 msgid "Show help"
 msgstr "ヘルプを表示"
 
-#: gedit/resources/gtk/help-overlay.ui:472
+#: gedit/resources/gtk/help-overlay.ui:479
 msgctxt "shortcut window"
 msgid "Keyboard shortcuts"
 msgstr "キーボードショートカットを表示"
 
-#: gedit/resources/gtk/help-overlay.ui:479
+#: gedit/resources/gtk/help-overlay.ui:486
 msgctxt "shortcut window"
 msgid "Open menu"
 msgstr "メニューを開く"
 
-#: gedit/resources/gtk/help-overlay.ui:486
+#: gedit/resources/gtk/help-overlay.ui:493
 msgctxt "shortcut window"
 msgid "Show preferences"
 msgstr "設定を開く"
@@ -1789,7 +2471,7 @@ msgstr "新しいタブグループへ移動(_G)"
 
 #: gedit/resources/gtk/menus-common.ui:27
 #: gedit/resources/gtk/menus-common.ui:137
-#: gedit/resources/gtk/menus-traditional.ui:134
+#: gedit/resources/gtk/menus-traditional.ui:177
 #: gedit/resources/ui/gedit-replace-dialog.ui:23
 #: plugins/time/resources/ui/gedit-time-setup-dialog.ui:21
 msgid "_Close"
@@ -1803,7 +2485,8 @@ msgstr "スペースを使用"
 msgid "_File"
 msgstr "ファイル(_F)"
 
-#. _New is the menu item under the File menu on OS X which creates a new empty document.
+#. _New is the menu item under the File menu on OS X which creates a new empty
+#. document.
 #: gedit/resources/gtk/menus-common.ui:66
 msgid "_New"
 msgstr "新規(_N)"
@@ -1835,17 +2518,13 @@ msgid "_Print…"
 msgstr "印刷(_P)…"
 
 #: gedit/resources/gtk/menus-common.ui:142
-#: gedit/resources/gtk/menus-traditional.ui:138
+#: gedit/resources/gtk/menus-traditional.ui:181
 msgid "_Quit"
 msgstr "終了(_Q)"
 
 #: gedit/resources/gtk/menus-common.ui:150
 msgid "_Edit"
 msgstr "編集(_E)"
-
-#: gedit/resources/gtk/menus-common.ui:154
-msgid "_Undo"
-msgstr "元に戻す(_U)"
 
 #: gedit/resources/gtk/menus-common.ui:159
 msgid "_Redo"
@@ -1854,10 +2533,6 @@ msgstr "やり直す(_R)"
 #: gedit/resources/gtk/menus-common.ui:166
 msgid "C_ut"
 msgstr "切り取り(_U)"
-
-#: gedit/resources/gtk/menus-common.ui:171
-msgid "_Copy"
-msgstr "コピー(_C)"
 
 #: gedit/resources/gtk/menus-common.ui:176
 msgid "_Paste"
@@ -1874,13 +2549,9 @@ msgstr "削除(_D)"
 msgid "Overwrite _Mode"
 msgstr "上書きモード(_M)"
 
-#: gedit/resources/gtk/menus-common.ui:197
-msgid "Select _All"
-msgstr "すべて選択(_A)"
-
 #: gedit/resources/gtk/menus-common.ui:204
-#: gedit/resources/gtk/menus-traditional.ui:108
-#: gedit/resources/gtk/menus.ui:112
+#: gedit/resources/gtk/menus-traditional.ui:151
+#: gedit/resources/gtk/menus.ui:155
 msgid "_Preferences"
 msgstr "設定(_P)"
 
@@ -1899,103 +2570,145 @@ msgstr "サイドパネル(_P)"
 msgid "_Bottom Panel"
 msgstr "ボトムパネル(_B)"
 
-#: gedit/resources/gtk/menus-common.ui:229
+#: gedit/resources/gtk/menus-common.ui:226
+#: gedit/resources/gtk/menus-traditional.ui:81 gedit/resources/gtk/menus.ui:85
+msgid "Markdown _Source Mode"
+msgstr "Markdown のソースモード(_S)"
+
+#: gedit/resources/gtk/menus-common.ui:231
+#: gedit/resources/gtk/menus-traditional.ui:86 gedit/resources/gtk/menus.ui:90
+msgid "_Theme"
+msgstr "テーマ(_T)"
+
+#: gedit/resources/gtk/menus-common.ui:234
+#: gedit/resources/gtk/menus-traditional.ui:89 gedit/resources/gtk/menus.ui:93
+msgid "_ledit"
+msgstr "_ledit"
+
+#: gedit/resources/gtk/menus-common.ui:239
+#: gedit/resources/gtk/menus-traditional.ui:94 gedit/resources/gtk/menus.ui:98
+msgid "ledit _Midnight (very dark)"
+msgstr "ledit ミッドナイト(_M) (とても暗い)"
+
+#: gedit/resources/gtk/menus-common.ui:244
+#: gedit/resources/gtk/menus-traditional.ui:99 gedit/resources/gtk/menus.ui:103
+msgid "ledit _OLED Black"
+msgstr "ledit OLED ブラック(_O)"
+
+#: gedit/resources/gtk/menus-common.ui:250
+#: gedit/resources/gtk/menus-traditional.ui:105
+#: gedit/resources/gtk/menus.ui:109
+msgid "Native Colors"
+msgstr "ネイティブの配色"
+
+#: gedit/resources/gtk/menus-common.ui:252
+#: gedit/resources/gtk/menus-traditional.ui:107
+#: gedit/resources/gtk/menus.ui:111
+msgid "Follow _System"
+msgstr "システムに従う(_S)"
+
+#: gedit/resources/gtk/menus-common.ui:257
+#: gedit/resources/gtk/menus-traditional.ui:112
+#: gedit/resources/gtk/menus.ui:116
+msgid "_Light"
+msgstr "ライト(_L)"
+
+#: gedit/resources/gtk/menus-common.ui:262
+#: gedit/resources/gtk/menus-traditional.ui:117
+#: gedit/resources/gtk/menus.ui:121
+msgid "_Dark"
+msgstr "ダーク(_D)"
+
+#: gedit/resources/gtk/menus-common.ui:272
 #: gedit/resources/gtk/menus-traditional.ui:19 gedit/resources/gtk/menus.ui:19
 msgid "_Fullscreen"
 msgstr "フルスクリーン(_F)"
 
-#: gedit/resources/gtk/menus-common.ui:237
-#: gedit/resources/gtk/menus-traditional.ui:87 gedit/resources/gtk/menus.ui:91
+#: gedit/resources/gtk/menus-common.ui:280
+#: gedit/resources/gtk/menus-traditional.ui:130
+#: gedit/resources/gtk/menus.ui:134
 msgid "_Highlight Mode…"
 msgstr "ハイライトモード(_H)…"
 
-#: gedit/resources/gtk/menus-common.ui:243
+#: gedit/resources/gtk/menus-common.ui:286
 msgid "_Search"
 msgstr "検索(_S)"
 
-#: gedit/resources/gtk/menus-common.ui:247
-#: gedit/resources/gtk/menus-traditional.ui:50 gedit/resources/gtk/menus.ui:54
-msgid "_Find…"
-msgstr "検索(_F)…"
-
-#: gedit/resources/gtk/menus-common.ui:252
+#: gedit/resources/gtk/menus-common.ui:295
 msgid "Find Ne_xt"
 msgstr "次を検索(_X)"
 
-#: gedit/resources/gtk/menus-common.ui:257
+#: gedit/resources/gtk/menus-common.ui:300
 msgid "Find Pre_vious"
 msgstr "前を検索(_V)"
 
 # 置換だけでも十分理解可能
-#: gedit/resources/gtk/menus-common.ui:265
+#: gedit/resources/gtk/menus-common.ui:308
 msgid "Find and _Replace…"
 msgstr "置換(_R)…"
 
-#: gedit/resources/gtk/menus-common.ui:273
+#: gedit/resources/gtk/menus-common.ui:316
 #: gedit/resources/gtk/menus-traditional.ui:58 gedit/resources/gtk/menus.ui:62
 msgid "_Clear Highlight"
 msgstr "強調表示をクリア(_C)"
 
-#: gedit/resources/gtk/menus-common.ui:281
-msgid "Go to _Line…"
-msgstr "指定行へ移動(_L)…"
-
-#: gedit/resources/gtk/menus-common.ui:288
-#: gedit/resources/gtk/menus-traditional.ui:93 gedit/resources/gtk/menus.ui:97
+#: gedit/resources/gtk/menus-common.ui:331
+#: gedit/resources/gtk/menus-traditional.ui:136
+#: gedit/resources/gtk/menus.ui:140
 msgid "_Tools"
 msgstr "ツール(_T)"
 
-#: gedit/resources/gtk/menus-common.ui:303
+#: gedit/resources/gtk/menus-common.ui:346
 msgid "_Documents"
 msgstr "ドキュメント(_D)"
 
-#: gedit/resources/gtk/menus-common.ui:307
+#: gedit/resources/gtk/menus-common.ui:350
 msgid "_Save All"
 msgstr "すべて保存(_S)"
 
-#: gedit/resources/gtk/menus-common.ui:312
-#: gedit/resources/gtk/menus-traditional.ui:130
+#: gedit/resources/gtk/menus-common.ui:355
+#: gedit/resources/gtk/menus-traditional.ui:173
 msgid "_Close All"
 msgstr "すべて閉じる(_C)"
 
-#: gedit/resources/gtk/menus-common.ui:320
+#: gedit/resources/gtk/menus-common.ui:363
 msgid "_New Tab Group"
 msgstr "新しいタブグループ(_N)"
 
-#: gedit/resources/gtk/menus-common.ui:325
+#: gedit/resources/gtk/menus-common.ui:368
 msgid "P_revious Tab Group"
 msgstr "前のタブグループ(_R)"
 
-#: gedit/resources/gtk/menus-common.ui:330
+#: gedit/resources/gtk/menus-common.ui:373
 msgid "Nex_t Tab Group"
 msgstr "次のタブグループ(_T)"
 
-#: gedit/resources/gtk/menus-common.ui:338
+#: gedit/resources/gtk/menus-common.ui:381
 msgid "_Previous Document"
 msgstr "前のドキュメント(_P)"
 
-#: gedit/resources/gtk/menus-common.ui:343
+#: gedit/resources/gtk/menus-common.ui:386
 msgid "N_ext Document"
 msgstr "次のドキュメント(_E)"
 
-#: gedit/resources/gtk/menus-common.ui:351
+#: gedit/resources/gtk/menus-common.ui:394
 msgid "_Move To New Window"
 msgstr "新しいウィンドウへ移動(_M)"
 
-#: gedit/resources/gtk/menus-common.ui:357
-#: gedit/resources/gtk/menus-common.ui:361
-#: gedit/resources/gtk/menus-traditional.ui:119
-#: gedit/resources/gtk/menus.ui:123
+#: gedit/resources/gtk/menus-common.ui:400
+#: gedit/resources/gtk/menus-common.ui:404
+#: gedit/resources/gtk/menus-traditional.ui:162
+#: gedit/resources/gtk/menus.ui:166
 #: plugins/spell/gedit-spell-window-activatable.c:180
 #: plugins/time/resources/ui/gedit-time-dialog.ui:133
 msgid "_Help"
 msgstr "ヘルプ(_H)"
 
-#: gedit/resources/gtk/menus-common.ui:368
-#: gedit/resources/gtk/menus-traditional.ui:123
-#: gedit/resources/gtk/menus.ui:127
-msgid "_About gedit"
-msgstr "geditについて(_A)"
+#: gedit/resources/gtk/menus-common.ui:411
+#: gedit/resources/gtk/menus-traditional.ui:166
+#: gedit/resources/gtk/menus.ui:170
+msgid "_About ledit"
+msgstr "ledit について(_A)"
 
 #: gedit/resources/gtk/menus-traditional.ui:37 gedit/resources/gtk/menus.ui:41
 msgid "Save _All"
@@ -2010,8 +2723,8 @@ msgstr "置換(_F)…"
 msgid "_Go to Line…"
 msgstr "指定行へ移動(_G)…"
 
-#: gedit/resources/gtk/menus-traditional.ui:115
-#: gedit/resources/gtk/menus.ui:119
+#: gedit/resources/gtk/menus-traditional.ui:158
+#: gedit/resources/gtk/menus.ui:162
 msgid "_Keyboard Shortcuts"
 msgstr "キーボードショートカット(_K)"
 
@@ -2061,12 +2774,14 @@ msgstr "行番号"
 msgid "Print line nu_mbers"
 msgstr "行番号を印刷する(_M)"
 
-#. 'Number every' from 'Number every 3 lines' in the 'Text Editor' tab of the print preferences.
+#. 'Number every' from 'Number every 3 lines' in the 'Text Editor' tab of the
+#. print preferences.
 #: gedit/resources/ui/gedit-print-preferences.ui:129
 msgid "_Number every"
 msgstr "行番号を付与する間隔(_N) "
 
-#. 'lines' from 'Number every 3 lines' in the 'Text Editor' tab of the print preferences.
+#. 'lines' from 'Number every 3 lines' in the 'Text Editor' tab of the print
+#. preferences.
 #: gedit/resources/ui/gedit-print-preferences.ui:157
 msgid "lines"
 msgstr "行"
@@ -2078,10 +2793,6 @@ msgstr "ページヘッダー"
 #: gedit/resources/ui/gedit-print-preferences.ui:296
 msgid "Print page _headers"
 msgstr "ページのヘッダーを印刷する(_H)"
-
-#: gedit/resources/ui/gedit-print-preferences.ui:342
-msgid "Fonts"
-msgstr "フォント"
 
 #: gedit/resources/ui/gedit-print-preferences.ui:371
 msgid "_Body:"
@@ -2178,10 +2889,6 @@ msgstr "検索する文字列(_I) "
 msgid "Replace _with "
 msgstr "置換後の文字列(_W) "
 
-#: gedit/resources/ui/gedit-replace-dialog.ui:138
-msgid "_Match case"
-msgstr "大/小文字を区別する(_M)"
-
 #: gedit/resources/ui/gedit-replace-dialog.ui:155
 msgid "Match _entire word only"
 msgstr "単語全体にマッチさせる(_E)"
@@ -2205,6 +2912,43 @@ msgstr "前の結果"
 #: gedit/resources/ui/gedit-view-frame.ui:78
 msgid "Next Result"
 msgstr "次の結果"
+
+#: plugins/bookmarks/bookmarks.plugin.desktop.in:5
+#: plugins/filebrowser/gedit-file-browser-widget.c:755
+msgid "Bookmarks"
+msgstr "ブックマーク"
+
+#: plugins/bookmarks/bookmarks.plugin.desktop.in:6
+msgid "Easy document navigation with bookmarks."
+msgstr ""
+
+#: plugins/bookmarks/gedit-bookmarks-app-activatable.c:141
+msgid "Toggle Bookmark"
+msgstr "ブックマークを切り替える"
+
+#: plugins/bookmarks/gedit-bookmarks-app-activatable.c:145
+msgid "Go to Next Bookmark"
+msgstr "次のブックマークへ移動"
+
+#: plugins/bookmarks/gedit-bookmarks-app-activatable.c:149
+msgid "Go to Previous Bookmark"
+msgstr "前のブックマークへ移動"
+
+#: plugins/codecomment/codecomment.plugin.desktop.in:5
+msgid "Code Comment"
+msgstr ""
+
+#: plugins/codecomment/codecomment.plugin.desktop.in:6
+msgid "Comment out or uncomment a selected block of code."
+msgstr ""
+
+#: plugins/codecomment/gedit-code-comment-view-activatable.c:124
+msgid "Co_mment Code"
+msgstr "コードをコメントにする(_M)"
+
+#: plugins/codecomment/gedit-code-comment-view-activatable.c:129
+msgid "U_ncomment Code"
+msgstr "コメントを解除する(_N)"
 
 #: plugins/docinfo/docinfo.plugin.desktop.in:5
 #: plugins/docinfo/resources/ui/gedit-docinfo-plugin.ui:7
@@ -2247,6 +2991,14 @@ msgstr "文字数 (スペースなし)"
 #: plugins/docinfo/resources/ui/gedit-docinfo-plugin.ui:157
 msgid "Bytes"
 msgstr "バイト"
+
+#: plugins/drawspaces/drawspaces.plugin.desktop.in:5
+msgid "Draw Spaces"
+msgstr ""
+
+#: plugins/drawspaces/drawspaces.plugin.desktop.in:6
+msgid "Draw spaces and tabs."
+msgstr ""
 
 #: plugins/filebrowser/filebrowser.plugin.desktop.in:6
 msgid "File Browser Panel"
@@ -2338,11 +3090,10 @@ msgstr "(空)"
 msgid ""
 "The renamed file is currently filtered out. You need to adjust your filter "
 "settings to make the file visible"
-msgstr ""
-"新しい名前のファイルはフィルターの機能により表示されていないため、そのファイ"
-"ルを表示したい場合はフィルターの設定を調整してください"
+msgstr "新しい名前のファイルはフィルターの機能により表示されていないため、そのファイルを表示したい場合はフィルターの設定を調整してください"
 
-#. Translators: This is the default name of new files created by the file browser pane.
+#. Translators: This is the default name of new files created by the file
+#. browser pane.
 #: plugins/filebrowser/gedit-file-browser-store.c:3581
 msgid "Untitled File"
 msgstr "無題のファイル"
@@ -2351,11 +3102,10 @@ msgstr "無題のファイル"
 msgid ""
 "The new file is currently filtered out. You need to adjust your filter "
 "settings to make the file visible"
-msgstr ""
-"新しいファイルはフィルターの機能により表示されていないため、そのファイルを表"
-"示したい場合はフィルターの設定を調整してください"
+msgstr "新しいファイルはフィルターの機能により表示されていないため、そのファイルを表示したい場合はフィルターの設定を調整してください"
 
-#. Translators: This is the default name of new directories created by the file browser pane.
+#. Translators: This is the default name of new directories created by the file
+#. browser pane.
 #: plugins/filebrowser/gedit-file-browser-store.c:3638
 msgid "Untitled Folder"
 msgstr "無題のフォルダー"
@@ -2364,13 +3114,7 @@ msgstr "無題のフォルダー"
 msgid ""
 "The new directory is currently filtered out. You need to adjust your filter "
 "settings to make the directory visible"
-msgstr ""
-"新しいフォルダーはフィルターの機能により表示されていないため、そのフォルダー"
-"を表示したい場合はフィルターの設定を調整してください"
-
-#: plugins/filebrowser/gedit-file-browser-widget.c:755
-msgid "Bookmarks"
-msgstr "ブックマーク"
+msgstr "新しいフォルダーはフィルターの機能により表示されていないため、そのフォルダーを表示したい場合はフィルターの設定を調整してください"
 
 #: plugins/filebrowser/gedit-file-browser-widget.c:1955
 #, c-format
@@ -2392,100 +3136,92 @@ msgstr "次のボリュームをマウントできませんでした: %s"
 msgid "Error when loading “%s”: No such directory"
 msgstr "“%s”の読み込みエラー: そのようなフォルダーはありません"
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:5
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:5
 msgid "Open With Tree View"
 msgstr "ツリー表示で開く"
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:6
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:6
 msgid ""
 "Open the tree view when the file browser plugin gets loaded instead of the "
 "bookmarks view"
-msgstr ""
-"ファイルブラウザー・プラグインを読み込んだときに、ブックマーク表示ではなくツ"
-"リー表示で開きます"
+msgstr "ファイルブラウザー・プラグインを読み込んだときに、ブックマーク表示ではなくツリー表示で開きます"
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:10
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:10
 msgid "File Browser Root Directory"
 msgstr "ファイルブラウザーのルートフォルダー"
 
 # (pofilter) accelerators: accelerator _ is missing from translation
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:11
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:11
 msgid ""
 "The file browser root directory to use when loading the file browser plugin "
 "and onload/tree_view is TRUE."
 msgstr ""
-"ファイルブラウザー・プラグインを読み込んで onload/tree_view が TRUE の場合に"
-"使用するファイルブラウザーのルートフォルダー。"
+"ファイルブラウザー・プラグインを読み込んで onload/tree_view が TRUE の場合に使用するファイルブラウザーのルートフォルダー。"
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:15
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:15
 msgid "File Browser Virtual Root Directory"
 msgstr "ファイルブラウザーの仮想的なルートフォルダー"
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:16
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:16
 msgid ""
 "The file browser virtual root directory to use when loading the file browser "
 "plugin when onload/tree_view is TRUE. The virtual root must always be below "
 "the actual root."
 msgstr ""
-"onload/tree_view が TRUE の場合にファイルブラウザープラグインを読み込んで使用"
-"するファイルブラウザー仮想ルートフォルダー。この仮想フォルダーは必ず実際の"
-"ルートよりも下層にあるフォルダーを指定してください。"
+"onload/tree_view が TRUE "
+"の場合にファイルブラウザープラグインを読み込んで使用するファイルブラウザー仮想ルートフォルダー。この仮想フォルダーは必ず実際のルートよりも下層にあるフォルダーを指定してください。"
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:20
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:20
 msgid "Enable Restore of Remote Locations"
 msgstr "リモートの場所のリストアを可能にする"
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:21
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:21
 msgid "Sets whether to enable restoring of remote locations."
 msgstr "リモートの場所でのリストア機能を有効にするかどうかです。"
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:25
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:25
 msgid "Set Location to First Document"
 msgstr "最初に開いたドキュメントの場所に設定"
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:26
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:26
 msgid ""
 "If TRUE the file browser plugin will view the directory of the first opened "
 "document given that the file browser hasn’t been used yet. (Thus this "
 "generally applies to opening a document from the command line or opening it "
 "with Nautilus, etc.)"
 msgstr ""
-"TRUE の場合、ファイルブラウザープラグインは、ファイルブラウザーがまだ使用され"
-"ていない場合、最初に開いたドキュメントのディレクトリを参照します。(したがっ"
-"て、通常、コマンドラインからドキュメントを開いたり、「ファイル」(Nautilus) な"
-"どでドキュメントを開いたりする場合に適用されます)。"
+"TRUE "
+"の場合、ファイルブラウザープラグインは、ファイルブラウザーがまだ使用されていない場合、最初に開いたドキュメントのディレクトリを参照します。(したがって、通常、コマンドラインからドキュメントを開いたり、「ファイル」(Nautilus)"
+" などでドキュメントを開いたりする場合に適用されます)。"
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:30
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:30
 msgid "File Browser Filter Mode"
 msgstr "ファイルブラウザーのフィルターモード"
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:31
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:31
 msgid ""
 "This value determines what files get filtered from the file browser. Valid "
 "values are: none (filter nothing), hide-hidden (filter hidden files) and "
 "hide-binary (filter binary files)."
 msgstr ""
-"ファイルブラウザーでフィルターし、表示しないファイルを指定します。指定可能な"
-"値: none (フィルターしない)、hide-hidden (隠しファイルをフィルターする)、"
-"hide-binary (バイナリファイルをフィルターする)。"
+"ファイルブラウザーでフィルターし、表示しないファイルを指定します。指定可能な値: none (フィルターしない)、hide-hidden "
+"(隠しファイルをフィルターする)、hide-binary (バイナリファイルをフィルターする)。"
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:35
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:35
 msgid "File Browser Filter Pattern"
 msgstr "ファイルブラウザーのフィルターパターン"
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:36
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:36
 msgid ""
 "The filter pattern to filter the file browser with. This filter works on top "
 "of the filter_mode."
-msgstr ""
-"ファイルブラウザーでフィルターするパターン。これは filter_mode の設定に追加し"
-"て機能します。"
+msgstr "ファイルブラウザーでフィルターするパターン。これは filter_mode の設定に追加して機能します。"
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:40
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:40
 msgid "File Browser Binary Patterns"
 msgstr "ファイルブラウザーのバイナリパターン"
 
-#: plugins/filebrowser/org.gnome.gedit.plugins.filebrowser.gschema.xml:41
+#: plugins/filebrowser/org.example.GeditObsidianite.plugins.filebrowser.gschema.xml:41
 msgid "The supplemental patterns to use when filtering binary files."
 msgstr "バイナリファイルをフィルターするときに使用する補助的なパターンです。"
 
@@ -2563,6 +3299,14 @@ msgstr "クイックハイライト"
 msgid "Highlights every occurrences of selected text."
 msgstr "選択した文字列と一致する部分を強調表示します。"
 
+#: plugins/smartspaces/smartspaces.plugin.desktop.in:5
+msgid "Smart Spaces"
+msgstr ""
+
+#: plugins/smartspaces/smartspaces.plugin.desktop.in:6
+msgid "Forget you’re not using tabulations."
+msgstr ""
+
 #: plugins/sort/gedit-sort-plugin.c:228
 msgid "S_ort…"
 msgstr "並べ替え(_O)…"
@@ -2621,25 +3365,23 @@ msgstr "スペルミスを強調表示(_H)"
 msgid "Default Settings"
 msgstr "デフォルトの設定"
 
-#: plugins/spell/org.gnome.gedit.plugins.spell.gschema.xml:5
+#: plugins/spell/org.example.GeditObsidianite.plugins.spell.gschema.xml:5
 msgid "Highlight Misspelled Words"
 msgstr "スペルミスを強調表示"
 
-#: plugins/spell/org.gnome.gedit.plugins.spell.gschema.xml:6
+#: plugins/spell/org.example.GeditObsidianite.plugins.spell.gschema.xml:6
 msgid "Whether misspelled words are highlighted by default."
 msgstr "デフォルトでスペルミスを強調表示するかどうか。"
 
-#: plugins/spell/org.gnome.gedit.plugins.spell.gschema.xml:10
+#: plugins/spell/org.example.GeditObsidianite.plugins.spell.gschema.xml:10
 msgid "Spell-Checking Language"
 msgstr "スペルチェックする言語"
 
-#: plugins/spell/org.gnome.gedit.plugins.spell.gschema.xml:11
+#: plugins/spell/org.example.GeditObsidianite.plugins.spell.gschema.xml:11
 msgid ""
 "The default language used for the spell-checking. Set to the empty string to "
 "take the best language available based on the environment."
-msgstr ""
-"スペルチェックに使用するデフォルトの言語。空文字列を指定すると、環境に基づい"
-"て最適な言語を使用します。"
+msgstr "スペルチェックに使用するデフォルトの言語。空文字列を指定すると、環境に基づいて最適な言語を使用します。"
 
 #: plugins/spell/spell.plugin.desktop.in:5
 msgid "Spell Checker"
@@ -2677,31 +3419,29 @@ msgstr "日付と時刻の挿入(_S)…"
 msgid "Available formats"
 msgstr "利用可能な書式"
 
-#: plugins/time/org.gnome.gedit.plugins.time.gschema.xml:5
+#: plugins/time/org.example.GeditObsidianite.plugins.time.gschema.xml:5
 msgid "Prompt Type"
 msgstr "プロンプト形式"
 
-#: plugins/time/org.gnome.gedit.plugins.time.gschema.xml:6
+#: plugins/time/org.example.GeditObsidianite.plugins.time.gschema.xml:6
 msgid ""
 "If the user should be prompted for a format or if the selected or custom "
 "format should be used."
-msgstr ""
-"毎回プロンプトからユーザーが書式を指定します。選択された書式か、カスタム書式"
-"で日付と時刻が挿入されます。"
+msgstr "毎回プロンプトからユーザーが書式を指定します。選択された書式か、カスタム書式で日付と時刻が挿入されます。"
 
-#: plugins/time/org.gnome.gedit.plugins.time.gschema.xml:10
+#: plugins/time/org.example.GeditObsidianite.plugins.time.gschema.xml:10
 msgid "Selected Format"
 msgstr "選択された書式"
 
-#: plugins/time/org.gnome.gedit.plugins.time.gschema.xml:11
+#: plugins/time/org.example.GeditObsidianite.plugins.time.gschema.xml:11
 msgid "The selected format used when inserting the date/time."
 msgstr "日付/時刻を挿入する時の選択された書式を使用します。"
 
-#: plugins/time/org.gnome.gedit.plugins.time.gschema.xml:15
+#: plugins/time/org.example.GeditObsidianite.plugins.time.gschema.xml:15
 msgid "Custom Format"
 msgstr "カスタム書式"
 
-#: plugins/time/org.gnome.gedit.plugins.time.gschema.xml:16
+#: plugins/time/org.example.GeditObsidianite.plugins.time.gschema.xml:16
 msgid "The custom format used when inserting the date/time."
 msgstr "日付/時刻を挿入する時のカスタム書式にします。"
 
@@ -2725,7 +3465,8 @@ msgstr "その他(_U)"
 msgid "%d/%m/%Y %H:%M:%S"
 msgstr "%Y-%m-%d %H:%M:%S"
 
-#. Translators: This example should follow the date format defined in the entry above
+#. Translators: This example should follow the date format defined in the entry
+#. above
 #: plugins/time/resources/ui/gedit-time-dialog.ui:106
 #: plugins/time/resources/ui/gedit-time-setup-dialog.ui:181
 msgid "01/11/2009 17:52:00"
@@ -2754,6 +3495,97 @@ msgstr "日付/時刻の挿入"
 #: plugins/time/time.plugin.desktop.in:6
 msgid "Inserts current date and time at the cursor position."
 msgstr "カーソル位置に現在の日付と時刻を挿入します。"
+
+#: plugins/wordcompletion/gedit-word-completion-configure.ui:18
+msgid "Interactive completion"
+msgstr "対話的な補完"
+
+#: plugins/wordcompletion/gedit-word-completion-configure.ui:43
+msgid "Minimum word size:"
+msgstr "最小の単語長:"
+
+#: plugins/wordcompletion/gedit-word-completion-plugin.c:181
+msgid "Document Words"
+msgstr "ドキュメント内の単語"
+
+#: plugins/wordcompletion/org.example.GeditObsidianite.plugins.wordcompletion.gschema.xml:5
+msgid "Interactive Completion"
+msgstr ""
+
+#: plugins/wordcompletion/org.example.GeditObsidianite.plugins.wordcompletion.gschema.xml:6
+msgid "Whether to enable interactive completion."
+msgstr ""
+
+#: plugins/wordcompletion/org.example.GeditObsidianite.plugins.wordcompletion.gschema.xml:11
+msgid "Minimum Word Size"
+msgstr ""
+
+#: plugins/wordcompletion/org.example.GeditObsidianite.plugins.wordcompletion.gschema.xml:12
+msgid "The minimum word size to complete."
+msgstr ""
+
+#: plugins/wordcompletion/wordcompletion.plugin.desktop.in:5
+msgid "Word Completion"
+msgstr ""
+
+#: plugins/wordcompletion/wordcompletion.plugin.desktop.in:6
+msgid "Auto-completion using words already present in open documents."
+msgstr ""
+
+#~ msgid "gedit"
+#~ msgstr "gedit"
+
+#~ msgid "Text;Editor;Plaintext;Write;gedit;"
+#~ msgstr "Text;Editor;Plaintext;Write;gedit;テキスト;エディター;プレーンテキスト;書く;"
+
+#~ msgid "Use Default Font"
+#~ msgstr "デフォルトのフォントを使用する"
+
+#~ msgid ""
+#~ "Whether to use the system’s default fixed width font for editing text instead"
+#~ " of a font specific to gedit. If this option is turned off, then the font "
+#~ "named in the “Editor Font” option will be used instead of the system font."
+#~ msgstr ""
+#~ "gedit "
+#~ "で指定したフォントの代わりにシステムのデフォルトフォントを編集で使用するかどうかを指定します。このオプションを無効にした場合は、システムフォントではなく“エディターのフォント”オプションで指定したフォントが使用されます。"
+
+#~ msgid "'Monospace 12'"
+#~ msgstr "'Monospace 12'"
+
+#~ msgid ""
+#~ "A custom font that will be used for the editing area. This will only take "
+#~ "effect if the “Use Default Font” option is turned off."
+#~ msgstr "編集領域で使用するカスタムフォントを指定します。これは“デフォルトのフォントを使用する”オプションを無効にしている場合にのみ効果があります。"
+
+#~ msgid "Text editor"
+#~ msgstr "テキストエディター"
+
+#~ msgid ""
+#~ "gedit is an easy-to-use and general-purpose text editor. Its development "
+#~ "started in 1998, at the beginnings of the GNOME project, with a good "
+#~ "integration with that desktop environment."
+#~ msgstr ""
+#~ "gedit は簡単に使えるな汎用テキストエディターです。1998年からGNOMEプロジェクトの開始と共にデスクトップ環境に適した開発が行われています。"
+
+#~ msgid ""
+#~ "You can use it to write simple notes and documents, or you can enable more "
+#~ "advanced features that are useful for software development."
+#~ msgstr "簡単なメモとドキュメントの作成に使用できます。ソフトウェア開発に便利な機能も有効化出来ます。"
+
+#~ msgid "Create a new top-level window in an existing instance of gedit"
+#~ msgstr "すでに実行中の gedit で新しいトップレベルウィンドウを作成する"
+
+#~ msgid "Create a new document in an existing instance of gedit"
+#~ msgstr "すでに実行中の gedit に新しいドキュメントを作成する"
+
+#~ msgid "Run gedit in standalone mode"
+#~ msgstr "gedit をスタンドアローンモードで実行する"
+
+#~ msgid "gedit is an easy-to-use and general-purpose text editor"
+#~ msgstr "gedit は簡単に使える汎用のテキストエディタ―です"
+
+#~ msgid "_About gedit"
+#~ msgstr "geditについて(_A)"
 
 #~ msgid "Style Scheme"
 #~ msgstr "スタイルのスキーム"
@@ -2862,11 +3694,11 @@ msgstr "カーソル位置に現在の日付と時刻を挿入します。"
 #~ msgstr "システムフォントを使用するかどうか"
 
 #~ msgid ""
-#~ "If true, the external tools will use the desktop-global standard font if "
-#~ "it’s monospace (and the most similar font it can come up with otherwise)."
+#~ "If true, the external tools will use the desktop-global standard font if it’s"
+#~ " monospace (and the most similar font it can come up with otherwise)."
 #~ msgstr ""
-#~ "もし true ならば、外部ツールはデスクトップ標準が monospace フォントであれ"
-#~ "ば monospace (あるいは他の似たようなフォント) を使用します。"
+#~ "もし true ならば、外部ツールはデスクトップ標準が monospace フォントであれば monospace (あるいは他の似たようなフォント) "
+#~ "を使用します。"
 
 #~ msgid "Font"
 #~ msgstr "フォント"
@@ -3024,8 +3856,8 @@ msgstr "カーソル位置に現在の日付と時刻を挿入します。"
 #~ "If true, the terminal will use the desktop-global standard font if it’s "
 #~ "monospace (and the most similar font it can come up with otherwise)."
 #~ msgstr ""
-#~ "もし true ならば、端末はデスクトップ標準が monospace フォントであれば "
-#~ "monospace (あるいは他の似たようなフォント) を使用します。"
+#~ "もし true ならば、端末はデスクトップ標準が monospace フォントであれば monospace (あるいは他の似たようなフォント) "
+#~ "を使用します。"
 
 #~ msgid "C_ommand color:"
 #~ msgstr "コマンドの色(_O):"
@@ -3095,11 +3927,12 @@ msgstr "カーソル位置に現在の日付と時刻を挿入します。"
 
 # snippet=断片,抜粋,...
 # とりあえず訳してはおくがあやしい。動作を見るかコードを読む必要あり。
-#
+# 
 # (2006-02-22) T.Aihana
 # "snippet" (スニペット) はコードエディタにある機能で
 # 従来の "コード補間" 機能を発展させたものです。
-# (例) http://www.microsoft.com/japan/msdn/vs05/vbasic/vbnet2005_preview.asp#vbnetwhidbey_updated%20v2_topic2
+# (例)
+# http://www.microsoft.com/japan/msdn/vs05/vbasic/vbnet2005_preview.asp#vbnetwhidbey_updated%20v2_topic2
 #~ msgid "Snippets archive"
 #~ msgstr "スニペットのアーカイブ"
 
@@ -3117,12 +3950,11 @@ msgstr "カーソル位置に現在の日付と時刻を挿入します。"
 
 #~ msgid ""
 #~ "This is not a valid Tab trigger. Triggers can either contain alphanumeric "
-#~ "characters (or _, : and .) or a single (non-alphanumeric) character like: "
-#~ "{, [, etc."
+#~ "characters (or _, : and .) or a single (non-alphanumeric) character like: {, "
+#~ "[, etc."
 #~ msgstr ""
-#~ "これは [Tab] のトリガーとしては妥当ではありません。トリガーとして妥当な形"
-#~ "式は、英数字 (_、:、. を含む) からなる文字列か、あるいは一文字の非英数字"
-#~ "(例: {、[ など) のいずれかです。"
+#~ "これは [Tab] のトリガーとしては妥当ではありません。トリガーとして妥当な形式は、英数字 (_、:、. を含む) "
+#~ "からなる文字列か、あるいは一文字の非英数字(例: {、[ など) のいずれかです。"
 
 #~ msgid "Single word the snippet is activated with after pressing Tab"
 #~ msgstr "スニペットを実行するために [Tab] キーを押下する前に入力する単語です"
@@ -3159,8 +3991,7 @@ msgstr "カーソル位置に現在の日付と時刻を挿入します。"
 #~ msgid "Export successfully completed"
 #~ msgstr "保存が完了しました"
 
-#~ msgid ""
-#~ "Do you want to include selected <b>system</b> snippets in your export?"
+#~ msgid "Do you want to include selected <b>system</b> snippets in your export?"
 #~ msgstr "選択した<b>システム</b>スニペットも一緒に保存しますか?"
 
 #~ msgid "There are no snippets selected to be exported"
@@ -3240,13 +4071,11 @@ msgstr "カーソル位置に現在の日付と時刻を挿入します。"
 #~ "The first goal of gedit is to be easy to use, with a simple interface by "
 #~ "default. More advanced features are available by enabling plugins."
 #~ msgstr ""
-#~ "gedit は、デフォルトのインターフェースがシンプルで、使いやすいことを第一目"
-#~ "標にしています。プラグインを有効にすることで、より高度な機能を利用できま"
-#~ "す。"
+#~ "gedit "
+#~ "は、デフォルトのインターフェースがシンプルで、使いやすいことを第一目標にしています。プラグインを有効にすることで、より高度な機能を利用できます。"
 
 #~ msgid "gedit is a small and lightweight text editor for the GNOME desktop"
-#~ msgstr ""
-#~ "gedit は GNOME デスクトップ用に作成された小型軽量のテキストエディターです"
+#~ msgstr "gedit は GNOME デスクトップ用に作成された小型軽量のテキストエディターです"
 
 #, c-format
 #~ msgid "Could not find the file “%s”."
@@ -3267,17 +4096,13 @@ msgstr "カーソル位置に現在の日付と時刻を挿入します。"
 #~ msgid ""
 #~ "Host “%s” could not be found. Please check that your proxy settings are "
 #~ "correct and try again."
-#~ msgstr ""
-#~ "ホスト“%s”が見つかりませんでした。プロキシの設定が正しいか確認して再試行し"
-#~ "てください。"
+#~ msgstr "ホスト“%s”が見つかりませんでした。プロキシの設定が正しいか確認して再試行してください。"
 
 #, c-format
 #~ msgid ""
-#~ "Hostname was invalid. Please check that you typed the location correctly "
-#~ "and try again."
-#~ msgstr ""
-#~ "ホスト名が間違っています。入力した場所が正しいか確認して再試行してくださ"
-#~ "い。"
+#~ "Hostname was invalid. Please check that you typed the location correctly and "
+#~ "try again."
+#~ msgstr "ホスト名が間違っています。入力した場所が正しいか確認して再試行してください。"
 
 #, c-format
 #~ msgid "“%s” is not a regular file."
@@ -3298,28 +4123,19 @@ msgstr "カーソル位置に現在の日付と時刻を挿入します。"
 
 #, c-format
 #~ msgid "The file “%s” has been modified since reading it."
-#~ msgstr ""
-#~ "ファイル“%s”は、読み込んだあとにアプリケーションの外部から内容が書き換えら"
-#~ "れました。"
+#~ msgstr "ファイル“%s”は、読み込んだあとにアプリケーションの外部から内容が書き換えられました。"
 
-#~ msgid ""
-#~ "If you save it, all the external changes could be lost. Save it anyway?"
-#~ msgstr ""
-#~ "このファイルを保存すると、外部で変更した内容はすべて失われます。強制的に保"
-#~ "存しますか?"
+#~ msgid "If you save it, all the external changes could be lost. Save it anyway?"
+#~ msgstr "このファイルを保存すると、外部で変更した内容はすべて失われます。強制的に保存しますか?"
 
 #~ msgid ""
 #~ "The disk where you are trying to save the file has a limitation on file "
-#~ "sizes. Please try saving a smaller file or saving it to a disk that does "
-#~ "not have this limitation."
-#~ msgstr ""
-#~ "保存先のディスクにはファイルサイズの制限があります。小さいファイルを保存す"
-#~ "るか、この制限のないディスクに保存してください。"
+#~ "sizes. Please try saving a smaller file or saving it to a disk that does not "
+#~ "have this limitation."
+#~ msgstr "保存先のディスクにはファイルサイズの制限があります。小さいファイルを保存するか、この制限のないディスクに保存してください。"
 
 #~ msgid "Click on this button to select the font to be used by the editor"
-#~ msgstr ""
-#~ "エディターで使用するフォントを選択する場合は、このボタンをクリックしてくだ"
-#~ "さい"
+#~ msgstr "エディターで使用するフォントを選択する場合は、このボタンをクリックしてください"
 
 #, c-format
 #~ msgid "_Use the system fixed width font (%s)"
@@ -3427,32 +4243,28 @@ msgstr "カーソル位置に現在の日付と時刻を挿入します。"
 #~ "aiming at simplicity and ease of use, gedit is a powerful general purpose "
 #~ "text editor."
 #~ msgstr ""
-#~ "gedit は GNOME デスクトップ環境の公式テキストエディターです。シンプルさと"
-#~ "使いやすさ重視しながらも、強力な編集機能を合わせ持つ汎用テキストエディター"
-#~ "です。"
+#~ "gedit は GNOME "
+#~ "デスクトップ環境の公式テキストエディターです。シンプルさと使いやすさ重視しながらも、強力な編集機能を合わせ持つ汎用テキストエディターです。"
 
 #~ msgid ""
 #~ "Whether you are writing the next bestseller, programming an innovative "
-#~ "application, or simply taking some quick notes, gedit will be a reliable "
-#~ "tool to accomplish your task."
+#~ "application, or simply taking some quick notes, gedit will be a reliable tool"
+#~ " to accomplish your task."
 #~ msgstr ""
-#~ "次のベストセラーを書くときも、革新的なアプリケーションをプログラミングする"
-#~ "ときも、あるいはちょっとしたメモを取るときでも、仕事をしっかりこなすにあ"
-#~ "たって gedit は頼れる相棒となるでしょう。"
+#~ "次のベストセラーを書くときも、革新的なアプリケーションをプログラミングするときも、あるいはちょっとしたメモを取るときでも、仕事をしっかりこなすにあたって "
+#~ "gedit は頼れる相棒となるでしょう。"
 
 #~ msgid ""
-#~ "Its flexible plugin system allows you to tailor the application to your "
-#~ "needs and adapt it to your workflow."
-#~ msgstr ""
-#~ "gedit は柔軟なプラグインシステムを備えており、あなたのニーズや作業内容に合"
-#~ "わせてカスタマイズすることができます。"
+#~ "Its flexible plugin system allows you to tailor the application to your needs"
+#~ " and adapt it to your workflow."
+#~ msgstr "gedit は柔軟なプラグインシステムを備えており、あなたのニーズや作業内容に合わせてカスタマイズすることができます。"
 
 #~ msgid ""
-#~ "List of active plugins. It contains the “Location” of the active plugins. "
-#~ "See the .gedit-plugin file for obtaining the “Location” of a given plugin."
+#~ "List of active plugins. It contains the “Location” of the active plugins. See"
+#~ " the .gedit-plugin file for obtaining the “Location” of a given plugin."
 #~ msgstr ""
-#~ "利用可能なプラグインの一覧です。プラグインの“場所”が含まれます。指定したプ"
-#~ "ラグインの“場所”を得るには .gedit-plugin ファイルを参照してください。"
+#~ "利用可能なプラグインの一覧です。プラグインの“場所”が含まれます。指定したプラグインの“場所”を得るには .gedit-plugin "
+#~ "ファイルを参照してください。"
 
 #~ msgid "Changes to document “%s” will be permanently lost."
 #~ msgstr "ドキュメント“%s”への変更内容が完全に失われます。"
@@ -3481,8 +4293,7 @@ msgstr "カーソル位置に現在の日付と時刻を挿入します。"
 #~ msgstr "“%s”に現在アクセスできません。"
 
 #~ msgid "Your system is offline. Check your network."
-#~ msgstr ""
-#~ "お使いのシステムは現在オフラインです。ネットワーク接続を確認してください。"
+#~ msgstr "お使いのシステムは現在オフラインです。ネットワーク接続を確認してください。"
 
 #~ msgid "D_on’t Edit"
 #~ msgstr "編集しない(_O)"
@@ -3497,18 +4308,14 @@ msgstr "カーソル位置に現在の日付と時刻を挿入します。"
 #~ msgstr "“%s”を保存するときにバックアップファイルを作成できませんでした。"
 
 #~ msgid "Could not create a temporary backup file while saving “%s”"
-#~ msgstr ""
-#~ "“%s”を保存するときに作業用のバックアップファイルを作成できませんでした。"
+#~ msgstr "“%s”を保存するときに作業用のバックアップファイルを作成できませんでした。"
 
 #~ msgid ""
-#~ "Could not back up the old copy of the file before saving the new one. You "
-#~ "can ignore this warning and save the file anyway, but if an error occurs "
-#~ "while saving, you could lose the old copy of the file. Save anyway?"
+#~ "Could not back up the old copy of the file before saving the new one. You can"
+#~ " ignore this warning and save the file anyway, but if an error occurs while "
+#~ "saving, you could lose the old copy of the file. Save anyway?"
 #~ msgstr ""
-#~ "新しいファイルを保存する前に古いファイルのバックアップファイルを作成するこ"
-#~ "とはできません。この警告を無視してファイルを強制的に保存することは可能です"
-#~ "が、保存中にエラーが発生すると古いファイルの内容を失う可能性があります。と"
-#~ "にかく保存しますか?"
+#~ "新しいファイルを保存する前に古いファイルのバックアップファイルを作成することはできません。この警告を無視してファイルを強制的に保存することは可能ですが、保存中にエラーが発生すると古いファイルの内容を失う可能性があります。とにかく保存しますか?"
 
 #~ msgid "The file “%s” changed on disk."
 #~ msgstr "ファイル“%s”の内容がアプリケーションの外部で書き換えられました。"
@@ -3520,16 +4327,11 @@ msgstr "カーソル位置に現在の日付と時刻を挿入します。"
 #~ msgstr "“%s”を保存するときに不正な文字を検出しました"
 
 #~ msgid ""
-#~ "If you continue saving this file you can corrupt the document.  Save "
-#~ "anyway?"
-#~ msgstr ""
-#~ "このファイルの保存を続行すると、文書が壊れてしまうかもしれません。続けます"
-#~ "か?"
+#~ "If you continue saving this file you can corrupt the document.  Save anyway?"
+#~ msgstr "このファイルの保存を続行すると、文書が壊れてしまうかもしれません。続けますか?"
 
-#~ msgid ""
-#~ "Directory “%s” could not be created: g_mkdir_with_parents() failed: %s"
-#~ msgstr ""
-#~ "フォルダー“%s”を作成できませんでした: g_mkdir_with_parents() に失敗: %s"
+#~ msgid "Directory “%s” could not be created: g_mkdir_with_parents() failed: %s"
+#~ msgstr "フォルダー“%s”を作成できませんでした: g_mkdir_with_parents() に失敗: %s"
 
 #~ msgid "A_dd Scheme"
 #~ msgstr "スキームを追加(_D)"
@@ -3557,18 +4359,15 @@ msgstr "カーソル位置に現在の日付と時刻を挿入します。"
 #~ msgstr "gedit の新しいバージョンがあります"
 
 #~ msgid ""
-#~ "You can download the new version of gedit by clicking on the download "
-#~ "button or ignore that version and wait for a new one"
-#~ msgstr ""
-#~ "ダウンロードボタンを押せば新しいバージョンの gedit をダウンロードできま"
-#~ "す。そのバージョンを無視して新しいのを待つこともできます。"
+#~ "You can download the new version of gedit by clicking on the download button "
+#~ "or ignore that version and wait for a new one"
+#~ msgstr "ダウンロードボタンを押せば新しいバージョンの gedit をダウンロードできます。そのバージョンを無視して新しいのを待つこともできます。"
 
 #~ msgid "Version to Ignore"
 #~ msgstr "無視するバージョン"
 
 #~ msgid "Version to ignore until a newer version is released."
-#~ msgstr ""
-#~ "これより新しいバージョンがリリースされるまで無視するバージョンです。"
+#~ msgstr "これより新しいバージョンがリリースされるまで無視するバージョンです。"
 
 #~ msgid "Display Overview Map"
 #~ msgstr "全体像を表示する"

@@ -40,14 +40,14 @@
   <schema id="org.example.GeditObsidianite.preferences.editor" path="/org/example/GeditObsidianite/preferences/editor/">
     <key name="use-default-font" type="b">
       <default>true</default>
-      <summary>Use Default Font</summary>
-      <description>Whether to use the system’s default fixed width font for editing text instead of a font specific to gedit. If this option is turned off, then the font named in the “Editor Font” option will be used instead of the system font.</description>
+      <summary>Use Default Font (before 1.7.0)</summary>
+      <description>Read only while “editor-font-source” (in the obsidianite schema) was never set: true then means the system’s monospace font.</description>
     </key>
     <key name="editor-font" type="s">
       <!-- Translators: This is a GSettings default value. Do NOT change or localize the quotation marks! -->
-      <default l10n="messages">'Monospace 12'</default>
+      <default>'JetBrains Mono 11'</default>
       <summary>Editor Font</summary>
-      <description>A custom font that will be used for the editing area. This will only take effect if the “Use Default Font” option is turned off.</description>
+      <description>The font of the editing area when “editor-font-source” is “custom” (in the obsidianite schema). JetBrains Mono is installed with the application.</description>
     </key>
     <key name="style-scheme-for-light-theme-variant" type="s">
       <default>'@OBS_DEFAULT_SCHEME_LIGHT@'</default>
@@ -353,6 +353,16 @@
       <summary>Remember recently used files</summary>
       <description>Whether opened and saved local files are added to the recently used list. Remote locations are never added.</description>
     </key>
+    <key name="restore-session" type="b">
+      <default>true</default>
+      <summary>Restore the session</summary>
+      <description>At the next start, open the windows and tabs of the last session again, with their unsaved changes (stored encrypted, the key in the system keyring; without a keyring unsaved changes are not stored and closing asks as before). Turned off, everything stored of the session is deleted.</description>
+    </key>
+    <key name="detect-language" type="b">
+      <default>true</default>
+      <summary>Detect the type of new documents</summary>
+      <description>While writing in a document without a file, set its type (Python, Markdown, JSON, …) when the text shows it clearly: after a paste, or a pause in typing. Never once a type was chosen for the document, or a modeline names one.</description>
+    </key>
     <key name="new-document-language" type="s">
       <default>''</default>
       <summary>Type of new documents</summary>
@@ -385,13 +395,51 @@
     </key>
     <key name="markdown-font-custom" type="b">
       <default>true</default>
-      <summary>Use a font of its own for the Markdown preview</summary>
-      <description>Whether the rendered Markdown uses the font of “markdown-font”. The source (and the source mode) always uses the editor font. When off, the preview uses the editor font too.</description>
+      <summary>Use a font of its own for the Markdown preview (before 1.7.0)</summary>
+      <description>Read only while “markdown-font-source” was never set: false then means the editor font.</description>
     </key>
     <key name="markdown-font" type="s">
-      <default>'Rubik 13.5'</default>
+      <default>'Lexend 13.5'</default>
       <summary>Markdown preview font</summary>
-      <description>The font of the rendered Markdown, as a Pango font description (family and size). Rubik is installed with the application.</description>
+      <description>The font of the rendered Markdown when “markdown-font-source” is “custom”, as a Pango font description (family and size). Lexend is installed with the application; Cyrillic and Greek come from a fallback font.</description>
+    </key>
+    <key name="editor-font-source" type="s">
+      <choices>
+        <choice value="custom"/>
+        <choice value="system"/>
+        <choice value="markdown"/>
+        <choice value="interface"/>
+      </choices>
+      <default>'custom'</default>
+      <summary>Where the editor font comes from</summary>
+      <description>“custom”: the editor schema’s “editor-font”; “system”: the desktop’s monospace font; “markdown” or “interface”: the same font as that option. A chain that comes back to itself uses the default font.</description>
+    </key>
+    <key name="markdown-font-source" type="s">
+      <choices>
+        <choice value="custom"/>
+        <choice value="system"/>
+        <choice value="editor"/>
+        <choice value="interface"/>
+      </choices>
+      <default>'custom'</default>
+      <summary>Where the Markdown preview font comes from</summary>
+      <description>“custom”: “markdown-font”; “system”: the desktop’s document font; “editor” or “interface”: the same font as that option. A chain that comes back to itself uses the default font.</description>
+    </key>
+    <key name="interface-font-source" type="s">
+      <choices>
+        <choice value="custom"/>
+        <choice value="system"/>
+        <choice value="editor"/>
+        <choice value="markdown"/>
+      </choices>
+      <default>'custom'</default>
+      <summary>Where the interface font comes from</summary>
+      <description>The font of menus, dialogs and tabs. “custom”: “interface-font”; “system”: the desktop’s interface font; “editor” or “markdown”: the same font as that option. A chain that comes back to itself uses the default font.</description>
+    </key>
+    <key name="interface-font" type="s">
+      <default>'Rubik 10.5'</default>
+      <summary>Interface font</summary>
+      <description>The font of menus, dialogs and tabs when “interface-font-source” is “custom”, as a Pango font description. Rubik is installed with the application.</description>
     </key>
     <key name="markdown-inline-title" type="b">
       <default>false</default>

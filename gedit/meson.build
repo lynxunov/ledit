@@ -183,7 +183,7 @@ libgedit_shared_lib = shared_library(
    obs_gtk_sources,
    obs_gtk_generated],
   include_directories: [root_include_dir, include_directories('.', 'obsidianite')],
-  dependencies: libgedit_deps + [obs_core_dep, obs_math_dep, dependency('fontconfig'), dependency('pangoft2')],
+  dependencies: libgedit_deps + [obs_core_dep, obs_math_dep, obs_session_dep, secret_dep, dependency('fontconfig'), dependency('pangoft2')],
   # Keep the statically linked cmark-gfm symbols private.
   link_args: libgedit_link_args + c_compiler.get_supported_link_arguments(
     ['-Wl,--exclude-libs,libcmark-gfm.a:libcmark-gfm-extensions.a:libobs-core.a:libobs-math.a']),

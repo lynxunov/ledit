@@ -21,6 +21,7 @@
  */
 
 #include "config.h"
+#include "obsidianite/obs-detect.h"
 #include "gedit-document.h"
 #include "obsidianite/gedit-obs-theme.h"
 #include "gedit-document-private.h"
@@ -67,6 +68,9 @@ typedef struct
 	GtkSourceSearchContext *search_context;
 
 	guint language_set_by_user : 1;
+
+	/* ledit 1.7.0: the language came from the automatic type detection */
+	guint language_detected : 1;
 
 	/* The search is empty if there is no search context, or if the
 	 * search text is empty. It is used for the sensitivity of some menu
@@ -466,6 +470,7 @@ set_language (GeditDocument     *doc,
 	}
 
 	gtk_source_buffer_set_language (GTK_SOURCE_BUFFER (doc), lang);
+	priv->language_detected = FALSE;
 
 	if (set_by_user)
 	{
@@ -560,6 +565,59 @@ _gedit_document_clear_new_document_language (GeditDocument *doc)
 	}
 }
 
+gboolean
+_gedit_document_get_language_set_by_user (GeditDocument *doc)
+{
+	GeditDocumentPrivate *priv;
+
+	g_return_val_if_fail (GEDIT_IS_DOCUMENT (doc), TRUE);
+	priv = gedit_document_get_instance_private (doc);
+	return priv->language_set_by_user;
+}
+
+gboolean
+_gedit_document_get_language_detected (GeditDocument *doc)
+{
+	GeditDocumentPrivate *priv;
+
+	g_return_val_if_fail (GEDIT_IS_DOCUMENT (doc), FALSE);
+	priv = gedit_document_get_instance_private (doc);
+	return priv->language_detected;
+}
+
+/* 1.7.0: the automatic type detection sets the language: not the user's
+ * choice, but kept when the file is saved under a name that says nothing */
+void
+_gedit_document_set_detected_language (GeditDocument     *doc,
+                                       GtkSourceLanguage *lang)
+{
+	GeditDocumentPrivate *priv;
+
+	g_return_if_fail (GEDIT_IS_DOCUMENT (doc));
+	priv = gedit_document_get_instance_private (doc);
+	if (priv->language_set_by_user)
+	{
+		return;
+	}
+	set_language (doc, lang, FALSE);
+	priv->language_detected = lang != NULL;
+}
+
+/* 1.7.0: all text deleted: back to the type of a new document */
+void
+_gedit_document_reset_detected_language (GeditDocument *doc)
+{
+	GeditDocumentPrivate *priv;
+
+	g_return_if_fail (GEDIT_IS_DOCUMENT (doc));
+	priv = gedit_document_get_instance_private (doc);
+	if (!priv->language_detected || priv->language_set_by_user)
+	{
+		return;
+	}
+	set_language (doc, new_document_language (), FALSE);
+}
+
 static GtkSourceLanguage *
 guess_language (GeditDocument *doc)
 {
@@ -622,6 +680,12 @@ on_content_type_changed (GeditDocument *doc,
 		gedit_debug_message (DEBUG_DOCUMENT, "Language: %s",
 				     language != NULL ? gtk_source_language_get_name (language) : "None");
 
+		/* ledit 1.7.0: a detected type stays when the file is saved
+		 * under a name that says nothing (D-DET-1) */
+		if (language == NULL && priv->language_detected)
+		{
+			return;
+		}
 		set_language (doc, language, FALSE);
 	}
 }
@@ -907,6 +971,61 @@ loaded_query_info_cb (GFile         *location,
 }
 
 static void
+detect_language_of_loaded_file (GeditDocument *doc)
+{
+	GeditDocumentPrivate *priv = gedit_document_get_instance_private (doc);
+	GFile *location = gtk_source_file_get_location (priv->file);
+	GSettings *obs;
+	gboolean enabled;
+	gchar *base;
+	gboolean no_ext;
+
+	if (location == NULL)
+	{
+		return;
+	}
+	base = g_file_get_basename (location);
+	/* no extension; dot files (.bashrc) are no documents of a type */
+	no_ext = base != NULL && base[0] != '.' && strchr (base, '.') == NULL;
+	g_free (base);
+	if (!no_ext)
+	{
+		return;
+	}
+	obs = g_settings_new (GEDIT_OBS_SCHEMA);
+	enabled = g_settings_get_boolean (obs, GEDIT_OBS_KEY_DETECT_LANGUAGE);
+	g_object_unref (obs);
+	if (enabled)
+	{
+		GtkTextBuffer *buffer = GTK_TEXT_BUFFER (doc);
+		GtkTextIter start;
+		GtkTextIter end;
+		gchar *text;
+		const gchar *id;
+
+		gtk_text_buffer_get_bounds (buffer, &start, &end);
+		if (gtk_text_buffer_get_char_count (buffer) > OBS_DETECT_JSON_MAX)
+		{
+			gtk_text_buffer_get_iter_at_offset (buffer, &end, OBS_DETECT_SAMPLE);
+		}
+		text = gtk_text_buffer_get_text (buffer, &start, &end, TRUE);
+		id = obs_detect_has_modeline (text, strlen (text)) ? NULL : obs_detect_language (text, strlen (text));
+		if (id != NULL)
+		{
+			GtkSourceLanguage *lang = gtk_source_language_manager_get_language (
+				gtk_source_language_manager_get_default (), id);
+
+			if (lang != NULL)
+			{
+				set_language (doc, lang, FALSE);
+				priv->language_detected = TRUE;
+			}
+		}
+		g_free (text);
+	}
+}
+
+static void
 gedit_document_loaded_real (GeditDocument *doc)
 {
 	GeditDocumentPrivate *priv;
@@ -922,6 +1041,13 @@ gedit_document_loaded_real (GeditDocument *doc)
 				     language != NULL ? gtk_source_language_get_name (language) : "None");
 
 		set_language (doc, language, FALSE);
+
+		/* ledit 1.7.0: a file whose name has no extension and says
+		 * nothing (README, NOTES): its content may (D-DET-1) */
+		if (language == NULL)
+		{
+			detect_language_of_loaded_file (doc);
+		}
 	}
 
 	update_time_of_last_save_or_load (doc);

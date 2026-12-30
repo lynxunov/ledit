@@ -1040,9 +1040,10 @@ test_limits_1_1 (void)
 
 /* 1.5.0 edge cases: partly used delimiter runs, inline footnotes,
  * Obsidian's alternative task states, block identifiers, e-mail autolinks */
-/* 1.6.0 (D-MD-31): tables in quotes are grids (rows found from the
- * delimiter row, cells without the "> " markers); in callouts they stay
- * source; a paragraph line before a quoted table is not its header */
+/* 1.6.0 (D-MD-31), 1.7.0 (D-MD-32): tables in quotes, callouts and list
+ * items are grids (rows found from the delimiter row, cells and the row
+ * span without the "> " / list markers); a paragraph line before a table
+ * keeps its formatting (cmark-gfm patch) */
 static void
 test_quoted_tables_1_6 (void)
 {
@@ -1050,7 +1051,7 @@ test_quoted_tables_1_6 (void)
 	                  "> |---|---|\n"
 	                  "> | 1 | 2 |\n"
 	                  "\n"
-	                  "> lead\n"
+	                  "> lead **bold**\n"
 	                  "> | x | y |\n"
 	                  "> | - | - |\n"
 	                  "> | 3 | 4 |\n"
@@ -1058,15 +1059,31 @@ test_quoted_tables_1_6 (void)
 	                  "> [!note] Title\n"
 	                  "> | p | q |\n"
 	                  "> | - | - |\n"
-	                  "> | 5 | 6 |\n";
+	                  "> | 5 | 6 |\n"
+	                  "\n"
+	                  "- | m | n |\n"
+	                  "  |---|---|\n"
+	                  "  | 7 | 8 |\n"
+	                  "\n"
+	                  "Para *em*\n"
+	                  "| c | d |\n"
+	                  "|---|---|\n"
+	                  "| 9 | 0 |\n";
 	const Want w[] = {
-		{ R, OBS_MD_TABLE_ROW, "> | a | b |", 0 },
+		{ R, OBS_MD_TABLE_ROW, "| a | b |", 0 },
 		{ R, OBS_MD_TABLE_DELIM, "> |---|---|", 1 },
-		{ R, OBS_MD_TABLE_ROW, "> | 1 | 2 |", 2 },
+		{ R, OBS_MD_TABLE_ROW, "| 1 | 2 |", 2 },
 		{ S, OBS_MD_TABLE_HEADER, "| a | b |", 0 },
-		{ R, OBS_MD_TABLE_ROW, "> | x | y |", 5 },
+		{ S, OBS_MD_STRONG, "bold", 4 },
+		{ R, OBS_MD_TABLE_ROW, "| x | y |", 5 },
 		{ R, OBS_MD_TABLE_DELIM, "> | - | - |", 6 },
 		{ S, OBS_MD_TABLE_HEADER, "| x | y |", 5 },
+		{ R, OBS_MD_TABLE_ROW, "| p | q |", 10 },
+		{ R, OBS_MD_TABLE_ROW, "| 5 | 6 |", 12 },
+		{ R, OBS_MD_TABLE_ROW, "| m | n |", 14 },
+		{ R, OBS_MD_TABLE_ROW, "| 7 | 8 |", 16 },
+		{ S, OBS_MD_EMPH, "em", 18 },
+		{ R, OBS_MD_TABLE_ROW, "| c | d |", 19 },
 	};
 	ObsMdLive *live;
 	guint i;
@@ -1078,10 +1095,10 @@ test_quoted_tables_1_6 (void)
 	{
 		const ObsMdSpan *sp = &g_array_index (live->spans, ObsMdSpan, i);
 
-		/* the lead line and the callout keep no grid */
+		/* the lines before the header are not rows */
 		g_assert_false (sp->kind == OBS_MD_SPAN_RENDER && sp->what == OBS_MD_TABLE_ROW &&
-		                (sp->start_line == 4 || sp->start_line >= 9));
-		g_assert_false (sp->what == OBS_MD_TABLE_HEADER && sp->start_line == 4);
+		                (sp->start_line == 4 || sp->start_line == 9 || sp->start_line == 18));
+		g_assert_false (sp->what == OBS_MD_TABLE_HEADER && (sp->start_line == 4 || sp->start_line == 18));
 	}
 	for (i = 0; i < live->blocks->len; i++)
 	{
@@ -1089,15 +1106,23 @@ test_quoted_tables_1_6 (void)
 
 		if (b->type == OBS_MD_BLOCK_TABLE)
 		{
-			/* cells without the quote markers */
+			guint k;
+
+			/* cells without the container markers, none lost */
 			g_assert_cmpuint (b->n_cols, ==, 2);
-			g_assert_true (strstr (g_ptr_array_index (b->cells, 0), ">") == NULL);
-			g_assert_true (strstr (g_ptr_array_index (b->cells, 0), "a") != NULL ||
-			               strstr (g_ptr_array_index (b->cells, 0), "x") != NULL);
+			for (k = 0; k < b->cells->len; k++)
+			{
+				const gchar *cell = g_ptr_array_index (b->cells, k);
+				gchar *trim = g_strstrip (g_strdup (cell));
+
+				g_assert_true (strchr (cell, '>') == NULL && strchr (cell, '-') == NULL);
+				g_assert_cmpuint (strlen (trim), >, 0);
+				g_free (trim);
+			}
 			tables++;
 		}
 	}
-	g_assert_cmpuint (tables, ==, 2);
+	g_assert_cmpuint (tables, ==, 5);
 	obs_md_live_free (live);
 }
 

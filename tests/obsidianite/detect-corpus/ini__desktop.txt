@@ -1,0 +1,5 @@
+[Desktop Entry]
+Name=ledit
+Exec=ledit %U
+Type=Application
+Categories=Utility;TextEditor;

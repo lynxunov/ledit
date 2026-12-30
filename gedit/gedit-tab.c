@@ -41,6 +41,7 @@
 #include "gedit-tab-loader.h"
 #include "gedit-commands.h"
 #include "gedit-window.h"
+#include "obsidianite/gedit-obs-detect.h"
 #include "obsidianite/gedit-obs-large-view.h"
 #include "obsidianite/gedit-obs-md-live.h"
 #include "obsidianite/gedit-obs-privacy.h"
@@ -71,6 +72,7 @@ struct _GeditTab
 	/* ledit: Markdown live preview inside the view (Markdown
 	 * documents only, see gedit-obs-md-live.c). */
 	GeditObsMdLive *obs_md_live;
+	GeditObsDetect *obs_detect;
 	gboolean obs_print_suspended;
 	GtkWidget *obs_large_view;
 	gboolean obs_force_standard;
@@ -325,6 +327,7 @@ gedit_tab_dispose (GObject *object)
 	g_clear_object (&tab->print_job);
 	g_clear_object (&tab->print_preview);
 	g_clear_object (&tab->obs_md_live);
+	g_clear_object (&tab->obs_detect);
 
 	remove_auto_save_timeout (tab);
 	g_clear_handle_id (&tab->scroll_timeout, g_source_remove);
@@ -1254,6 +1257,8 @@ gedit_tab_init (GeditTab *tab)
 
 	obs_update_view_accessible_name (tab);
 	g_signal_connect (tab, "parent-set", G_CALLBACK (obs_tab_parent_set_cb), NULL);
+	/* 1.7.0: the type of new documents while writing (D-DET-1) */
+	tab->obs_detect = gedit_obs_detect_new (tab);
 
 #if OBS_ENABLE_MARKDOWN
 	tab->obs_md_live = gedit_obs_md_live_new (GTK_SOURCE_VIEW (view));
@@ -2781,6 +2786,13 @@ gedit_tab_set_auto_save_interval (GeditTab *tab,
  * the GeditTab state. If another infobar is set in the meantime, there will be
  * a bug.
  */
+GtkWidget *
+_gedit_tab_get_info_bar (GeditTab *tab)
+{
+	g_return_val_if_fail (GEDIT_IS_TAB (tab), NULL);
+	return tab->info_bar;
+}
+
 void
 gedit_tab_set_info_bar (GeditTab  *tab,
 			GtkWidget *info_bar)

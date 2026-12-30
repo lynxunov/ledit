@@ -1,0 +1,9 @@
+# Configuration loader
+# reads the settings file
+
+import json
+
+# main entry
+def load(path):
+    with open(path) as f:
+        return json.load(f)

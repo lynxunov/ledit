@@ -32,6 +32,7 @@
 #include "gedit-tab.h"
 #include "gedit-tab-private.h"
 #include "obsidianite/gedit-obs-settings.h"
+#include "obsidianite/gedit-obs-session.h"
 #include "gedit-utils.h"
 #include "gedit-commands.h"
 #include "gedit-commands-private.h"
@@ -99,7 +100,6 @@ struct _GeditWindowPrivate
 
 	gchar *direct_save_uri;
 
-	GSList *closed_docs_stack;
 
 	guint removing_tabs : 1;
 	guint dispose_has_run : 1;
@@ -235,7 +235,6 @@ gedit_window_finalize (GObject *object)
 	GeditWindow *window = GEDIT_WINDOW (object);
 
 	g_free (window->priv->file_chooser_folder_uri);
-	g_slist_free_full (window->priv->closed_docs_stack, g_object_unref);
 
 	G_OBJECT_CLASS (gedit_window_parent_class)->finalize (object);
 }
@@ -648,7 +647,7 @@ update_actions_sensitivity (GeditWindow *window)
 	                             (doc != NULL) && !_gedit_document_is_untitled (doc));
 
 	action = g_action_map_lookup_action (G_ACTION_MAP (window), "reopen-closed-tab");
-	g_simple_action_set_enabled (G_SIMPLE_ACTION (action), (window->priv->closed_docs_stack != NULL));
+	g_simple_action_set_enabled (G_SIMPLE_ACTION (action), gedit_obs_session_has_closed ());
 
 	action = g_action_map_lookup_action (G_ACTION_MAP (window), "print");
 	g_simple_action_set_enabled (G_SIMPLE_ACTION (action),
@@ -1495,30 +1494,21 @@ static void
 push_last_closed_doc (GeditWindow   *window,
                       GeditDocument *doc)
 {
-	GeditWindowPrivate *priv = window->priv;
 	GtkSourceFile *file = gedit_document_get_file (doc);
 	GFile *location = gtk_source_file_get_location (file);
 
+	/* ledit 1.7.0: one list for all windows, kept across restarts
+	 * (D-SES-2) */
 	if (location != NULL)
 	{
-		priv->closed_docs_stack = g_slist_prepend (priv->closed_docs_stack, location);
-		g_object_ref (location);
+		gedit_obs_session_push_closed (location);
 	}
 }
 
 GFile *
 _gedit_window_pop_last_closed_doc (GeditWindow *window)
 {
-	GeditWindowPrivate *priv = window->priv;
-	GFile *f = NULL;
-
-	if (window->priv->closed_docs_stack != NULL)
-	{
-		f = priv->closed_docs_stack->data;
-		priv->closed_docs_stack = g_slist_remove (priv->closed_docs_stack, f);
-	}
-
-	return f;
+	return gedit_obs_session_pop_closed ();
 }
 
 static void
@@ -2322,6 +2312,10 @@ gedit_window_init (GeditWindow *window)
 	window->priv->message_bus = gedit_message_bus_new ();
 
 	gtk_widget_init_template (GTK_WIDGET (window));
+
+	/* ledit 1.7.0: Reopen Closed Tab follows the list of all windows */
+	g_signal_connect_object (gedit_obs_session_get_default (), "closed-changed",
+				 G_CALLBACK (update_actions_sensitivity), window, G_CONNECT_SWAPPED);
 
 	init_window_state (window);
 

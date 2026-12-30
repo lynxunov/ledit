@@ -20,6 +20,8 @@
  * along with this program; if not, see <http://www.gnu.org/licenses/>.
  */
 
+#include "obsidianite/gedit-obs-session.h"
+#include "obsidianite/obs-save-name.h"
 #include "gedit-commands.h"
 #include "gedit-commands-private.h"
 
@@ -846,7 +848,30 @@ save_as_tab_async (GeditTab            *tab,
 		g_object_unref (default_folder);
 
 		docname = tepl_file_get_short_name (tepl_buffer_get_file (TEPL_BUFFER (doc)));
-		gedit_file_chooser_dialog_set_current_name (save_dialog, docname);
+		/* ledit 1.7.0: a name from the first line and an extension from
+		 * the language (D-UI-3) */
+		{
+			GtkTextIter start;
+			GtkTextIter end;
+			GtkSourceLanguage *lang = gtk_source_buffer_get_language (GTK_SOURCE_BUFFER (doc));
+			gchar *head;
+			gchar *suggested;
+
+			gtk_text_buffer_get_start_iter (GTK_TEXT_BUFFER (doc), &start);
+			gtk_text_buffer_get_iter_at_line (GTK_TEXT_BUFFER (doc), &end, 64);
+			if (gtk_text_iter_get_offset (&end) > 16384)
+			{
+				gtk_text_buffer_get_iter_at_offset (GTK_TEXT_BUFFER (doc), &end, 16384);
+			}
+			head = gtk_text_buffer_get_text (GTK_TEXT_BUFFER (doc), &start, &end, FALSE);
+			suggested = obs_save_name_suggest (head, -1,
+			                                   lang != NULL ? gtk_source_language_get_id (lang) : NULL,
+			                                   lang != NULL ? gtk_source_language_get_metadata (lang, "globs") : NULL,
+			                                   docname);
+			gedit_file_chooser_dialog_set_current_name (save_dialog, suggested);
+			g_free (suggested);
+			g_free (head);
+		}
 		g_free (docname);
 	}
 
@@ -2075,6 +2100,18 @@ file_close_all (GeditWindow *window,
 	g_object_set_data (G_OBJECT (window),
 			   GEDIT_IS_QUITTING,
 			   GBOOLEAN_TO_POINTER (is_quitting));
+
+	/* ledit 1.7.0: the end of the session (the last window, or Quit):
+	 * with all unsaved changes stored, no questions (D-SES-1) */
+	if (is_quitting &&
+	    gedit_obs_session_hot_exit (window,
+	                                GPOINTER_TO_BOOLEAN (g_object_get_data (G_OBJECT (window),
+	                                                                        GEDIT_IS_QUITTING_ALL))))
+	{
+		gedit_window_close_all_tabs (window);
+		quit_if_needed (window);
+		return;
+	}
 
 	unsaved_docs = gedit_window_get_unsaved_documents (window);
 

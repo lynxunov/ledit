@@ -1,0 +1,10 @@
+# Script
+
+```bash
+#!/bin/bash
+echo hi
+```
+
+```json
+{"a": 1}
+```

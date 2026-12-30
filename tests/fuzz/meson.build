@@ -15,7 +15,7 @@ if fuzz_opt.enabled() and not fuzz_ok
 endif
 
 if fuzz_ok and not fuzz_opt.disabled()
-  foreach h : ['fuzz-loader', 'fuzz-piece-table', 'fuzz-markdown', 'fuzz-uri', 'fuzz-html']
+  foreach h : ['fuzz-loader', 'fuzz-piece-table', 'fuzz-markdown', 'fuzz-uri', 'fuzz-html', 'fuzz-detect']
     executable(h, h + '.c',
       dependencies: obs_core_dep,
       link_args: ['-fsanitize=fuzzer'],

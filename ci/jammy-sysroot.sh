@@ -46,7 +46,8 @@ PKGS=(libc6-dev linux-libc-dev libgtk-3-dev libhandy-1-dev libpeas-dev libgspell
 	libenchant-2-dev libxml2-dev libicu-dev libffi-dev libpcre2-dev zlib1g-dev libmount-dev
 	libselinux1-dev libgirepository1.0-dev gsettings-desktop-schemas-dev libgcc-s1 libstdc++6
 	libgdk-pixbuf2.0-bin librsvg2-common shared-mime-info gsettings-desktop-schemas
-	dconf-gsettings-backend adwaita-icon-theme hunspell-en-us libglib2.0-bin)
+	dconf-gsettings-backend adwaita-icon-theme hunspell-en-us libglib2.0-bin
+	libsecret-1-dev libgcrypt20-dev libgpg-error-dev)
 apt-get -q update > /dev/null
 apt-get -q install -d -y "${PKGS[@]}" > /dev/null
 : > "$S/PACKAGES.txt"

@@ -2041,6 +2041,65 @@ quote_prefix (Ctx *c, guint l, guint depth)
 	return i;
 }
 
+/* 1.7.0: the containers a table is in: quote depth and the first lines of
+ * its list items, whose markers ("- ", "1. ") start a row too */
+typedef struct
+{
+	guint depth;
+	guint n_items;
+	guint item_line[8];
+} TableCtr;
+
+static gsize
+row_prefix (Ctx *c, guint l, const TableCtr *t)
+{
+	const gchar *s = c->text + line_start (c, l);
+	gsize n = line_len (c, l);
+	gsize i = quote_prefix (c, l, t->depth);
+	guint k;
+
+	for (k = 0; k < t->n_items; k++)
+	{
+		gsize j;
+
+		if (t->item_line[k] != l)
+		{
+			continue;
+		}
+		while (i < n && (s[i] == ' ' || s[i] == '\t'))
+		{
+			i++;
+		}
+		j = i;
+		if (j < n && (s[j] == '-' || s[j] == '+' || s[j] == '*'))
+		{
+			j++;
+		}
+		else
+		{
+			while (j < n && j - i < 9 && g_ascii_isdigit (s[j]))
+			{
+				j++;
+			}
+			if (j == i || j >= n || (s[j] != '.' && s[j] != ')'))
+			{
+				continue;
+			}
+			j++;
+		}
+		if (j < n && s[j] != ' ' && s[j] != '\t')
+		{
+			continue;
+		}
+		i = j;
+	}
+	while (i < n && (s[i] == ' ' || s[i] == '\t'))
+	{
+		i++;
+	}
+	return i;
+}
+
 static gboolean
 is_delim_row (Ctx *c, guint l, gsize prefix)
 {
@@ -2076,6 +2135,7 @@ do_table (Ctx *c, cmark_node *n)
 	GArray *rows = g_array_new (FALSE, FALSE, sizeof (guint));
 	guint delim = G_MAXUINT;
 	guint depth = 0;
+	TableCtr ctr = { 0 };
 	guint header;
 	guint r;
 	guint i;
@@ -2091,39 +2151,27 @@ do_table (Ctx *c, cmark_node *n)
 	 * (a table after a callout's title line got the title as its header);
 	 * the quote markers of a table in a quote or callout are skipped */
 	{
-		gboolean in_callout = FALSE;
-
 		for (row = cmark_node_parent (n); row != NULL; row = cmark_node_parent (row))
 		{
-			if (cmark_node_get_type (row) == CMARK_NODE_BLOCK_QUOTE)
+			if (cmark_node_get_type (row) == CMARK_NODE_ITEM && ctr.n_items < G_N_ELEMENTS (ctr.item_line))
 			{
-				Pos qp;
+				Pos ip;
 
-				depth++;
-				/* a callout ("> [!type]"): its box does not lay out
-				 * the rows of a grid yet; the table stays source */
-				if (node_pos (c, row, &qp))
+				if (node_pos (c, row, &ip))
 				{
-					gsize qpre = quote_prefix (c, qp.sl, 1);
-
-					if (line_len (c, qp.sl) > qpre + 1 && c->text[line_start (c, qp.sl) + qpre] == '[' &&
-					    c->text[line_start (c, qp.sl) + qpre + 1] == '!')
-					{
-						in_callout = TRUE;
-					}
+					ctr.item_line[ctr.n_items++] = ip.sl;
 				}
 			}
-		}
-		if (in_callout)
-		{
-			style_lines (c, OBS_MD_TABLE, p.sl, p.el, 0);
-			g_array_unref (rows);
-			return;
+			if (cmark_node_get_type (row) == CMARK_NODE_BLOCK_QUOTE)
+			{
+				depth++;
+			}
 		}
 	}
+	ctr.depth = depth;
 	for (l = p.sl + 1; l <= p.el; l++)
 	{
-		if (is_delim_row (c, (guint) l, quote_prefix (c, (guint) l, depth)))
+		if (is_delim_row (c, (guint) l, row_prefix (c, (guint) l, &ctr)))
 		{
 			delim = (guint) l;
 			break;
@@ -2157,14 +2205,14 @@ do_table (Ctx *c, cmark_node *n)
 	}
 
 	{
-		gsize hp = quote_prefix (c, header, depth);
+		gsize hp = row_prefix (c, header, &ctr);
 
 		add_span (c, OBS_MD_SPAN_STYLE, OBS_MD_TABLE_HEADER, header, hp, header, line_len (c, header), header, header, 0);
 		g_array_append_val (rows, header);
 	}
 	for (l = (gint) delim + 1; l <= p.el && rows->len < OBS_MD_TABLE_MAX_ROWS; l++)
 	{
-		gsize lp = quote_prefix (c, (guint) l, depth);
+		gsize lp = row_prefix (c, (guint) l, &ctr);
 
 		if (line_len (c, (guint) l) <= lp)
 		{
@@ -2177,7 +2225,7 @@ do_table (Ctx *c, cmark_node *n)
 		gsize k;
 		gsize ll = line_len (c, l);
 
-		for (k = quote_prefix (c, (guint) l, depth); k < ll; k++)
+		for (k = row_prefix (c, (guint) l, &ctr); k < ll; k++)
 		{
 			if (c->text[line_start (c, l) + k] == '|' && c->cls[line_start (c, l) + k] == B_TEXT &&
 			    (k == 0 || c->text[line_start (c, l) + k - 1] != '\\'))
@@ -2205,7 +2253,7 @@ do_table (Ctx *c, cmark_node *n)
 	}
 	for (r = 0; r < rows->len; r++)
 	{
-		GPtrArray *cells = split_row (c, g_array_index (rows, guint, r), quote_prefix (c, g_array_index (rows, guint, r), depth));
+		GPtrArray *cells = split_row (c, g_array_index (rows, guint, r), row_prefix (c, g_array_index (rows, guint, r), &ctr));
 
 		for (i = 0; i < b->n_cols; i++)
 		{
@@ -2220,7 +2268,10 @@ do_table (Ctx *c, cmark_node *n)
 	{
 		guint rl = g_array_index (rows, guint, r);
 
-		add_span_full (c, OBS_MD_SPAN_RENDER, OBS_MD_TABLE_ROW, rl, 0, rl, line_len (c, rl),
+		/* 1.7.0: from after the quote markers / list marker, so that the
+		 * row's first visible character keeps its height (the "> " are
+		 * collapsed: rows in callouts were drawn over each other) */
+		add_span_full (c, OBS_MD_SPAN_RENDER, OBS_MD_TABLE_ROW, rl, row_prefix (c, rl, &ctr), rl, line_len (c, rl),
 		               header, p.el, idx, r, b->hash + r);
 	}
 	add_span_full (c, OBS_MD_SPAN_RENDER, OBS_MD_TABLE_DELIM, delim, 0, delim, line_len (c, delim),
@@ -4075,6 +4126,16 @@ whole_line (const gchar *text, gsize len, gsize a, gsize b)
 	       memchr (text + a, '\n', b - a) == NULL && memchr (text + a, '\r', b - a) == NULL;
 }
 
+static gsize
+line_begin (const gchar *text, gsize a)
+{
+	while (a > 0 && text[a - 1] != '\n' && text[a - 1] != '\r')
+	{
+		a--;
+	}
+	return a;
+}
+
 static gboolean
 no_newline (const gchar *text, gsize a, gsize b)
 {
@@ -4117,6 +4178,19 @@ markup_only_bytes (const ObsMdSpan *span,
 		switch (span->what)
 		{
 			case OBS_MD_TABLE_ROW:
+				/* 1.7.0: may start after a container prefix */
+				if (!whole_line (text, len, line_begin (text, a), b))
+				{
+					return FALSE;
+				}
+				for (k = line_begin (text, a); k < a; k++)
+				{
+					if (strchr ("> \t-+*0123456789.)", text[k]) == NULL)
+					{
+						return FALSE;
+					}
+				}
+				return TRUE;
 			case OBS_MD_FRONTMATTER_BLOCK:
 			case OBS_MD_MATH_BLOCK:
 			case OBS_MD_STYLESHEET:

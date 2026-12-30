@@ -1,0 +1,16 @@
+ledit 1.7.0 — libFuzzer runs (clang, ASan + UBSan, LeakSanitizer on), 2026-12-30
+harness           seconds  runs      result
+fuzz-detect       150      779 711   clean (after the fix below)
+fuzz-markdown     150      179 830   clean
+fuzz-loader        40       34 503   clean
+fuzz-html          40      375 771   clean
+fuzz-uri           30      532 206   clean
+fuzz-piece-table   30      133 849   clean
+fuzz-math          30       20 442   clean
+
+fuzz-detect (new) found in its first minute: obs_detect_has_modeline () ran
+GRegex (PCRE2, UTF-8 mode) on invalid UTF-8 -> SEGV. Fixed: the modeline check
+validates the text first (the application only passes valid UTF-8 from a text
+buffer, so it was not reachable there). Reproducer kept in
+tests/fuzz/corpus/fuzz-detect/crash-invalid-utf8-modeline; the counted run is
+the one after the fix.

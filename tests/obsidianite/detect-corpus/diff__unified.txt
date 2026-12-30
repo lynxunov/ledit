@@ -1,0 +1,6 @@
+--- old.txt	2026-01-01
++++ new.txt	2026-01-02
+@@ -1,2 +1,2 @@
+-hello
++hello world
+ bye

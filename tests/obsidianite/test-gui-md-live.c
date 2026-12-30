@@ -389,13 +389,14 @@ main (int argc, char **argv)
 	/* Shown right away, in the same view; markup collapsed. */
 	CHECK (gedit_obs_md_live_is_shown (live), "not shown for a Markdown document");
 	/* … in the Markdown font from the first show on (1.1.0 showed the
-	 * first document in the monospace font) */
+	 * first document in the monospace font; 1.7.0: Lexend, Rubik for
+	 * Cyrillic) */
 	{
 		GtkStyleContext *sc0 = gtk_widget_get_style_context (GTK_WIDGET (view));
 		PangoFontDescription *fd0 = NULL;
 
 		gtk_style_context_get (sc0, gtk_style_context_get_state (sc0), "font", &fd0, NULL);
-		CHECK (fd0 != NULL && g_strcmp0 (pango_font_description_get_family (fd0), "Rubik") == 0,
+		CHECK (fd0 != NULL && g_strcmp0 (pango_font_description_get_family (fd0), "Lexend,Rubik") == 0,
 		       "markdown font not applied on the first show: %s",
 		       fd0 != NULL ? pango_font_description_get_family (fd0) : "-");
 		g_clear_pointer (&fd0, pango_font_description_free);
@@ -645,7 +646,7 @@ main (int argc, char **argv)
 			"| A | B |\n|---|:-:|\n| 1 | **2** |\n| 3 | $x$ |\n\n"
 			"$$\n\\sum_{i=1}^n i = \\frac{n(n+1)}{2}\n$$\n\n"
 			"Inline $e^{i\\pi}$ and ==mark== and [[Note]].\n\n"
-			"> [!tip] Hint\n> body\n\n"
+			"> [!tip] Hint\n> body\n> | P | Q |\n> |---|---|\n> | 5 | 6 |\n\n"
 			"```c\nint main (void) { return 0; }\n```\n\n"
 			"- [ ] task\n";
 		GtkTextIter it;
@@ -764,6 +765,37 @@ main (int argc, char **argv)
 		place_cursor_line (buf, gtk_text_buffer_get_line_count (buf) - 1);
 		spin (30);
 
+		/* 1.7.0 (D-MD-32): a table in a callout: rows as tall as in a plain
+		 * table, cells edited in place without the "> " */
+		{
+			gint cl = find_line (buf, "> | P | Q |");
+			gint ch;
+			gint cy;
+			GtkWidget *entry;
+			gint pos = 1;
+
+			CHECK (cl > 0 && collapsed_at (buf, cl, 4), "callout table row not drawn");
+			gtk_text_buffer_get_iter_at_line (buf, &it, cl);
+			gtk_text_view_get_line_yrange (GTK_TEXT_VIEW (view), &it, &cy, &ch);
+			CHECK (ch >= h1 * 3 / 4, "callout table row too low: %d (plain table %d)", ch, h1);
+			place_cursor_at (buf, cl + 2, 4);
+			spin (80);
+			entry = find_cell_entry (GTK_WIDGET (view));
+			CHECK (entry != NULL && g_strcmp0 (gtk_entry_get_text (GTK_ENTRY (entry)), "5") == 0,
+			       "callout cell text [%s]", entry != NULL ? gtk_entry_get_text (GTK_ENTRY (entry)) : "-");
+			if (entry != NULL)
+			{
+				gtk_editable_insert_text (GTK_EDITABLE (entry), "x", -1, &pos);
+				spin (30);
+				CHECK (find_line (buf, "> | 5x | 6 |") == cl + 2, "callout cell not written");
+				send_key (GTK_WIDGET (view), GDK_KEY_Escape, 0);
+				spin (60);
+			}
+			wait_renders (renders + 1, 1500);
+			place_cursor_line (buf, gtk_text_buffer_get_line_count (buf) - 1);
+			spin (30);
+		}
+
 		/* code highlighting: a color tag on "int" */
 		l = find_line (buf, "int main");
 		gtk_text_buffer_get_iter_at_line (buf, &it, l);
@@ -787,7 +819,7 @@ main (int argc, char **argv)
 		/* the Markdown font for the text, not for the source mode */
 		sc = gtk_widget_get_style_context (GTK_WIDGET (view));
 		gtk_style_context_get (sc, gtk_style_context_get_state (sc), "font", &fd, NULL);
-		CHECK (fd != NULL && g_strcmp0 (pango_font_description_get_family (fd), "Rubik") == 0,
+		CHECK (fd != NULL && g_strcmp0 (pango_font_description_get_family (fd), "Lexend,Rubik") == 0,
 		       "markdown font not applied: %s", fd != NULL ? pango_font_description_get_family (fd) : "-");
 		g_clear_pointer (&fd, pango_font_description_free);
 

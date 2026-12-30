@@ -1,0 +1,6 @@
+Links to [[Projects/ledit]] and [[Ideas|my ideas]].
+
+> [!note] Remember
+> callouts work
+
+#tag #another
